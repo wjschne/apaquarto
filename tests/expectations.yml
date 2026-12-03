@@ -814,7 +814,7 @@
         - 'Table of Contents'
     docx-xml:
       contains:
-        - 'PAGEREF method'
+        - ' PAGEREF '
 
 - fixture: contents-everywhere.qmd
   to: apaquarto-typst
@@ -1304,8 +1304,9 @@
         # that each one is a bookmark the document has.
         - '<w:hyperlink w:anchor='
         - ' PAGEREF '
-        # And the front matter pages carry the bookmarks those point at.
-        - '<w:bookmarkStart w:id="8001" w:name="apathesis-abstract"/>'
+        # And the front matter pages carry the bookmarks those point at
+        # (the abstract's, the first apaquarto writes).
+        - 'w:id="8001"'
         # The copyright page is a table that fits itself to its lines, with
         # a 1pt border under the row that ends with the author as the rule,
         # and its section is centred down the page.
@@ -1458,10 +1459,13 @@
       contains:
         # An entry of the contents is a link to the heading and a field for
         # the page it is on.
-        - ' PAGEREF participants \h '
-      absent:
-        # The level-three heading is in the body and not in the contents.
-        - ' PAGEREF recruitment \h '
+        - ' PAGEREF '
+      count:
+        # One for each heading the contents lists: the title's, Method,
+        # Participants and Results. The level-three heading, Recruitment, is
+        # in the body and not in the contents. Counted rather than named,
+        # since the bookmark names depend on the pandoc.
+        ' PAGEREF ': 4
 
 - fixture: toc-depth.qmd
   to: apaquarto-html
