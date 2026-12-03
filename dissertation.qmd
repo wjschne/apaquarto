@@ -20,12 +20,12 @@ thesis:
   committee:
     - name: Nedra J. Goings, PhD
       role: Advisory Chair
-      affiliation: Department of Cosmic Discernment, Temple University
+      affiliation: Department of Cosmic Discernment
     - name: Leslie Eccles, PhD
-      affiliation: Department of Aesthetic Abundance, Temple University
+      affiliation: Department of Aesthetic Abundance
       role: Examining Chair
     - name: Kristin Moh, PhD
-      affiliation: Department of Musical Transcendence, Temple University
+      affiliation: Department of Harmonic Transcendence
       role: External Member
 linkcolor: black
 format:
@@ -38,7 +38,7 @@ format:
 
 The body of the dissertation begins here, on a page of its own.
 
-## Background with a long long long long long long long long long long long long long header
+## Background
 
 Some background.
 
