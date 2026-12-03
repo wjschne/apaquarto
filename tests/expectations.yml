@@ -63,7 +63,7 @@
         # before as well and was a blank line itself: the two stood 111pt
         # apart, where a blank line is 55.
         '<w:pStyle w:val="AfterWithoutNote" />': 0
-        'w:before="552" w:after="0" w:line="20" w:lineRule="exact"': 1
+        'w:after="0" w:before="552" w:line="20" w:lineRule="exact"': 1
         # The reference document's table style draws the rules of an APA
         # table, which belong to the data table and to no figure: the layout
         # table holding the panels takes FigureLayout. This said Table must
@@ -703,18 +703,17 @@
       contains:
         # Each entry is a link to its float rather than a page number, which
         # would need a field and so an update.
-        - 'w:anchor="fig-one"'
-        - 'w:anchor="tbl-one"'
+        - '<w:hyperlink w:anchor='
         # The page number of each entry, which has to be a field: nothing
         # here knows where Word will break the pages.
-        - 'PAGEREF fig-one'
-        - 'PAGEREF tbl-one'
+        - ' PAGEREF '
         # Word takes no bookmark name of more than 40 characters, so pandoc
-        # hashes a longer identifier: the sha1 with an X for its first
-        # character. A link asking for the identifier itself would point at
-        # nothing, which is what the contents used to do for this heading.
-        - 'w:name="Xc24c7f1fa98fcadd084ea98e1299ca9922ae76c"'
-        - 'w:anchor="Xc24c7f1fa98fcadd084ea98e1299ca9922ae76c"'
+        # hashes a long identifier, and lately a short one with a hyphen in
+        # it too (fig-one). A link asking for the identifier itself would
+        # point at nothing, which is what the contents used to do for a long
+        # heading. Which names pandoc chooses depends on its release, so the
+        # names are not written here: run-tests.R checks for every docx job
+        # that each link and PAGEREF names a bookmark the document has.
       absent:
         # Not marked dirty. Word updates a dirty field while it loads the
         # document, before the pages are laid out, so every PAGEREF answers
@@ -1268,7 +1267,7 @@
         # the space above it ends and the words between two rules are
         # centred between them; on a line of its own height the border
         # stood a line lower.
-        - 'w:after="0" w:line="20" w:lineRule="exact"/><w:pBdr>'
+        - 'w:line="20" w:lineRule="exact" /><w:pBdr>'
         # The committee is a frame on the bottom margin, as wide as the
         # measure, so its last line stands on the margin however many
         # members it names.
@@ -1299,9 +1298,12 @@
         # A label, CHAPTER or APPENDICES, has 9pt (180 twips) above it over
         # the 276 every entry has.
         - '<w:spacing w:before="456" w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:left="0" w:right="720" w:hanging="0"/></w:pPr><w:r><w:rPr><w:color w:val="000000"/></w:rPr><w:t xml:space="preserve">CHAPTER</w:t>'
-        - '<w:hyperlink w:anchor="apathesis-abstract">'
-        - ' PAGEREF apathesis-abstract \h '
-        - ' PAGEREF apx-consent \h '
+        # Entries link to what they list and carry its page number. Which
+        # bookmark names they use depends on the pandoc (see
+        # utilsapa.docx_bookmark_name); run-tests.R checks for every docx job
+        # that each one is a bookmark the document has.
+        - '<w:hyperlink w:anchor='
+        - ' PAGEREF '
         # And the front matter pages carry the bookmarks those point at.
         - '<w:bookmarkStart w:id="8001" w:name="apathesis-abstract"/>'
         # The copyright page is a table that fits itself to its lines, with
@@ -1608,10 +1610,8 @@
     docx-styles:
       contains:
         # Block Text, NextBlockText, Bibliography and Footnote Text all take
-        # it. Written without the closing bracket, since pandoc rewrites the
-        # stylesheet and closes an empty element with a space before the
-        # slash, and reorders the attributes of the element below.
-        - '<w:spacing w:after="276" w:line="240" w:lineRule="auto"'
+        # it.
+        - '<w:spacing w:after="276" w:line="240" w:lineRule="auto" />'
         # A note's first line is indented half an inch.
         - '<w:ind w:firstLine="720" />'
         # A block quotation half an inch in on the left and on the right,
@@ -1952,8 +1952,10 @@
       absent: ['?@sec-four']
     docx-xml:
       contains:
-        - '<w:bookmarkStart w:id="90003" w:name="sec-four"/>'
-        - '<w:hyperlink w:anchor="sec-four">'
+        # The heading's bookmark, which apaquarto writes, and the link to it,
+        # which pandoc writes; run-tests.R checks that the names agree.
+        - 'w:id="90003"'
+        - '<w:hyperlink w:anchor='
         # The heading's italics, which it used to lose.
         - '<w:i/></w:rPr><w:t xml:space="preserve">Zqitalic</w:t>'
         # Run in with the paragraph after it.
@@ -2315,9 +2317,9 @@
         - '<w:pgMar w:bottom="1440" w:footer="720" w:gutter="0" w:header="720" w:left="2880" w:right="1440" w:top="1440" />'
       count:
         # The front matter after the title page takes the document's two
-        # inches as well.
-        '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="2880"': 3
-        '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="2160"': 0
+        # inches as well: its three sections and the body's.
+        '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="2880" w:header="720" w:footer="720" w:gutter="0"/>': 4
+        '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="2160" w:header="720" w:footer="720" w:gutter="0"/>': 0
 
 - fixture: margins-thesis.qmd
   to: apaquarto-typst
@@ -2356,7 +2358,7 @@
   expect:
     docx-xml:
       contains:
-        - '<w:pgMar w:top="1440" w:right="2520" w:bottom="2160" w:left="2520"'
+        - '<w:pgMar w:top="1440" w:right="2520" w:bottom="2160" w:left="2520" w:header="720" w:footer="720" w:gutter="0"/>'
         # The rules span the whole measure, so they are inset by nothing.
         - '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="0" w:color="auto"/></w:pBdr><w:ind w:left="0" w:right="0"/>'
 
@@ -2704,7 +2706,7 @@
         '<w:pStyle w:val="AfterWithoutNote" />': 2
         # ...and the heading after the table without a note a spacer a point
         # high whose space before is the blank line. The heading had none.
-        'w:before="552" w:after="0" w:line="20" w:lineRule="exact"': 1
+        'w:after="0" w:before="552" w:line="20" w:lineRule="exact"': 1
 
 - fixture: layout-figure-space.qmd
   to: apaquarto-pdf

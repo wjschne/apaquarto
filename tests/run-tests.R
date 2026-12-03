@@ -415,6 +415,36 @@ docx_xml <- function(path) {
   paste(readLines(doc[1], warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 }
 
+# Every complete tag in xml written one way: its attributes in order of name,
+# and an empty element closed with a space before the slash. Pandoc used to
+# rewrite the parts of a .docx it took from the reference doc in that form,
+# and the pandoc of the Quarto 1.12 pre-release copies them as they were
+# written, so the same document came out with its attributes in another
+# order, and checks of docx-xml and docx-styles failed on nothing but that.
+# Both the output and the strings looked for are put in this form, so a check
+# can be written in any order. A string that holds only part of a tag is left
+# as it is, and matches only if that part is in order and spaced as above:
+# write the whole tag, or attributes from its end in order of name.
+canonical_tag <- function(tag) {
+  name <- sub("^<([^[:space:]/>]+).*$", "\\1", tag)
+  attrs <- regmatches(tag, gregexpr("[^[:space:]=<>/]+=\"[^\"]*\"", tag))[[1]]
+  keys <- sub("=.*$", "", attrs)
+  attrs <- attrs[order(keys, method = "radix")]
+  empty <- grepl("/[[:space:]]*>$", tag)
+  paste0("<", name, if (length(attrs)) " " else "", paste(attrs, collapse = " "),
+         if (empty) " />" else ">")
+}
+
+canonical_xml <- function(xml) {
+  at <- gregexpr("<[A-Za-z][^[:space:]/>]*([[:space:]]+[^[:space:]=<>/]+=\"[^\"]*\")*[[:space:]]*/?>",
+                 xml)
+  tags <- regmatches(xml, at)[[1]]
+  if (length(tags) == 0) return(xml)
+  regmatches(xml, at) <- list(vapply(tags, canonical_tag, character(1),
+                                     USE.NAMES = FALSE))
+  xml
+}
+
 # The words of a .docx, with the markup taken away. Word splits a sentence over
 # as many runs as it likes, so the runs are joined before anything is looked
 # for in them; a check for a phrase would otherwise fail on where word happened
@@ -437,8 +467,8 @@ text_of <- function(path, how, squash = FALSE) {
   text <- switch(
     how,
     "docx-text" = docx_text(path),
-    "docx-xml" = docx_xml(path),
-    "docx-styles" = docx_part(path, "word/styles[.]xml$"),
+    "docx-xml" = canonical_xml(docx_xml(path)),
+    "docx-styles" = canonical_xml(docx_part(path, "word/styles[.]xml$")),
     "pdf" = {
       if (!requireNamespace("pdftools", quietly = TRUE)) {
         stop("the pdftools package is needed to read .pdf output")
@@ -747,20 +777,26 @@ run_job <- function(job) {
       next
     }
     text <- text_of(path, reader$how, reader$squash)
+    # A docx xml check is looked for in the form its text was put in.
+    looked_for <- if (reader$how %in% c("docx-xml", "docx-styles")) {
+      canonical_xml
+    } else {
+      identity
+    }
 
     for (needle in wanted$contains) {
-      if (!grepl(needle, text, fixed = TRUE)) {
+      if (!grepl(looked_for(needle), text, fixed = TRUE)) {
         note_failure(id, paste0(key, " is missing: ", needle))
       }
     }
     for (needle in wanted$absent) {
-      if (grepl(needle, text, fixed = TRUE)) {
+      if (grepl(looked_for(needle), text, fixed = TRUE)) {
         note_failure(id, paste0(key, " should not contain: ", needle))
       }
     }
     for (needle in names(wanted$count)) {
       expected <- as.integer(wanted$count[[needle]])
-      actual <- count_of(text, needle)
+      actual <- count_of(text, looked_for(needle))
       if (actual != expected) {
         note_failure(id, paste0(key, " has ", actual, " of [", needle,
                                 "], expected ", expected))
@@ -773,13 +809,36 @@ run_job <- function(job) {
       from <- 1L
       for (needle in wanted$order) {
         rest <- substring(text, from)
-        at <- regexpr(needle, rest, fixed = TRUE)
+        at <- regexpr(looked_for(needle), rest, fixed = TRUE)
         if (at < 0) {
           note_failure(id, paste0(key, " is missing, in order: ", needle))
           break
         }
         from <- from + at + attr(at, "match.length") - 1L
       }
+    }
+  }
+
+  # ------------------------------------------------------- docx bookmarks --
+  # Every link inside a .docx, and every PAGEREF field, names a bookmark the
+  # document has. apaquarto writes contents lines, lists of figures and run-in
+  # headings itself, and names their bookmarks the way pandoc names its own
+  # (utilsapa.docx_bookmark_name); pandoc has changed how it names them, and a
+  # name that differs gives a link that goes nowhere and a page number of
+  # "Error! Bookmark not defined." Checked for every docx job, so that no
+  # fixture has to know which names the pandoc in use chooses.
+  if ("docx" %in% names(produced)) {
+    xml <- docx_xml(produced[["docx"]])
+    # What the pattern's one group matched, wherever the pattern does
+    found <- function(pattern) {
+      hits <- regmatches(xml, gregexpr(pattern, xml))[[1]]
+      unique(sub(pattern, "\\1", hits))
+    }
+    bookmarks <- found("<w:bookmarkStart[^>]*w:name=\"([^\"]+)\"")
+    wanted <- c(found("<w:hyperlink[^>]*w:anchor=\"([^\"]+)\""),
+                found("PAGEREF ([^ \\\\<]+)"))
+    for (name in setdiff(unique(wanted), bookmarks)) {
+      note_failure(id, paste0("docx links to a bookmark it does not have: ", name))
     }
   }
 
