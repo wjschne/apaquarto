@@ -835,13 +835,66 @@ function M.docx_runs(inlines, bold, italic, colour)
 end
 
 -- The name pandoc gives a heading's bookmark in .docx, which is not always the
--- identifier. Word will not take a bookmark name longer than 40 characters, so
--- pandoc hashes a longer identifier and writes the sha1 with its first
--- character replaced by an X; a link has to ask for the same name or it points
--- at nothing.
+-- identifier; a link apaquarto writes itself, and a bookmark it writes for a
+-- heading it sets itself, have to use the same name, or the link points at
+-- nothing. Word will not take a bookmark name longer than 40 characters, so
+-- pandoc hashes some identifiers: it writes the sha1 with its first character
+-- replaced.
+--
+-- Which identifiers, and how, has changed between pandoc releases. Up to the
+-- pandoc of Quarto 1.10 a name is the identifier, and one over 40 characters
+-- is "X" and the rest of its sha1. The pandoc of the Quarto 1.12 pre-release
+-- starts every name with "_", which hides it from Word's list of bookmarks,
+-- and hashes as well an identifier with a hyphen in it ("_" and the rest of
+-- the sha1). Rather than follow pandoc release by release, pandoc is asked:
+-- once a render, a small .docx is written with headings whose identifiers
+-- cover the cases, and the names it gives them say which rule is in force.
+local bookmark_rule = nil
+
+local function probe_bookmark_rule()
+  -- plain, hyphen, underscore, 40 characters, 41 characters
+  local ids = { "apaprobe", "apa-probe", "apa_probe",
+    string.rep("p", 40), string.rep("q", 41) }
+  local rule = { prefix = "", hashed = {}, hash_mark = "X", longest = 40 }
+  local ok, names = pcall(function()
+    local blocks = {}
+    for _, id in ipairs(ids) do
+      blocks[#blocks + 1] = pandoc.Header(1, "x", pandoc.Attr(id))
+    end
+    local archive = pandoc.zip.Archive(pandoc.write(pandoc.Pandoc(blocks), "docx"))
+    local xml
+    for _, entry in ipairs(archive.entries) do
+      if entry.path == "word/document.xml" then xml = entry:contents() end
+    end
+    local found = {}
+    for name in xml:gmatch('<w:bookmarkStart[^>]-w:name="([^"]*)"') do
+      found[#found + 1] = name
+    end
+    return found
+  end)
+  -- A probe that fails, or finds the headings other than expected, leaves the
+  -- rule pandoc followed for longest.
+  if not ok or #names ~= #ids then return rule end
+
+  if names[1] == "_" .. ids[1] then rule.prefix = "_" end
+  local function plain(i) return names[i] == rule.prefix .. ids[i] end
+  rule.hashed.hyphen = not plain(2)
+  rule.hashed.underscore = not plain(3)
+  rule.longest = plain(4) and 40 or 39
+  rule.hash_mark = names[5]:sub(1, 1)
+  return rule
+end
+
 function M.docx_bookmark_name(identifier)
-  if #identifier <= 40 then return identifier end
-  return "X" .. pandoc.utils.sha1(identifier):sub(2)
+  bookmark_rule = bookmark_rule or probe_bookmark_rule()
+  local rule = bookmark_rule
+  local hash = #identifier > rule.longest
+    or (rule.hashed.hyphen and identifier:find("-", 1, true) ~= nil)
+    or (rule.hashed.underscore and identifier:find("_", 1, true) ~= nil)
+  if hash then
+    return rule.hash_mark .. pandoc.utils.sha1(identifier):sub(2)
+  end
+  return rule.prefix .. identifier
 end
 
 -- A string without the white space at either end.

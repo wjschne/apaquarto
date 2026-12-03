@@ -346,11 +346,14 @@ local function render_docx(pages, meta)
         -- paragraph is a blank line, and the heading under it came out a
         -- line further down the page than the other formats put it. A
         -- bookmark may stand inside the paragraph it marks, between the
-        -- properties and the runs, so that is where it goes.
+        -- properties and the runs, so that is where it goes. Named as pandoc
+        -- would name it, as the contents line linking to it is
+        -- (docx_contents_line).
         pending_anchor = pending_anchor .. string.format(
           '<w:bookmarkStart w:id="%d" w:name="%s"/>'
           .. '<w:bookmarkEnd w:id="%d"/>',
-          bookmark_id(), item.name, bookmark_id(true))
+          bookmark_id(), xml_escape(bookmark_name(item.name)),
+          bookmark_id(true))
       elseif item.kind == "columns" then
         local tab = twips(page.measure * 72)
         local extra = "<w:tabs>"
