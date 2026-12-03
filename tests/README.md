@@ -106,11 +106,10 @@ A word is found by its text (a full stop or comma after it is allowed), at its f
 ## Known failures
 
 A job may carry `known_failure:` with a sentence saying what is wrong and why
-it is not fixed here. There is one at the moment: in `.docx` the panels of a
-multipanel figure are set one under the other when they carry labels of their
-own, rather than side by side. Its checks still run and are still printed, but they do
-not bring the build down. A job that passes while carrying the flag *does*
-fail, so the flag gets taken off rather than left to rot.
+it is not fixed here. None does at the moment. A flagged job's checks still
+run and are still printed, but they do not bring the build down. A job that
+passes while carrying the flag *does* fail, so the flag gets taken off rather
+than left to rot.
 
 ## Snapshots
 

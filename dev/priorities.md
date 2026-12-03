@@ -24,7 +24,7 @@ The release is 7.0.2 unless a change calls for 7.1.0. Its changelog section is a
 
 From the changelog wishlist and `tests/README.md`. Each is a departure from FMT-1.
 
-- [ ] .docx: a multipanel figure whose panels carry their own labels sets the panels one under the other instead of side by side (a `known_failure` in the test suite)
+- [x] .docx: a multipanel figure whose panels carry their own labels sets the panels one under the other instead of side by side (fixed 2026-09-21 in `06c9662`, which took the `known_failure` flag off; `tests/README.md` still described it as open until 2026-12-03)
 - [ ] .pdf journal mode: make tables fit the column automatically
 - [ ] .docx: right-align equation numbers
 
