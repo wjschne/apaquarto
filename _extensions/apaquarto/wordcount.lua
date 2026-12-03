@@ -1,3 +1,15 @@
+-- Counts the words of the body, for `word-count: true` on the title page.
+-- All formats.
+--
+-- The count is stored in `meta.wordn`, which frontmatter.lua prints. It counts
+-- paragraphs, headings, block quotations, lists, footnotes, code and math (a
+-- formula's words as written in its source). A citation counts as one word.
+--
+-- It runs at pre-quarto, after abstractsection.lua has moved the abstract and
+-- impact statement into the metadata and before citeprocr.lua adds the
+-- references, so the title, abstract and reference list are not counted.
+-- Tables and figure captions are not read, so they are not counted either.
+
 local word_count = 0
 
 local function count_words_in_string(str)

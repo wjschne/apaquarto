@@ -8,7 +8,7 @@ Last reviewed: 2026-12-03
 
 The release is 7.0.2 unless a change calls for 7.1.0. Its changelog section is already started (dated 2026-10-07; update the date on release).
 
-- [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release). The table was started 2026-12-03 and none of its rows have been decided yet.
+- [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release). Started 2026-12-03; rows 1 to 3 were resolved the same day and none is open, but the rule-by-rule review against the code is still to do.
 - [ ] Add a changelog entry for every user-visible change since 7.0.1: check `git log` (e.g., the appendix link anchors from #176, the thesis title page and copyright-page fixes, the per-table `table-spacing`)
 - [ ] `make test` passes locally, with no new known failures
 - [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
@@ -33,12 +33,12 @@ From the changelog wishlist and `tests/README.md`. Each is a departure from FMT-
 From [Known structural debt](../ARCHITECTURE.md#known-structural-debt) in `ARCHITECTURE.md`, which explains each one. Listed here only when there is a step to take.
 
 - [ ] Two docx renders at once against the same installed `apaquarto.docx` can race on it. Decide whether to copy the reference doc per render or to lock it.
-- [ ] Check against Quarto's source whether a stage's common filters run before each format's own (ARCHITECTURE.md assumes so; CONVENTIONS open inconsistency 3)
+- [x] Check against Quarto's source whether a stage's common filters run before each format's own (CONVENTIONS open inconsistency 3; done 2026-12-03: they do, in Quarto 1.10.18, recorded in ARCHITECTURE.md)
 
 ## Package quality
 
-- [ ] Decide the "Open inconsistencies" in `dev/CONVENTIONS.md`
-- [ ] Add the missing header comments (CONVENTIONS open inconsistency 2)
+- [x] Decide the "Open inconsistencies" in `dev/CONVENTIONS.md` (done 2026-12-03: rows 1 to 3)
+- [x] Add the missing header comments (CONVENTIONS open inconsistency 2; done 2026-12-03)
 
 ## Backlog
 

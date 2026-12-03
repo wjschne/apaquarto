@@ -1,3 +1,25 @@
+-- The typst writer: everything apaquarto does to a typst document that the
+-- template (typst-template.typ, typst-show.typ) cannot do by itself.
+--
+-- In order, as the passes at the end of this file run:
+--   1. Fonts (a stack becomes a list), the body indent, `table-spacing`, and
+--      the words it needs from the language, handed to the template as meta.
+--   2. The front matter laid out for the document's mode (typstfrontmatter.lua).
+--   3. Tables pandoc writes given booktabs rules and padding (`rule_table`).
+--   4. A note on a code cell around one float handed down to the float.
+--   5. Every float's note written inside the float, from floatrecord.lua, and
+--      a laid-out figure's panels built into a `#grid` with APA panel labels.
+--   6. `\LaTeX` and `\TeX` math as plain text.
+--   7. Hanging references (`#refs`) and `NoIndent` divs.
+--   8. The whole document: line numbers, the spacer before a first paragraph,
+--      and appendix counters.
+--
+-- It runs at post-quarto, before every common post-render filter, so it never
+-- sees what apanote.lua, apacaption.lua or citeprocr.lua add; apanote.lua
+-- writes the notes this leaves (a cell drawing several floats). Floats are
+-- marked as having their note (utilsapa.note_mark) so that nothing writes it
+-- twice. See ARCHITECTURE.md, "A figure with an apa-note, by format".
+
 if FORMAT ~='typst' then
   return
 end

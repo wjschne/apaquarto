@@ -1,3 +1,13 @@
+-- Helpers that more than one filter needs, loaded with require("utilsapa").
+-- Not a filter: it is not listed in _extension.yml and returns this module.
+--
+-- ARCHITECTURE.md lists what is here under "Shared helpers"; a helper added
+-- here gets a row there. Anything that reads the document's metadata takes
+-- `meta` as an argument rather than keeping it, since filters at different
+-- stages call the same helper. Words a helper puts in a document come
+-- through lang() with an English fallback, because the apanote extension
+-- loads this module without apalanguage.lua.
+
 local M = {}
 
 -- The markdown of a note, as inlines.

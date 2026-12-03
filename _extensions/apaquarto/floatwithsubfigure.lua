@@ -1,3 +1,22 @@
+-- Floats laid out in panels: APA panel labels, and the note of the whole
+-- figure, for .html, .docx and .pdf.
+--
+-- Each panel's caption is relabelled "Panel A", "Panel B" (below). When the
+-- figure has an `apa-note`, the note is written inside the float, and the
+-- float's `layout-ncol`/`layout-nrow` is written out as an explicit `layout`
+-- matrix with a full-width row for it. The note is marked as written
+-- (utilsapa.note_mark), so that floatnote.lua, floatlatex.lua and apanote.lua
+-- leave it alone; each panel's own note is floatnote.lua's (.html, .docx) or
+-- floatlatex.lua's (.pdf).
+--
+-- It runs at post-quarto, the last point at which a float and its panels can
+-- still be read as floats, before Quarto renders the float from its layout
+-- attributes. It reads the `hassubfigs` attribute that crossrefprefix.lua
+-- sets.
+--
+-- Typst is left alone: formattypst.lua builds its own panel grid, labels and
+-- note.
+
 local beginapanote = "Note"
 local utilsapa = require("utilsapa")
 

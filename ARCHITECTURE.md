@@ -170,8 +170,14 @@ and still return early; the formats column says where it does real work.
 | `docxlinkcolor.lua` | docx | Gives each link the character style for its kind (the styles are written by `docxreferencedoc`) |
 
 The yml lists the common filters and each format's own filters separately.
-Within one stage, this file assumes the common ones run first; that has not
-been checked against Quarto's source.
+Within one stage the common ones run first, then the format's own, each in
+the order the yml lists them. Checked in Quarto 1.10.18's source on
+2026-12-03: the extension loader merges `common` into each format with
+`mergeConfigs`, which concatenates the common `filters` ahead of the
+format's; `inject_user_filters_at_entry_points` (`share/filters/main.lua`)
+then inserts each filter before its stage's marker, keeping that order. The
+merge also drops a repeated filter and keeps its first place, so a filter
+listed both in `common` and under a format runs at its `common` place.
 
 ## Contracts between filters
 

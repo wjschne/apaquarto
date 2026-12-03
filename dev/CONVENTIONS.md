@@ -48,7 +48,13 @@ and the reason for a filter's place is not visible in its code.
 
 **FILT-2: A filter that does nothing in a format returns at the top.**
 Test `FORMAT` (`if FORMAT ~= "docx" then return end`) before any `require`,
-so the filter costs nothing elsewhere. A filter listed for all formats that
+so the filter costs nothing elsewhere. Exception (decided 2026-12-03): a
+filter that also runs in the `apanote` extension (`apaextractfigure`,
+`embednote`, `apanote`) uses `quarto.doc.is_format()` where it needs a whole
+family of formats, since outside apaquarto `is_format("html")` also matches
+writers such as `revealjs` that `FORMAT == "html"` misses (as in
+`apanote.lua`'s note spacing). An exact writer test still uses `FORMAT`.
+A filter listed for all formats that
 does real work in only some says so in its header and in ARCHITECTURE.md's
 Formats column.
 
@@ -228,9 +234,14 @@ see in `quarto add`. Bump it with the changelog heading.
 
 Each needs a decision: fix it, or record it as an exception to the rule.
 Started 2026-12-03; not yet reviewed against the code rule by rule.
+Resolved on 2026-12-03: 1 (`quarto.doc.is_format()` in `apanote.lua`, an
+exception recorded under FILT-2), 2 (header comments added to
+`floatwithsubfigure.lua`, `wordcount.lua`, `typst/formattypst.lua`, and
+`utilsapa.lua`), and 3 (the common filters of a stage run before a format's
+own, checked in Quarto's source and recorded in ARCHITECTURE.md). New rows
+take the next number, 4, so that references to old rows stay valid.
+
+No inconsistencies are open.
 
 | # | Rule | Departure | Suggested resolution |
 |---|---|---|---|
-| 1 | FILT-2 | `apanote.lua` tests the format with `quarto.doc.is_format()`; the other 39 test `FORMAT` directly | Switch `apanote.lua` to `FORMAT`, unless it needs `is_format()`'s aliases (check first) |
-| 2 | FILT-1 | No header comment at the top of `floatwithsubfigure.lua`, `wordcount.lua`, `typst/formattypst.lua`, or the module `utilsapa.lua` | Add the headers |
-| 3 | — | ARCHITECTURE.md assumes the common filters run before each format's own within a stage; not checked against Quarto's source | Check, then record the answer in ARCHITECTURE.md |
