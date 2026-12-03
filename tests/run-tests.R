@@ -813,6 +813,23 @@ run_job <- function(job) {
 
   job_failed <- any(startsWith(failures, paste0(id, ":"))) ||
     any(startsWith(known, paste0(id, ":")))
+  # A failed job's output, kept in _results as <id>.<ext>: the next job of the
+  # same fixture clears what this one made before it renders, so the file a
+  # check read would otherwise be gone by the end of the run, and CI uploads
+  # only _results. A docx job also keeps the reference doc as its render left
+  # it, since docxreferencedoc.lua patches that file and the next docx render
+  # puts it back.
+  if (job_failed) {
+    for (ext in names(produced)) {
+      file.copy(produced[[ext]], file.path(results_dir, paste0(id, ".", ext)),
+                overwrite = TRUE)
+    }
+    if (grepl("docx", job$to, fixed = TRUE)) {
+      file.copy(file.path(tests_dir, "_extensions", "apaquarto", "apaquarto.docx"),
+                file.path(results_dir, paste0(id, ".reference.docx")),
+                overwrite = TRUE)
+    }
+  }
   if (!job_failed) {
     say("  ", pass_mark)
     if (!is.null(current_known)) {

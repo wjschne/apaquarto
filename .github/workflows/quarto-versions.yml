@@ -113,18 +113,13 @@ jobs:
             echo "::endgroup::"
           done
 
-      # The logs, and the .docx files the fixtures rendered: a docx check reads
-      # the document's XML, which a log does not show, so without the file a
-      # failure that only one quarto gives cannot be looked into. The reference
-      # doc is the copy the fixtures render against, which
-      # docxreferencedoc.lua patches in place. Fixtures render next to their
-      # .qmd, so the files are under tests/, not tests/_results/.
+      # The logs, and the output of every failed job with the reference doc
+      # of a failed docx job, which run-tests.R keeps in _results: a check
+      # reads the document, which a log does not show, so without the file a
+      # failure that only one quarto gives cannot be looked into.
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: failure-quarto-${{ matrix.quarto }}
-          path: |
-            tests/_results/
-            tests/*.docx
-            tests/_extensions/apaquarto/apaquarto.docx
+          path: tests/_results/
           retention-days: 14

@@ -28,6 +28,11 @@ order the jobs finish. A worker's own output is in
 `_results/_workers/worker-N.log`, which is where to look if a job reports
 "no result".
 
+A job that fails keeps what it rendered in `_results/`, as
+`<fixture>__<format>.<ext>`, and a failed docx job also keeps the reference
+document as its render left it (`.reference.docx`). CI uploads `_results/`
+when a run fails, so the file a check read can be opened afterwards.
+
 A render that fails only because a sync client such as Dropbox was holding a
 file (`os error 32`) is tried once more before it counts as a failure.
 
