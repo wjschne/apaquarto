@@ -32,6 +32,15 @@ engine: knitr
 - In .docx and typst a table's header cells sit at the foot of their row and its body cells at the top of theirs, as in .pdf; .docx had centred every cell in its row, and typst had set the header cells at the top.
 - A figure's picture stands the same distance under its caption in .pdf, typst and .docx; .docx had six points more, and in .pdf a caption ending in a line with a descender stood two points further off.
 - In .docx a table column too narrow for its longest word is widened, so that Word no longer breaks a short heading such as "Num" across two lines.
+- In .docx a heading or list that directly follows a table without a note stands a blank line below it, where it had no space above it at all.
+- [#172](https://github.com/wjschne/apaquarto/pull/172) In .pdf a ragged-right line ends short rather than in a hyphenated word, as APA asks.
+- [#176](https://github.com/wjschne/apaquarto/pull/176) In .pdf a link to a table or figure in an appendix (Table A2) goes to that float, not to the body's float with the same number (Table 2).
+- In a dissertation every kind of link is black unless the document names a colour for it.
+- In a dissertation a block quotation is indented half an inch on the right as well as the left, as the Graduate School asks.
+- In a dissertation the examining committee stands at the foot of the title page however many members it names, and a long committee no longer runs onto the next page.
+- In a dissertation's contents a title too long for one line turns over before the column of page numbers, the labels CHAPTER and APPENDICES stand apart from the entries above them, and in .docx every entry's page number is flush right however deeply the entry is indented.
+- In a dissertation the copyright notice is set as a centred block, with its reservation of rights under a rule.
+- In typst a markdown table with an identifier in its caption no longer stops the render under the Quarto 1.12 pre-release with a label that "occurs multiple times in the document".
 
 # Version 7.0.1
 - 2026-10-07
