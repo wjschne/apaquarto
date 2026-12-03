@@ -193,6 +193,38 @@ format:
 ---
 ```
 
+### Using apaquarto in a Quarto Manuscript Project
+
+apaquarto can be used as the article format in a [Quarto manuscript
+project](https://quarto.org/docs/manuscripts/). Two settings need
+attention:
+
+- **Show the Notebooks link.** By default, `apaquarto-html` sets
+  `notebook-view: false`, because Quarto’s notebook preview pages do not
+  inherit this format’s styling. In a manuscript project, that default
+  also hides the “Notebooks” section on the article page. To restore it,
+  set `notebook-view: true` (the notebooks listed under `manuscript:`
+  are used automatically):
+
+``` yaml
+project:
+  type: manuscript
+
+manuscript:
+  article: manuscript.qmd
+  notebooks:
+    - notebook: notebook.qmd
+
+format:
+  apaquarto-html:
+    notebook-view: true
+```
+
+- **Give notebooks their own format.** A project-level `format:` also
+  applies to notebooks. A notebook without an author will therefore fail
+  in apaquarto’s author checks. Set `format: html` in the notebook’s own
+  YAML to avoid this.
+
 ## Updating to the latest version of apaquarto
 
 In the terminal, run
