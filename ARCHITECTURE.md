@@ -87,7 +87,7 @@ writing another copy:
 | `contents_headings(blocks, depth)` | The headings a table of contents lists |
 | `colour_hex(value)`, `toc_depth(meta, fallback)` | A colour as six hex digits; the contents depth |
 | `xml_escape`, `trim`, `upper`, `stringify` | Small string and inline helpers |
-| `docx_runs(inlines, bold, italic, colour)`, `docx_bookmark_name(id)` | Inlines as Word runs for raw openxml; the bookmark name pandoc gives a heading (hashed past 40 characters) |
+| `docx_runs(inlines, bold, italic, colour)`, `docx_bookmark_name(id)` | Inlines as Word runs for raw openxml; the bookmark name pandoc gives a heading, learned once a render by writing a small .docx and reading the names back, since pandoc releases name them differently |
 | `length_in_inches(value)`, `margin_sides(value, warn)` | A length (`in`, `cm`, `mm`, `pt`) as inches; the `margin` field, read the way typst reads it (one length, or `x`, `y`, `rest` and the sides), as inches per side |
 | `geometry_sides(value)`, `asked_margins(meta, warn)` | The sides LaTeX geometry options name; the margins a document asks for in the format being written (`margin`, and in the .pdf `geometry` over it) |
 | `thesis_margins`, `thesis_body_margins(meta)`, `thesis_page_one_margins(meta)`, `thesis_measure(margins)` | A dissertation's margins: the handbook's, the handbook's with the document's laid over them (every page but the title page), the title page's (`thesis: title-margin`), and the measure a set of margins leaves |
@@ -318,6 +318,16 @@ shape changes.
 - The docx one-cell wrapper table and per-panel tables: `apaextractfigure`,
   `docxlayout`.
 - LaTeX `Word~\ref{...}`: `crossreflink`.
+- How pandoc names a heading's bookmark in .docx: `docxcontents` and
+  `thesisdocx` write links, `PAGEREF` fields and some bookmarks themselves,
+  and must use pandoc's names. Up to Quarto 1.10 a name is the identifier
+  (hashed past 40 characters); the 1.12 pre-release puts `_` before every
+  name and hashes one with a hyphen. `utilsapa.docx_bookmark_name` asks the
+  pandoc in use, and `run-tests.R` fails any .docx with a link to a bookmark
+  it does not have.
+- How pandoc writes the XML of a .docx part it takes from the reference doc
+  (attribute order, `/>` spacing): `run-tests.R` puts docx-xml and
+  docx-styles checks in one form before comparing.
 - Classes `cell`, `quarto-layout-cell`, `quarto-layout-cell-subref`,
   `quarto-layout-panel`, `quarto-embed-nb-cell`, attribute `ref-parent`:
   `apanote`, `embednote`.

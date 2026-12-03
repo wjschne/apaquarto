@@ -41,6 +41,7 @@ engine: knitr
 - In a dissertation's contents a title too long for one line turns over before the column of page numbers, the labels CHAPTER and APPENDICES stand apart from the entries above them, and in .docx every entry's page number is flush right however deeply the entry is indented.
 - In a dissertation the copyright notice is set as a centred block, with its reservation of rights under a rule.
 - In typst a markdown table with an identifier in its caption no longer stops the render under the Quarto 1.12 pre-release with a label that "occurs multiple times in the document".
+- In .docx the links and page numbers of the table of contents, the lists of figures and tables, a dissertation's contents, and links to run-in headings find their headings under the Quarto 1.12 pre-release, whose pandoc names Word bookmarks differently.
 
 # Version 7.0.1
 - 2026-10-07
