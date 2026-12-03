@@ -12,6 +12,7 @@
 
 # Developing apaquarto
 tests
+dev
 ARCHITECTURE.md
 ARCHITECTURE.html
 CITATION.cff
