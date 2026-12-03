@@ -182,6 +182,11 @@
       contains:
         # The grid apaquarto builds itself, rather than quarto's.
         - '#grid(columns: 2'
+      count:
+        # The markdown table's label once, on its figure, and once in the
+        # link to it. The Quarto 1.12 pre-release labelled the table as well,
+        # and typst stopped at a label that "occurs multiple times".
+        '<tbl-values>': 2
 
 - fixture: multipanel-notes.qmd
   to: apaquarto-pdf

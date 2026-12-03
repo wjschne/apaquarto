@@ -505,6 +505,38 @@ end
 -- float and is marked as written, so that the note is written inside the
 -- float, once. A cell drawing several figures keeps its one note under them
 -- all, written by apanote.lua as before, and none of its floats writes it.
+-- A table inside a float can carry the float's own identifier, and typst
+-- refuses a document in which a label occurs twice: "label `<tbl-x>` occurs
+-- multiple times in the document". markdowntable.lua puts the identifier from
+-- a markdown table's caption on the table, so that crossrefprefix.lua counts
+-- it. Under Quarto 1.10 only the figure Quarto writes around the table is
+-- labelled; under the 1.12 pre-release the table is labelled as well, and
+-- the render stops (tests/multipanel-notes.qmd and four other fixtures with
+-- markdown tables, in quarto-versions.yml). The figure's label is the one a reference
+-- goes to, so the table's is dropped. Says whether it dropped one.
+local function drop_repeated_label(float)
+  local id = float.identifier
+  if id == nil or id == "" or float.content == nil then return false end
+  local dropped = false
+  -- A float's content may be the table itself, which a walk, starting below
+  -- what it walks, would not visit.
+  local single = pandoc.utils.type(float.content) == "Block"
+  local content = single and pandoc.Blocks({ float.content }) or float.content
+  content = content:walk({
+    Table = function(tbl)
+      if tbl.identifier == id then
+        tbl.identifier = ""
+        dropped = true
+        return tbl
+      end
+    end
+  })
+  if dropped then
+    float.content = single and content[1] or content
+  end
+  return dropped
+end
+
 local function mark_cell_notes(div)
   local note = div.attributes["apa-note"]
   if not note or div.attributes[utilsapa.note_written] == utilsapa.note_mark() then
@@ -573,10 +605,12 @@ return {
     -- label quarto registers for cross-references. The template centres the
     -- body of a figure, so the note is aligned left for itself.
     FloatRefTarget = function(float)
+      local dropped = drop_repeated_label(float)
+
       -- A panel of a laid-out figure. It is left as it is so that the figure
       -- it belongs to can take it apart and put it in the grid; given a note
       -- here, that note would be written outside the grid.
-      if float.parent_id then return nil end
+      if float.parent_id then return dropped and float or nil end
 
       local record = floatrecord.read(float, { tablenotes = tablenotes })
       if record.columns then
