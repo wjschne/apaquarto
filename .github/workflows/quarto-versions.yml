@@ -75,6 +75,29 @@ jobs:
       - name: Install rsvg-convert for svg images in pdf
         run: sudo apt-get install -y librsvg2-bin
 
+      # The LaTeX packages the fixtures need beyond TinyTeX's own, installed
+      # once before they render. Left to quarto, each render installs what it
+      # finds missing, and with several fixtures rendering at once two of them
+      # would run tlmgr together: one updating tlmgr itself while another
+      # searched for orcidlink.sty, which then reported "no matching
+      # packages" and failed the render. It failed one .pdf job a week, a
+      # different fixture each time. Each file is looked up in TeX Live rather
+      # than named as a package, since a package's name is not always the
+      # file's (ngerman.ldf is in babel-german), and a search for a file name
+      # also finds files that only end in it (lwarp-orcidlink.sty), so the
+      # package taken is the one holding a file of exactly that name.
+      - name: Install the LaTeX packages the fixtures use
+        run: |
+          tlmgr=$(command -v tlmgr || ls "$HOME"/.TinyTeX/bin/*/tlmgr | head -n 1)
+          "$tlmgr" update --self
+          for file in orcidlink.sty nameref.sty luatexbase.sty selnolig.sty ngerman.ldf; do
+            package=$("$tlmgr" search --global --file "$file" | awk -v f="/$file" '
+              /^[^\t].*:$/ { p = substr($0, 1, length($0) - 1); next }
+              index($0, f) == length($0) - length(f) + 1 { print p; exit }')
+            echo "$file: ${package:-not found}"
+            if [ -n "$package" ]; then "$tlmgr" install "$package"; fi
+          done
+
       # No snapshot comparison: a new quarto is allowed to write a slightly
       # different .tex or .typ, and that on its own is not a fault. What this
       # job is looking for is an output that no longer says what it should.
