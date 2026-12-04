@@ -81,6 +81,19 @@ jobs:
         if: runner.os == 'Windows'
         timeout-minutes: 15
 
+      # The LaTeX packages the fixtures need beyond that TinyTeX, installed
+      # before they render. tex-gyre holds TeX Gyre Termes, the .pdf's text
+      # face: quarto looks for a missing font with a pattern tlmgr on windows
+      # did not match, and all 70 .pdf jobs that use it stopped at "fontspec
+      # Error" (2026-12-04). The rest are what quarto-versions.yml installs
+      # before its fixtures, so that renders running together do not each
+      # run tlmgr at once.
+      - name: Install the LaTeX packages the fixtures use, on windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        timeout-minutes: 10
+        run: tlmgr install tex-gyre orcidlink nameref luatexbase selnolig babel-german
+
       - name: Show versions
         shell: bash
         run: |
