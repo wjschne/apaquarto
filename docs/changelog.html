@@ -311,7 +311,7 @@ window.Quarto = {
 <section id="version-7.0.2" class="level1">
 <h1>Version 7.0.2</h1>
 <ul>
-<li>2026-10-07</li>
+<li>2026-12-04</li>
 <li>In thesis mode no logo is drawn, so a <code>_brand.yml</code> logo no longer appears behind every page in typst.</li>
 <li>In thesis mode each member of the examining committee on the title page is a paragraph with a hanging indent, so a long entry turns under itself, in .pdf, typst, .docx and .html.</li>
 <li><a href="https://github.com/wjschne/apaquarto/issues/157">#157</a> In .pdf the title and authors are written into the file’s metadata, so <code>pdf-standard: ua-2</code> no longer fails for a missing <code>dc:title</code>.</li>
@@ -321,12 +321,25 @@ window.Quarto = {
 <li>In .docx a figure or table followed directly by another stands one blank line from it, not two.</li>
 <li>A table’s top rule stands the same distance under its caption in .pdf, typst and .docx; .docx had six points more, and the .pdf’s distance stretched with the page.</li>
 <li>A table’s rows are spaced alike in every format, double by default (single in journal and doc modes), and the new <code>table-spacing</code> option sets them single, one-and-a-half or double spaced.</li>
+<li><code>table-spacing</code> can be given to one table, as a chunk option or on a markdown table’s caption, to space it apart from the document’s other tables; given to a flextable or other package’s table, which sets its own spacing, it warns that it has no effect.</li>
+<li>In typst a cell that wraps in a flextable or other package’s table is single spaced, as in .docx and .html, where it had taken the document’s table spacing.</li>
+<li>In typst a long table breaks over pages, between its rows, as in .pdf; every table had been held whole, so a long one went to the next page without its title, and one taller than a page ran off its foot.</li>
 <li>In typst a table’s rules stand as far from its text as booktabs sets them in .pdf, where they had stood as close as the next row, and a table without a header row no longer has a rule over its second row.</li>
 <li>In typst a table’s rules are as heavy as in .pdf, about a point above and below the table and 0.6 points under its header, where all three had been half a point.</li>
 <li>A table’s or figure’s note stands the same distance under it in .pdf, typst and .docx; .docx had 10 points less, and in .pdf it varied by a point or two with the table’s columns and the caption’s letters.</li>
 <li>In .docx and typst a table’s header cells sit at the foot of their row and its body cells at the top of theirs, as in .pdf; .docx had centred every cell in its row, and typst had set the header cells at the top.</li>
 <li>A figure’s picture stands the same distance under its caption in .pdf, typst and .docx; .docx had six points more, and in .pdf a caption ending in a line with a descender stood two points further off.</li>
 <li>In .docx a table column too narrow for its longest word is widened, so that Word no longer breaks a short heading such as “Num” across two lines.</li>
+<li>In .docx a heading or list that directly follows a table without a note stands a blank line below it, where it had no space above it at all.</li>
+<li><a href="https://github.com/wjschne/apaquarto/pull/172">#172</a> In .pdf a ragged-right line ends short rather than in a hyphenated word, as APA asks.</li>
+<li><a href="https://github.com/wjschne/apaquarto/pull/176">#176</a> In .pdf a link to a table or figure in an appendix (Table A2) goes to that float, not to the body’s float with the same number (Table 2).</li>
+<li>In a dissertation every kind of link is black unless the document names a colour for it.</li>
+<li>In a dissertation a block quotation is indented half an inch on the right as well as the left, as the Graduate School asks.</li>
+<li>In a dissertation the examining committee stands at the foot of the title page however many members it names, and a long committee no longer runs onto the next page.</li>
+<li>In a dissertation’s contents a title too long for one line turns over before the column of page numbers, the labels CHAPTER and APPENDICES stand apart from the entries above them, and in .docx every entry’s page number is flush right however deeply the entry is indented.</li>
+<li>In a dissertation the copyright notice is set as a centred block, with its reservation of rights under a rule.</li>
+<li>In typst a markdown table with an identifier in its caption no longer stops the render under the Quarto 1.12 pre-release with a label that “occurs multiple times in the document”.</li>
+<li>In .docx the links and page numbers of the table of contents, the lists of figures and tables, a dissertation’s contents, and links to run-in headings find their headings under the Quarto 1.12 pre-release, whose pandoc names Word bookmarks differently.</li>
 </ul>
 </section>
 <section id="version-7.0.1" class="level1">
