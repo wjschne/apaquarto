@@ -73,6 +73,18 @@ script_path <- local({
 tests_dir <- dirname(script_path)
 root_dir <- dirname(tests_dir)
 results_dir <- file.path(tests_dir, "_results")
+
+# Where the docx turn is kept (see run_job): in the system's temporary folder
+# rather than in _results/_workers, which on a machine that syncs the
+# repository (Dropbox) is a folder the sync client watches. It held the lock
+# directory for a moment as it was removed, the removal failed without a word,
+# and every docx job after it waited for a turn that never came. Named after
+# the run's worker folder, so that two checkouts do not share a turn, and the
+# same for the driver and every worker, which share the temporary folder.
+docx_lock_path <- function(work_dir) {
+  file.path(dirname(tempdir()),
+            paste0("apaquarto-docx-", gsub("[^A-Za-z0-9]+", "-", work_dir), ".lock"))
+}
 snapshot_dir <- file.path(tests_dir, "_snapshots")
 
 # ------------------------------------------------------------------ helpers --
@@ -704,14 +716,24 @@ run_job <- function(job) {
   # are taken in turn; every other format still runs alongside them. The turn
   # is a directory, which only one process can create, as a claim is.
   docx_lock <- if (!is.null(opt_worker) && grepl("docx", job$to, fixed = TRUE)) {
-    file.path(opt_worker, "docx.lock")
+    docx_lock_path(opt_worker)
   }
   take_docx_turn <- function() {
     if (is.null(docx_lock)) return(invisible())
     while (!dir.create(docx_lock, showWarnings = FALSE)) Sys.sleep(0.1)
   }
+  # The turn has to end, or every docx job after this one waits for it
+  # forever. unlink() reports nothing on windows when another process holds
+  # the directory for a moment, so its going is checked, and tried again.
   end_docx_turn <- function() {
-    if (!is.null(docx_lock)) unlink(docx_lock, recursive = TRUE)
+    if (is.null(docx_lock)) return(invisible())
+    for (attempt in 1:50) {
+      unlink(docx_lock, recursive = TRUE)
+      if (!dir.exists(docx_lock)) return(invisible())
+      Sys.sleep(0.2)
+    }
+    stop("could not remove ", docx_lock, ", which every other docx job ",
+         "is waiting for; remove it and run the tests again")
   }
 
   render <- function() {
@@ -974,6 +996,9 @@ if (opt_jobs <= 1) {
   # Their own output goes to a log each, which is where to look when one stops.
   work_dir <- file.path(results_dir, "_workers")
   unlink(work_dir, recursive = TRUE)
+  # A turn left by a run that was stopped partway, which would hold up every
+  # docx job of this one
+  unlink(docx_lock_path(work_dir), recursive = TRUE)
   dir.create(file.path(work_dir, "claims"), recursive = TRUE, showWarnings = FALSE)
   dir.create(file.path(work_dir, "done"), recursive = TRUE, showWarnings = FALSE)
   rscript <- file.path(R.home("bin"),
