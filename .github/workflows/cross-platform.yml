@@ -62,30 +62,24 @@ jobs:
         # already has raises that limit; it needs no permissions beyond the
         # read this repository grants by default.
         #
-        # Not on windows, where the action's TinyTeX step hung without a word
-        # until the job was cancelled at github's six hours (twice, on
-        # 2026-12-03). By then setup-r has put Rtools first on the path, so the
-        # action's bash steps run in Rtools' bash, and quarto install tinytex
-        # never returned under it. The step below installs it there instead.
+        # Not on windows, where quarto install tinytex hangs: the action's
+        # TinyTeX step ran until github cancelled the job at six hours (twice,
+        # on 2026-12-03), and the same command from powershell stopped at
+        # "Moving files" until its limit (2026-12-04), so it is quarto's
+        # installer there and not the shell. The step below installs it there
+        # instead.
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tinytex: ${{ matrix.os != 'windows-latest' }}
 
-      # TinyTeX on windows, from powershell rather than bash, and given a limit
-      # so that a hang costs a quarter of an hour, not the job. tlmgr goes on
-      # the path of the steps after this one, as the action does it.
-      - name: Install TinyTeX on windows
+      # TinyTeX on windows, by TinyTeX's own install script rather than
+      # quarto's installer. It goes in %APPDATA%\TinyTeX, where quarto looks
+      # for it, and the action puts tlmgr on the path of the steps after it.
+      # Given a limit, so that a hang costs a quarter of an hour, not the job.
+      - uses: r-lib/actions/setup-tinytex@v2
         if: runner.os == 'Windows'
-        shell: pwsh
         timeout-minutes: 15
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          quarto install tinytex --no-prompt
-          $tlmgr = Get-ChildItem "$env:APPDATA\TinyTeX" -Recurse -Filter tlmgr.bat | Select-Object -First 1
-          if (-not $tlmgr) { throw "TinyTeX installed no tlmgr.bat" }
-          $tlmgr.DirectoryName | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
 
       - name: Show versions
         shell: bash
