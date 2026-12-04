@@ -39,12 +39,19 @@ options-helpers.R
 writing.qmd
 resources.qmd
 changelog.qmd
+thesis-tutorial.qmd
 img
 references.bib
 apa.csl
 apa-cv.csl
 
+# Other citation styles, kept for trying apaquarto with them; nothing a new
+# project gets uses either
+chicago-author-date.csl
+modern-language-association.csl
+
 # Rendered output kept in the repository
+dissertationtypst.pdf
 example_journal.pdf
 example_manuscript.pdf
 example-pdf-man.pdf
