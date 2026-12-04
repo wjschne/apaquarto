@@ -585,13 +585,18 @@ check_reference_doc <- function() {
   if (!file.exists(refdoc)) return(invisible())
   tmp <- tempfile()
   on.exit(unlink(tmp, recursive = TRUE), add = TRUE)
-  # Two parts of the reference document are written into by a render and put
+  # Parts of the reference document are written into by a render and put
   # back by the next one: the section properties, which carry the page size,
-  # the margins and the line numbering, and the stylesheet, which carries the
-  # link colours and the styles of tables spaced on their own. Each leaves a
-  # marker behind while it is patched, and a marker in the committed file
-  # means a render's leavings were committed with it.
-  parts <- c("word/document.xml", "word/styles.xml")
+  # the margins and the line numbering, the stylesheet, which carries the
+  # link colours and the styles of tables spaced on their own, and the
+  # headers, which carry the running head. Each leaves a marker behind while
+  # it is patched, and a marker in the committed file means a render's
+  # leavings were committed with it. The headers were not read until
+  # 2026-12-04, and the committed file had carried the running head of
+  # template.qmd for some time.
+  headers <- grep("^word/header[0-9]*[.]xml$", unzip(refdoc, list = TRUE)$Name,
+                  value = TRUE)
+  parts <- c("word/document.xml", "word/styles.xml", headers)
   markers <- c("apaquarto-original-", "apaquarto-link-styles",
                "apaquarto-table-spacings")
   for (part in parts) {
@@ -605,7 +610,8 @@ check_reference_doc <- function() {
              part, " still carries a ", marker, " marker left by a docx ",
              "render. Render any document to docx, with no colour fields and ",
              "no numbered-lines and not in thesis mode, to restore it, then ",
-             "commit that.")
+             "commit that. A running head in a header is restored only by ",
+             "hand: put the control kept in the marker back in its place.")
       }
     }
   }
