@@ -25,6 +25,9 @@ jobs:
   render:
     name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    # The slowest platform, macos, takes about twenty minutes. Without a limit
+    # a hang runs to github's six hours before it is cancelled.
+    timeout-minutes: 60
     strategy:
       # One platform failing should not hide what the other two would have
       # said, which is the whole reason for running all three.
@@ -58,10 +61,31 @@ jobs:
         # before a single document is rendered. The token every workflow run
         # already has raises that limit; it needs no permissions beyond the
         # read this repository grants by default.
+        #
+        # Not on windows, where the action's TinyTeX step hung without a word
+        # until the job was cancelled at github's six hours (twice, on
+        # 2026-12-03). By then setup-r has put Rtools first on the path, so the
+        # action's bash steps run in Rtools' bash, and quarto install tinytex
+        # never returned under it. The step below installs it there instead.
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tinytex: true
+          tinytex: ${{ matrix.os != 'windows-latest' }}
+
+      # TinyTeX on windows, from powershell rather than bash, and given a limit
+      # so that a hang costs a quarter of an hour, not the job. tlmgr goes on
+      # the path of the steps after this one, as the action does it.
+      - name: Install TinyTeX on windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          quarto install tinytex --no-prompt
+          $tlmgr = Get-ChildItem "$env:APPDATA\TinyTeX" -Recurse -Filter tlmgr.bat | Select-Object -First 1
+          if (-not $tlmgr) { throw "TinyTeX installed no tlmgr.bat" }
+          $tlmgr.DirectoryName | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
 
       - name: Show versions
         shell: bash
