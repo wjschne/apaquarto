@@ -603,7 +603,7 @@ A *figure* is a chart or graph. An *illustration* is other artwork, such as a ph
 A quotation of 40 words or more goes in its own indented block. Start each line with `>`:
 
 ```markdown
-Austen [-@austen1990] had this to say about memory:
+@austen1990 had this to say about memory:
 
 > If any one faculty of our nature may be called more wonderful than the rest,
 > I do think it is memory. There seems something more speakingly
@@ -623,7 +623,7 @@ If a paragraph continues after the block quote (it is the *same* paragraph, not 
 
 ```markdown
 :::{.NoIndent}
-And that is why memory matters.
+Even after all the advances of the last two centuries in neuroscience, Austen remains correct that memory is "speakingly incomprehensible" along many dimensions. 
 :::
 ```
 
