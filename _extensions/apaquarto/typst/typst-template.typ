@@ -77,6 +77,55 @@
 // (\lightrulewidth). Every rule had been half a point.
 #let apatableheavyrule = 0.08em
 #let apatablelightrule = 0.05em
+
+// A journal article's table float, fitted to the page as the .pdf fits one
+// (\apajoufitbegin in apalatex.tex). need is the width the table needs, worked
+// out from its words by apatwocolumntypstcollect.lua; span is false when its
+// author wrote apa-twocolumn: false. A table that fits its column stays in it.
+// One too wide for its column spans both, as apa-twocolumn asks a float to;
+// one too wide even for the page is set at the width it needs and scaled down
+// to the page, so that its words stay whole. One that may not span is scaled
+// down to its column. Typst had set every table in its column, and where the
+// words did not fit, the cells ran over one another
+// (tests/typst-jou-table-fit.qmd).
+//
+// The widths come from the page and its margins, a column being 0.48 of the
+// text, typst's default gutter being 4% (jounotecolumn, below). Not from
+// layout(): a parent-scoped float inside it stays in the column, and a table
+// given the page's width there only ran on past the column's edge.
+#let apajoufit(need: 0em, span: true, body) = context {
+  let m = page.margin
+  let side(key) = if type(m) == dictionary {
+    m.at(key, default: m.at("x", default: m.at("rest", default: 1in)))
+  } else if type(m) == length {
+    m
+  } else {
+    1in
+  }
+  let text-width = page.width - side("left") - side("right")
+  let column-width = 0.48 * text-width
+  let needed = need.to-absolute()
+  // The table alone is scaled, as in the .pdf, so that the figure's number,
+  // title and note keep their size; scaling the whole float shrank them too.
+  let shrunk(room) = {
+    let ratio = room / needed * 100%
+    show table: t => scale(x: ratio, y: ratio, reflow: true,
+      block(width: needed, t))
+    body
+  }
+  if needed <= column-width + 1pt {
+    body
+  } else if span {
+    place(top, scope: "parent", float: true, clearance: 1.5em,
+      if needed <= text-width + 1pt {
+        block(width: 100%, body)
+      } else {
+        shrunk(text-width)
+      })
+  } else {
+    shrunk(column-width)
+  }
+}
 #let apatablecells(spacing, rows, head) = {
   let leading = apatableleadings.at(spacing, default: apatableleadings.double)
   let above = 0.7 * leading - 0.198em

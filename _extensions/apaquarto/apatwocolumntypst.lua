@@ -69,6 +69,16 @@ local function is_figure_note(block)
   return found
 end
 
+-- The width a table float needs and whether it may span, from the marker
+-- apatwocolumntypstcollect.lua leaves before a table it fits to the page
+local function fit_marker(block)
+  if block.t == "RawBlock" and block.format == "typst" then
+    local need, span = block.text:match(
+      "^// apaquarto%-fit%-float:[%w%-%_%.]+:([%d%.]+):([01])%s*$")
+    if need then return need, span == "1" end
+  end
+end
+
 function Pandoc(doc)
   if not is_journal_mode(doc.meta) then
     return doc
@@ -76,13 +86,26 @@ function Pandoc(doc)
 
   local blocks = pandoc.List()
   local pending_marker = nil
+  local pending_fit = nil
   local i = 1
   while i <= #doc.blocks do
     local block = doc.blocks[i]
     local marked_id = marker_id(block)
+    local need, span = fit_marker(block)
 
     if marked_id then
       pending_marker = marked_id
+    elseif need then
+      pending_fit = { need = need, span = span }
+    elseif pending_fit then
+      -- A table float fitted to the page: apajoufit in typst-template.typ
+      -- keeps it in its column, spans both with it, or scales it down.
+      blocks:insert(pandoc.RawBlock("typst", string.format(
+        "#apajoufit(need: %sem, span: %s)[", pending_fit.need,
+        pending_fit.span and "true" or "false")))
+      blocks:insert(block)
+      pending_fit = nil
+      blocks:insert(pandoc.RawBlock("typst", "]"))
     elseif pending_marker or wants_two_columns(block) then
       blocks:insert(pandoc.RawBlock("typst", '#place(top, scope: "parent", float: true, clearance: 1.5em)['))
       blocks:insert(block)

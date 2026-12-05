@@ -439,6 +439,40 @@
       - left: Hugeend     # Table 3, spanning, scaled down to the page
         is: 527
 
+- fixture: typst-jou-table-fit.qmd
+  to: apaquarto-typst
+  expect:
+    typ:
+      contains:
+        # The width each table needs, and Table 4 kept from spanning
+        - '#apajoufit(need: 12.80em, span: true)['
+        - '#apajoufit(need: 34.43em, span: false)['
+      count:
+        '#apajoufit(need:': 5
+    pdf:
+      absent:
+        # Cells that ran over one another in one column
+        - 'M7Natend'
+        - 'meanWideend'
+        - 'deviationHugeend'
+    layout:
+      # As in the .pdf: the first column ends near 296pt, the text at 558pt.
+      - left: Narrowend   # Table 1, in its column
+        is: 127
+      - left: Keptend     # Table 4, kept in its column, scaled to fit it
+        is: 268
+      - left: Natend      # Table 5, natural widths, spanning both columns
+        is: 279
+      - left: Wideend     # Table 2, spanning both columns at their width
+        is: 517
+      - left: Hugeend     # Table 3, spanning, scaled down to the page
+        is: 527
+      - size: Narrowend   # The title and caption of a scaled table keep
+        is: 10            # their size; only the table shrinks
+      - size: Hugeend
+        is: 7.3
+        within: 0.6
+
 - fixture: latex-jou-tables.qmd
   to: apaquarto-pdf
   expect:

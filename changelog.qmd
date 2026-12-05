@@ -10,6 +10,7 @@ engine: knitr
 # Version 7.0.3
 - In development
 - In .pdf journal mode a table too wide for its column spans both columns, and one too wide even for the page is scaled down to fit it; a table had run past its column, or broken its words to fit inside it.
+- In typst journal mode tables are fitted to the page the same way; a table too wide for its column had kept to it, its cells running over one another.
 - In .docx a numbered equation is centred with its number flush right on the same line, as in .pdf and typst; the number had been set inside the equation, a short gap after it.
 - In .docx two renders at once no longer stop with a "Data.Binary.Get" error from finding the reference document half written.
 

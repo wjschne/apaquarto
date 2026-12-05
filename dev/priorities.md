@@ -26,7 +26,7 @@ From the changelog wishlist and `tests/README.md`. Each is a departure from FMT-
 
 - [x] .docx: a multipanel figure whose panels carry their own labels sets the panels one under the other instead of side by side (fixed 2026-09-21 in `06c9662`, which took the `known_failure` flag off; `tests/README.md` still described it as open until 2026-12-03)
 - [x] .pdf journal mode: make tables fit the column automatically (2026-12-05: a table too wide for its column spans both, and one too wide for the page is scaled down; tables a package writes are not fitted)
-- [ ] typst journal mode: the same tables stay in one column, and where their words do not fit the cells overrun each other ("M7Natend", a heading printed over the one beside it). Fit them as the .pdf does; `tests/latex-jou-table-fit.qmd` rendered to typst shows it.
+- [x] typst journal mode: the same tables stay in one column, and where their words do not fit the cells overrun each other ("M7Natend", a heading printed over the one beside it). Fit them as the .pdf does (2026-12-05: `apajoufit` in the typst template, `tests/typst-jou-table-fit.qmd`).
 - [x] .docx: right-align equation numbers (2026-12-05: `docxequation.lua` sets a numbered equation in a borderless table, number flush right; checked in Word, sums and integrals stay displays)
 
 ## Structural debt
