@@ -788,6 +788,10 @@ function Pandoc(doc)
         --- that has one (apaquote.lua).
         patched = referencedoc.patch_attribution_style(patched,
           utilsapa.flag(doc.meta, "apa-quote-attribution"))
+        --- The table a numbered equation is set in, for a document that has
+        --- one (docxequation.lua).
+        patched = referencedoc.patch_equation_style(patched,
+          utilsapa.flag(doc.meta, "apa-equation-numbers"))
         patched = patch_table_spacing(patched, tablespacing, ownspacings)
       end
     elseif entry.path == document_path then

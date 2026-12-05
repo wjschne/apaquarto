@@ -1,0 +1,58 @@
+---
+# Numbered equations in .docx, and references to them.
+#
+# Should: centre each equation on the text block and set its number flush
+# right, on the same line, as the .pdf and typst do; a reference to an
+# equation links to it.
+#
+# Used to: append the number to the formula itself, as \qquad(1), so the
+# number was centred along with the equation, a short gap after it, rather
+# than standing at the right margin.
+title: "Numbered Equations"
+shorttitle: "Equations"
+author:
+  - name: Test Author
+    corresponding: true
+    email: test@example.com
+    affiliations:
+      - name: Test University
+format:
+  apaquarto-docx: default
+---
+
+# Method
+
+A simple equation:
+
+$$
+y = a + bx
+$$ {#eq-line}
+
+A sum with limits, which a display sets above and below the operator:
+
+$$
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+$$ {#eq-mean}
+
+An integral:
+
+$$
+\Phi(z) = \int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}} e^{-t^2/2}\, dt
+$$ {#eq-normal}
+
+An equation over two lines:
+
+$$
+\begin{aligned}
+\hat{y} &= b_0 + b_1 x_1 \\
+        &\quad + b_2 x_2
+\end{aligned}
+$$ {#eq-model}
+
+An unnumbered equation stays as it was:
+
+$$
+E = mc^2
+$$
+
+See @eq-line, @eq-mean, @eq-normal and @eq-model.

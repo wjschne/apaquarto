@@ -20,7 +20,7 @@ ordinary Quarto output, reshaped by filters.
          ─► Quarto crossref, layout     numbering, subfigure layout
          ─► [post-quarto]   9 filters   typst writer and docx styler run HERE
          ─► Quarto renders floats       FloatRefTarget → html Divs / docx table / typst #figure
-         ─► [post-render]  20 filters   notes, captions, citeproc, then the LaTeX writer
+         ─► [post-render]  21 filters   notes, captions, citeproc, then the LaTeX writer
          ─► Pandoc writer + template     typst-*.typ, apalatex.tex, apaquarto.docx, apa.scss
 ```
 
@@ -165,6 +165,7 @@ and still return early; the formats column says where it does real work.
 | `htmlcontents.lua` | html | Fills the `list-of-contents` marker |
 | `htmllinkcolor.lua` | html | Link colours as scoped CSS |
 | `docxformatlatexsymbol.lua` | docx | `\LaTeX` and `\TeX` math as plain text |
+| `docxequation.lua` | docx | A numbered equation that is a paragraph to itself becomes a borderless three-column table (`ApaEquation`): the equation centred, alone in its paragraph so Word keeps it a display, and its number flush right, taken out of Quarto's `\qquad(1)`; sets `meta["apa-equation-numbers"]` |
 | `docxreferencedoc.lua` | docx | The one writer of the reference doc, once a render: fonts, paper size, margins (thesis, then the document's `margin`), line numbers, running head, link-colour styles |
 | `docxcontents.lua` | docx | Table of contents and lists of figures/tables as openxml fields, and the run-in level-4/5 headings (`apa-runin`) with their formatting and bookmarks; after `docxreferencedoc`, whose page size it measures |
 | `docxlinkcolor.lua` | docx | Gives each link the character style for its kind (the styles are written by `docxreferencedoc`) |
@@ -204,6 +205,7 @@ filter across a stage boundary, breaks a consumer that may be far away.
 | `.list-of-contents`, `.list-of-figures`, `.list-of-tables` Divs | `frontmatter` | `htmlcontents`, `docxcontents`, `formatlatex`, `typstfrontmatter` |
 | `Div.apa-frontmatter` (latex, typst) | `frontmatter` | `formatlatex` and `typstfrontmatter`, which lay it out and remove it |
 | `FigureNote`, `NoIndent` | `utilsapa.make_note` (via `apanote`, `floatwithsubfigure`, `floatlatex`, `formattypst`) | `formatlatex`, css, reference doc, `docxlayout`, `apatwocolumntypst` |
+| Table custom-style `ApaEquation`, `meta["apa-equation-numbers"]` | `docxequation` | `docxreferencedoc` (writes the `ApaEquation` table style, through `referencedoc.patch_equation_style`, only when the field is set), `docxcolumnwidths` (passes such a table over) |
 | `quote-attribution` div (custom-style `QuoteAttribution`), `meta["apa-quote-attribution"]` | `apaquote` | `formatlatex` (`apaquoteattribution` environment), `formattypst` (right-aligned), `apa.css`, `docxreferencedoc` (writes the `QuoteAttribution` style, through `referencedoc.patch_attribution_style`, only when the field is set) |
 | `FigureTitle`, `Caption` | `apacaption` | `docxlayout`, `docxcontents`, css, reference doc |
 | `FigureWithNote`, `FigureWithoutNote` | `apafloat` | `apaafternote`, `docxlayout` |

@@ -9,11 +9,10 @@ engine: knitr
 
 - Implement missing .pdf features
     * Tables in .pdf jou mode should fit automatically.
-- Implement missing .docx features
-    * Right-align equation numbers
 
 # Version 7.0.3
 - In development
+- In .docx a numbered equation is centred with its number flush right on the same line, as in .pdf and typst; the number had been set inside the equation, a short gap after it.
 - In .docx two renders at once no longer stop with a "Data.Binary.Get" error from finding the reference document half written.
 
 # Version 7.0.2

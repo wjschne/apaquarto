@@ -39,6 +39,8 @@ internal <- c(
   "jou-running-authors", "references", "wordn", "zerocitations",
   # set by apaquote.lua for docxreferencedoc.lua
   "apa-quote-attribution",
+  # set by docxequation.lua for docxreferencedoc.lua
+  "apa-equation-numbers",
   # table-spacing as formattypst.lua reads it, handed to the typst template
   "apa-table-spacing",
   # the pdf's title and author fields, which formatlatex.lua sets for pandoc's

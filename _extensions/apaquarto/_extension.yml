@@ -317,6 +317,11 @@ contributes:
         # Format Latex symbol
         - at: post-render
           path: docxformatlatexsymbol.lua
+        # Set a numbered equation in a borderless table, its number flush
+        # right. Before docxreferencedoc.lua, which writes the table's style
+        # for a document that has one.
+        - at: post-render
+          path: docxequation.lua
         # Set the docx fonts, page size and link colour styles from the
         # mainfont, monofont, papersize and *color options. The one filter
         # that writes the reference document (see referencedoc.lua).

@@ -103,6 +103,9 @@ local function needed_widths(tbl)
 end
 
 function Table(tbl)
+  -- A numbered equation's table (docxequation.lua) holds a formula, whose
+  -- TeX would read as one long word, and its widths are chosen to centre it.
+  if tbl.attributes["custom-style"] == "ApaEquation" then return nil end
   local widths, total = {}, 0
   for i, spec in ipairs(tbl.colspecs) do
     local width = spec[2]

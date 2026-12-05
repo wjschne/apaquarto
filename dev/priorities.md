@@ -26,7 +26,7 @@ From the changelog wishlist and `tests/README.md`. Each is a departure from FMT-
 
 - [x] .docx: a multipanel figure whose panels carry their own labels sets the panels one under the other instead of side by side (fixed 2026-09-21 in `06c9662`, which took the `known_failure` flag off; `tests/README.md` still described it as open until 2026-12-03)
 - [ ] .pdf journal mode: make tables fit the column automatically
-- [ ] .docx: right-align equation numbers
+- [x] .docx: right-align equation numbers (2026-12-05: `docxequation.lua` sets a numbered equation in a borderless table, number flush right; checked in Word, sums and integrals stay displays)
 
 ## Structural debt
 

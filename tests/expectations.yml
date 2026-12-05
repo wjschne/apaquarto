@@ -1949,6 +1949,31 @@
         # The running head the short title would have given.
         - '\setapashorttitle{'
 
+- fixture: docx-equation-number.qmd
+  to: apaquarto-docx
+  expect:
+    docx-xml:
+      count:
+        # Each numbered equation in a borderless table of its own, the
+        # equation centred in the middle column; the unnumbered one is not.
+        '<w:tblStyle w:val="ApaEquation" />': 4
+        '<w:tbl>': 4
+        '<m:oMathPara>': 5
+      contains:
+        # The number in the last column, flush right, out of the formula.
+        - '<w:jc w:val="right" /></w:pPr><w:r><w:t xml:space="preserve">(1)</w:t>'
+        - '<w:jc w:val="right" /></w:pPr><w:r><w:t xml:space="preserve">(4)</w:t>'
+        # The equation keeps the bookmark a reference to it links to.
+        - 'w:name="eq-line"'
+      absent:
+        # Quarto's number, set in the formula after a \qquad: the space and
+        # the opening bracket that came before the 1.
+        - '<m:t>  </m:t></m:r><m:r><m:rPr><m:sty m:val="p" /></m:rPr><m:t>(</m:t>'
+    docx-styles:
+      contains:
+        # Written into the reference document for a document that has one
+        - 'w:styleId="ApaEquation"'
+
 - fixture: docx-runin-heading.qmd
   to: apaquarto-docx
   expect:

@@ -173,4 +173,44 @@ function M.patch_attribution_style(xml, wanted)
     .. attribution_close .. stripped:sub(first)
 end
 
+-- The table a numbered equation is set in (docxequation.lua) ---------------
+--
+-- No borders and no cell margins, the cells' contents centred down the row,
+-- so that the number stands level with the middle of an equation of several
+-- lines. The space around the equation is its paragraph's own, double spaced
+-- as an unnumbered equation's is. Written, between markers, only for a document that
+-- has a numbered equation, and taken out again by the next render; a
+-- reference document that already defines ApaEquation keeps its own.
+
+local equation_open = "<!-- apaquarto-equation-style -->"
+local equation_close = "<!-- /apaquarto-equation-style -->"
+
+local kEquationStyle = table.concat({
+  '<w:style w:type="table" w:customStyle="1" w:styleId="ApaEquation">',
+  '<w:name w:val="ApaEquation"/>',
+  '<w:basedOn w:val="TableNormal"/>',
+  '<w:pPr><w:spacing w:before="0" w:after="0"/><w:ind w:firstLine="0"/></w:pPr>',
+  "<w:tblPr><w:tblBorders>",
+  '<w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/>',
+  '<w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/>',
+  "</w:tblBorders><w:tblCellMar>",
+  '<w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/>',
+  '<w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/>',
+  "</w:tblCellMar></w:tblPr>",
+  '<w:tcPr><w:vAlign w:val="center"/></w:tcPr>',
+  "</w:style>",
+})
+
+function M.patch_equation_style(xml, wanted)
+  local stripped = xml:gsub(
+    "<!%-%- apaquarto%-equation%-style %-%->.-<!%-%- /apaquarto%-equation%-style %-%->", "")
+  if not wanted or stripped:find('w:styleId="ApaEquation"', 1, true) then
+    return stripped
+  end
+  local first = stripped:find("</w:styles>", 1, true)
+  if not first then return stripped end
+  return stripped:sub(1, first - 1) .. equation_open .. kEquationStyle
+    .. equation_close .. stripped:sub(first)
+end
+
 return M
