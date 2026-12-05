@@ -869,6 +869,31 @@ local function guard_longtable(el)
   return el
 end
 
+-- Quarto turns the pages of a div with the class landscape with pdflscape's
+-- landscape environment around its content
+-- (https://quarto.org/docs/authoring/article-layout.html#landscape-mode).
+-- The environment turns the page and keeps its two columns, so a journal
+-- article's turned page set a table and a figure side by side, each in a
+-- column a third as wide as the page, and cut the figure's caption off at
+-- its edge. A turned page in a journal article is a page of its own for what
+-- is too wide for the article's columns, so it is set in one column, and the
+-- pages after it in two again. Both commands begin a page, which the
+-- environment does at either end anyway.
+local landscape_columns = {
+  ["\\begin{landscape}"] = "\\onecolumn\\begin{landscape}",
+  ["\\end{landscape}"] = "\\end{landscape}\\twocolumn",
+}
+
+local function landscape_page(el)
+  if mode ~= "jou" or el.format ~= "latex" then return nil end
+  local text = landscape_columns[el.text:match("^%s*(.-)%s*$")]
+  if text then return raw(text) end
+end
+
+local function raw_block(el)
+  return landscape_page(el) or guard_longtable(el)
+end
+
 -- Divs that can be anywhere in the document rather than only at its head.
 local function div(el)
   if el.classes:includes("FigureNote") then
@@ -906,7 +931,7 @@ end
 
 return {
   { Meta = meta },
-  { Div = div, RawBlock = guard_longtable, Link = file_link,
+  { Div = div, RawBlock = raw_block, Link = file_link,
     Table = own_table_spacing },
   { Pandoc = function(doc) return pandoc.Pandoc(blocks(doc), doc.meta) end },
 }

@@ -50,11 +50,56 @@ Pandoc = function(doc)
     doc.blocks:remove(i)
   end
 
+  -- The kind of the first float in a div with the class landscape, whose
+  -- content Quarto sets on pages turned on their side: "tbl" for a table,
+  -- "fig" for anything else, or nil for a div with no float of the body in
+  -- it. The div moves whole, so that its floats keep their turned pages, and
+  -- with the tables or the figures by the first of them. A markdown table
+  -- carries its identifier on itself, not on a div, until Quarto has read
+  -- it, which is after this. crossrefprefix.lua marks only the floats it
+  -- finds at the top of the document with their prefix, so whether the div
+  -- is in an appendix is told by where it stands: after the heading that
+  -- opens the first appendix, it stays.
+  local first_appendix = #doc.blocks + 1
+  for i, block in ipairs(doc.blocks) do
+    if opens_appendix(block) then first_appendix = i break end
+  end
+
+  local function landscape_kind(block, i)
+    if block.tag ~= "Div" or not block.classes:includes("landscape")
+        or i > first_appendix then
+      return nil
+    end
+    local found = nil
+    local function note(el, id)
+      local inner = id and id:match("^(%a+)%-")
+      if found or not inner then return end
+      if inner == "tbl" then found = "tbl"
+      elseif prefixes[inner] then found = "fig" end
+    end
+    block:walk {
+      Div = function(el) note(el, el.identifier) end,
+      Figure = function(el) note(el, el.identifier) end,
+      Table = function(el)
+        if found then return end
+        local id = el.identifier ~= "" and el.identifier
+          or (pandoc.utils.stringify(el.caption.long):match("{#(tbl%-[^%s}]+)"))
+        if id and id:match("^tbl%-") then found = "tbl" end
+      end,
+    }
+    return found
+  end
+
   if movefloatstoend then
     for i = #doc.blocks, 1, -1 do
       local block = doc.blocks[i]
       local kind = block.identifier and block.identifier:match("^(%a+)%-")
-      if kind == "tbl" then
+      local turned = landscape_kind(block, i)
+      if turned == "tbl" then
+        take(tbl, i)
+      elseif turned then
+        take(fig, i)
+      elseif kind == "tbl" then
         if in_body(block) then take(tbl, i) end
       elseif kind and prefixes[kind] then
         if in_body(block) then take(fig, i) end

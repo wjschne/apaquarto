@@ -1,0 +1,84 @@
+---
+title: "Floats on Landscape Pages"
+shorttitle: "Landscape"
+author:
+  - name: Test Author
+    corresponding: true
+    email: test@example.com
+    affiliations:
+      - name: Test University
+abstract: "A wide table and a figure on landscape pages."
+format:
+  apaquarto-pdf:
+    documentmode: jou
+  apaquarto-typst:
+    documentmode: jou
+  apaquarto-docx:
+    documentmode: man
+    floatsintext: false
+---
+
+<!--
+Quarto turns the pages of a div with the class landscape
+(https://quarto.org/docs/authoring/article-layout.html#landscape-mode).
+
+Three things went wrong in apaquarto.
+
+In a journal article (.pdf and typst) the turned page kept the article's two
+columns: the table was set in a column a third as wide as the page and the
+figure's caption was cut off at its edge.
+
+In .docx Quarto ends the section before the div with no properties and the
+div's own with an A4 page and nothing else. A section that names no header
+has none to inherit when it is the first, so every page up to the end of the
+turned ones lost the running head and the page number, and the turned pages
+were A4 in a document on letter paper.
+
+With the floats at the end (floatsintext: false, here in .docx), a div holding
+only a table stayed in the text while the other tables moved, and a turned
+table in an appendix was taken out of it.
+
+Should: the table and the figure are set on turned pages in one column, the
+pages after them in two again; the .docx keeps its running head and page
+numbers on every page and turns letter paper; and with the floats at the end
+the turned table moves there on its turned page, while the appendix's stays
+in the appendix.
+-->
+
+# Method
+
+Portraitbefore text comes before the landscape pages. See @tbl-land,
+@fig-land and @tbl-apx.
+
+::: {.landscape}
+
+| Condition | Baseline mean | Baseline deviation | Week four mean | Week four deviation | Week eight mean | Week eight deviation | Landend |
+|-----------|--------------:|-------------------:|---------------:|--------------------:|----------------:|---------------------:|--------:|
+| Treatment | 12.4 | 3.1 | 10.2 | 2.9 | 8.7 | 2.5 | 1.1 |
+| Control   | 12.6 | 3.0 | 12.1 | 3.2 | 11.9 | 3.1 | 1.2 |
+
+: Scores in a Landscape Table {#tbl-land apa-note="Landnote under the table."}
+
+![A Landscape Figure](sampleimage.png){#fig-land width="4in" apa-note="Landfignote under the figure."}
+
+:::
+
+# Results
+
+Portraitafter text comes after the landscape pages.
+
+# References
+
+# Extra Material {#apx-extra}
+
+Apxbefore text opens the appendix.
+
+::: {.landscape}
+
+| Group | Apxend |
+|-------|-------:|
+| One   | 1.2    |
+
+: An Appendix Table {#tbl-apx}
+
+:::

@@ -3421,3 +3421,55 @@
         '\def\theHfigure{A\arabic{figure}}': 1
         '\def\theHtable{\arabic{table}}': 2
         '\def\theHfigure{\arabic{figure}}': 1
+
+- fixture: landscape-floats.qmd
+  to: apaquarto-pdf
+  expect:
+    tex:
+      contains:
+        # The turned pages in one column, the pages after them in two again
+        - '\onecolumn\begin{landscape}'
+        - '\end{landscape}\twocolumn'
+    pdf:
+      contains:
+        - 'Landend'
+        - 'Landfignote'
+        - 'Apxend'
+
+- fixture: landscape-floats.qmd
+  to: apaquarto-typst
+  expect:
+    typ:
+      count:
+        '#set page(flipped: true, columns: 1)': 2
+        '#set page(flipped: false, columns: 2)': 2
+    layout:
+      # The turned page is 792pt wide with 0.75in margins: the table runs
+      # across it to the right margin, not across a column of it.
+      - right: Landend
+        is: 732
+
+- fixture: landscape-floats.qmd
+  to: apaquarto-docx
+  expect:
+    docx-xml:
+      contains:
+        # Letter paper turned, not A4
+        - '<w:pgSz w:w="15840" w:h="12240" w:code="1" w:orient="landscape"/>'
+      absent:
+        # Quarto's breaks: a section with no properties, and an A4 page
+        - '<w:sectPr></w:sectPr>'
+        - 'w:h="11906"'
+      count:
+        # Each of the five sections names the document's three headers, the
+        # running head among them; Quarto's breaks named none
+        '<w:headerReference ': 15
+      order:
+        # The floats at the end, the turned table and figure on a turned
+        # page, and the appendix's turned table kept in the appendix
+        - 'Portraitafter'
+        - 'Landend'
+        - 'Landfignote'
+        - 'w:orient="landscape"'
+        - 'Extra Material'
+        - 'Apxend'

@@ -676,8 +676,114 @@ local function patch_header(header, runninghead)
   return stripped:sub(1, first - 1) .. marker .. wanted .. stripped:sub(last + 1)
 end
 
+--- Quarto sets the content of a div with the class landscape on pages turned
+--- sideways by ending a section on either side of it
+--- (https://quarto.org/docs/authoring/article-layout.html#landscape-mode).
+--- The section before the div ends with no properties at all, and the one
+--- the div makes ends with nothing but an A4 page turned on its side. A
+--- section that names no header inherits its header from the section before
+--- it, and the first has none to inherit, so every page up to the end of the
+--- landscape pages lost the running head and the page number, and the
+--- landscape pages came out A4 in a document on letter paper.
+---
+--- Each of those two section breaks is given the properties of the
+--- document's own section instead, the one pandoc ends the document with:
+--- its headers and footers, its page size and its margins, turned on their
+--- side for the landscape pages. Which of Quarto's breaks a raw block is:
+local function landscape_break(block)
+  if block.format ~= "openxml" then return nil end
+  local sect = block.text:match("^%s*<w:p>%s*<w:pPr>%s*(<w:sectPr>.-</w:sectPr>)%s*</w:pPr>%s*</w:p>%s*$")
+  if not sect then return nil end
+  if sect:match("^<w:sectPr>%s*</w:sectPr>$") then return "portrait" end
+  if sect:match('^<w:sectPr>%s*<w:pgSz[^>]*w:orient="landscape"[^>]*/>%s*</w:sectPr>$') then
+    return "landscape"
+  end
+  return nil
+end
+
+--- The document's own section properties from word/document.xml, without the
+--- xml comments this filter keeps its records in
+local function body_section(document)
+  local sect = nil
+  for each in document:gmatch("<w:sectPr[%s>].-</w:sectPr>") do sect = each end
+  if not sect then return nil end
+  sect = sect:gsub("<!%-%-.-%-%->", "")
+  return (sect:gsub("^<w:sectPr[^>]*>", "<w:sectPr>"))
+end
+
+--- A copy of those properties for one of Quarto's breaks. A copy never starts
+--- the page numbers again, unless start says it is the first section of a
+--- body numbered from 1. The landscape pages are the same paper turned on its
+--- side, so its width and height change places and the margins go round with
+--- it: the margin at the left of the upright page, where a dissertation is
+--- bound, is the one at the top of the turned page.
+local function section_copy(sect, landscape, start)
+  sect = sect:gsub('(<w:pgNumType[^>]-)%s+w:start="%d+"', "%1")
+  if start then
+    sect = sect:gsub("<w:pgNumType", '<w:pgNumType w:start="1"', 1)
+  end
+  if landscape then
+    sect = sect:gsub("<w:pgSz([^>]-)/>", function(attrs)
+      local w = tonumber(attrs:match('w:w="(%d+)"'))
+      local h = tonumber(attrs:match('w:h="(%d+)"'))
+      if not w or not h then return nil end
+      local code = attrs:match('w:code="(%d+)"')
+      return string.format('<w:pgSz w:w="%d" w:h="%d"%s w:orient="landscape"/>',
+        math.max(w, h), math.min(w, h), code and (' w:code="' .. code .. '"') or "")
+    end)
+    sect = sect:gsub("<w:pgMar([^>]-)/>", function(attrs)
+      local side = {}
+      for _, key in ipairs({ "top", "right", "bottom", "left" }) do
+        side[key] = attrs:match("w:" .. key .. '="(%-?%d+)"')
+        if not side[key] then return nil end
+      end
+      local turned = attrs
+        :gsub('w:top="%-?%d+"', 'w:top="' .. side.left .. '"')
+        :gsub('w:right="%-?%d+"', 'w:right="' .. side.top .. '"')
+        :gsub('w:bottom="%-?%d+"', 'w:bottom="' .. side.right .. '"')
+        :gsub('w:left="%-?%d+"', 'w:left="' .. side.bottom .. '"')
+      return "<w:pgMar" .. turned .. "/>"
+    end)
+    --- A title page has its own header; a turned page is never one.
+    sect = sect:gsub("<w:titlePg%s*/>", "")
+  end
+  return "<w:p><w:pPr>" .. sect .. "</w:pPr></w:p>"
+end
+
+--- Give each of Quarto's landscape breaks in doc the document's own section
+--- properties, taken from document (word/document.xml as pandoc will read it).
+--- first_start: the first break begins the page numbers at 1, which a
+--- dissertation's body does.
+local function fill_landscape_breaks(doc, document, first_start)
+  local sect = body_section(document)
+  if not sect then return doc end
+  local first = true
+  return doc:walk({
+    RawBlock = function(block)
+      local kind = landscape_break(block)
+      if not kind then return nil end
+      local start = first and first_start
+      first = false
+      return pandoc.RawBlock("openxml",
+        section_copy(sect, kind == "landscape", start))
+    end,
+  })
+end
+
+--- Does doc turn any pages sideways?
+local function has_landscape(doc)
+  local found = false
+  doc:walk({
+    RawBlock = function(block)
+      if landscape_break(block) then found = true end
+    end,
+  })
+  return found
+end
+
 function Pandoc(doc)
   if not PANDOC_WRITER_OPTIONS.reference_doc then return nil end
+  local landscape = has_landscape(doc)
 
   local mainfont = clean_font(doc.meta.mainfont)
   local monofont = clean_font(doc.meta.monofont)
@@ -702,6 +808,13 @@ function Pandoc(doc)
   --- section sets.
   local numbering = thesis and '<w:pgNumType w:fmt="decimal" w:start="1"/>'
     or nil
+  --- A body broken into sections by landscape pages ends in a section that
+  --- comes after them, so the numbers begin at 1 in the first of its sections
+  --- instead (fill_landscape_breaks) and the last carries on.
+  local landscape_start = thesis and landscape
+  if landscape_start then
+    numbering = '<w:pgNumType w:fmt="decimal"/>'
+  end
   --- frontmatter.lua has already put the short title, upper cased, in the
   --- description, or a single space when the short title is suppressed. nil
   --- rather than "" when there is no description at all, which tells
@@ -817,6 +930,14 @@ function Pandoc(doc)
       newentries[#newentries + 1] = entry
     end
   end
+  if landscape then
+    for _, entry in ipairs(newentries) do
+      if entry.path == document_path then
+        doc = fill_landscape_breaks(doc, entry:contents(), landscape_start)
+      end
+    end
+  end
+
   --- The tables given a style of their own are handed back only once the
   --- reference document has the styles.
   if not changed then return doc end

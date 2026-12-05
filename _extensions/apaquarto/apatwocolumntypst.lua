@@ -79,10 +79,39 @@ local function fit_marker(block)
   end
 end
 
+-- Quarto turns the pages of a div with the class landscape with a page rule
+-- before its content and another after it
+-- (https://quarto.org/docs/authoring/article-layout.html#landscape-mode).
+-- The rule turned the page and kept its two columns, so a wide table was set
+-- in a column a third as wide as the turned page, its cells running over one
+-- another. A turned page in a journal article is a page of its own for what
+-- is too wide for the article's columns, so it is set in one, and the pages
+-- after it in two again. typst-template.typ sets the two with no gutter of
+-- its own, so the page rule needs say only how many.
+local landscape_rules = {
+  ["#set page(flipped: true)"] = "#set page(flipped: true, columns: 1)",
+  ["#set page(flipped: false)"] = "#set page(flipped: false, columns: 2)",
+}
+
+local function landscape_rule(block)
+  if block.t == "RawBlock" and block.format == "typst" then
+    return landscape_rules[block.text:match("^%s*(.-)%s*$")]
+  end
+end
+
 function Pandoc(doc)
   if not is_journal_mode(doc.meta) then
     return doc
   end
+
+  -- The rules are where Quarto put the div's content, which is among the
+  -- document's blocks unless the div was inside some other block.
+  doc = doc:walk({
+    RawBlock = function(block)
+      local rule = landscape_rule(block)
+      if rule then return pandoc.RawBlock("typst", rule) end
+    end,
+  })
 
   local blocks = pandoc.List()
   local pending_marker = nil
