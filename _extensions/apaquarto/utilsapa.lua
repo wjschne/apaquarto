@@ -897,6 +897,80 @@ function M.docx_bookmark_name(identifier)
   return rule.prefix .. identifier
 end
 
+-- How wide words are set, for the filters that fit a table's columns to its
+-- words: docxcolumnwidths.lua for Word, and floatlatex.lua for a journal
+-- article's tables. Times widths per thousandth of an em (Adobe's
+-- Times-Roman metrics, which Times New Roman and TeX Gyre Termes share);
+-- digits, and anything not listed, are 500, near enough for a letter with an
+-- accent.
+local times = {
+  [" "] = 250, ["!"] = 333, ['"'] = 408, ["#"] = 500, ["$"] = 500,
+  ["%"] = 833, ["&"] = 778, ["'"] = 333, ["("] = 333, [")"] = 333,
+  ["*"] = 500, ["+"] = 564, [","] = 250, ["-"] = 333, ["."] = 250,
+  ["/"] = 278, [":"] = 278, [";"] = 278, ["<"] = 564, ["="] = 564,
+  [">"] = 564, ["?"] = 444, ["@"] = 921, ["["] = 333, ["\\"] = 278,
+  ["]"] = 333, ["^"] = 469, ["_"] = 500, ["`"] = 333, ["{"] = 480,
+  ["|"] = 200, ["}"] = 480, ["~"] = 541,
+  A = 722, B = 667, C = 667, D = 722, E = 611, F = 556, G = 722, H = 722,
+  I = 333, J = 389, K = 722, L = 611, M = 889, N = 722, O = 722, P = 556,
+  Q = 722, R = 667, S = 556, T = 611, U = 722, V = 722, W = 944, X = 722,
+  Y = 722, Z = 611,
+  a = 444, b = 500, c = 444, d = 500, e = 444, f = 333, g = 500, h = 500,
+  i = 278, j = 278, k = 500, l = 278, m = 778, n = 500, o = 500, p = 500,
+  q = 500, r = 333, s = 389, t = 278, u = 500, v = 500, w = 722, x = 500,
+  y = 500, z = 444,
+}
+
+-- How wide a word is, in ems of Times. A word that is not whole UTF-8 is
+-- counted a byte at a time at the usual width.
+function M.word_ems(word)
+  local thousandths = 0
+  if utf8.len(word) then
+    for _, code in utf8.codes(word) do
+      thousandths = thousandths + (times[utf8.char(code)] or 500)
+    end
+  else
+    thousandths = #word * 500
+  end
+  return thousandths / 1000
+end
+
+-- The longest word of each column of a table, in ems. A cell spanning
+-- columns is left out, since its words may lie in any of them, and so is a
+-- picture's alt text, which is not set on the page: a figure's panels are
+-- laid out in a table too.
+local no_pictures = { Image = function() return {} end }
+
+function M.longest_words(tbl)
+  local longest = {}
+  for i = 1, #tbl.colspecs do longest[i] = 0 end
+  local function measure(rows)
+    for _, row in ipairs(rows) do
+      local column = 1
+      for _, cell in ipairs(row.cells) do
+        if cell.col_span == 1 and longest[column] then
+          local text = pandoc.utils.stringify(
+            pandoc.Blocks(cell.contents):walk(no_pictures))
+          -- Words split at ASCII spaces alone: %s takes byte A0 for one on
+          -- some systems, which cut a non-breaking space in two, and a
+          -- non-breaking space joins two words into one that cannot break.
+          for word in text:gmatch("[^ \t\r\n]+") do
+            longest[column] = math.max(longest[column], M.word_ems(word))
+          end
+        end
+        column = column + cell.col_span
+      end
+    end
+  end
+  measure(tbl.head.rows)
+  for _, body in ipairs(tbl.bodies) do
+    measure(body.head)
+    measure(body.body)
+  end
+  measure(tbl.foot.rows)
+  return longest
+end
+
 -- A string without the white space at either end.
 function M.trim(s)
   return (s:gsub("^%s*(.-)%s*$", "%1"))
