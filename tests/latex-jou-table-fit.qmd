@@ -1,0 +1,73 @@
+---
+title: "Tables Fitted to a Journal Page"
+shorttitle: "Journal Table Fit"
+author:
+  - name: Test Author
+    corresponding: true
+    email: test@example.com
+    affiliations:
+      - name: Test University
+abstract: "Tables of four widths in a two-column journal article."
+format:
+  apaquarto-pdf:
+    documentmode: jou
+---
+
+<!--
+A journal article is set in two columns, and a table wider than its column
+ran on into the next column or off the paper.
+
+Two kinds of table went wrong. One whose columns have their natural widths
+(short lines in the source, Table 5) ran past its column. One whose columns
+pandoc sizes as shares of the line (a line longer than 72 characters, Tables
+2 to 4) wrapped instead, and broke its words in a column a third of a page
+wide.
+
+Should: a table that fits its column floats in it (Table 1); one too wide
+for a column spans both (Tables 2 and 5); one too wide even for the page
+spans both, its words whole, scaled down to the page's width (Table 3); and
+one whose author wrote apa-twocolumn="false" stays in its column (Table 4).
+-->
+
+# Method
+
+Some text before the tables, long enough to fill a few lines of the first
+column so that the tables have something to float past. See @tbl-narrow,
+@tbl-wide, @tbl-huge and @tbl-kept.
+
+| Group | Mean | Narrowend |
+|-------|-----:|----------:|
+| One   | 1.2  | 3.4       |
+| Two   | 5.6  | 7.8       |
+
+: A table that fits its column {#tbl-narrow}
+
+| Condition | Baseline mean | Week four mean | Week eight mean | Wideend |
+|-----------|--------------:|---------------:|----------------:|--------:|
+| Treatment | 12.40         | 15.10          | 18.70           | 0.62    |
+| Control   | 12.10         | 12.60          | 13.00           | 0.11    |
+
+: A table wider than a column {#tbl-wide}
+
+| Measure | Baseline mean | Baseline deviation | Week four mean | Week four deviation | Week eight mean | Week eight deviation | Hugeend |
+|---------|--------------:|-------------------:|---------------:|--------------------:|----------------:|---------------------:|--------:|
+| Anxiety | 12.40         | 3.10               | 15.10          | 3.40                | 18.70           | 3.90                 | 0.62    |
+| Mood    | 12.10         | 2.80               | 12.60          | 2.90                | 13.00           | 3.00                 | 0.11    |
+
+: A table wider than the page {#tbl-huge}
+
+| Condition | Baseline mean | Week four mean | Week eight mean | Keptend |
+|-----------|--------------:|---------------:|----------------:|--------:|
+| Treatment | 12.40         | 15.10          | 18.70           | 0.62    |
+| Control   | 12.10         | 12.60          | 13.00           | 0.11    |
+
+: A table kept in its column {#tbl-kept apa-twocolumn="false"}
+
+| Item | M1   | M2   | M3   | M4   | M5   | M6   | M7   | Natend |
+|------|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-------:|
+| A    | 1.23 | 2.34 | 3.45 | 4.56 | 5.67 | 6.78 | 7.89 | 8.90   |
+| B    | 9.87 | 8.76 | 7.65 | 6.54 | 5.43 | 4.32 | 3.21 | 2.10   |
+
+: A table of natural widths wider than a column {#tbl-natural}
+
+More text after the tables. See also @tbl-natural.

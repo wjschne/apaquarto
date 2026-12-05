@@ -619,6 +619,85 @@
   }}
 /makeatother
 
+% A journal article's table, fitted to the page (floatlatex.lua). In two
+% columns a table pandoc writes went wrong two ways. One whose columns have
+% their natural width (a table of short lines in the source) ran on into the
+% next column or off the paper. One whose columns pandoc sizes as shares of
+% the line (a table with a line longer than 72 characters, which most wide
+% tables have) never overflowed but wrapped, and in a column a third of a
+% page wide it broke its words ("Anx-i-ety"). So the float is chosen for the
+% table: one that fits its column floats in it, as before; one too wide for
+% it spans both columns (table*, which latex places only at the top of a
+% page or on a page of its own); and one wider than the page is scaled down
+% to the page's width, with a warning, since it is set smaller than the
+% text. A table whose author wrote apa-twocolumn: false stays in its column,
+% scaled down to it if it has to be.
+%
+%   /apajoufitbegin{placement}{span}{need}  <the table>  /apajoufitend
+%   /apajoufloatbegin  title, caption  /apajoufittable  note  /apajoufloatend
+%
+% placement is the float's should it stay in its column (H or htbp); span is
+% 1 when the table may span both columns and 0 when it may not; need is the
+% line a table of shares needs for each column to hold its longest word
+% (floatlatex.lua works it out, in ems and /tabcolsep), and 0pt for a table
+% of natural widths. A table of shares is judged by its need before it is
+% set, since spanning means setting its shares of the page's width rather
+% than the column's; a table of natural widths is set first and judged by
+% its width, with a point to spare.
+%
+% A table of shares that needs more than the room it is given (the page's
+% width, or its column's when it may not span) is set against a line of just
+% the width it needs, so that every column holds its longest word, and is
+% then scaled down to that room as a table of natural widths is: at its
+% shares of the room it broke its words.
+/makeatletter
+/newsavebox{/apa@jou@table}
+/newif/ifapa@jou@line
+/newdimen/apa@jou@need
+/newdimen/apa@jou@line
+/newcommand{/apajoufitbegin}[3]{%
+  /def/apa@jou@env{table}/def/apa@jou@place{#1}/def/apa@jou@span{#2}%
+  /apa@jou@need=/dimexpr#3/relax
+  /apa@jou@linefalse
+  /ifdim/apa@jou@need>/columnwidth
+    /apa@jou@linetrue
+    /ifnum#2=1
+      /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
+      /apa@jou@line=/textwidth
+      /ifdim/apa@jou@need>/textwidth /apa@jou@line=/apa@jou@need /fi
+    /else
+      /apa@jou@line=/apa@jou@need
+    /fi
+  /fi
+  /setbox/apa@jou@table/hbox/bgroup
+    /ifapa@jou@line/linewidth/apa@jou@line/fi}
+/newcommand{/apajoufitend}{%
+  /egroup
+  /ifdim/wd/apa@jou@table>/dimexpr/columnwidth+1pt/relax
+    /ifnum/apa@jou@span=1
+      /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
+      /ifdim/wd/apa@jou@table>/dimexpr/textwidth+1pt/relax
+        /PackageWarning{apaquarto}{A table is wider than the page and has
+          been scaled down to fit it}%
+        /sbox/apa@jou@table{/resizebox{/textwidth}{!}{/usebox/apa@jou@table}}%
+      /fi
+    /else
+      /PackageWarning{apaquarto}{A table with apa-twocolumn: false is wider
+        than its column and has been scaled down to fit it}%
+      /sbox/apa@jou@table{/resizebox{/columnwidth}{!}{/usebox/apa@jou@table}}%
+    /fi
+  /fi}
+/newcommand{/apajoufloatbegin}{%
+  /edef/apa@jou@begin{/noexpand/begin{/apa@jou@env}[/apa@jou@place]}%
+  /apa@jou@begin}
+/newcommand{/apajoufittable}{/par/noindent/usebox{/apa@jou@table}/par}
+% Expanded, as /apajoufloatbegin's is: /end checks its name against the one
+% /begin recorded, which is table or table*, not the macro holding it.
+/newcommand{/apajoufloatend}{%
+  /edef/apa@jou@end{/noexpand/end{/apa@jou@env}}%
+  /apa@jou@end}
+/makeatother
+
 % --- Headings ---------------------------------------------------------------
 % titlespacing rather than titlespacing*: the starred form takes the indent off
 % the paragraph that follows a heading, which is latex's habit and not APA's.

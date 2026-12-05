@@ -405,6 +405,40 @@
 
 # ------------------------- table numbers, appendix references, longtables --
 
+- fixture: latex-jou-table-fit.qmd
+  to: apaquarto-pdf
+  expect:
+    tex:
+      contains:
+        # Tables of shares carry the line they need; one of natural widths
+        # is judged by setting it. Table 4 may not span.
+        - '\apajoufitbegin{H}{1}{0pt}'
+        - '\apajoufitbegin{H}{0}{'
+      count:
+        # In the body; the definition's comment also names the macro
+        '\apajoufitbegin{H}{': 5
+    pdf:
+      absent:
+        # No word broken across lines by a column too narrow for it
+        - 'Condi-'
+        - 'Treat-'
+        - 'Mea-'
+        - 'Anxi-'
+        - 'Kep-'
+    layout:
+      # The page is 612pt wide, with 0.75in margins: the first column ends
+      # near 296pt and the page's text at 558pt.
+      - left: Narrowend   # Table 1, in its column
+        is: 131
+      - left: Keptend     # Table 4, kept in its column, scaled to fit it
+        is: 268
+      - left: Natend      # Table 5, natural widths, spanning both columns
+        is: 294
+      - left: Wideend     # Table 2, spanning both columns at their width
+        is: 520
+      - left: Hugeend     # Table 3, spanning, scaled down to the page
+        is: 527
+
 - fixture: latex-jou-tables.qmd
   to: apaquarto-pdf
   expect:

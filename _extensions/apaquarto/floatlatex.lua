@@ -446,6 +446,35 @@ local function native_table(content)
   return tables == 1 and not raw_table, rows
 end
 
+-- The line a journal's table of shares needs, for \apajoufitbegin: each of
+-- its n columns is (\linewidth - 2(n-1)\tabcolsep) times its share, as
+-- pandoc writes it, so a column holds its longest word w when the line is
+-- at least w / share + 2(n-1)\tabcolsep. In ems, which latex takes at the
+-- size the table is set in, with a little to spare. 0pt for a table whose
+-- columns have their natural width, which latex judges by setting it.
+local kWordSpare = 1.05
+
+local function fit_need(content)
+  local need = "0pt"
+  pandoc.Blocks(floatrecord.as_blocks(content)):walk {
+    Table = function(tbl)
+      local shares = {}
+      for i, spec in ipairs(tbl.colspecs) do
+        local share = spec[2]
+        if type(share) ~= "number" or share <= 0 then return nil end
+        shares[i] = share
+      end
+      if #shares == 0 then return nil end
+      local ems = 0
+      for i, longest in ipairs(utilsapa.longest_words(tbl)) do
+        ems = math.max(ems, longest * kWordSpare / shares[i])
+      end
+      need = string.format("%.2fem+%d\\tabcolsep", ems, 2 * (#shares - 1))
+    end,
+  }
+  return need
+end
+
 -- The spacing a float's one table asks for itself (tablespacing.lua).
 local function own_spacing(content)
   local spacing = nil
@@ -478,12 +507,21 @@ local function processfloat(float)
   -- Nothing else can hold a table wider than a column, and a longtable, which
   -- is what such a table would otherwise be, cannot be set in two columns at
   -- all.
+  local asked_span = nil
   if mode == "jou" then
     local span = (float.attributes or {})["apa-twocolumn"]
-    if span and utilsapa.stringify(span) ~= "false" then
+    if span then asked_span = utilsapa.stringify(span) ~= "false" end
+    if asked_span then
       environment = environment .. "*"
     end
   end
+  -- A journal's table that pandoc writes, unless its author asked for it to
+  -- span both columns, is fitted to the page: set in a box before its float
+  -- begins, and the float chosen from the box's width (\apajoufitbegin in
+  -- apalatex.tex). Not a panel grid, and not a table a package writes, which
+  -- brings environments of its own (tests/latex-jou-table-fit.qmd).
+  local fit = mode == "jou" and istable and asked_span ~= true
+    and not record.columns and native_table(record.content)
   -- floatsintext asks for the float to stay where it was written, which is
   -- what the H placement means; otherwise latex is left to place it.
   --
@@ -537,7 +575,20 @@ local function processfloat(float)
   end
 
   local blocks = pandoc.List({})
-  if floated then
+  if fit then
+    -- The table first, in the box it is measured in, then the float the
+    -- measure chose; the box goes where the table was (below). The
+    -- placement is the float's should it stay in its column; spanning both,
+    -- it is latex's only choice for that, tbp.
+    blocks:insert(raw("\\apajoufitbegin{" .. placement:gsub("[%[%]]", "")
+      .. "}{" .. (asked_span == false and "0" or "1") .. "}{"
+      .. fit_need(record.content) .. "}"))
+    if spacing then blocks:insert(raw(spacing)) end
+    blocks:extend(strip_table_identifier(record.content))
+    if spacing then blocks:insert(raw("\\par\\endgroup")) end
+    blocks:insert(raw("\\apajoufitend"))
+    blocks:insert(raw("\\apajoufloatbegin"))
+  elseif floated then
     blocks:insert(raw("\\begin{" .. environment .. "}" .. placement))
   else
     -- The space a float would have left around itself, and the group a float
@@ -649,6 +700,9 @@ local function processfloat(float)
     local grid, notes = panel_grid(record)
     blocks:extend(grid)
     panelnotes = notes
+  elseif fit then
+    -- The table, set and measured before the float began
+    blocks:insert(raw("\\apajoufittable"))
   else
     -- Its rows at the table spacing, double unless table-spacing asks for
     -- less, in a group of their own so that the note under the table keeps
@@ -696,7 +750,9 @@ local function processfloat(float)
     blocks:extend(panelnotes)
   end
 
-  if floated then
+  if fit then
+    blocks:insert(raw("\\apajoufloatend"))
+  elseif floated then
     blocks:insert(raw("\\end{" .. environment .. "}"))
   else
     blocks:insert(raw("\\par\\endgroup\\addvspace{\\baselineskip}"))
