@@ -38,14 +38,47 @@ end
 
 -- Writes the archive back over the reference document. False when the file
 -- could not be written.
+--
+-- The new file is written beside the old one and then renamed over it, so
+-- that another render reading the reference document at that moment finds
+-- the old file or the new one, never one half written: writing in place
+-- emptied the file first, and pandoc reading it then stopped with "error,
+-- called at ... Data.Binary.Get". A filter cannot point pandoc at a copy of
+-- its own instead (the writer reads the reference_doc it was given, whatever
+-- a filter sets PANDOC_WRITER_OPTIONS.reference_doc to), so the file stays
+-- shared, and two renders at once can still each find the other's changes in
+-- it; they can no longer find it broken. On windows a rename does not replace
+-- a file, so the old one is removed first, which leaves a moment with no file
+-- rather than a broken one, and a sync client holding it is waited out
+-- briefly. If the file cannot be replaced at all, it is written in place, as
+-- it used to be.
+local function write_in_place(path, bytes)
+  local f = io.open(path, "wb")
+  if not f then return false end
+  f:write(bytes)
+  f:close()
+  return true
+end
+
 function M.write(archive)
   local path = PANDOC_WRITER_OPTIONS.reference_doc
   if not path then return false end
-  local f = io.open(path, "wb")
-  if not f then return false end
-  f:write(archive:bytestring())
-  f:close()
-  return true
+  local bytes = archive:bytestring()
+
+  local tmp = path .. "." .. pandoc.utils.sha1(path .. os.clock() ..
+    tostring({})):sub(1, 12) .. ".tmp"
+  if not write_in_place(tmp, bytes) then return write_in_place(path, bytes) end
+
+  for _ = 1, 20 do
+    if os.rename(tmp, path) then return true end
+    os.remove(path)
+    if os.rename(tmp, path) then return true end
+    -- About a tenth of a second, without a sleep in plain Lua
+    local start = os.clock()
+    while os.clock() - start < 0.1 do end
+  end
+  os.remove(tmp)
+  return write_in_place(path, bytes)
 end
 
 -- Link colours -----------------------------------------------------------

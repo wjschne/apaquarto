@@ -353,8 +353,18 @@ Recorded so a change does not make it worse. Roughly in order of payoff.
    and the next render restores them, and `check_reference_doc()` in
    `tests/run-tests.R` stops a mid-patch file from being committed. Every
    read and write goes through `referencedoc.lua`, and only
-   `docxreferencedoc` writes, once a render. What is left: two renders at
-   once against the same installed file can still race on it.
+   `docxreferencedoc` writes, once a render. A per-render copy is not
+   possible from a filter: setting `PANDOC_WRITER_OPTIONS.reference_doc` in
+   a filter is accepted and reads back, but the writer uses the path it was
+   given (checked with pandoc 3.10 on 2026-12-05); only a custom writer
+   could choose another, and filters would then no longer see `FORMAT` as
+   `docx`. So the file stays shared. `referencedoc.write` replaces it with a
+   finished file (written beside it, then renamed over it) rather than
+   emptying and rewriting it, so a render reading it at that moment no
+   longer finds it half written; it writes nothing when a render changes
+   nothing. What is left: two renders at once can each find the other's
+   changes in the file, so one .docx may take the other's margins or running
+   head. `run-tests.R` therefore still takes docx renders in turn.
 3. **Two front-matter systems**: `frontmatter.lua` and `thesisfrontmatter.lua`
    each lay out a first page. In thesis mode `frontmatter.lua` now builds
    only the title and the running head (both still needed) and skips the

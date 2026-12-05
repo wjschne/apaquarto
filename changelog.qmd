@@ -12,6 +12,10 @@ engine: knitr
 - Implement missing .docx features
     * Right-align equation numbers
 
+# Version 7.0.3
+- In development
+- In .docx two renders at once no longer stop with a "Data.Binary.Get" error from finding the reference document half written.
+
 # Version 7.0.2
 - 2026-12-04
 - In thesis mode no logo is drawn, so a `_brand.yml` logo no longer appears behind every page in typst.
