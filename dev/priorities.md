@@ -2,17 +2,17 @@
 
 Working checklist for apaquarto development. Check items off (`- [x]`) as they are finished, and add new items under the right section. Keep finished items in place until the next release, then move them to the **Done** section (and to `changelog.qmd`).
 
-Last reviewed: 2026-12-03
+Last reviewed: 2026-12-05
 
 ## Before the next release
 
-The release is 7.0.2 unless a change calls for 7.1.0. Its changelog section is already started (dated 2026-10-07; update the date on release).
+7.0.2 was released on 2026-12-04. The next is 7.0.3 unless a change calls for 7.1.0; its changelog section is started.
 
 - [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release). Started 2026-12-03; rows 1 to 3 were resolved the same day and none is open, but the rule-by-rule review against the code is still to do.
-- [ ] Add a changelog entry for every user-visible change since 7.0.1: check `git log` (e.g., the appendix link anchors from #176, the thesis title page and copyright-page fixes, the per-table `table-spacing`)
+- [ ] Add a changelog entry for every user-visible change since 7.0.2: check `git log v7.0.2..main`
 - [ ] `make test` passes locally, with no new known failures
 - [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
-- [ ] All three workflows pass: `test.yml`, `cross-platform.yml` (Windows, macOS, Linux), and `quarto-versions.yml` (oldest supported, release, pre-release)
+- [ ] All three workflows pass: `test.yml`, `cross-platform.yml` (Windows, macOS, Linux), and `quarto-versions.yml` (oldest supported, release, pre-release). For 7.0.2 the Windows job of `cross-platform.yml` was blocked by its LaTeX install (see Infrastructure below) and a full local run on Windows stood in for it.
 - [ ] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
 - [ ] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers)
 - [ ] Render `example.qmd` in every format and mode (`make all`) and look at the pages
@@ -32,7 +32,11 @@ From the changelog wishlist and `tests/README.md`. Each is a departure from FMT-
 
 From [Known structural debt](../ARCHITECTURE.md#known-structural-debt) in `ARCHITECTURE.md`, which explains each one. Listed here only when there is a step to take.
 
-- [ ] Two docx renders at once against the same installed `apaquarto.docx` can race on it. Decide whether to copy the reference doc per render or to lock it.
+- [x] Two docx renders at once against the same installed `apaquarto.docx` can race on it. Decide whether to copy the reference doc per render or to lock it. (Decided 2026-12-05: a per-render copy is not possible from a filter, so the file is now replaced whole rather than rewritten in place, and a render can no longer read it half written. Two renders at once can still take each other's changes; see ARCHITECTURE.md.)
+
+## Infrastructure
+
+- [ ] The Windows job of `cross-platform.yml` cannot install TeX Live packages: quarto's TinyTeX installer, and then `tlmgr install` after `r-lib/actions/setup-tinytex`, both stall unpacking on the runner (2026-12-03 and 2026-12-04). It now fails within its limits rather than hanging; ubuntu and macos pass. Last good run on windows: 2026-10-07.
 - [x] Check against Quarto's source whether a stage's common filters run before each format's own (CONVENTIONS open inconsistency 3; done 2026-12-03: they do, in Quarto 1.10.18, recorded in ARCHITECTURE.md)
 
 ## Package quality
@@ -52,3 +56,4 @@ Move finished items here at each release, and copy them to `changelog.qmd`.
 
 - [x] `documentmode: thesis` for Temple dissertations and theses, custom floats such as Illustration, and `margin` in every format (7.0.0)
 - [x] Figures and tables spaced the same in every format outside journal mode, and short .pdf tables kept whole (7.0.1)
+- [x] Tables matched across formats with `table-spacing`, accessible PDFs (#157), appendix links (#176), dissertation fixes, and Quarto 1.12 pre-release support (7.0.2, 2026-12-04)
