@@ -1,12 +1,5 @@
 [
   {
-    "objectID": "changelog.html",
-    "href": "changelog.html",
-    "title": "Changelog",
-    "section": "",
-    "text": "Implement missing .pdf features\n\nTables in .pdf jou mode should fit automatically.\n\nImplement missing .docx features\n\nRight-align equation numbers"
-  },
-  {
     "objectID": "changelog.html#breaking-changes",
     "href": "changelog.html#breaking-changes",
     "title": "Changelog",
