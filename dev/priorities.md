@@ -6,7 +6,7 @@ Last reviewed: 2026-12-05
 
 ## Before the next release
 
-7.0.3 is dated 2026-12-05. The next is 7.0.4 unless a change calls for 7.1.0; start its changelog section with the first user-visible change.
+7.0.3 is dated 2026-12-05. The next is 7.0.4 unless a change calls for 7.1.0; its changelog section is started.
 
 - [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
 - [ ] Add a changelog entry for every user-visible change since 7.0.3: check `git log v7.0.3..main`
@@ -24,7 +24,7 @@ Last reviewed: 2026-12-05
 
 From the changelog wishlist and `tests/README.md`. Each is a departure from FMT-1.
 
-- [ ] .docx landscape pages: an unsized image is as wide as the upright page, so a figure with a note can be too tall for a turned page and the note runs onto the next. Cap such an image at the turned page's height (`tests/landscape-floats.qmd`); until then, give it a `width` or `height`.
+- [x] .docx landscape pages: an unsized image is as wide as the upright page, so a figure with a note can be too tall for a turned page and the note runs onto the next. Cap such an image at the turned page's height (2026-12-05: `docxreferencedoc.lua` gives it the height the page leaves after its title, caption and note; `tests/docx-landscape-image.qmd`, checked in Word).
 
 ## Structural debt
 

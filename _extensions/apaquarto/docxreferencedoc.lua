@@ -766,6 +766,113 @@ local function fill_landscape_breaks(doc, document, first_start)
   })
 end
 
+--- An image given no size on a turned page is set no taller than the page
+--- leaves room for. Pandoc sizes such an image from its pixels and its
+--- resolution and narrows it to the upright page's text width, the only
+--- width it knows, so a picture as wide as that was most of a turned page's
+--- height: with its title, caption and note it was too tall for the page,
+--- and Word carried the note, or the picture, over to the next
+--- (tests/landscape-floats.qmd).
+---
+--- The room is the turned page's text height less what the figure's title,
+--- caption and note take, counted in lines of the figure styles' spacing,
+--- and the image is given that height when pandoc would make it taller.
+--- Pandoc then works out its width from its proportions. An image given a
+--- width or a height of its own is left as it is.
+---
+--- Double-spaced lines of 12-point text (27.6 points, as Word sets them), a
+--- generous average letter (6 points) to count lines by, the space above a
+--- figure's title, and the space around its note (apaquarto.docx's
+--- FigureTitle, FigureNote and BodyText styles).
+local kLine = 27.6
+local kLetter = 6
+local kTitleBefore = 27.6
+local kNoteAround = 13 + 10
+
+--- The size pandoc would give img, in points, before it narrows it to the
+--- text width, or nil when the image cannot be read
+local function natural_size(img)
+  local ok, _, contents = pcall(pandoc.mediabag.fetch, img.src)
+  if not ok or not contents then return nil end
+  local measured, size = pcall(pandoc.image.size, contents, PANDOC_WRITER_OPTIONS)
+  if not measured or not size or not size.width or not size.height then return nil end
+  local dpi_x = (size.dpi_horz and size.dpi_horz > 0) and size.dpi_horz or 96
+  local dpi_y = (size.dpi_vert and size.dpi_vert > 0) and size.dpi_vert or dpi_x
+  return size.width * 72 / dpi_x, size.height * 72 / dpi_y
+end
+
+--- What a figure's title, caption and note take on the page, in points, from
+--- a div holding them, or nil when the div holds no figure title
+local function figure_text_height(div, per_line)
+  local text = {}
+  div:walk({
+    Div = function(inner)
+      local style = inner.attributes["custom-style"]
+      if style == "FigureTitle" or style == "Caption" or style == "FigureNote" then
+        text[style] = pandoc.utils.stringify(inner)
+      end
+    end,
+  })
+  if not text.FigureTitle then return nil end
+  local function lines(words)
+    if not words or words == "" then return 0 end
+    return math.ceil(#words / per_line)
+  end
+  local height = kTitleBefore + kLine * (lines(text.FigureTitle) + lines(text.Caption))
+  if text.FigureNote then
+    height = height + kNoteAround + kLine * lines(text.FigureNote)
+  end
+  return height
+end
+
+--- Fit the unsized images on doc's turned pages to them. Run before
+--- fill_landscape_breaks, which leaves Quarto's breaks no longer
+--- recognisable.
+local function fit_turned_images(doc, document)
+  local sect = body_section(document)
+  if not sect then return doc end
+  local page = sect:match("<w:pgSz([^>]-)/>")
+  local margins = sect:match("<w:pgMar([^>]-)/>")
+  if not page or not margins then return doc end
+  local function twips(attrs, key)
+    return tonumber(attrs:match("w:" .. key .. '="(%-?%d+)"'))
+  end
+  local w, h = twips(page, "w"), twips(page, "h")
+  local top, right = twips(margins, "top"), twips(margins, "right")
+  local bottom, left = twips(margins, "bottom"), twips(margins, "left")
+  if not (w and h and top and right and bottom and left) then return doc end
+  --- In points: the upright text width pandoc narrows an image to, and the
+  --- turned page's text height and width (section_copy turns the margins)
+  local upright_width = (w - left - right) / 20
+  local turned_height = (math.min(w, h) - left - right) / 20
+  local per_line = math.floor((math.max(w, h) - top - bottom) / 20 / kLetter)
+  local turned = false
+  local around = kTitleBefore + kLine * 2
+  return doc:walk({
+    traverse = "topdown",
+    RawBlock = function(block)
+      local kind = landscape_break(block)
+      if kind == "portrait" then turned = true end
+      if kind == "landscape" then turned = false end
+    end,
+    --- Quarto's breaks fall inside the figure's outer div, so its text is
+    --- measured whether or not the page is yet turned.
+    Div = function(div)
+      around = figure_text_height(div, per_line) or around
+    end,
+    Image = function(img)
+      if not turned or img.attributes.width or img.attributes.height then return nil end
+      local width, height = natural_size(img)
+      if not width then return nil end
+      if width > upright_width then height = height * upright_width / width end
+      local room = turned_height - around
+      if height <= room or room < 72 then return nil end
+      img.attributes.height = string.format("%.2fin", room / 72)
+      return img
+    end,
+  })
+end
+
 --- Does doc turn any pages sideways?
 local function has_landscape(doc)
   local found = false
@@ -929,6 +1036,7 @@ function Pandoc(doc)
   if landscape then
     for _, entry in ipairs(newentries) do
       if entry.path == document_path then
+        doc = fit_turned_images(doc, entry:contents())
         doc = fill_landscape_breaks(doc, entry:contents(), landscape_start)
       end
     end

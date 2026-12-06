@@ -1,0 +1,52 @@
+---
+# Images given no size on the turned pages of a landscape div, in .docx.
+#
+# Should: set each such picture no taller than the turned page leaves room
+# for once its title, caption and note are set, so that the figure and its
+# note stay on one page; a picture given a size of its own keeps it.
+#
+# Used to: take the size pandoc gives any unsized image, narrowed to the
+# upright page's text width. On a turned page that is most of the page's
+# height (Widenote, 4.64in on a 6.5in page) or more than all of it
+# (Tallnote, 9.1in), and Word carried the note, or the picture, to the next
+# page.
+title: "Unsized Images on Landscape Pages"
+shorttitle: "Landscape Images"
+author:
+  - name: Test Author
+    corresponding: true
+    email: test@example.com
+    affiliations:
+      - name: Test University
+format:
+  apaquarto-docx:
+    documentmode: man
+---
+
+# Method
+
+Probebefore text.
+
+::: {.landscape}
+
+![A Wide Unsized Figure With a Caption Long Enough to Matter](sampleimage.png){#fig-wide apa-note="Widenote under the figure, long enough to run onto a second line of the note when the page is turned, which takes room from the picture."}
+
+:::
+
+Probemiddle text.
+
+::: {.landscape}
+
+![A Tall Unsized Figure](tallimage.png){#fig-tall apa-note="Tallnote under the figure."}
+
+:::
+
+Probesized text.
+
+::: {.landscape}
+
+![A Tall Figure Given a Width](tallimage.png){#fig-sized width="2in" apa-note="Sizednote under the figure."}
+
+:::
+
+Probeafter text.

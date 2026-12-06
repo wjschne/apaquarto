@@ -7,6 +7,10 @@ engine: knitr
 
 # Future Version Wishlist
 
+# Version 7.0.4
+- In development
+- In .docx a picture given no size on a landscape page is made short enough for the page to hold it with its title, caption and note; it had been as wide as the upright page, and its note, or the picture itself, ran onto the next page.
+
 # Version 7.0.3
 - 2026-12-05
 - In .pdf journal mode a table too wide for its column spans both columns, and one too wide even for the page is scaled down to fit it; a table had run past its column, or broken its words to fit inside it.

@@ -2046,6 +2046,23 @@
         # Written into the reference document for a document that has one
         - 'w:styleId="ApaEquation"'
 
+- fixture: docx-landscape-image.qmd
+  to: apaquarto-docx
+  expect:
+    docx-xml:
+      contains:
+        # Widenote's picture 4.26in tall and Tallnote's 4.65in, each what
+        # the 6.5in turned page leaves once the title, caption and note are
+        # set; the width follows from the picture's proportions.
+        - '<wp:extent cx="5453481" cy="3895343" />'
+        - '<wp:extent cx="3037114" cy="4251960" />'
+        # Sizednote's picture keeps the 2in width it was given.
+        - '<wp:extent cx="1828800" cy="2560320" />'
+      absent:
+        # The heights pandoc gave them before: 4.64in and 9.1in.
+        - 'cy="4245428"'
+        - 'cy="8321040"'
+
 - fixture: docx-runin-heading.qmd
   to: apaquarto-docx
   expect:
