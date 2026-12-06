@@ -390,7 +390,7 @@ local function meta(m)
     quarto.doc.include_text("in-header", "\\apajouheadings")
     -- Block quotations indented on the left only.
     quarto.doc.include_text("in-header", "\\apajouquote")
-    local authors = m["jou-running-authors"]
+    local authors = m["apa-running-authors"]
     if authors then
       quarto.doc.include_text("in-header",
         "\\setapaauthorline{" ..

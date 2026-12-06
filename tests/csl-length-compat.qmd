@@ -13,6 +13,17 @@ format:
 keep-tex: true
 ---
 
+<!--
+A citation in a .pdf with nothing in the document's own header.
+
+Pandoc's citeproc output in latex calls on lengths such as \cslhangindent
+that only some templates define, and apalatex.tex sets them only when they
+are defined. A document once needed a header of its own to build.
+
+Should: the document builds with no header of its own, and the citation
+resolves to its author rather than to "??".
+-->
+
 This document exercises the bibliography formatting path without any local header workaround.
 
 A citation should be enough to trigger CSL-related formatting [@schneiderCattellHornCarrollTheoryCognitive2018].

@@ -80,6 +80,7 @@ writing another copy:
 | `flag(meta, key)` | A yes/no field: off when absent or `false`, on otherwise |
 | `attr_true(el, name)` | Whether an element's attribute says true, however it was written |
 | `page_break(weak)` | A raw page break for docx, latex or typst; nil for html |
+| `appendix_class`, `opens_appendix(block)` | The class `crossrefprefix` marks an appendix's heading with, and whether a block is that heading |
 | `float_prefixes(meta)`, `is_float(id, prefixes)` | Every float kind, `fig`, `tbl` and the document's own such as `ill` |
 | `table_notes(meta)` | The markdown notes of markdown tables, by identifier |
 | `make_note(text, prefix)`, `note_inlines(text)` | A note's blocks and inlines from its markdown |
@@ -126,7 +127,7 @@ and still return early; the formats column says where it does real work.
 |---|---|---|
 | `apaheader.lua` | all | Periods after level-4/5 headings; in docx marks them `apa-runin` for `docxcontents` to write |
 | `apastriptitle.lua` | all | Copies title/author/date/abstract to `apa*` keys and builds `apaauthordisplay`; in docx clears the originals |
-| `wordcount.lua` | all | `meta.wordn` for the title page |
+| `wordcount.lua` | all | `apa-word-count` for the title page |
 | `frontmatter.lua` | all | Title page, byline, author note, abstract, impact statement, keywords and list markers, as classed blocks for every format, one function per part. For latex and typst wraps the front matter in `Div.apa-frontmatter` for the writer to lay out |
 | `apaquote.lua` | all | A block quote's last paragraph that begins with an em dash becomes a `quote-attribution` div (unless inside a `no-attribution` div); in docx, `NextBlockText` for the paragraphs after the first |
 | `apafigtblappendix.lua` | html, docx, typst | `@fig-`/`@tbl-`/`@ill-` become "Figure A1" links, from `meta["apa-float-labels"]`, which it then removes |
@@ -192,7 +193,7 @@ filter across a stage boundary, breaks a consumer that may be far away.
 | `meta.language.*` | `apalanguage.lua` | nearly every filter |
 | `prefix`, `fignum`, `tblnum`, `floatnum` attributes | `crossrefprefix` | `apafloatstoend` (`prefix == ""` means in the body), `floatlatex`, `thesisfloats`, `apacaption` |
 | `meta["apa-float-labels"]` (id → "A1") | `crossrefprefix` | `apafigtblappendix`, which removes it |
-| `apa-appendix` class on the heading that opens an appendix | `crossrefprefix` (its inserted "Appendix X", and an old-style "# Appendix A") | `apafloatstoend`, `apaomitrefsdiv` |
+| `apa-appendix` class on the heading that opens an appendix | `crossrefprefix` (its inserted "Appendix X", and an old-style "# Appendix A") | `apafloatstoend`, `apaomitrefsdiv`, `formattypst`, through `utilsapa.opens_appendix` |
 | `meta["apa-appendix-count"]` | `crossrefprefix` | `apaciteappendix`, `apaomitrefsdiv` |
 | `appendixtitle` attribute | `crossrefprefix` | `apaciteappendix`, `thesiscontents` |
 | `hassubfigs` attribute | `crossrefprefix` | `floatwithsubfigure` |
@@ -201,9 +202,10 @@ filter across a stage boundary, breaks a consumer that may be far away.
 | `// apaquarto-wide-float:<id>` raw typst | `apatwocolumntypstcollect` | `apatwocolumntypst` (wraps the next block; the id is not checked) |
 | `// apaquarto-fit-float:<id>:<ems>:<span>` raw typst | `apatwocolumntypstcollect` | `apatwocolumntypst` (wraps the next block in `#apajoufit`; the id is not checked) |
 | `apatitle`, `apatitledisplay`, `apaauthor`, `apaabstract`, `by-author[].apaauthordisplay` | `apastriptitle` | `frontmatter`, `thesisfrontmatter`, `typst-show.typ` |
-| `meta.wordn` | `wordcount` | `frontmatter` |
+| `apa-word-count` | `wordcount` | `frontmatter` |
 | `meta.description` (running head) | `frontmatter` | `docxreferencedoc` |
-| `jou-running-authors` | `frontmatter` | `typst-show.typ`, `formatlatex` |
+| `apa-running-authors` | `frontmatter` | `typst-show.typ`, `formatlatex` |
+| `apa-affiliations-different` | `apastriptitle` | `frontmatter` |
 | `.list-of-contents`, `.list-of-figures`, `.list-of-tables` Divs | `frontmatter` | `htmlcontents`, `docxcontents`, `formatlatex`, `typstfrontmatter` |
 | `Div.apa-frontmatter` (latex, typst) | `frontmatter` | `formatlatex` and `typstfrontmatter`, which lay it out and remove it |
 | `FigureNote`, `NoIndent` | `utilsapa.make_note` (via `apanote`, `floatwithsubfigure`, `floatlatex`, `formattypst`) | `formatlatex`, css, reference doc, `docxlayout`, `apatwocolumntypst` |

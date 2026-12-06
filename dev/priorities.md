@@ -8,7 +8,7 @@ Last reviewed: 2026-12-05
 
 7.0.2 was released on 2026-12-04. The next is 7.0.3 unless a change calls for 7.1.0; its changelog section is started.
 
-- [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release). Started 2026-12-03; rows 1 to 3 were resolved the same day and none is open, but the rule-by-rule review against the code is still to do.
+- [x] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release). Rows 1 to 3 resolved 2026-12-03; the rule-by-rule review done 2026-12-05, its findings fixed (listed under Open inconsistencies there).
 - [ ] Add a changelog entry for every user-visible change since 7.0.2: check `git log v7.0.2..main`
 - [ ] `make test` passes locally, with no new known failures
 - [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty

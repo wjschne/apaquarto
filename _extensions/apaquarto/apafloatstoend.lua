@@ -8,14 +8,8 @@
 
 local utilsapa = require("utilsapa")
 
--- The class crossrefprefix.lua gives the heading it writes over each appendix
-local kAppendixClass = "apa-appendix"
-
 -- Is this the heading that opens an appendix?
-local function opens_appendix(block)
-  return block ~= nil and block.tag == "Header" and block.level == 1
-    and block.classes:includes(kAppendixClass)
-end
+local opens_appendix = utilsapa.opens_appendix
 
 -- A float still in the body, rather than in an appendix
 local function in_body(block)
@@ -31,10 +25,9 @@ Pandoc = function(doc)
 
 
   -- floatsintext always has a value: _extension.yml sets it to true for every
-  -- format, and a document may set it to false. Test for nil, not
-  -- truthiness: a YAML `false` arrives as Lua false.
-  if doc.meta.floatsintext ~= nil
-      and pandoc.utils.stringify(doc.meta.floatsintext) == "true" then
+  -- format, and a document may set it to false, which utilsapa.flag reads
+  -- whether it arrives as a boolean or a string.
+  if utilsapa.flag(doc.meta, "floatsintext") then
     movefloatstoend = false
   end
 

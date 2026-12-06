@@ -11,8 +11,6 @@ local hasrefheader = false
 -- work cited: every kind of float, sections, appendices and equations.
 local xrefprefixes = { sec = true, apx = true, eq = true }
 
--- The class crossrefprefix.lua gives the heading it writes over each appendix
-local kAppendixClass = "apa-appendix"
 
 return {
   {
@@ -85,7 +83,7 @@ return {
           else 
             for i = 1, #doc.blocks, 1 do
 
-              if doc.blocks[i].tag == "Header" and doc.blocks[i].classes:includes(kAppendixClass) then
+              if utilsapa.opens_appendix(doc.blocks[i]) then
                 table.insert(doc.blocks, i, refdiv)
                 table.insert(doc.blocks, i, refheader)
                 break

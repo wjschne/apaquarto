@@ -141,6 +141,10 @@ undocumented field that is read, and a stale list entry).
 **OPT-2: Option names are kebab-case, as in Quarto** (`table-spacing`,
 `blank-lines-above-title`). A per-element setting uses the document's option
 name, as a chunk option or an attribute (`table-spacing` on one table).
+Exceptions (recorded 2026-12-05): `shorttitle`, `floatsintext` and
+`documentmode` keep the single-word names they came with from the apa7 LaTeX
+class, and the fields Pandoc and Quarto name themselves (`mainfont`,
+`papersize`, `linkcolor` and the like) keep theirs. A new name is kebab-case.
 
 **OPT-3: Yes/no options are read with `utilsapa.flag(meta, key)`**: off when
 absent or `false`, on otherwise. Lengths are read with
@@ -233,7 +237,27 @@ see in `quarto add`. Bump it with the changelog heading.
 ## Open inconsistencies
 
 Each needs a decision: fix it, or record it as an exception to the rule.
-Started 2026-12-03; not yet reviewed against the code rule by rule.
+Started 2026-12-03. Reviewed against the code rule by rule on 2026-12-05,
+which fixed what it found rather than listing it:
+
+- FILT-1: header comments for `apamasked.lua`, `apastriptitle.lua` and
+  `apaextractfigure.lua`.
+- FILT-3, CODE-2: `docxreferencedoc.lua` uses `utilsapa.xml_escape` and
+  `apastriptitle.lua` `utilsapa.trim` instead of copies of their own; the
+  appendix heading test is `utilsapa.opens_appendix`, not three copies.
+- FILT-4: the internal fields `wordn`, `jou-running-authors` and
+  `affiliationsdifferent` are `apa-word-count`, `apa-running-authors` and
+  `apa-affiliations-different`, each with a contracts row; `zerocitations`,
+  which nothing read, is gone.
+- OPT-3, FMT-4, LANG-1: `mask` and `floatsintext` are read with
+  `utilsapa.flag`, a student paper with `utilsapa.mode`, and the Abstract,
+  Impact Statement and Keywords headings with `utilsapa.lang`.
+- OPT-2: the older single-word names recorded as an exception.
+- CODE-3: the empty `apaquarto.md` and `styles.css` taken out of the
+  extension.
+- TEST-1: comments saying what should happen in `csl-length-compat.qmd` and
+  `longtable-pagebreak.qmd`.
+
 Resolved on 2026-12-03: 1 (`quarto.doc.is_format()` in `apanote.lua`, an
 exception recorded under FILT-2), 2 (header comments added to
 `floatwithsubfigure.lua`, `wordcount.lua`, `typst/formattypst.lua`, and

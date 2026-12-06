@@ -1,6 +1,6 @@
 -- This filter does 3 things.
 -- 1. It runs citeproc. Citeproc is needed so that the apaandcite.lua filter can do its job.
--- 2. It removes the References Header if there are no citations and sets the zerocitations slot in the metadata
+-- 2. It removes the References Header if there are no citations
 -- 3. Makes citations in nocite have asterisks unless meta-analysis is false
 
 -- Counter for citation
@@ -160,12 +160,6 @@ return {
         }
       end
 
-      -- Need to tell latex if there are no citations
-      if n_citations == 0 then
-        meta.zerocitations = true
-      else
-        meta.zerocitations = false
-      end
       -- Nocite citations are marked as part of meta-analysis unless
       -- meta-analysis field set to false
       if meta["meta-analysis"] == false then

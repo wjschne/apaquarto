@@ -290,10 +290,10 @@ local function running_head_authors(ctx)
   -- authorship is masked or suppressed, and the header falls back to the
   -- short title.
   if byauthor and not meta["suppress-author"] and
-      not (meta["mask"] and stringify(meta["mask"]) == "true") then
+      not utilsapa.flag(meta, "mask") then
     local line = running_authors(byauthor)
     if line then
-      meta["jou-running-authors"] = pandoc.MetaString(line)
+      meta["apa-running-authors"] = pandoc.MetaString(line)
     end
   end
 end
@@ -304,7 +304,7 @@ local function byline(ctx)
   local meta, body, newline = ctx.meta, ctx.body, ctx.newline
   local byauthor, affiliations = ctx.byauthor, ctx.affiliations
   local mask, student = ctx.mask, ctx.student
-  local affilations_different = meta.affiliationsdifferent
+  local affilations_different = meta["apa-affiliations-different"]
 
   if meta["suppress-affiliation"] then
     affilations_different = false
@@ -669,10 +669,7 @@ end
 local function abstract_and_keywords(ctx)
   local meta, body = ctx.meta, ctx.body
   if meta.apaabstract and #meta.apaabstract > 0 and not meta["suppress-abstract"] then
-    local abstractheadertext = pandoc.Str("Abstract")
-    if meta.language and meta.language["section-title-abstract"] then
-      abstractheadertext = meta.language["section-title-abstract"]
-    end
+    local abstractheadertext = utilsapa.lang(meta, "section-title-abstract", "Abstract")
     local abstractheader = pandoc.Header(1, abstractheadertext)
     abstractheader.classes = { "unnumbered", "unlisted", "AuthorNote" }
     abstractheader.identifier = "abstract"
@@ -700,10 +697,7 @@ local function abstract_and_keywords(ctx)
   end
 
   if meta["impact-statement"] and #meta["impact-statement"] > 0 and not meta["suppress-impact-statement"] then
-    local impactheadertext = pandoc.Str("Impact Statement")
-    if meta.language and meta.language["title-impact-statement"] then
-      impactheadertext = meta.language["title-impact-statement"]
-    end
+    local impactheadertext = utilsapa.lang(meta, "title-impact-statement", "Impact Statement")
     local impactheader = pandoc.Header(1, impactheadertext)
     impactheader.classes = { "unnumbered", "unlisted", "AuthorNote" }
     impactheader.identifier = "impact"
@@ -724,10 +718,7 @@ local function abstract_and_keywords(ctx)
   end
 
   if meta.keywords and not meta["suppress-keywords"] then
-    local keywordsword = pandoc.Str("Keywords")
-    if meta.language and meta.language["title-block-keywords"] then
-      keywordsword = stringify(meta.language["title-block-keywords"])
-    end
+    local keywordsword = utilsapa.lang(meta, "title-block-keywords", "Keywords")
 
     local keywords_paragraph = pandoc.Para({ pandoc.Emph(keywordsword), pandoc.Str(":") })
 
@@ -767,7 +758,7 @@ local function abstract_and_keywords(ctx)
     -- documents; this once read title-block-word-count, which nothing sets,
     -- so a translation of the label never reached the page.
     local word_count_word = utilsapa.lang(meta, "title-word-count", "Word Count")
-    local word_count_paragraph = pandoc.Para({ pandoc.Emph(word_count_word), pandoc.Str(": " .. meta.wordn) })
+    local word_count_paragraph = pandoc.Para({ pandoc.Emph(word_count_word), pandoc.Str(": " .. meta["apa-word-count"]) })
     body:extend({ word_count_paragraph })
   end
 end
@@ -933,12 +924,11 @@ return {
         -- using that class in 6.0.0 and nothing took the work over, so a
         -- student paper came out with no course, no instructor and no due
         -- date in every format but typst. Issue #166.
-        student = meta.documentmode ~= nil
-          and stringify(meta.documentmode) == "stu",
+        student = utilsapa.mode(meta) == "stu",
         byauthor = meta["by-author"],
         affiliations = meta["affiliations"],
         authornote = authornote,
-        mask = meta["mask"] ~= nil and stringify(meta["mask"]) == "true",
+        mask = utilsapa.flag(meta, "mask"),
       }
 
       -- The title is read whatever is asked for, since the head of the body

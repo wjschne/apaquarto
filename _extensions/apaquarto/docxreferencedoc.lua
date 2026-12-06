@@ -608,10 +608,6 @@ local function patch_document(document, papersize, linenumbers, margins, numberi
   return set_line_numbers(patched, linenumbers) or patched
 end
 
-local function escape_xml(text)
-  return (text:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
-end
-
 --- The running-head control is the one bound to the description of the
 --- document, which its w:dataBinding names in the dublin core namespace.
 local binding_field = "ns0:description"
@@ -650,7 +646,7 @@ local function fill_running_head(sdt, runninghead)
   if not closed then return nil end
 
   local run = "<w:r><w:t xml:space=\"preserve\">" ..
-    escape_xml(runninghead) .. "</w:t></w:r>"
+    utilsapa.xml_escape(runninghead) .. "</w:t></w:r>"
   return filled:sub(1, opened) .. run .. filled:sub(closed)
 end
 

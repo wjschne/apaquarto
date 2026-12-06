@@ -697,6 +697,16 @@ function M.mode(meta)
   return pandoc.utils.stringify(meta.documentmode)
 end
 
+-- The class crossrefprefix.lua gives the level-1 heading that opens each
+-- appendix, and whether a block is that heading. crossrefprefix is the one
+-- filter that finds appendices; the others go by this mark.
+M.appendix_class = "apa-appendix"
+
+function M.opens_appendix(block)
+  return block ~= nil and block.tag == "Header" and block.level == 1
+    and block.classes:includes(M.appendix_class)
+end
+
 -- Whether a yes-or-no field is on. Absent is off, and so is false; anything
 -- else the writer put there is taken as asking for it, which is how latex
 -- and typst have always read numbered-lines.

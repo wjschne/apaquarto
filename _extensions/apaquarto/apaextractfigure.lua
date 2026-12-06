@@ -1,4 +1,11 @@
---- This filter only runs on docx format
+-- Takes a float out of the one-cell table Quarto puts around a figure or
+-- table in .docx, for .docx only, so that Word sets the float's title,
+-- caption and note in apaquarto's styles rather than as cell text. A table
+-- of more than one cell (the grid of a multipanel figure) is left alone.
+--
+-- It runs at post-render, once Quarto has written the wrapper, and before
+-- apafloat.lua, apacaption.lua and docxlayout.lua, which work on the float
+-- it leaves. It also runs in the apanote extension.
 if FORMAT ~= "docx" then
   return
 end

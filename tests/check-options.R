@@ -33,10 +33,10 @@ ext_dir <- file.path(root, "_extensions", "apaquarto")
 # Fields apaquarto's filters set for one another, or that Quarto fills in
 # from a user's own fields, rather than ones a user writes.
 internal <- c(
-  "affiliationsdifferent", "apa-appendix-count", "apa-float-labels",
+  "apa-affiliations-different", "apa-appendix-count", "apa-float-labels",
   "apa-table-notes", "apaabstract", "apaauthor", "apadate", "apasubtitle",
   "apatitle", "apatitledisplay", "by-author", "description",
-  "jou-running-authors", "references", "wordn", "zerocitations",
+  "apa-running-authors", "references", "apa-word-count",
   # set by apaquote.lua for docxreferencedoc.lua
   "apa-quote-attribution",
   # set by docxequation.lua for docxreferencedoc.lua

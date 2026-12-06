@@ -1,9 +1,21 @@
---List of masked citations
+-- Masks the citations of the author's own work, in every format: with
+-- mask: true, a citation of any key listed in masked-citations becomes a
+-- citation of maskedreference, and a group of citations with several masked
+-- keys keeps only one of them, so the masked work is cited once.
+--
+-- It runs at post-ast, once the citations are parsed and before anything
+-- resolves them: citeprocr.lua runs citeproc at post-render, and a key
+-- swapped there would already have been looked up. Citations that the note
+-- filters create later from apa-note text are not masked.
+
+local utilsapa = require("utilsapa")
+
+-- The keys to mask
 local maskedcitations = pandoc.List()
 
 --Retrieves citations from metadata
 local function getmasked(meta)
-  if meta["masked-citations"] and meta["mask"] and pandoc.utils.stringify(meta["mask"]) == "true" then
+  if meta["masked-citations"] and utilsapa.flag(meta, "mask") then
     local maskedstrings = meta["masked-citations"]
     for i, v in pairs(maskedstrings) do
       maskedcitations:insert(pandoc.utils.stringify(v))

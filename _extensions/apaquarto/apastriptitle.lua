@@ -1,21 +1,22 @@
+-- Copies the title, subtitle, authors, date and abstract to apa* keys
+-- (apatitle, apatitledisplay with the subtitle after a colon, apaauthor,
+-- apadate, apaabstract, and apaauthordisplay on each by-author entry) and
+-- notes whether the authors' affiliations differ (apa-affiliations-different).
+-- Every format; in .docx it also clears the originals, so that pandoc does
+-- not write a title block of its own over apaquarto's.
+--
+-- It runs at pre-quarto, after Quarto has normalized the authors into
+-- by-author and before frontmatter.lua, thesisfrontmatter.lua and
+-- typst-show.typ, which read the apa* keys.
+
+local utilsapa = require("utilsapa")
+local trim = utilsapa.trim
+
 --- Does the title end with a specific character? The whole title is read
 --- rather than its last inline, which has no text of its own when the title
 --- ends in emphasis, code or a line break, and brought the render down.
 local function ends_with(inlines, ending)
   return pandoc.utils.stringify(inlines):sub(-#ending) == ending
-end
-
---- Trim string
-local function trim(s)
-  local l = 1
-  while string.sub(s, l, l) == ' ' do
-    l = l + 1
-  end
-  local r = string.len(s)
-  while string.sub(s, r, r) == ' ' do
-    r = r - 1
-  end
-  return string.sub(s, l, r)
 end
 
 --- Put a space before the string
@@ -121,7 +122,7 @@ Meta = function(meta)
   end
 
   if meta["by-author"] then
-    meta.affiliationsdifferent = are_affiliations_different(meta["by-author"])
+    meta["apa-affiliations-different"] = are_affiliations_different(meta["by-author"])
 
     for i, j in ipairs(meta["by-author"]) do
       j.apaauthordisplay = makeauthorname(j.name)

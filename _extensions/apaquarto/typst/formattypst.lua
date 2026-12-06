@@ -722,8 +722,7 @@ return {
         end       
         -- Count appendices, by the heading crossrefprefix.lua marks as
         -- opening one
-        if doc.blocks[i].t == "Header" and doc.blocks[i].level == 1
-            and doc.blocks[i].classes:includes("apa-appendix") then
+        if utilsapa.opens_appendix(doc.blocks[i]) then
           doc.blocks:insert(i+1, pandoc.RawBlock("typst", "#counter(figure.where(kind: \"quarto-float-fig\")).update(0)\n#counter(figure.where(kind: \"quarto-float-tbl\")).update(0)\n#appendixcounter.step()"))
         end
       end

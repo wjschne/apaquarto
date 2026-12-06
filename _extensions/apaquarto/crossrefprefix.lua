@@ -15,7 +15,7 @@
 
 local utilsapa = require("utilsapa")
 
-local kAppendixClass = "apa-appendix"
+local kAppendixClass = utilsapa.appendix_class
 
 -- List of appendix names
 local abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"

@@ -14,6 +14,16 @@ format:
   apaquarto-pdf: default
 ---
 
+<!--
+Issue #71. A table longer than a page, in a manuscript .pdf.
+
+Set in a float, a table cannot break over pages, and latex drops what does
+not fit without a word: this table came out about sixty lines short.
+
+Should: the table breaks over pages and every row is set, its first and its
+last, with the note after the last.
+-->
+
 This document reproduces the long-table clipping problem in manuscript-mode PDF output.
 
 | Row | Description | Value A | Value B | Value C |

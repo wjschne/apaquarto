@@ -21,8 +21,8 @@ $if(title)$
 $endif$
 $endif$
 $endif$
-$if(jou-running-authors)$
-  runningauthors: "$jou-running-authors$",
+$if(apa-running-authors)$
+  runningauthors: "$apa-running-authors$",
 $endif$
 $if(papersize)$
   paper: "$papersize$",
