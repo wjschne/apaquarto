@@ -873,10 +873,19 @@
   % A penalty no page may break at, which hands what is waiting to the page
   % so that /pagetotal counts it.
   /penalty10000
-  /ifdim/dimexpr/ht/apatablekeepbox+/dp/apatablekeepbox+#1/relax
+  % What was handed over may already overfill the page, with the page's break
+  % still to come at an earlier line. A forced break here would then fire
+  % twice: once at that earlier line, and again on a page holding only what
+  % followed it (an anchor, say), which came out blank. A break allowed here
+  % instead lets the overfull page go first, and the box starts the next page.
+  % Nothing is measured after that break: the output routine that ends the
+  % page has not run by then, and /pagetotal still holds the overfull page.
+  /ifdim/pagetotal>/pagegoal
+    /penalty0
+  /else/ifdim/dimexpr/ht/apatablekeepbox+/dp/apatablekeepbox+#1/relax
       >/dimexpr/pagegoal-/pagetotal/relax
     /vfil/penalty-10000
-  /fi
+  /fi/fi
   /unvbox/apatablekeepbox
   /prevdepth/apatablekeepdepth}
 /newcommand{/apatablekeepend}{/apakeepend{3/baselineskip}}

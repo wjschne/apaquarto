@@ -9,14 +9,14 @@ Last reviewed: 2026-12-05
 7.0.2 was released on 2026-12-04. The next is 7.0.3 unless a change calls for 7.1.0; its changelog section is started.
 
 - [x] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release). Rows 1 to 3 resolved 2026-12-03; the rule-by-rule review done 2026-12-05, its findings fixed (listed under Open inconsistencies there).
-- [ ] Add a changelog entry for every user-visible change since 7.0.2: check `git log v7.0.2..main`
-- [ ] `make test` passes locally, with no new known failures
-- [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
-- [ ] All three workflows pass: `test.yml`, `cross-platform.yml` (Windows, macOS, Linux), and `quarto-versions.yml` (oldest supported, release, pre-release). For 7.0.2 the Windows job of `cross-platform.yml` was blocked by its LaTeX install (see Infrastructure below) and a full local run on Windows stood in for it.
-- [ ] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
-- [ ] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers)
-- [ ] Render `example.qmd` in every format and mode (`make all`) and look at the pages
-- [ ] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
+- [x] Add a changelog entry for every user-visible change since 7.0.2: check `git log v7.0.2..main` (2026-12-05)
+- [x] `make test` passes locally, with no new known failures (2026-12-05, 219/219)
+- [x] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty (2026-12-05)
+- [ ] All three workflows pass: `test.yml`, `cross-platform.yml` (Windows, macOS, Linux), and `quarto-versions.yml` (oldest supported, release, pre-release). For 7.0.2 the Windows job of `cross-platform.yml` was blocked by its LaTeX install (see Infrastructure below) and a full local run on Windows stood in for it. 2026-12-05: `test.yml` passes; `cross-platform.yml` passes on ubuntu and macos, windows blocked as before; `quarto-versions.yml` passes on 1.9.38 and release, and on pre-release (1.12.3) failed only `docx-equation-number`, whose check named the bookmark `eq-line`: pandoc there writes bookmark names as hashes, and the references still link. The check now counts bookmarks and links instead; rerun the workflow after pushing.
+- [x] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml` (2026-12-05: `>=1.9.0`, 1.9.38)
+- [x] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers) (2026-12-05; rendering `example.qmd` to .docx leaves it patched, so restore it with `git restore` after `make all`)
+- [x] Render `example.qmd` in every format and mode (`make all`) and look at the pages (2026-12-05: a blank page before Figure 4 in .pdf manuscript mode, fixed in `apalatex.tex`; Appendix B prints a deprecation warning from `apa_chisq(table_width, font_size)` in every format)
+- [x] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends (2026-12-05, read against the tracked files)
 - [ ] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`
 - [ ] Bump `version` in `_extension.yml` and set the changelog heading and date
 

@@ -2027,12 +2027,16 @@
         '<w:tblStyle w:val="ApaEquation" />': 4
         '<w:tbl>': 4
         '<m:oMathPara>': 5
+        # Each numbered equation keeps the bookmark a reference links to,
+        # closing just after the formula, and each reference is a link. Not
+        # the bookmark's name: pandoc in quarto 1.12 writes it as a hash
+        # (_a6a99a1...) rather than eq-line, and the links use the same hash.
+        '</m:oMathPara><w:bookmarkEnd ': 4
+        '<w:hyperlink w:anchor=': 4
       contains:
         # The number in the last column, flush right, out of the formula.
         - '<w:jc w:val="right" /></w:pPr><w:r><w:t xml:space="preserve">(1)</w:t>'
         - '<w:jc w:val="right" /></w:pPr><w:r><w:t xml:space="preserve">(4)</w:t>'
-        # The equation keeps the bookmark a reference to it links to.
-        - 'w:name="eq-line"'
       absent:
         # Quarto's number, set in the formula after a \qquad: the space and
         # the opening bracket that came before the 1.

@@ -13,6 +13,7 @@ engine: knitr
 - In typst journal mode tables are fitted to the page the same way; a table too wide for its column had kept to it, its cells running over one another.
 - In .docx a numbered equation is centred with its number flush right on the same line, as in .pdf and typst; the number had been set inside the equation, a short gap after it.
 - Tables and figures in a [landscape](https://quarto.org/docs/authoring/article-layout.html#landscape-mode) div are set on turned pages in every format: journal mode sets those pages in one column, and in .docx the pages before and on them keep the running head and page numbers and are the document's paper size rather than A4.
+- In .pdf a table or figure set in the text no longer leaves a blank page before it when the text above it has just filled a page.
 - In .docx two renders at once no longer stop with a "Data.Binary.Get" error from finding the reference document half written.
 
 # Version 7.0.2
