@@ -258,7 +258,7 @@
         'A note belonging to the left panel.': 1
         'A note belonging to the right panel.': 1
 
-- fixture: image-note-alt.qmd
+- fixture: issue-178-image-note-alt.qmd
   to: apaquarto-typst
   expect:
     pdf:
