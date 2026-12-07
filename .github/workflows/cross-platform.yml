@@ -77,9 +77,19 @@ jobs:
       # quarto's installer. It goes in %APPDATA%\TinyTeX, where quarto looks
       # for it, and the action puts tlmgr on the path of the steps after it.
       # Given a limit, so that a hang costs a quarter of an hour, not the job.
+      #
+      # The TinyTeX bundle rather than the action's default TinyTeX-1, which
+      # holds fewer packages: the renders then installed fancyhdr, titlesec
+      # and pdftex for themselves, several workers at once, and one render's
+      # lualatex started while another's tlmgr was rewriting the file index,
+      # so it could not find "lualatexquotejobname.lua", part of LaTeX itself
+      # (2026-12-07). macos and linux, given quarto's TinyTeX, installed none
+      # of those during a render.
       - uses: r-lib/actions/setup-tinytex@v2
         if: runner.os == 'Windows'
         timeout-minutes: 15
+        env:
+          TINYTEX_INSTALLER: TinyTeX
 
       # The LaTeX packages the fixtures need beyond that TinyTeX, installed
       # before they render. tex-gyre holds TeX Gyre Termes, the .pdf's text
