@@ -123,8 +123,17 @@ jobs:
         shell: bash
         timeout-minutes: 10
         run: |
-          tlmgr=$(command -v tlmgr || ls "$HOME"/.TinyTeX/bin/*/tlmgr \
-            "$HOME"/Library/TinyTeX/bin/*/tlmgr 2>/dev/null | head -n 1)
+          # TinyTeX is in ~/.TinyTeX on linux and ~/Library/TinyTeX on macos.
+          # Tried one at a time: an ls of both fails on the one that is not
+          # there, and under the step's pipefail that ended it (exit 2).
+          tlmgr=$(command -v tlmgr || true)
+          if [ -z "$tlmgr" ]; then
+            for candidate in "$HOME"/.TinyTeX/bin/*/tlmgr \
+                             "$HOME"/Library/TinyTeX/bin/*/tlmgr; do
+              if [ -x "$candidate" ]; then tlmgr=$candidate; break; fi
+            done
+          fi
+          echo "tlmgr: ${tlmgr:-not found}"
           "$tlmgr" update --self
           for file in orcidlink.sty nameref.sty luatexbase.sty selnolig.sty \
                       ngerman.ldf DejaVuSans.ttf; do
