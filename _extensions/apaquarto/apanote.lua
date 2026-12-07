@@ -1,4 +1,13 @@
--- This filter prints the apa-note, if present
+-- Writes a float's apa-note under it, "Note. ...", where the format's own
+-- float writer has not (FILT-5): floatnote.lua, floatwithsubfigure.lua and
+-- formattypst.lua write most notes at post-quarto, and this writes what they
+-- cannot see, such as a figure brought in by an embed. .html, .docx and
+-- typst; by now floatlatex.lua has made every .pdf float latex.
+--
+-- At post-render, after embednote.lua, which recovers an embedded figure's
+-- note, and before apafloat.lua, which reads apa-note to tell a float with a
+-- note from one without. Also run by the apanote extension, outside
+-- apaquarto, and so by quarto.doc.is_format() for html (FILT-2).
 
 local utilsapa = require("utilsapa")
 

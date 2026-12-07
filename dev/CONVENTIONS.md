@@ -258,6 +258,12 @@ which fixed what it found rather than listing it:
 - TEST-1: comments saying what should happen in `csl-length-compat.qmd` and
   `longtable-pagebreak.qmd`.
 
+Reviewed again for 7.0.5 on 2026-12-07. Fixed: FILT-1 header comments,
+saying formats and stage, for `apaafternote.lua`, `apacaption.lua`,
+`apafloat.lua`, `apaheader.lua`, `apanote.lua`,
+`apaoneauthoraffiliation.lua` and `docxstyler.lua`. Rows 4 to 6 below need a
+decision.
+
 Resolved on 2026-12-03: 1 (`quarto.doc.is_format()` in `apanote.lua`, an
 exception recorded under FILT-2), 2 (header comments added to
 `floatwithsubfigure.lua`, `wordcount.lua`, `typst/formattypst.lua`, and
@@ -265,7 +271,8 @@ exception recorded under FILT-2), 2 (header comments added to
 own, checked in Quarto's source and recorded in ARCHITECTURE.md). New rows
 take the next number, 4, so that references to old rows stay valid.
 
-No inconsistencies are open.
-
 | # | Rule | Departure | Suggested resolution |
 |---|---|---|---|
+| 4 | OPT-3 | OPT-3 covers options that are off by default. Those on by default are read two ways of their own: `meta[key] == false` (`ref-hyperlink` in `apaciteappendix.lua` and `apafigtblappendix.lua`, `meta-analysis` in `citeprocr.lua`), which misses a `"false"` written as a string, and `stringify(...) ~= "false"` (`floatsintext` in `floatlatex.lua`, `list-of-contents` and the list options in `frontmatter.lua`, `introductionheading.lua`, `thesispages.lua`). | Give `utilsapa.flag` a default, `flag(meta, key, true)`, use it at these sites, and say so in OPT-3. |
+| 5 | LANG-1 | `frontmatter.lua` still reads four words from `meta.language` itself rather than through `utilsapa.lang`: the Author Note heading, the role introduction, the correspondence note and Supplemental materials (lines 399–748). The result is the same, but each site keeps its own fallback and type handling. | Switch them to `utilsapa.lang`, as the 2026-12-05 review did for the Abstract, Impact Statement and Keywords headings, checking that the correspondence note's string-or-inlines case survives. |
+| 6 | FILT-2 | Ten writer tests use a pattern, `FORMAT:match 'docx'` and the like (`frontmatter.lua`, `thesisfrontmatter.lua`, `utilsapa.page_break`), where FILT-2 asks for an exact `FORMAT ==`. They behave the same for the four writers apaquarto sets. | Change them to `FORMAT ==`, or record `FORMAT:match("typst")` as an exception if it is kept for a reason. |

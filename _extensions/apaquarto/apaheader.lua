@@ -1,4 +1,10 @@
--- Formats level 4 and 5 headers for APA format.
+-- Formats level 4 and 5 headers for APA format: each ends in a period, and
+-- in .docx it is marked to run in with the paragraph after it (see below).
+-- Every format; the .pdf, typst and .html run the heading in by their own
+-- styles.
+--
+-- At pre-quarto, while the heading is still a heading that quarto can resolve
+-- a @sec- reference to.
 
 -- Does the header already end in a punctuation mark? The whole header is
 -- read rather than its last inline, which has no text of its own when the

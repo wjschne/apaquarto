@@ -1,6 +1,9 @@
---- This filter converts the class in customclasses
-
---- This filter only runs on docx format
+-- Gives a div or span whose first class is one of customclasses below the
+-- Word style of the same name (custom-style), which is how pandoc's .docx
+-- writer applies a style. .docx only.
+--
+-- At post-quarto, once quarto has built its blocks; blocks other filters make
+-- later carry their custom-style already.
 if FORMAT ~= "docx" then
   return
 end

@@ -1,4 +1,13 @@
--- Get names for Figure and Table in language specified in lang field
+-- Splits a float's caption, "Figure 1: The caption", into the bold number
+-- on a line of its own (a FigureTitle div) and the caption under it (a
+-- Caption div), as APA sets them. In an appendix the number takes the letter
+-- crossrefprefix.lua gave the float (its prefix attribute). .html and .docx
+-- only; floatlatex.lua and formattypst.lua write the .pdf's and typst's
+-- captions themselves.
+--
+-- At post-render, once quarto has written the caption out as one line. Before
+-- docxcontents.lua, which builds the .docx lists of figures and tables from
+-- the FigureTitle and Caption divs.
 local utilsapa = require("utilsapa")
 local figureword = "Figure"
 local tableword = "Table"

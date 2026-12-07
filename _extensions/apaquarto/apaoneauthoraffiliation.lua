@@ -1,6 +1,11 @@
 -- Checks that there is at least one author, that every author has an
 -- affiliation (or an address), and that one of them is the corresponding
--- author.
+-- author. Stops the render with a message saying how to fix the yaml when
+-- one of them is missing (FILT-7). Every format.
+--
+-- At post-quarto. It reads by-author, which quarto builds from author and
+-- affiliations; that is there from pre-quarto on (frontmatter.lua reads it
+-- there), so this stage is not one the check depends on.
 Meta = function(meta)
   if not meta["by-author"] then
     -- There are no authors

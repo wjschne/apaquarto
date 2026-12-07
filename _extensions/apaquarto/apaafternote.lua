@@ -1,4 +1,11 @@
--- The space after a figure or table, which is set by what follows it.
+-- The space after a figure or table, which is set by what follows it. Every
+-- format: the paragraph after a float without a note takes the
+-- AfterWithoutNote class (custom-style in .docx), and .docx also gets the
+-- spacer below for a heading or list after a float.
+--
+-- At post-render, after apafloat.lua, whose FigureWithNote and
+-- FigureWithoutNote classes are how a float is recognised here, and after
+-- apanote.lua, so that a float's note is already part of it.
 
 -- Set custom style in paragraph by setting it in a custom div
 local function makeafternote(p)

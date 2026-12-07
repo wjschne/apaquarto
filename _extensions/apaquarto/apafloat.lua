@@ -1,6 +1,11 @@
 -- Finds divs that are floats: tables, figures, and every other kind a
 -- document declares under crossref.custom.
--- Adds FigureWithNote or FigureWithoutNote class to the Div
+-- Adds FigureWithNote or FigureWithoutNote class to the Div, and the Word
+-- style of the same name. Every format: apa.css and the reference document
+-- style the classes, and apaafternote.lua reads them.
+--
+-- At post-render, after apanote.lua, since whether a float has a note is
+-- read from its apa-note, at any depth; before apaafternote.lua.
 local utilsapa = require("utilsapa")
 
 function Pandoc(doc)
