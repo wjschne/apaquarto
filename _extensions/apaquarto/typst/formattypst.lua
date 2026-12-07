@@ -263,10 +263,11 @@ local divnotes = {}
 --
 -- A note written on an image --- ![caption](x.png){#fig-a apa-note="..."} ---
 -- is carried by the image and by the float around it alike. apanote.lua lifts
--- such a note off the image and writes it after the div, so this stands down
--- for those. An image given alt text is the exception: quarto writes it
--- straight to typst markup before apanote.lua runs, so there is no image left
--- to lift from and the note has to be written here.
+-- such a note off the image and writes it after the div, so floatnote takes
+-- it off the image once it has written it here. That holds for an image given
+-- alt text too. Under Quarto 1.10 such an image is already typst markup by
+-- the time apanote.lua runs, so there was nothing to lift; under 1.11 it is
+-- still an image, and leaving its note on printed the note twice (#178).
 --
 -- A note written on the float itself --- ::: {#fig-a apa-note="..."} --- sits
 -- on no image at all, so apanote.lua has nothing to lift and here is the only
@@ -277,8 +278,7 @@ local function note_on_image(float)
   local lifted = false
   float.content:walk {
     Image = function(img)
-      if img.attributes and img.attributes["apa-note"]
-          and not img.attributes["fig-alt"] then
+      if img.attributes and img.attributes["apa-note"] then
         lifted = true
       end
     end

@@ -258,6 +258,19 @@
         'A note belonging to the left panel.': 1
         'A note belonging to the right panel.': 1
 
+- fixture: image-note-alt.qmd
+  to: apaquarto-typst
+  expect:
+    pdf:
+      count:
+        # Once each. Under Quarto 1.11 the note of the image with alt text was
+        # printed a second time after the figure (#178).
+        'A note on the image with alt text.': 1
+        'A note on the image without alt text.': 1
+    typ:
+      contains:
+        - 'alt: "A sample image."'
+
 - fixture: multipanel-notes-image.qmd
   to: apaquarto-pdf
   expect:

@@ -1,0 +1,29 @@
+---
+title: "Image Note With Alt Text"
+shorttitle: "Image Note Alt"
+author:
+  - name: Test Author
+    corresponding: true
+    email: test@example.com
+    affiliations:
+      - name: Test University
+format:
+  apaquarto-typst: default
+---
+
+<!--
+Issue #178. An image figure given both fig-alt and apa-note printed its note
+twice in typst under Quarto 1.11: once inside the figure and again after it.
+floatnote() wrote the note inside the figure but, because of the alt text,
+left apa-note on the image, and apanote.lua lifted it from there and wrote it
+again. Each note should appear once, and the alt text should still reach the
+image.
+-->
+
+Text.
+
+![With alt text](sampleimage.png){#fig-alt fig-alt="A sample image." apa-note="A note on the image with alt text."}
+
+![Without alt text](sampleimage.png){#fig-plain apa-note="A note on the image without alt text."}
+
+More text.
