@@ -68,7 +68,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tinytex: true
-          version: 1.10.18
+          version: 1.11.9
 
       # Quarto turns an svg into a pdf with rsvg-convert, which it bundles on
       # windows and on a mac and not on linux, where a render carrying one

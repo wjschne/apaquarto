@@ -111,6 +111,7 @@
           subfloat-numbering(n-super, subfloat-idx)
         })
         show figure.where(kind: kind): set figure.caption(position: position)
+        show figure.where(kind: kind): set figure(outlined: false)
 
         show figure: it => {
           let num = numbering(subcapnumbering, n-super, quartosubfloatcounter.get().first() + 1)
@@ -1225,7 +1226,7 @@ Test University
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)
-Test Author #box(image("_extensions/apaquarto/ORCID-iD_icon-vector.svg", alt: "Orcid ID Logo: A green circle with white letters ID", width: 4.23mm)) #link("https://orcid.org/0000-0002-1825-0097")
+Test Author #box(image("_extensions/apaquarto/ORCID-iD_icon-vector.svg", width: 4.23mm, alt: "Orcid ID Logo: A green circle with white letters ID")) #link("https://orcid.org/0000-0002-1825-0097")
 
 Correspondence concerning this article should be addressed to Test Author, Test University, Email: #link("mailto:test@example.com")[test/@example.com]
 

@@ -111,6 +111,7 @@
           subfloat-numbering(n-super, subfloat-idx)
         })
         show figure.where(kind: kind): set figure.caption(position: position)
+        show figure.where(kind: kind): set figure(outlined: false)
 
         show figure: it => {
           let num = numbering(subcapnumbering, n-super, quartosubfloatcounter.get().first() + 1)
@@ -1275,9 +1276,9 @@ Zqimpact statement.
 #jouauthornote(cols: 2)[
 #block[
 #set par(justify: false, first-line-indent: 0pt)
-Ann Author #box(image("_extensions/apaquarto/ORCID-iD_icon-vector.svg", alt: "Orcid ID Logo: A green circle with white letters ID", height: 0.8em)) #link("https://orcid.org/0000-0002-1825-0097")
+Ann Author #box(image("_extensions/apaquarto/ORCID-iD_icon-vector.svg", height: 0.8em, alt: "Orcid ID Logo: A green circle with white letters ID")) #link("https://orcid.org/0000-0002-1825-0097")
 
-Ben Author #box(image("_extensions/apaquarto/ORCID-iD_icon-vector.svg", alt: "Orcid ID Logo: A green circle with white letters ID", height: 0.8em)) #link("https://orcid.org/0000-0002-1825-0098")
+Ben Author #box(image("_extensions/apaquarto/ORCID-iD_icon-vector.svg", height: 0.8em, alt: "Orcid ID Logo: A green circle with white letters ID")) #link("https://orcid.org/0000-0002-1825-0098")
 
 ]
 Zqaffiliationchange.
