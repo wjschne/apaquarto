@@ -34,7 +34,7 @@ From [Known structural debt](../ARCHITECTURE.md#known-structural-debt) in `ARCHI
 
 ## Package quality
 
-- [ ] A fixture for the blank page fixed in 7.0.3: text that overfills a page just before a table or figure set in the text flow, in .pdf. Only `example.qmd` reproduces it now, by where its pages happen to break.
+- [x] A fixture for the blank page fixed in 7.0.3: text that overfills a page just before a table or figure set in the text flow, in .pdf. Only `example.qmd` reproduces it now, by where its pages happen to break. (2026-12-07: `tests/latex-keep-full-page.qmd`, 26 one-line paragraphs ending page 2 before a figure; it fails with the 7.0.2 macro. A table in the same place never left a blank page.)
 - [ ] `example.qmd` hides a deprecation warning from `apa_chisq(table_width, font_size)` with `warning: false`. Once apa7's new `apa_chisq()` is on CRAN, pipe it to `apa_flextable(table_width = .45, font_size = 10, note = TRUE)` and drop the option.
 
 ## Backlog

@@ -1,0 +1,85 @@
+---
+# A figure set in the text flow, kept with its title and caption, right
+# after a paragraph that ends on the last line of a full page, in .pdf.
+#
+# Should: start the figure on the next page, with no page between: three
+# pages in all, the last line (Line 26) at the foot of page 2 and Figure 1
+# at the head of page 3.
+#
+# Used to (7.0.2): leave page 3 blank and set the figure on page 4. The
+# blank line set ahead of the figure overfilled the page, and \apakeepend's
+# forced break fired twice, the second time on a page holding only the
+# figure's anchor. example.qmd showed it before Figure 4 in manuscript mode.
+#
+# The lines are one-line paragraphs so that where the page breaks depends on
+# the spacing alone, not on how a line of text happens to wrap. If the
+# spacing changes and Line 26 no longer ends page 2, the contains check
+# fails: the fixture has then to be refilled to reach the foot of the page.
+title: "A Kept Figure After a Full Page"
+shorttitle: "Keepmark"
+author:
+  - name: Test Author
+    corresponding: true
+    email: test@example.com
+    affiliations:
+      - name: Test University
+format:
+  apaquarto-pdf:
+    documentmode: man
+---
+
+Line 1.
+
+Line 2.
+
+Line 3.
+
+Line 4.
+
+Line 5.
+
+Line 6.
+
+Line 7.
+
+Line 8.
+
+Line 9.
+
+Line 10.
+
+Line 11.
+
+Line 12.
+
+Line 13.
+
+Line 14.
+
+Line 15.
+
+Line 16.
+
+Line 17.
+
+Line 18.
+
+Line 19.
+
+Line 20.
+
+Line 21.
+
+Line 22.
+
+Line 23.
+
+Line 24.
+
+Line 25.
+
+Line 26.
+
+![Figure Title After the Full Page](sampleimage.png){#fig-kept apa-note="Notefirst line of the note."}
+
+Probeafter text.

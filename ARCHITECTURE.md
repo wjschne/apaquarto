@@ -262,6 +262,9 @@ at pre-quarto.
   the same way and kept with the note's first two lines (`\apafigurekeepend`),
   and a long note runs on to the next page instead of being cut off at the
   foot of an unbreakable float (#171, `tests/layout-figure-note-break.qmd`).
+  When the page is already overfull as the box arrives, it allows a break
+  rather than forcing one, which fired twice and left a blank page
+  (`tests/latex-keep-full-page.qmd`).
   A short table (`short_table`: one pandoc-written table of 15 rows or fewer,
   no package's own latex) is set as a tabular with `\apalongtableastabular`,
   boxed whole with its title and caption and kept with its note the same way,

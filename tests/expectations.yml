@@ -582,6 +582,19 @@
         - 'The last line of the body. Table 1 A table.'
         - 'Figure 1 A figure.'
 
+- fixture: latex-keep-full-page.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf:
+      count:
+        # The running head, once a page: the title page, the 26 lines, the
+        # figure. A blank page between made it 4.
+        'KEEPMARK': 3
+      contains:
+        # Line 26 ends page 2 and the figure starts page 3. Read across the
+        # page break, so the running head and page number come between.
+        - 'Line 26. KEEPMARK 3 Figure 1'
+
 - fixture: latex-man-tables.qmd
   to: apaquarto-pdf
   expect:
