@@ -88,11 +88,25 @@ jobs:
       # Error" (2026-12-04). The rest are what quarto-versions.yml installs
       # before its fixtures, so that renders running together do not each
       # run tlmgr at once.
+      #
+      # With TeX Live's own decompressors. tlmgr prefers an xz or lz4 found
+      # on the path to the ones TeX Live ships, and Rtools puts MSYS2's on the
+      # path. Piped into TeX Live's tar.exe, which windows always uses, the
+      # first package never finished unpacking: "install: babel-german [7k]"
+      # until the step's limit, tar still waiting on its pipe (2026-12-03 to
+      # 2026-12-07, and the "Moving files" stall of quarto's own installer).
+      # TEXLIVE_PREFER_OWN=1 makes tlmgr use the shipped xz.exe and lz4.exe.
+      # It goes into GITHUB_ENV, not just this step, because quarto runs
+      # tlmgr itself during a render for a package that is still missing,
+      # and without it the first .pdf on each worker stalled the same way.
       - name: Install the LaTeX packages the fixtures use, on windows
         if: runner.os == 'Windows'
         shell: pwsh
         timeout-minutes: 10
-        run: tlmgr install tex-gyre orcidlink nameref luatexbase selnolig babel-german
+        run: |
+          "TEXLIVE_PREFER_OWN=1" >> $env:GITHUB_ENV
+          $env:TEXLIVE_PREFER_OWN = "1"
+          tlmgr install tex-gyre orcidlink nameref luatexbase selnolig babel-german
 
       - name: Show versions
         shell: bash
@@ -142,8 +156,11 @@ jobs:
             echo "::endgroup::"
           done
 
+      # Also when the job is cancelled, which is how github ends one that
+      # reaches timeout-minutes: the worker logs in _results/_workers are what
+      # say which render a stalled run was stuck in.
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: failure() || cancelled()
         with:
           name: failure-${{ matrix.os }}
           path: tests/_results/

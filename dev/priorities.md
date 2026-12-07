@@ -12,8 +12,7 @@ Last reviewed: 2026-12-06
 - [ ] Add a changelog entry for every user-visible change since 7.0.4: check `git log v7.0.4..main`
 - [ ] `make test` passes locally, with no new known failures
 - [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
-- [ ] All three workflows pass: `test.yml`, `cross-platform.yml` (Windows, macOS, Linux), and `quarto-versions.yml` (oldest supported, release, pre-release). For 7.0.2 to 7.0.4 the Windows job of `cross-platform.yml` was blocked by its LaTeX install (see Infrastructure below) and a full local run on Windows stood in for it.
-- [ ] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
+- [ ] All three workflows pass: `test.yml`, `cross-platform.yml` (Windows, macOS, Linux), and `quarto-versions.yml` (oldest supported, release, pre-release).- [ ] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
 - [ ] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers). Rendering `example.qmd` to .docx at the repository root leaves it patched; put it back with `git restore` afterwards.
 - [ ] Render `example.qmd` in every format and mode (`make all`) and look at the pages
 - [ ] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
@@ -30,7 +29,7 @@ From [Known structural debt](../ARCHITECTURE.md#known-structural-debt) in `ARCHI
 
 ## Infrastructure
 
-- [ ] The Windows job of `cross-platform.yml` cannot install TeX Live packages: quarto's TinyTeX installer, and then `tlmgr install` after `r-lib/actions/setup-tinytex`, both stall unpacking on the runner (2026-12-03 and 2026-12-04). It now fails within its limits rather than hanging; ubuntu and macos pass. Last good run on windows: 2026-10-07.
+- [x] The Windows job of `cross-platform.yml` could not install TeX Live packages: `tlmgr` stalled unpacking on the runner from 2026-12-03, when it used MSYS2's `xz` and `lz4` from Rtools. `TEXLIVE_PREFER_OWN=1` makes it use TeX Live's own (2026-12-07; windows passes again).
 
 ## Package quality
 
