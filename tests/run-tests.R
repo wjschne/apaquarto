@@ -698,6 +698,10 @@ run_job <- function(job) {
   # Anything a previous run left behind, so that a render that quietly produces
   # nothing cannot be read as a pass on the last run's output.
   unlink(unname(artifacts_of(stem)))
+  # LaTeX's log too, which is not an output a check reads but is kept when a
+  # render fails: left over from an earlier run, it would be kept in place of
+  # the failure's own.
+  unlink(file.path(tests_dir, paste0(stem, ".log")))
 
   # unlink() reports nothing useful on windows, where a file another process
   # holds open -- a sync client, a virus scanner, a pdf viewer -- simply stays.
@@ -762,8 +766,16 @@ run_job <- function(job) {
   # cannot remove: "The process cannot access the file because it is being
   # used by another process (os error 32)". Nothing in the document is wrong,
   # so the render is given one more go.
+  #
+  # The same for Quarto's project cache. Every fixture renders in the one
+  # project, so the workers share .quarto/project-cache, and when they open it
+  # at the same moment, as they all do at the start of a run, one can stop at
+  # "database is locked (Quarto cache: ...)", as the first job of a run did on
+  # macos in CI (2026-12-07).
+  transient <- c("os error 32", "database is locked")
   if (!is.null(status) && status != 0 &&
-      any(grepl("os error 32", rendered, fixed = TRUE))) {
+      any(vapply(transient, function(text) any(grepl(text, rendered, fixed = TRUE)),
+                 logical(1)))) {
     Sys.sleep(3)
     rendered <- render()
     status <- attr(rendered, "status")
@@ -774,6 +786,18 @@ run_job <- function(job) {
   if (!is.null(status) && status != 0) {
     note_failure(id, paste0("render failed (exit ", status, "); see ",
                             basename(log_file)))
+    # A .pdf that LaTeX could not make says why only in LaTeX's own log, which
+    # quarto leaves beside the fixture and names in "see <fixture>.log for
+    # more information". CI uploads only _results, so it is kept there, with
+    # the .tex it was made from (2026-12-07: a windows render of orcid-mark
+    # failed in lualatex and its log was not uploaded).
+    for (ext in c("log", "tex")) {
+      kept <- file.path(tests_dir, paste0(stem, ".", ext))
+      if (file.exists(kept)) {
+        file.copy(kept, file.path(results_dir, paste0(id, ".latex.", ext)),
+                  overwrite = TRUE)
+      }
+    }
     return(invisible())
   }
 

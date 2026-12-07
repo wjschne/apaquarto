@@ -32,11 +32,16 @@ order the jobs finish. A worker's own output is in
 
 A job that fails keeps what it rendered in `_results/`, as
 `<fixture>__<format>.<ext>`, and a failed docx job also keeps the reference
-document as its render left it (`.reference.docx`). CI uploads `_results/`
-when a run fails, so the file a check read can be opened afterwards.
+document as its render left it (`.reference.docx`). A .pdf render that LaTeX
+could not finish keeps LaTeX's own log and the `.tex` it read
+(`.latex.log`, `.latex.tex`), since that log is the only place that says why.
+CI uploads `_results/` when a run fails or is cancelled, so the file a check
+read can be opened afterwards.
 
 A render that fails only because a sync client such as Dropbox was holding a
-file (`os error 32`) is tried once more before it counts as a failure.
+file (`os error 32`), or because another worker had Quarto's project cache open
+at the same moment ("database is locked"), is tried once more before it counts
+as a failure.
 
 You need Quarto, R, and the packages named in `DESCRIPTION`
 (`pak::pak(".")` or `remotes::install_deps(dependencies = TRUE)` installs
