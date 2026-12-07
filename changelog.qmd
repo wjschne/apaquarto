@@ -8,7 +8,7 @@ engine: knitr
 # Future Version Wishlist
 
 # Version 7.0.4
-- In development
+- 2026-12-06
 - In .docx a picture given no size on a landscape page is made short enough for the page to hold it with its title, caption and note; it had been as wide as the upright page, and its note, or the picture itself, ran onto the next page.
 - [#178](https://github.com/wjschne/apaquarto/issues/178) In typst an image figure given both `fig-alt` and `apa-note` prints its note once; under Quarto 1.11 the note was printed a second time after the figure.
 
