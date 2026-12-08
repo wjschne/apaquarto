@@ -145,10 +145,7 @@ function M.journal_field(meta, name)
 end
 
 local function journal_label(meta, key, fallback)
-  if meta.language and meta.language[key] then
-    return M.stringify(meta.language[key])
-  end
-  return fallback
+  return M.lang(meta, key, fallback)
 end
 
 --- Join runs of inlines with ", "

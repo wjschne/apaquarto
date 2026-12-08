@@ -80,9 +80,7 @@ local function paragraph_divs(blocks)
 end
 
 local function get_and(m)
-  if m.language and m.language["citation-last-author-separator"] then
-    andreplacement = stringify(m.language["citation-last-author-separator"])
-  end
+  andreplacement = utilsapa.lang(m, "citation-last-author-separator", andreplacement)
 end
 
 -- A count of blank lines, from a field such as blank-lines-above-title: a
@@ -395,10 +393,7 @@ end
 local function author_note_heading(ctx)
   local meta, body, newline = ctx.meta, ctx.body, ctx.newline
   local byauthor, authornote, mask = ctx.byauthor, ctx.authornote, ctx.mask
-  local authornoteheadertext = "Author Note"
-  if meta.language and meta.language["title-block-author-note"] then
-    authornoteheadertext = meta.language["title-block-author-note"]
-  end
+  local authornoteheadertext = utilsapa.lang(meta, "title-block-author-note", "Author Note")
 
   local authornoteheader = pandoc.Header(1, authornoteheadertext)
   authornoteheader.classes = { "unnumbered", "unlisted", "AuthorNote" }
@@ -552,14 +547,10 @@ local function credit_statement(ctx)
   end
 
   if #credit_paragraph.content > 1 then
-    local authorroleintroduction = pandoc.Str(
-    "Author roles were classified using the Contributor Role Taxonomy (CRediT; https://credit.niso.org/) as follows:")
-    if meta.language and meta.language["title-block-role-introduction"] then
-      authorroleintroduction = meta.language["title-block-role-introduction"]
-      if type(authorroleintroduction) == "string" then
-        authorroleintroduction = pandoc.Inlines(authorroleintroduction)
-      end
-    end
+    -- As words, so that the paragraph wraps between them.
+    local authorroleintroduction = pandoc.Inlines(utilsapa.lang(meta,
+      "title-block-role-introduction",
+      "Author roles were classified using the Contributor Role Taxonomy (CRediT; https://credit.niso.org/) as follows:"))
 
     credit_paragraph.content:insert(1, pandoc.Space())
     for i, j in pairs(authorroleintroduction) do
@@ -575,10 +566,7 @@ end
 local function correspondence(ctx)
   local meta, body = ctx.meta, ctx.body
   local byauthor, mask = ctx.byauthor, ctx.mask
-  local emailword = "Email"
-  if meta.language and meta.language.email then
-    emailword = stringify(meta.language.email)
-  end
+  local emailword = utilsapa.lang(meta, "email", "Email")
 
   local corresponding_paragraph = pandoc.Para(pandoc.Str(""))
   local check_corresponding = false
@@ -645,13 +633,9 @@ local function correspondence(ctx)
     end
 
     if #corresponding_paragraph.content > 1 then
-      local correspondencenote = pandoc.Str("Correspondence concerning this article should be addressed to ")
-      if meta.language and meta.language["title-block-correspondence-note"] then
-        correspondencenote = meta.language["title-block-correspondence-note"]
-        if type(correspondencenote) == "string" then
-          correspondencenote = pandoc.Inlines(correspondencenote)
-        end
-      end
+      local correspondencenote = pandoc.Inlines(utilsapa.lang(meta,
+        "title-block-correspondence-note",
+        "Correspondence concerning this article should be addressed to"))
       corresponding_paragraph.content:insert(1, pandoc.Space())
       for i, j in pairs(correspondencenote) do
         corresponding_paragraph.content:insert(i, j)
@@ -743,10 +727,7 @@ local function abstract_and_keywords(ctx)
   if meta["supplemental-materials"] and
       stringify(meta["supplemental-materials"]) ~= "" and
       not meta["suppress-supplemental-materials"] then
-    local supplementalword = pandoc.Str("Supplemental materials")
-    if meta.language and meta.language["title-supplemental-materials"] then
-      supplementalword = stringify(meta.language["title-supplemental-materials"])
-    end
+    local supplementalword = utilsapa.lang(meta, "title-supplemental-materials", "Supplemental materials")
 
     local supplemental_paragraph = pandoc.Para({ pandoc.Emph(supplementalword), pandoc.Str(":"), pandoc.Space() })
     supplemental_paragraph.content:extend(meta_inlines(meta["supplemental-materials"]))

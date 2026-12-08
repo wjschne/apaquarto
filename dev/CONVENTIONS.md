@@ -267,16 +267,19 @@ saying formats and stage, for `apaafternote.lua`, `apacaption.lua`,
 `apafloat.lua`, `apaheader.lua`, `apanote.lua`,
 `apaoneauthoraffiliation.lua` and `docxstyler.lua`. Row 4 was fixed on
 2026-12-08: `utilsapa.flag` takes a default, and every yes/no option is read
-with it (OPT-3). Rows 5 and 6 below need a decision.
+with it (OPT-3). Row 5 was fixed the same day: every word the filters
+print is read with `utilsapa.lang`, including two that row 5 had missed
+(the Email label and the word between the last two authors) and
+`utilsapa.lua`'s own copy of it for journal labels
+(`tests/frontmatter-words.qmd`). Row 6 below needs a decision.
 
 Resolved on 2026-12-03: 1 (`quarto.doc.is_format()` in `apanote.lua`, an
 exception recorded under FILT-2), 2 (header comments added to
 `floatwithsubfigure.lua`, `wordcount.lua`, `typst/formattypst.lua`, and
 `utilsapa.lua`), and 3 (the common filters of a stage run before a format's
 own, checked in Quarto's source and recorded in ARCHITECTURE.md). New rows
-take the next number, 4, so that references to old rows stay valid.
+take the next number, 7, so that references to old rows stay valid.
 
 | # | Rule | Departure | Suggested resolution |
 |---|---|---|---|
-| 5 | LANG-1 | `frontmatter.lua` still reads four words from `meta.language` itself rather than through `utilsapa.lang`: the Author Note heading, the role introduction, the correspondence note and Supplemental materials (lines 399–748). The result is the same, but each site keeps its own fallback and type handling. | Switch them to `utilsapa.lang`, as the 2026-12-05 review did for the Abstract, Impact Statement and Keywords headings, checking that the correspondence note's string-or-inlines case survives. |
 | 6 | FILT-2 | Ten writer tests use a pattern, `FORMAT:match 'docx'` and the like (`frontmatter.lua`, `thesisfrontmatter.lua`, `utilsapa.page_break`), where FILT-2 asks for an exact `FORMAT ==`. They behave the same for the four writers apaquarto sets. | Change them to `FORMAT ==`, or record `FORMAT:match("typst")` as an exception if it is kept for a reason. |

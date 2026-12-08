@@ -1849,6 +1849,40 @@
       contains: ['\apafloattitle{Illustration A1}']
       absent: ['\apafloattitle{Illustration 2}']
 
+# The title page's words, set under language:, replace their English
+# defaults.
+- fixture: frontmatter-words.qmd
+  to: apaquarto-html
+  expect:
+    html:
+      contains:
+        - 'Zqauthornote'
+        - 'Zqroles were assigned thus:'
+        - 'Zqwrite to'
+        - 'Zqemail'
+        - 'Zqsupp'
+        - 'A B zqand C D'
+      absent:
+        - 'Author Note'
+        - 'Contributor Role Taxonomy'
+        - 'Correspondence concerning'
+        - 'Supplemental materials'
+
+- fixture: frontmatter-words.qmd
+  to: apaquarto-docx
+  expect:
+    docx:
+      contains:
+        - 'Zqauthornote'
+        - 'Zqroles were assigned thus:'
+        - 'Zqwrite to'
+        - 'Zqemail'
+        - 'Zqsupp'
+        - 'A B zqand C D'
+      absent:
+        - 'Author Note'
+        - 'Correspondence concerning'
+
 # ref-hyperlink: "false" and meta-analysis: "false", quoted, are off as the
 # yaml booleans are. The references are plain text, not links, and there is
 # no asterisk sentence. (The contents still links to the appendix heading,

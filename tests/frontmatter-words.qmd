@@ -1,0 +1,38 @@
+---
+# The title page's own words, each given under language: by the document.
+#
+# Should: print every one of them in place of its English default: the
+# Author Note heading, the sentence introducing the CRediT roles, the
+# correspondence note, the Email label, the Supplemental materials label,
+# and the word between the last two authors.
+#
+# Guards the move of these reads to utilsapa.lang (CONVENTIONS LANG-1, open
+# inconsistency 5): frontmatter.lua had read each from meta.language itself,
+# with a fallback and a string-or-inlines case of its own.
+title: "Title Page Words"
+shorttitle: "Words"
+author:
+  - name: A B
+    corresponding: true
+    email: a@b.edu
+    roles:
+      - conceptualization
+    affiliations:
+      - name: X
+  - name: C D
+    affiliations:
+      - name: X
+supplemental-materials: "Zqsuppcontent"
+language:
+  title-block-author-note: "Zqauthornote"
+  title-block-role-introduction: "Zqroles were assigned thus:"
+  title-block-correspondence-note: "Zqwrite to"
+  email: "Zqemail"
+  title-supplemental-materials: "Zqsupp"
+  citation-last-author-separator: "zqand"
+format:
+  apaquarto-html: default
+  apaquarto-docx: default
+---
+
+Zqbody.
