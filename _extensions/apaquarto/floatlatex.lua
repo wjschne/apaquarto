@@ -49,9 +49,7 @@ local function meta(m)
   figureword = utilsapa.lang(m, "crossref-fig-title", figureword)
   tableword = utilsapa.lang(m, "crossref-tbl-title", tableword)
   noteword = utilsapa.lang(m, "figure-table-note", noteword)
-  if m.floatsintext ~= nil then
-    floatsintext = utilsapa.stringify(m.floatsintext) ~= "false"
-  end
+  floatsintext = utilsapa.flag(m, "floatsintext", floatsintext)
 end
 
 local function raw(text)

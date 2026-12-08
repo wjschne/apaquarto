@@ -1,0 +1,37 @@
+---
+# Options that are on unless turned off, turned off with a quoted "false".
+#
+# Should: read ref-hyperlink: "false" as off, as ref-hyperlink: false is, so
+# that the references to Appendix A and to Figure A1 are plain text rather
+# than links; and read meta-analysis: "false" as off, so that a document
+# with nocite entries gets no sentence about references marked with an
+# asterisk.
+#
+# Used to: take both as on. apaciteappendix.lua, apafigtblappendix.lua and
+# citeprocr.lua tested `== false`, which only a yaml boolean matches, so the
+# references were links and the asterisk sentence was printed (CONVENTIONS
+# OPT-3, open inconsistency 4).
+title: "Flags Written as Strings"
+shorttitle: "Flag Strings"
+author:
+  - name: A B
+    corresponding: true
+    email: a@b.edu
+    affiliations:
+      - name: X
+ref-hyperlink: "false"
+meta-analysis: "false"
+nocite: |
+  @stevensTheoryScalesMeasurement1946
+bibliography: references.bib
+format:
+  apaquarto-html: default
+---
+
+# Body
+
+Zqsee @apx-one and @fig-apx.
+
+# Appendix Title {#apx-one}
+
+![Zqapxfig.](sampleimage.png){#fig-apx}

@@ -50,9 +50,7 @@ local function meta(m)
   if utilsapa.mode(m) == "thesis" then
     keep = true
   end
-  if m[kOption] ~= nil then
-    keep = pandoc.utils.stringify(m[kOption]) ~= "false"
-  end
+  keep = utilsapa.flag(m, kOption, keep)
   introword = utilsapa.lang(m, kLanguage, introword)
 end
 

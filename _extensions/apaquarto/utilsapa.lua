@@ -707,12 +707,15 @@ function M.opens_appendix(block)
     and block.classes:includes(M.appendix_class)
 end
 
--- Whether a yes-or-no field is on. Absent is off, and so is false; anything
--- else the writer put there is taken as asking for it, which is how latex
--- and typst have always read numbered-lines.
-function M.flag(meta, key)
+-- Whether a yes-or-no field is on. Absent is off, or default when one is
+-- given (true for an option that is on unless turned off, such as
+-- ref-hyperlink). false is off whether yaml read it as a boolean or the
+-- writer quoted it as the string "false"; anything else the writer put there
+-- is taken as asking for it, which is how latex and typst have always read
+-- numbered-lines.
+function M.flag(meta, key, default)
   local value = meta and meta[key]
-  if value == nil then return false end
+  if value == nil then return default == true end
   return pandoc.utils.stringify(value) ~= "false"
 end
 

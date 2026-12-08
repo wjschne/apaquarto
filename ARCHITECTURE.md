@@ -77,7 +77,7 @@ writing another copy:
 |---|---|
 | `lang(meta, key, fallback)` | A word from `meta.language`; always pass the English fallback, since the `apanote` extension runs without `apalanguage.lua` |
 | `mode(meta)` | `documentmode` as its short code, `man` when unset |
-| `flag(meta, key)` | A yes/no field: off when absent or `false`, on otherwise |
+| `flag(meta, key, default)` | A yes/no field: `default` (off if not given) when absent, off when `false` as a boolean or a quoted string, on otherwise |
 | `attr_true(el, name)` | Whether an element's attribute says true, however it was written |
 | `page_break(weak)` | A raw page break for docx, latex or typst; nil for html |
 | `appendix_class`, `opens_appendix(block)` | The class `crossrefprefix` marks an appendix's heading with, and whether a block is that heading |

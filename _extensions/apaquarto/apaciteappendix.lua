@@ -20,9 +20,7 @@ local journalmode = false
 local getappendixword = function(meta)
   appendixword = utilsapa.lang(meta, "crossref-apx-prefix", appendixword)
   appendixcount = tonumber(utilsapa.stringify(meta["apa-appendix-count"], "0")) or 0
-  if meta["ref-hyperlink"] == false then
-    refhyperlinks = false
-  end
+  refhyperlinks = utilsapa.flag(meta, "ref-hyperlink", true)
   journalmode = FORMAT == "latex" and utilsapa.mode(meta) == "jou"
 end
 

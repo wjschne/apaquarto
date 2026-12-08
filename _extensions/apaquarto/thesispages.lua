@@ -132,9 +132,7 @@ M.contents_lead = kContentsLead
 -- reading LIST OF TABLES over an empty page helps nobody, and the handbook's
 -- own template says as much: "if no tables, delete this page".
 local function wants_list(meta, field)
-  local asked = meta[field]
-  if asked == nil then return true end
-  return stringify(asked) ~= "false"
+  return utilsapa.flag(meta, field, true)
 end
 
 -- What the field for a kind of float is called: list-of-tables for a Table,

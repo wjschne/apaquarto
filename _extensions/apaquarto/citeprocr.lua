@@ -162,7 +162,7 @@ return {
 
       -- Nocite citations are marked as part of meta-analysis unless
       -- meta-analysis field set to false
-      if meta["meta-analysis"] == false then
+      if not utilsapa.flag(meta, "meta-analysis", true) then
         metaanalysis = false
       else
         -- If there are nocite citations (and meta-analysis field is

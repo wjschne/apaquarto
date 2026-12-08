@@ -1849,6 +1849,22 @@
       contains: ['\apafloattitle{Illustration A1}']
       absent: ['\apafloattitle{Illustration 2}']
 
+# ref-hyperlink: "false" and meta-analysis: "false", quoted, are off as the
+# yaml booleans are. The references are plain text, not links, and there is
+# no asterisk sentence. (The contents still links to the appendix heading,
+# and quarto's scripts name the quarto-xref class, so neither alone is a sign
+# of a reference link.)
+- fixture: flag-string-false.qmd
+  to: apaquarto-html
+  expect:
+    html:
+      contains:
+        - 'Zqsee Appendix and Figure A1.'
+      absent:
+        - '<a href="#apx-one" class="quarto-xref"'
+        - '<a href="#fig-apx" class="quarto-xref"'
+        - 'marked with an asterisk'
+
 # ----------------------------------------------------- markdown table notes --
 
 - fixture: table-note-markdown.qmd

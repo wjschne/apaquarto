@@ -33,9 +33,7 @@ local function read_meta(m)
     end
   end
 
-  if m["ref-hyperlink"] == false then
-    refhyperlinks = false
-  end
+  refhyperlinks = utilsapa.flag(m, "ref-hyperlink", true)
 
   if m[kLabels] then
     for id, label in pairs(m[kLabels]) do

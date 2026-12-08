@@ -831,8 +831,8 @@ local function list_markers(ctx)
   -- own, built by thesisfrontmatter.lua in the shape the Graduate School
   -- asks for, and building these as well would set two of each.
   local thesis_mode = utilsapa.mode(meta) == "thesis"
-  local wants_contents = not thesis_mode and meta["list-of-contents"]
-    and stringify(meta["list-of-contents"]) ~= "false"
+  local wants_contents = not thesis_mode
+    and utilsapa.flag(meta, "list-of-contents")
 
   -- The same two lists in .docx. What they are lists of is not known
   -- yet: apacaption.lua has not run, so no figure has its number or its
@@ -856,7 +856,7 @@ local function list_markers(ctx)
 
   if FORMAT == "docx" or FORMAT == "latex" or FORMAT == "html" then
     for _, which in ipairs(lists) do
-      if meta[which] and stringify(meta[which]) ~= "false" then
+      if utilsapa.flag(meta, which) then
         body:extend({ pandoc.Div({}, pandoc.Attr("", { which })) })
       end
     end

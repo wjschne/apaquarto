@@ -147,7 +147,11 @@ class, and the fields Pandoc and Quarto name themselves (`mainfont`,
 `papersize`, `linkcolor` and the like) keep theirs. A new name is kebab-case.
 
 **OPT-3: Yes/no options are read with `utilsapa.flag(meta, key)`**: off when
-absent or `false`, on otherwise. Lengths are read with
+absent or `false`, on otherwise. An option that is on unless turned off
+passes its default, `utilsapa.flag(meta, key, true)` (as `ref-hyperlink`
+is read). Either way `false` is off whether yaml reads it as a boolean or the
+writer quotes it as a string, which a test of `meta[key] == false` misses
+(`tests/flag-string-false.qmd`). Lengths are read with
 `utilsapa.length_in_inches`, which accepts `in`, `cm`, `mm`, and `pt`. When
 an option has a typst shape (e.g., `margin`), the other formats read the same
 shape.
@@ -261,8 +265,9 @@ which fixed what it found rather than listing it:
 Reviewed again for 7.0.5 on 2026-12-07. Fixed: FILT-1 header comments,
 saying formats and stage, for `apaafternote.lua`, `apacaption.lua`,
 `apafloat.lua`, `apaheader.lua`, `apanote.lua`,
-`apaoneauthoraffiliation.lua` and `docxstyler.lua`. Rows 4 to 6 below need a
-decision.
+`apaoneauthoraffiliation.lua` and `docxstyler.lua`. Row 4 was fixed on
+2026-12-08: `utilsapa.flag` takes a default, and every yes/no option is read
+with it (OPT-3). Rows 5 and 6 below need a decision.
 
 Resolved on 2026-12-03: 1 (`quarto.doc.is_format()` in `apanote.lua`, an
 exception recorded under FILT-2), 2 (header comments added to
@@ -273,6 +278,5 @@ take the next number, 4, so that references to old rows stay valid.
 
 | # | Rule | Departure | Suggested resolution |
 |---|---|---|---|
-| 4 | OPT-3 | OPT-3 covers options that are off by default. Those on by default are read two ways of their own: `meta[key] == false` (`ref-hyperlink` in `apaciteappendix.lua` and `apafigtblappendix.lua`, `meta-analysis` in `citeprocr.lua`), which misses a `"false"` written as a string, and `stringify(...) ~= "false"` (`floatsintext` in `floatlatex.lua`, `list-of-contents` and the list options in `frontmatter.lua`, `introductionheading.lua`, `thesispages.lua`). | Give `utilsapa.flag` a default, `flag(meta, key, true)`, use it at these sites, and say so in OPT-3. |
 | 5 | LANG-1 | `frontmatter.lua` still reads four words from `meta.language` itself rather than through `utilsapa.lang`: the Author Note heading, the role introduction, the correspondence note and Supplemental materials (lines 399–748). The result is the same, but each site keeps its own fallback and type handling. | Switch them to `utilsapa.lang`, as the 2026-12-05 review did for the Abstract, Impact Statement and Keywords headings, checking that the correspondence note's string-or-inlines case survives. |
 | 6 | FILT-2 | Ten writer tests use a pattern, `FORMAT:match 'docx'` and the like (`frontmatter.lua`, `thesisfrontmatter.lua`, `utilsapa.page_break`), where FILT-2 asks for an exact `FORMAT ==`. They behave the same for the four writers apaquarto sets. | Change them to `FORMAT ==`, or record `FORMAT:match("typst")` as an exception if it is kept for a reason. |
