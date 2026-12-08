@@ -15,7 +15,7 @@ Last reviewed: 2026-12-08
 - [ ] All three workflows pass: `test.yml`, `cross-platform.yml` (Windows, macOS, Linux), and `quarto-versions.yml` (oldest supported, release, pre-release).
 - [ ] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
 - [ ] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers). Rendering `example.qmd` to .docx at the repository root leaves it patched; put it back with `git restore` afterwards.
-- [ ] Render `example.qmd` in every format and mode (`make all`) and look at the pages
+- [ ] Render `example.qmd` in every format and mode (`make all`) and look at the pages, beside the same renders from the last release's tag (a `git worktree` of it). For 7.0.5 this found a link lost from the title page that no fixture caught.
 - [ ] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
 - [ ] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`
 - [ ] Bump `version` in `_extension.yml` and set the changelog heading and date
@@ -32,6 +32,10 @@ From the changelog wishlist and `tests/README.md`. Each is a departure from FMT-
 From [Known structural debt](../ARCHITECTURE.md#known-structural-debt) in `ARCHITECTURE.md`, which explains each one. Listed here only when there is a step to take.
 
 ## Infrastructure
+
+- [ ] Local test runs on Windows stall in `tlmgr` the same way the CI job did, when Rtools' `xz` and `lz4` come first on the PATH. Setting `TEXLIVE_PREFER_OWN=1` fixes it, but only `cross-platform.yml` sets it. Say so in `tests/README.md`, or set it in `tests/run-tests.R`.
+- [ ] `quarto-versions.yml` failed once on the Quarto pre-release (2026-12-07): `appendix-illustration.qmd` did not render to .pdf, and passed on the next run (2026-12-08). If it fails again, read the run's `failure-quarto-pre-release` artifact for the LaTeX error.
+- [ ] Dropbox syncs this folder, `.git` included, between two machines, and on 2026-12-07 it left stale files over newer commits and four conflicted copies in `_extensions/apaquarto/` (`apaextractfigure`, `apafloatstoend`, `apastriptitle`, `frontmatter`). Compare each copy with its tracked file and delete it; move code between machines with `git push` and `git pull` only.
 
 ## Package quality
 
