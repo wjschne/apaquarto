@@ -608,7 +608,7 @@ pdf:
     description: |
       Alter the overall style of the document. Options include:
 
-      -   `manscript` Manuscript: Similar to .docx format
+      -   `manuscript` Manuscript: Similar to .docx format
       -   `journal` Journal: A polished two-column format similar to many APA
           journals.
       -   `document` Document: Similar to default $\LaTeX$ articles.

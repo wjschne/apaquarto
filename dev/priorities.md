@@ -24,6 +24,9 @@ Last reviewed: 2026-12-06
 
 From the changelog wishlist and `tests/README.md`. Each is a departure from FMT-1.
 
+- [ ] .pdf document mode: `documentmode: doc` sets `example.qmd` almost as a manuscript (a title page of its own, running head, 15 pages), where typst sets the compact article `options.yml` describes ("similar to default LaTeX articles", 12 pages). Found in the 7.0.5 release check; 7.0.4 is the same, so not a regression.
+- [ ] Student mode: typst prints the Author Note on a student paper's title page (`example.qmd`, `documentmode: stu`), which APA's student papers leave out. Check .pdf and .docx, and decide whether a student paper should drop it. Found in the 7.0.5 release check; 7.0.4 is the same.
+
 ## Structural debt
 
 From [Known structural debt](../ARCHITECTURE.md#known-structural-debt) in `ARCHITECTURE.md`, which explains each one. Listed here only when there is a step to take.
