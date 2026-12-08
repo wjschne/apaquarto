@@ -8,7 +8,7 @@ engine: knitr
 # Future Version Wishlist
 
 # Version 7.0.5
-- In development
+- 2026-12-08
 - In every format `ref-hyperlink: "false"` and `meta-analysis: "false"`, written in quotes, turn the option off as `false` does; they had been read as on, leaving appendix and float references as links and printing the sentence about references marked with an asterisk.
 
 # Version 7.0.4
