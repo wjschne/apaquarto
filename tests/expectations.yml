@@ -1850,15 +1850,15 @@
       absent: ['\apafloattitle{Illustration 2}']
 
 # The title page's words, set under language:, replace their English
-# defaults.
+# defaults, and a link or emphasis in a sentence is kept.
 - fixture: frontmatter-words.qmd
   to: apaquarto-html
   expect:
     html:
       contains:
         - 'Zqauthornote'
-        - 'Zqroles were assigned thus:'
-        - 'Zqwrite to'
+        - 'Zqroles were <a href="https://example.org/zq">assigned</a> thus:'
+        - 'Zqwrite <em>zqto</em>'
         - 'Zqemail'
         - 'Zqsupp'
         - 'A B zqand C D'
@@ -1875,7 +1875,7 @@
       contains:
         - 'Zqauthornote'
         - 'Zqroles were assigned thus:'
-        - 'Zqwrite to'
+        - 'Zqwrite zqto'
         - 'Zqemail'
         - 'Zqsupp'
         - 'A B zqand C D'

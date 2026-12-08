@@ -547,10 +547,11 @@ local function credit_statement(ctx)
   end
 
   if #credit_paragraph.content > 1 then
-    -- As words, so that the paragraph wraps between them.
-    local authorroleintroduction = pandoc.Inlines(utilsapa.lang(meta,
+    -- As inlines, keeping a link the document gives it (example.qmd links
+    -- credit.niso.org), and as words, so that the paragraph wraps.
+    local authorroleintroduction = utilsapa.lang_inlines(meta,
       "title-block-role-introduction",
-      "Author roles were classified using the Contributor Role Taxonomy (CRediT; https://credit.niso.org/) as follows:"))
+      "Author roles were classified using the Contributor Role Taxonomy (CRediT; https://credit.niso.org/) as follows:")
 
     credit_paragraph.content:insert(1, pandoc.Space())
     for i, j in pairs(authorroleintroduction) do
@@ -633,9 +634,9 @@ local function correspondence(ctx)
     end
 
     if #corresponding_paragraph.content > 1 then
-      local correspondencenote = pandoc.Inlines(utilsapa.lang(meta,
+      local correspondencenote = utilsapa.lang_inlines(meta,
         "title-block-correspondence-note",
-        "Correspondence concerning this article should be addressed to"))
+        "Correspondence concerning this article should be addressed to")
       corresponding_paragraph.content:insert(1, pandoc.Space())
       for i, j in pairs(correspondencenote) do
         corresponding_paragraph.content:insert(i, j)

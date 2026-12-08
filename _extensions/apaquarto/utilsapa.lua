@@ -687,6 +687,20 @@ function M.lang(meta, key, fallback)
   return pandoc.utils.stringify(value)
 end
 
+-- The same word or sentence as Inlines, keeping any markup the document gave
+-- it: a link, emphasis. For a sentence set into a paragraph, such as the
+-- CRediT introduction, which example.qmd writes with a link in it. lang()
+-- would flatten that to plain text. A plain string, the fallback included,
+-- is split into words, so the paragraph wraps between them.
+function M.lang_inlines(meta, key, fallback)
+  local value = meta and meta.language and meta.language[key]
+  if value == nil then return pandoc.Inlines(fallback) end
+  local kind = pandoc.utils.type(value)
+  if kind == "Inlines" then return value:clone() end
+  if kind == "Blocks" then return pandoc.utils.blocks_to_inlines(value) end
+  return pandoc.Inlines(pandoc.utils.stringify(value))
+end
+
 -- The documentmode, as the short code documentmode.lua leaves it in: man,
 -- jou, doc, stu or thesis. A document that names none is a manuscript.
 function M.mode(meta)

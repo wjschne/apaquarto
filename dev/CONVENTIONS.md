@@ -164,7 +164,9 @@ given, and the changelog says so.
 
 **LANG-1: No user-visible word is hard-coded.** Read it with
 `utilsapa.lang(meta, key, fallback)`, always passing the English fallback,
-since the `apanote` extension runs without `apalanguage.lua`.
+since the `apanote` extension runs without `apalanguage.lua`. A sentence that
+may carry a link or emphasis, such as the CRediT introduction, is read with
+`utilsapa.lang_inlines`, which keeps them; `lang` returns plain text.
 
 **LANG-2: `apalanguage.lua` holds the only list of English defaults.**
 `_extension.yml` has no `language:` block, so that no apaquarto default

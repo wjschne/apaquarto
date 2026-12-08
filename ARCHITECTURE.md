@@ -76,6 +76,7 @@ writing another copy:
 | Helper | What it gives |
 |---|---|
 | `lang(meta, key, fallback)` | A word from `meta.language`; always pass the English fallback, since the `apanote` extension runs without `apalanguage.lua` |
+| `lang_inlines(meta, key, fallback)` | The same as Inlines, keeping a link or emphasis the document wrote into it, for a sentence set into a paragraph (the CRediT introduction, the correspondence note) |
 | `mode(meta)` | `documentmode` as its short code, `man` when unset |
 | `flag(meta, key, default)` | A yes/no field: `default` (off if not given) when absent, off when `false` as a boolean or a quoted string, on otherwise |
 | `attr_true(el, name)` | Whether an element's attribute says true, however it was written |
