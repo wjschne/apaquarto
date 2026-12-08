@@ -271,7 +271,10 @@ with it (OPT-3). Row 5 was fixed the same day: every word the filters
 print is read with `utilsapa.lang`, including two that row 5 had missed
 (the Email label and the word between the last two authors) and
 `utilsapa.lua`'s own copy of it for journal labels
-(`tests/frontmatter-words.qmd`). Row 6 below needs a decision.
+(`tests/frontmatter-words.qmd`). Row 6 was fixed the same day: the ten
+writer tests that matched a pattern (`FORMAT:match 'docx'`) in
+`frontmatter.lua`, `thesisfrontmatter.lua` and `utilsapa.page_break` test
+`FORMAT ==`, as FILT-2 asks.
 
 Resolved on 2026-12-03: 1 (`quarto.doc.is_format()` in `apanote.lua`, an
 exception recorded under FILT-2), 2 (header comments added to
@@ -280,6 +283,7 @@ exception recorded under FILT-2), 2 (header comments added to
 own, checked in Quarto's source and recorded in ARCHITECTURE.md). New rows
 take the next number, 7, so that references to old rows stay valid.
 
+No inconsistencies are open.
+
 | # | Rule | Departure | Suggested resolution |
 |---|---|---|---|
-| 6 | FILT-2 | Ten writer tests use a pattern, `FORMAT:match 'docx'` and the like (`frontmatter.lua`, `thesisfrontmatter.lua`, `utilsapa.page_break`), where FILT-2 asks for an exact `FORMAT ==`. They behave the same for the four writers apaquarto sets. | Change them to `FORMAT ==`, or record `FORMAT:match("typst")` as an exception if it is kept for a reason. |

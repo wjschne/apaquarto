@@ -657,11 +657,11 @@ local function abstract_and_keywords(ctx)
     local abstractheader = pandoc.Header(1, abstractheadertext)
     abstractheader.classes = { "unnumbered", "unlisted", "AuthorNote" }
     abstractheader.identifier = "abstract"
-    if FORMAT:match 'docx' or FORMAT:match 'typst' then
+    if FORMAT == "docx" or FORMAT == "typst" then
       body:extend({ utilsapa.page_break() })
     end
 
-    if FORMAT:match 'html' then
+    if FORMAT == "html" then
       body:extend({ pandoc.RawBlock('html', '<br>') })
     end
 
@@ -747,11 +747,11 @@ end
 -- The break that ends the title page.
 local function closing_break(ctx)
   local meta, body = ctx.meta, ctx.body
-  if FORMAT:match 'docx' then
+  if FORMAT == "docx" then
     body:extend({ utilsapa.page_break() })
   end
 
-  if FORMAT:match 'typst' then
+  if FORMAT == "typst" then
     local pg = '#pagebreak()\n\n'
     if meta['first-page'] then
       pg = '#counter(page).update(' .. stringify(meta['first-page']) .. ' - 1)\n #pagebreak()\n\n'
@@ -761,7 +761,7 @@ local function closing_break(ctx)
 
 
 
-  if FORMAT:match 'html' then
+  if FORMAT == "html" then
     body:extend({ pandoc.RawBlock('html', '<br>') })
   end
 end
@@ -846,7 +846,7 @@ local function list_markers(ctx)
   -- typst writes each of the three as an outline where its marker
   -- stands; formattypst.lua does the writing. A contents is also what
   -- toc: true asks for there, which is what typst has always answered to.
-  if FORMAT:match 'typst' then
+  if FORMAT == "typst" then
     local typst_lists = {}
     if PANDOC_WRITER_OPTIONS["table_of_contents"] or wants_contents then
       typst_lists[#typst_lists + 1] = "list-of-contents"
@@ -867,7 +867,7 @@ end
 -- the blocks of the document.
 local function arrange(ctx, blocks)
   local body = ctx.body
-  if FORMAT:match 'typst' or FORMAT == "latex" then
+  if FORMAT == "typst" or FORMAT == "latex" then
     -- The writer lays the front matter out for the document's mode: one
     -- block after another for a manuscript, a masthead across both columns
     -- for a journal article, one flow for a typst document.
@@ -887,7 +887,7 @@ return {
     Pandoc = function(doc)
       local meta = doc.meta
       local newline = pandoc.LineBreak()
-      if FORMAT:match 'docx' then
+      if FORMAT == "docx" then
         newline = pandoc.SoftBreak()
       end
       local authornote = false

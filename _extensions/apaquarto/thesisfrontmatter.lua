@@ -118,7 +118,7 @@ end
 
 function Pandoc(doc)
   if not is_thesis(doc.meta) then return nil end
-  local render = FORMAT:match("typst") and renderers.typst or renderers[FORMAT]
+  local render = renderers[FORMAT]
   if render == nil then return nil end
 
   local pages = thesispages.build(doc.meta, doc.blocks)

@@ -8,7 +8,7 @@ Last reviewed: 2026-12-06
 
 7.0.4 is dated 2026-12-06. The next is 7.0.5 unless a change calls for 7.1.0; start its changelog section with the first user-visible change.
 
-- [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
+- [x] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release). Done for 7.0.5 on 2026-12-07 and 2026-12-08: seven FILT-1 headers added, and rows 4 to 6 fixed; none is open.
 - [ ] Add a changelog entry for every user-visible change since 7.0.4: check `git log v7.0.4..main`
 - [ ] `make test` passes locally, with no new known failures
 - [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty

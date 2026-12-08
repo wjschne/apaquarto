@@ -796,7 +796,7 @@ function M.page_break(weak)
     return pandoc.RawBlock("openxml", '<w:p><w:r><w:br w:type="page"/></w:r></w:p>')
   elseif FORMAT == "latex" then
     return pandoc.RawBlock("latex", "\\clearpage")
-  elseif FORMAT:match("typst") then
+  elseif FORMAT == "typst" then
     return pandoc.RawBlock("typst", weak and "#pagebreak(weak: true)" or "#pagebreak()\n\n")
   end
   return nil
