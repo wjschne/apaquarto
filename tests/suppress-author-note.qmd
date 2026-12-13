@@ -1,0 +1,30 @@
+---
+# A manuscript with suppress-author-note: true.
+#
+# Should: leave out the whole author note: the heading, the ORCID line, the
+# disclosures paragraph and the correspondence paragraph.
+#
+# Used to (7.0.5): leave out the heading and the disclosures only, and set
+# the ORCID line and the correspondence paragraph on the title page with no
+# heading over them.
+title: "A Manuscript Without Its Note"
+shorttitle: "No Note"
+author:
+  - name: Author Name
+    corresponding: true
+    email: author@example.edu
+    orcid: 0000-0002-1825-0097
+    affiliations:
+      - name: Quarto University
+author-note:
+  disclosures:
+    conflict-of-interest: Conflictline of the disclosures.
+suppress-author-note: true
+format:
+  apaquarto-pdf: default
+  apaquarto-docx: default
+  apaquarto-typst: default
+  apaquarto-html: default
+---
+
+Some body text.

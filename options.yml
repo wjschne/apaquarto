@@ -626,7 +626,9 @@ pdf:
 
       `note`
     description: |
-      Fields that are used only for student papers (`stu` mode).
+      Fields that are used only for student papers (`stu` mode). A student
+      paper leaves out the author note; to include it, set
+      `suppress-author-note: false`.
 
       Example:
 
@@ -886,7 +888,14 @@ suppress:
       affiliation in the correspondence note.
   - name: suppress-author-note
     description: |
-      Suppress the entire author note
+      Suppress the entire author note: its heading, the ORCID lines, the
+      status-change and disclosures paragraphs, the CRediT statement, and
+      the correspondence paragraph.
+
+      A student paper (`documentmode: stu`) has no author note unless the
+      instructor asks for one, so there it is suppressed unless this is set
+      to `false`. In every other mode it is shown unless this is set to
+      `true`.
   - name: suppress-orcid
     description: |
       Suppress the author ORCID numbers

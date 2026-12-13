@@ -26,7 +26,6 @@ contributes:
       suppress-short-title: false
       suppress-author: false
       suppress-affiliation: false
-      suppress-author-note: false
       suppress-orcid: false
       suppress-status-change-paragraph: false
       suppress-disclosures-paragraph: false

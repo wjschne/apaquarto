@@ -1237,15 +1237,6 @@ Dr Example
 
 ]
 #set align(left)
-/
-/
-Author Note
-
-#[#set par.line(numbering: none)
-#par()[#text(size:0.5em)[#h(0.0em)]]]
-#context v(-par.spacing)
-Correspondence concerning this article should be addressed to Author Name, Typesetting, Quarto University, Email: #link("mailto:author@example.edu")[author/@example.edu]
-
 #pagebreak()
 
 Final Paper

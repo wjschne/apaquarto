@@ -1485,9 +1485,15 @@
       contains:
         - 'Statistics 101'
         - 'Dr Example'
-      absent:
+      absent: &student-no-note
         # The running head would be the short title in capitals.
         - 'FINAL PAPER'
+        # No author note on a student paper unless it is asked for
+        # (tests/student-author-note-kept.qmd), though the corresponding
+        # author's email would have made one. Every format set it until
+        # 7.0.5.
+        - 'Author Note'
+        - 'Correspondence concerning'
 
 - fixture: student-fields.qmd
   to: apaquarto-docx
@@ -1497,6 +1503,9 @@
         - 'Statistics 101'
         - 'Dr Example'
         - '2026-09-30'
+      absent:
+        - 'Author Note'
+        - 'Correspondence concerning'
 
 - fixture: student-fields.qmd
   to: apaquarto-typst
@@ -1506,8 +1515,7 @@
         - 'Statistics 101'
         - 'Dr Example'
     pdf:
-      absent:
-        - 'FINAL PAPER'
+      absent: *student-no-note
 
 - fixture: student-fields.qmd
   to: apaquarto-html
@@ -1516,6 +1524,68 @@
       contains:
         - 'Statistics 101'
         - 'Dr Example'
+      absent:
+        - 'Author Note'
+        - 'Correspondence concerning'
+
+- fixture: student-author-note-kept.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf:
+      contains: &author-note-whole
+        # Every part of the note. The ORCID is printed as its link.
+        - 'Author Note'
+        - 'https://orcid.org/0000-0002-1825-0097'
+        - 'Conflictline of the disclosures.'
+        - 'Correspondence concerning'
+
+- fixture: student-author-note-kept.qmd
+  to: apaquarto-docx
+  expect:
+    docx:
+      contains: *author-note-whole
+
+- fixture: student-author-note-kept.qmd
+  to: apaquarto-typst
+  expect:
+    pdf:
+      contains: *author-note-whole
+
+- fixture: student-author-note-kept.qmd
+  to: apaquarto-html
+  expect:
+    html:
+      contains: *author-note-whole
+
+- fixture: suppress-author-note.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf:
+      absent: &author-note-none
+        # None of it. The ORCID line and the correspondence paragraph were
+        # set with no heading over them.
+        - 'Author Note'
+        - '0000-0002-1825-0097'
+        - 'Conflictline'
+        - 'Correspondence concerning'
+
+- fixture: suppress-author-note.qmd
+  to: apaquarto-docx
+  expect:
+    docx:
+      absent: *author-note-none
+
+- fixture: suppress-author-note.qmd
+  to: apaquarto-typst
+  expect:
+    pdf:
+      absent: *author-note-none
+
+- fixture: suppress-author-note.qmd
+  to: apaquarto-html
+  expect:
+    html:
+      absent: *author-note-none
 
 - fixture: toc-depth.qmd
   to: apaquarto-pdf

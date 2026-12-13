@@ -1237,15 +1237,6 @@ December 22, 2026
 
 ]
 #set align(left)
-/
-/
-#heading(level: 1, outlined: false, numbering: none)[Author Note]
-<author-note>
-#[#set par.line(numbering: none)
-#par()[#text(size:0.5em)[#h(0.0em)]]]
-#context v(-par.spacing)
-Correspondence concerning this article should be addressed to Sam Student, Example University, Email: #link("mailto:sam@example.edu")[sam/@example.edu]
-
 #pagebreak()
 
 #heading(level: 1, outlined: false, numbering: none)[Abstract]

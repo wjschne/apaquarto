@@ -1,0 +1,32 @@
+---
+# A student paper whose instructor asked for an author note.
+#
+# Should: set the whole author note, as a manuscript would: the heading, the
+# ORCID line, the disclosures paragraph and the correspondence paragraph.
+# suppress-author-note: false is how a student paper asks for it, since a
+# student paper leaves the note out by default (APA 7, 2.3).
+title: "Final Paper With a Note"
+shorttitle: "Final Paper"
+author:
+  - name: Author Name
+    corresponding: true
+    email: author@example.edu
+    orcid: 0000-0002-1825-0097
+    affiliations:
+      - name: Quarto University
+author-note:
+  disclosures:
+    conflict-of-interest: Conflictline of the disclosures.
+documentmode: stu
+course: Statistics 101
+professor: Dr Example
+duedate: "2026-09-30"
+suppress-author-note: false
+format:
+  apaquarto-pdf: default
+  apaquarto-docx: default
+  apaquarto-typst: default
+  apaquarto-html: default
+---
+
+Some body text.

@@ -6,7 +6,7 @@ Last reviewed: 2026-12-08
 
 ## Before the next release
 
-7.0.5 is dated 2026-12-08. The next is 7.0.6 unless a change calls for 7.1.0; start its changelog section with the first user-visible change.
+7.0.5 is dated 2026-12-08. The next is 7.0.6 unless a change calls for 7.1.0; its changelog section is started.
 
 - [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
 - [ ] Add a changelog entry for every user-visible change since 7.0.5: check `git log v7.0.5..main`
@@ -25,7 +25,7 @@ Last reviewed: 2026-12-08
 From the changelog wishlist and `tests/README.md`. Each is a departure from FMT-1.
 
 - [ ] .pdf document mode: `documentmode: doc` sets `example.qmd` almost as a manuscript (a title page of its own, running head, 15 pages), where typst sets the compact article `options.yml` describes ("similar to default LaTeX articles", 12 pages). Found in the 7.0.5 release check; 7.0.4 is the same, so not a regression.
-- [ ] Student mode: typst prints the Author Note on a student paper's title page (`example.qmd`, `documentmode: stu`), which APA's student papers leave out. Check .pdf and .docx, and decide whether a student paper should drop it. Found in the 7.0.5 release check; 7.0.4 is the same.
+- [x] Student mode: typst prints the Author Note on a student paper's title page (`example.qmd`, `documentmode: stu`), which APA's student papers leave out. Check .pdf and .docx, and decide whether a student paper should drop it. Found in the 7.0.5 release check; 7.0.4 is the same. (2026-12-13: every format printed it. `frontmatter.lua` now leaves the note out of a student paper unless `suppress-author-note: false`, and the option suppresses the whole note; `tests/student-author-note-kept.qmd`, `tests/suppress-author-note.qmd`, `tests/student-fields.qmd`.)
 
 ## Structural debt
 

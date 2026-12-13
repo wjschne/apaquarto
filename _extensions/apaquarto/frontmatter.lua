@@ -401,7 +401,7 @@ local function author_note_heading(ctx)
 
   local intabovenote = 2
 
-  if not mask and not meta["suppress-author-note"] and (byauthor or authornote) then
+  if not mask and (byauthor or authornote) then
     if authornote then
       intabovenote = blank_lines(authornote["blank-lines-above-author-note"],
         "blank-lines-above-author-note", intabovenote)
@@ -891,8 +891,26 @@ return {
       if FORMAT == "docx" then
         newline = pandoc.SoftBreak()
       end
+      -- A student paper, whatever it is being written to. The fields below
+      -- were gated on typst for as long as the .pdf was built with the apa7
+      -- class, which set them from the class options; the .pdf stopped
+      -- using that class in 6.0.0 and nothing took the work over, so a
+      -- student paper came out with no course, no instructor and no due
+      -- date in every format but typst. Issue #166.
+      local student = utilsapa.mode(meta) == "stu"
+
+      -- The author note: its heading and everything under it, the ORCID
+      -- lines, the paragraphs on status changes and disclosures, the CRediT
+      -- statement and the correspondence paragraph. suppress-author-note
+      -- leaves out all of it; it had left out only the heading and the
+      -- author-note paragraphs, and the rest was set with no heading over
+      -- it. A student paper has no author note unless the instructor asks
+      -- for one (APA 7, 2.3), so there it is left out unless
+      -- suppress-author-note is set to false, which is why _extension.yml
+      -- gives the option no default.
+      local shownote = not utilsapa.flag(meta, "suppress-author-note", student)
       local authornote = false
-      if meta["author-note"] and not meta["suppress-author-note"] then
+      if meta["author-note"] and shownote then
         authornote = meta["author-note"]
       end
 
@@ -900,13 +918,7 @@ return {
         meta = meta,
         body = List:new {},
         newline = newline,
-        -- A student paper, whatever it is being written to. The fields below
-        -- were gated on typst for as long as the .pdf was built with the apa7
-        -- class, which set them from the class options; the .pdf stopped
-        -- using that class in 6.0.0 and nothing took the work over, so a
-        -- student paper came out with no course, no instructor and no due
-        -- date in every format but typst. Issue #166.
-        student = utilsapa.mode(meta) == "stu",
+        student = student,
         byauthor = meta["by-author"],
         affiliations = meta["affiliations"],
         authornote = authornote,
@@ -925,11 +937,13 @@ return {
       -- asks for, always asks for that.
       if not meta["suppress-title-page"] then
         byline(ctx)
-        author_note_heading(ctx)
-        orcid_lines(ctx)
-        status_and_disclosures(ctx)
-        credit_statement(ctx)
-        correspondence(ctx)
+        if shownote then
+          author_note_heading(ctx)
+          orcid_lines(ctx)
+          status_and_disclosures(ctx)
+          credit_statement(ctx)
+          correspondence(ctx)
+        end
         abstract_and_keywords(ctx)
         closing_break(ctx)
       end

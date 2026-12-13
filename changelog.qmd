@@ -7,6 +7,11 @@ engine: knitr
 
 # Future Version Wishlist
 
+# Version 7.0.6
+- In development
+- A student paper (`documentmode: stu`) leaves out the author note in every format, as APA's student papers do; set `suppress-author-note: false` to keep it.
+- `suppress-author-note: true` leaves out the whole author note; the ORCID lines, CRediT statement and correspondence paragraph had still been printed without its heading.
+
 # Version 7.0.5
 - 2026-12-08
 - In every format `ref-hyperlink: "false"` and `meta-analysis: "false"`, written in quotes, turn the option off as `false` does; they had been read as on, leaving appendix and float references as links and printing the sentence about references marked with an asterisk.
