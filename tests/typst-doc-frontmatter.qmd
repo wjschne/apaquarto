@@ -1,9 +1,10 @@
 ---
-# The whole of a document's front matter in typst.
+# The whole of a document's front matter in typst and in the .pdf.
 #
-# Should: run the title, byline and inset abstract on as one flow, set the
-# author note at the foot of the first page, and write the contents and the
-# lists with no page of their own.
+# Should: run the title, byline and inset abstract on as one flow, and set
+# the author note at the foot of the first page, without its heading. typst
+# writes the contents and the lists with no page of their own; the .pdf
+# gives each a page (tests/doc-mode-lists.qmd).
 title: "A Document"
 shorttitle: "Document"
 documentmode: doc
@@ -27,6 +28,7 @@ keywords: [zqone, zqtwo]
 list-of-contents: true
 list-of-figures: true
 format:
+  apaquarto-pdf: default
   apaquarto-typst: default
 ---
 

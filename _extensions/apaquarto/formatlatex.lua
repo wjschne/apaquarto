@@ -299,6 +299,18 @@ local function meta(m)
     quarto.doc.include_text("in-header", "\\apastudenthead")
   end
 
+  -- A plain document's page and lines, as typst sets them: no running head
+  -- and the page number at the foot, lines 22pt apart rather than double
+  -- spaced, a narrower rule over a note, and references hung by the quarter
+  -- inch it indents a paragraph by (\apadocument in apalatex.tex). It had
+  -- been set as a manuscript run on without page breaks.
+  if mode == "doc" then
+    quarto.doc.include_text("in-header", "\\apadocument")
+    -- The page number a little under 20pt below the text block, where typst
+    -- sets it; the article class leaves 30pt.
+    mode_geometry = { "margin=1in", "footskip=23pt" }
+  end
+
   -- The line spacing of a table's rows: double unless table-spacing, or a
   -- journal or doc mode, asks for single or one-and-a-half
   -- (\apatablestretch in apalatex.tex).
@@ -309,8 +321,11 @@ local function meta(m)
   end
 
   -- A block quotation half an inch in on the left and not at all on the
-  -- right. Journal mode and a dissertation set their own below.
-  if mode ~= "jou" and mode ~= "thesis" then
+  -- right. Journal mode and a dissertation set their own below, and a plain
+  -- document sets one with no space around it.
+  if mode == "doc" then
+    quarto.doc.include_text("in-header", "\\apadocquote")
+  elseif mode ~= "jou" and mode ~= "thesis" then
     quarto.doc.include_text("in-header", "\\apaquote")
   end
 
@@ -685,15 +700,91 @@ local function journal(meta, front)
   return out
 end
 
+-- A plain document, laid out the way the typst one is
+-- (typst/typstfrontmatter.lua). It has no title page, and its front matter
+-- differs from a manuscript's in these ways:
+--
+--   * the blank lines a title page is spaced out with are dropped, and so is
+--     the title again at the head of the body, unless a list of contents,
+--     figures or tables stands between the two;
+--   * the title is large and unemphasised rather than bold (\apadoctitle);
+--   * the author note goes to the foot of the first page as a footnote and
+--     loses its heading (\apadocauthornote). It is raised just after the
+--     byline, which is certain to be on the first page;
+--   * the abstract and the impact statement are inset, with space after each
+--     (apadocabstract).
+local function document(front)
+  local function has_class(block, name)
+    return block.t == "Div" and block.classes:includes(name)
+  end
+
+  local listed = false
+  for _, block in ipairs(front) do
+    if has_class(block, "list-of-contents") or has_class(block, "list-of-figures")
+        or has_class(block, "list-of-tables") then
+      listed = true
+    end
+  end
+
+  local out = List:new {}
+  local note = List:new {}
+  local note_at = nil
+  local in_note = false
+
+  for _, block in ipairs(front) do
+    local header = block.t == "Header"
+    -- Everything from the author note's heading to the next heading is the
+    -- note.
+    if in_note and not header then
+      if not is_spacing(block) then note:insert(block) end
+      goto continue
+    end
+    in_note = false
+
+    if is_spacing(block) then
+      -- A continuous document: no title-page spacing.
+    elseif header and block.identifier == "firstheader" then
+      if listed then out:insert(block) end
+    elseif header and block.identifier == "title" then
+      out:extend(command("apadoctitle", block.content))
+    elseif header and block.identifier == "author-note" then
+      in_note = true
+    elseif has_class(block, "Author") then
+      local kept = List:new {}
+      for _, inner in ipairs(block.content) do
+        if not is_spacing(inner) then kept:insert(inner) end
+      end
+      out:insert(pandoc.Div(kept, block.attr))
+      note_at = #out + 1
+    elseif has_class(block, "AbstractFirstParagraph") then
+      out:extend(environment("apadocabstract", block.content))
+    else
+      out:insert(block)
+    end
+    ::continue::
+  end
+
+  if #note > 0 then
+    local raised = List:new { raw("\\apadocauthornote{%") }
+    raised:extend(note)
+    raised:insert(raw("}"))
+    local at = note_at or 1
+    for i = #raised, 1, -1 do out:insert(at, raised[i]) end
+  end
+  return out
+end
+
 -- The document's blocks with the front matter frontmatter.lua handed over
--- laid out for the mode: sorted into the parts of a journal article, or
--- otherwise put back where it stood.
+-- laid out for the mode: sorted into the parts of a journal article, the
+-- parts of a plain document, or otherwise put back where it stood.
 local function lay_out_front(doc)
   local out = pandoc.List({})
   for _, block in ipairs(doc.blocks) do
     if block.t == "Div" and block.classes:includes(layout.kFrontMatterClass) then
       if mode == "jou" then
         out:extend(journal(doc.meta, List:new(block.content)))
+      elseif mode == "doc" then
+        out:extend(document(List:new(block.content)))
       else
         out:extend(block.content)
       end
@@ -782,19 +873,21 @@ local function blocks(doc)
     out:insert(raw("\\twocolumn[\\apamastheadlift\\usebox{\\apamastheadbox}]"))
   end
 
-  -- The first page of a journal or a plain document carries the masthead, or
-  -- nothing, where the other modes carry a running head. The head returns on
-  -- the second page, which is how apa7 sets both. After the masthead: the
-  -- \clearpage inside \twocolumn would otherwise carry the page style away
-  -- with the page it thinks it is ending.
+  -- The first page of a journal carries the masthead where the other pages
+  -- carry a running head, which returns on the second page, as apa7 sets it.
+  -- After the masthead: the \clearpage inside \twocolumn would otherwise
+  -- carry the page style away with the page it thinks it is ending. A plain
+  -- document has no head on any page, and its first page is numbered at the
+  -- foot like the rest, as typst numbers it.
   if mode == "jou" then
     out:insert(raw("\\thispagestyle{apajoufirstpage}"))
-  elseif mode == "doc" then
-    out:insert(raw("\\thispagestyle{apafirstpage}"))
   end
-  -- A first line indent smaller than a manuscript's half inch.
+  -- A first line indent smaller than a manuscript's half inch, and the text
+  -- justified.
   if mode == "jou" then
     out:insert(raw("\\apajournalindent"))
+  elseif mode == "doc" then
+    out:insert(raw("\\apadocindent"))
   end
   -- The count starts at one where the document does, which is what apa7 asks
   -- lineno for at the same point.

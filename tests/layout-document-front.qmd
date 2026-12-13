@@ -1,0 +1,33 @@
+---
+title: "Fronttitle of a Plain Document"
+shorttitle: "Plain Document"
+documentmode: doc
+author:
+  - name: Ann Author
+    corresponding: true
+    email: ann@example.edu
+    affiliations:
+      - name: Test University
+author-note:
+  status-changes:
+    affiliation-change: "Notewordone is now at Another University."
+abstract: "Abstractone words of an abstract long enough that it has to run on to a second line or more, so that the width of its lines can be measured against the text block, abstractlast."
+keywords: [Keywordone, keywordtwo]
+format:
+  apaquarto-pdf: default
+  apaquarto-typst: default
+---
+
+<!--
+Measured, not read: the front matter of documentmode: doc, set the same way
+in the .pdf and in typst. There is no title page. The title is set large and
+regular, 17.28pt; the abstract is inset to 77 per cent of the measure, its
+first line not indented; and the author note goes to the foot of the first
+page in small type, 8.47pt, each paragraph indented a quarter of an inch.
+
+The .pdf set all of it as a manuscript's title page run on without breaks:
+the title bold at the body size, the abstract at the full measure, and the
+author note under its own heading between the byline and the abstract.
+-->
+
+Bodyone words of the first paragraph of the body.

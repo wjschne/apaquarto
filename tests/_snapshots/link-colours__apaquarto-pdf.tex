@@ -1100,6 +1100,110 @@
 /newcommand{/apajouhangindent}{%
   /@ifundefined{cslhangindent}{}{/setlength{/cslhangindent}{/apajouparindent}}}
 /makeatother
+
+% --- Document mode ------------------------------------------------------------
+% documentmode: doc, a plain continuous document set the way apaquarto's typst
+% format sets one (typst-template.typ, the doc preset and the apadoc helpers):
+% no title page and no running head, the page number at the foot of every
+% page, the body justified and a little more open than single spaced, the
+% title large and unemphasised, the abstract inset, and the author note at the
+% foot of the first page. formatlatex.lua lays the front matter out for it.
+
+% The first-line indent, a quarter of an inch, which typst's docfirstlineindent
+% is. References hang by the same amount.
+/newlength{/apadocparindent}
+/setlength{/apadocparindent}{0.25in}
+
+% The page and the lines. 22pt from one baseline to the next at 12pt, which is
+% what typst's 14pt leading comes to (tests/layout-document.qmd): 1.517 times
+% the 14.5pt the article class sets a 12pt line on. A stretch rather than a
+% length, so that a document set at another size keeps the proportion.
+%
+% The page number at the centre of the foot and nothing in the head, on every
+% page. The rule over the author note, and over any other note, a third of
+% the measure, which is what typst draws.
+%
+% A displayed equation takes no space above or below it beyond the line it
+% stands on, as a block quotation takes none (/apadocquote). The article
+% class's skips, 12pt and more on either side at this size, set an equation
+% two lines and more from the text around it, where typst sets it a line
+% from it. /normalsize sets the skips afresh every time it is called, so they
+% are taken off there.
+/makeatletter
+/newcommand{/apadocument}{%
+  /setstretch{1.517}%
+  /fancyhf{}%
+  /fancyfoot[C]{/thepage}%
+  /renewcommand{/footnoterule}{%
+    /kern-3/p@/hrule/@width.33/columnwidth/@height.5/p@/kern2.6/p@}%
+  /@ifundefined{cslhangindent}{}{/setlength{/cslhangindent}{/apadocparindent}}%
+  /expandafter/g@addto@macro/csname normalsize /endcsname{%
+    /setlength{/abovedisplayskip}{0pt}%
+    /setlength{/belowdisplayskip}{0pt}%
+    /setlength{/abovedisplayshortskip}{0pt}%
+    /setlength{/belowdisplayshortskip}{0pt}}}
+/makeatother
+
+% A block quotation half an inch in on the left, as in a manuscript, and with
+% no space above or below it beyond the lines it is set on, which is how typst
+% sets one in every mode (tests/layout-manuscript.qmd). LaTeX's list puts its
+% topsep and partopsep above and below, which stood a quotation about a third
+% of a line further from the text around it.
+/newcommand{/apadocquote}{%
+  /renewenvironment{quote}
+    {/list{}{/leftmargin=0.5in/rightmargin=0pt/parsep=0pt
+       /topsep=0pt/partopsep=0pt}/item/relax}
+    {/endlist}}
+
+% Justified, with the quarter-inch indent. Written into the body, as the
+% journal's indent is (/apajournalindent): the preamble's half inch would
+% undo a preamble setting.
+/newcommand{/apadocindent}{%
+  /setlength{/JustifyingParindent}{/apadocparindent}%
+  /justifying
+  /setlength{/parindent}{/apadocparindent}}
+
+% The title. There is no title page for a bold title to head, and a bold title
+% over the first paragraph of a continuous document reads as one more heading,
+% so it is marked out by its size: 17.28pt, 1.44 times the body, centred and
+% regular, as typst's doctitlesize.
+/newlength{/apadoctitlesize}
+/setlength{/apadoctitlesize}{1.44em}
+/newcommand{/apadoctitle}[1]{%
+  {/centering/fontsize{/apadoctitlesize}{1.2/apadoctitlesize}/selectfont
+   #1/par}%
+  /vspace{15pt}}
+
+% The abstract and the impact statement, inset from both margins to 77 per
+% cent of the measure so that they do not read as more of the body, and two
+% lines' worth of space after each, as typst's apadocabstract and
+% apadocabstractgap. Their first lines are not indented.
+/newenvironment{apadocabstract}
+  {/list{}{/leftmargin=0.115/linewidth/rightmargin=/leftmargin
+     /topsep=0pt/partopsep=0pt/parsep=0pt/itemsep=0pt
+     /itemindent=0pt/listparindent=/apadocparindent}%
+   /item/relax}
+  {/endlist/vspace{0.62/baselineskip}}
+
+% The author note, at the foot of the first page as a footnote with no mark
+% and no number, since APA's author note carries none. A footnote rather than
+% a float because a footnote stays on the page it is raised on, which is the
+% first. Set at 8.47pt on 10pt, the size typst gives it, with the body's
+% first-line indent and a line of space between its paragraphs. The ORCID
+% lines, the paragraphs on changes and disclosures, the CRediT statement and
+% the correspondence paragraph are its paragraphs; its heading is dropped.
+/makeatletter
+/newcommand{/apadocauthornote}[1]{%
+  /begingroup
+  /renewcommand{/thefootnote}{}%
+  /renewcommand{/@makefntext}[1]{%
+    /fontsize{8.47}{10}/selectfont
+    /setlength{/parindent}{/apadocparindent}%
+    /setlength{/parskip}{10pt}%
+    ##1}%
+  /footnotetext{#1}%
+  /endgroup}
+/makeatother
 /makeatletter
 /@ifpackageloaded{float}{}{/usepackage{float}}
 /floatstyle{plain}

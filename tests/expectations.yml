@@ -2373,6 +2373,24 @@
         # A document runs on: no page break, not even under a list.
         - '#pagebreak'
 
+- fixture: typst-doc-frontmatter.qmd
+  to: apaquarto-pdf
+  expect:
+    tex:
+      contains:
+        - '\apadoctitle{'
+        - '\begin{apadocabstract}'
+        - '\apadocauthornote{'
+    pdf:
+      contains:
+        # The author note's paragraphs, set at the foot of the page.
+        - 'Zqaffiliationchange.'
+        - 'Correspondence concerning'
+      absent:
+        # Without its heading, which a note at the foot of a page has no use
+        # for.
+        - 'Author Note'
+
 - fixture: table-in-flow-scope.qmd
   to: apaquarto-pdf
   expect:
@@ -3348,6 +3366,63 @@
         is: 539
       - right: Quoteone
         is: 539
+
+- fixture: layout-document.qmd
+  to: apaquarto-pdf
+  expect:
+    layout:
+      # Lines 22pt apart, as typst's 14pt leading sets them, where the .pdf
+      # had set a document double spaced, 24pt, as a manuscript. A heading
+      # takes its line and no more.
+      - gap: [Alphaone, Headone]
+        is: 22
+      - gap: [Headone, Gammaone]
+        is: 22
+      # A block quotation a line under the paragraph above it, with no space
+      # beyond that, as in a manuscript. LaTeX's list had put 12pt more
+      # above it. Typst sets it 16pt under, less than a line.
+      - gap: [Gammaone, Quoteone]
+        is: 22
+      # The quarter-inch indent, half an inch in a manuscript.
+      - left: Alphaone
+        is: 90
+      # A quotation half an inch in on the left and not at all on the right,
+      # and the body justified to the margin, as in typst. The .pdf had set
+      # the body ragged right.
+      - left: Quoteone
+        is: 108
+      - right: Bodyone
+        is: 539
+      - right: Quoteone
+        is: 539
+
+- fixture: layout-document-front.qmd
+  to: apaquarto-pdf
+  expect:
+    layout: &document-front
+      # The title large and regular, 17.28pt, where the .pdf had set it bold
+      # at the body size.
+      - size: Fronttitle
+        is: 17.28
+      # The abstract inset to 77 per cent of the measure, from 125pt to
+      # 485pt, its first line not indented. The .pdf had set it full width.
+      - left: Abstractone
+        is: 125
+      - right: Abstractone
+        is: 485
+      # The author note at the foot of the first page in small type, each
+      # paragraph indented the body's quarter inch. The .pdf had set it at
+      # the body size under a heading of its own between the byline and the
+      # abstract.
+      - size: Notewordone
+        is: 8.47
+      - left: Notewordone
+        is: 90
+
+- fixture: layout-document-front.qmd
+  to: apaquarto-typst
+  expect:
+    layout: *document-front
 
 # ------------------------------------------- a quotation's dash attribution --
 

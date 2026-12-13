@@ -4,6 +4,7 @@ shorttitle: "Document Layout"
 documentmode: doc
 suppress-title-page: true
 format:
+  apaquarto-pdf: default
   apaquarto-typst: default
 ---
 

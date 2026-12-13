@@ -611,7 +611,10 @@ pdf:
       -   `manuscript` Manuscript: Similar to .docx format
       -   `journal` Journal: A polished two-column format similar to many APA
           journals.
-      -   `document` Document: Similar to default $\LaTeX$ articles.
+      -   `document` Document: Similar to default $\LaTeX$ articles: one
+          continuous column with no title page or running head, the title,
+          an inset abstract and the author note (as a footnote) on the first
+          page, and the page number at the foot.
       -   `student` Student: Formatted for student papers
       -   `thesis` Thesis/Dissertation: Formatted according to Temple University's *Dissertation & Thesis Handbook*
 

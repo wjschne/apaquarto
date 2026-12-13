@@ -162,7 +162,7 @@ and still return early; the formats column says where it does real work.
 | `citeprocr.lua` | all | Runs citeproc itself (the yml sets `citeproc: false`), meta-analysis asterisks, masked references |
 | `apaandcite.lua` | all | "&" to "and" in narrative citations, possessives, strips meta-analysis asterisks |
 | `crossreflink.lua` | latex | The whole "Figure 1" is the link |
-| `formatlatex.lua` | latex | The LaTeX writer: sets the page by mode (`geometry`: the mode's options, then the document's `margin`, then its own `geometry`; see Page layout across formats), lays out the front matter by mode (the journal masthead and its parts, from `frontmatterlayout`), then wraps the class vocabulary in `apalatex.tex` commands; in `jou`, sets Quarto's landscape pages in one column |
+| `formatlatex.lua` | latex | The LaTeX writer: sets the page by mode (`geometry`: the mode's options, then the document's `margin`, then its own `geometry`; see Page layout across formats), lays out the front matter by mode (the journal masthead and its parts, from `frontmatterlayout`; in `doc` the title, inset abstract and an author note raised as an unmarked footnote, as `typstfrontmatter.lua` lays them out), then wraps the class vocabulary in `apalatex.tex` commands; in `jou`, sets Quarto's landscape pages in one column |
 | `apapdfstandard.lua` | latex | Warns when a PDF standard needs tagging and flextable is in use |
 | `thesisfrontmatter.lua` | thesis | Dissertation front matter for every format; last so nothing downstream rewrites it |
 | `htmlcontents.lua` | html | Fills the `list-of-contents` marker |
