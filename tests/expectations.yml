@@ -3351,6 +3351,54 @@
       - gap: [Lastfour, Keepfour]
         is: 73
 
+- fixture: layout-equation.qmd
+  to: apaquarto-pdf
+  expect:
+    layout:
+      # A displayed equation a line (24pt) under the text above it and a line
+      # over the text below, numbered or not. The .pdf had set both 48pt
+      # under the text, an empty line and the article class's display skips
+      # over the equation's own line, and 34pt over the next.
+      - gap: [Beforeone, Eqnumbered]
+        is: 24
+      - gap: [Eqnumbered, Afterone]
+        is: 24
+      - gap: [Beforetwo, Equnnumbered]
+        is: 24
+      - gap: [Equnnumbered, Aftertwo]
+        is: 24
+
+- fixture: layout-equation.qmd
+  to: apaquarto-typst
+  expect:
+    layout:
+      # Typst's, which the .pdf follows to within a point or two.
+      - gap: [Beforeone, Eqnumbered]
+        is: 25
+      - gap: [Eqnumbered, Afterone]
+        is: 26
+      - gap: [Beforetwo, Equnnumbered]
+        is: 25
+      - gap: [Equnnumbered, Aftertwo]
+        is: 25
+
+- fixture: layout-equation-document.qmd
+  to: apaquarto-pdf
+  expect:
+    layout:
+      # A line, 22pt in document mode, where the .pdf had set an equation 44pt
+      # under the text: the empty line a display opens between paragraphs,
+      # then the equation's own. Typst sets them 17pt from the text, less than
+      # its line (see dev/priorities.md).
+      - gap: [Beforeone, Eqnumbered]
+        is: 22
+      - gap: [Eqnumbered, Afterone]
+        is: 22
+      - gap: [Beforetwo, Equnnumbered]
+        is: 22
+      - gap: [Equnnumbered, Aftertwo]
+        is: 22
+
 - fixture: layout-document.qmd
   to: apaquarto-typst
   expect:

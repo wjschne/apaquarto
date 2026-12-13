@@ -1,0 +1,38 @@
+---
+title: "Equation Layout"
+shorttitle: "Equation Layout"
+suppress-title-page: true
+format:
+  apaquarto-pdf: default
+  apaquarto-typst: default
+---
+
+<!--
+A displayed equation stands the same distance under the line above it
+whether or not it is numbered.
+
+Pandoc writes a numbered equation ({#eq-}) in an amsmath equation
+environment and an unnumbered one between \[ and \], each as a paragraph
+of its own. Started between paragraphs, \[ takes back the line it opens
+(LaTeX's own \nointerlineskip and an empty box); equation did not, so it
+opened an empty indented line first and stood a line further down than
+\[ (44pt against 22 in document mode). Typst sets both alike.
+
+The words inside \text{} are there to be measured.
+-->
+
+Beforeone words before the numbered equation.
+
+$$
+\text{Eqnumbered} = 1
+$$ {#eq-numbered}
+
+Afterone words after the numbered equation.
+
+Beforetwo words before the unnumbered equation.
+
+$$
+\text{Equnnumbered} = 2
+$$
+
+Aftertwo words after the unnumbered equation.

@@ -711,6 +711,54 @@
   /apa@jou@end}
 /makeatother
 
+% --- Displayed equations -----------------------------------------------------
+% A displayed equation is set a line under the text above it and a line over
+% the text below, numbered or not, in every mode, as typst sets one
+% (tests/layout-equation.qmd, tests/layout-equation-document.qmd). The .pdf
+% had set it two lines down and a line and a half above the next.
+%
+% Two things put it there. The article class's display skips, 12pt and more
+% on either side at 12pt, are space beyond the line the equation stands on,
+% which a double-spaced paper has no use for; /normalsize sets them afresh
+% every time it is called, so they are taken off there. And pandoc writes
+% every display as a paragraph of its own, numbered ones in amsmath's
+% equation and unnumbered ones between /[ and /], which amsmath makes
+% equation*. Started between paragraphs, a display first opens a paragraph,
+% and the empty line that paragraph starts with is a whole line above the
+% equation. /apadisplaystart takes that line back before the display opens
+% it. Not inside a box or a table cell (/ifinner), and not where a list
+% item's label or a run-in heading is waiting to start the paragraph, which
+% would be pulled up over the line above.
+%
+% With the skips gone, a display taller than a line --- a fraction over a
+% sum --- is kept clear of the text only as TeX keeps any two lines clear,
+% by /lineskip, 1pt, where typst keeps it about half a line clear. Raising
+% /lineskip and /lineskiplimit would give it that, but they govern every
+% line: headings and figures moved with them (example.qmd), so they are
+% left alone (dev/priorities.md).
+/makeatletter
+/expandafter/g@addto@macro/csname normalsize /endcsname{%
+  /setlength{/abovedisplayskip}{0pt}%
+  /setlength{/belowdisplayskip}{0pt}%
+  /setlength{/abovedisplayshortskip}{0pt}%
+  /setlength{/belowdisplayshortskip}{0pt}}
+/newcommand{/apadisplaystart}{%
+  /ifvmode/ifinner/else/if@inlabel/else/if@noskipsec/else
+    /vskip-/baselineskip
+  /fi/fi/fi/fi}
+% amsmath's displays, each started with /apadisplaystart. At the start of
+% the document, after every package that redefines them has done so.
+/AtBeginDocument{%
+  /@for/apa@display:=equation,equation*,align,align*,gather,gather*,%
+      multline,multline*,flalign,flalign*/do{%
+    /@ifundefined{/apa@display}{}{%
+      /expandafter/let/csname apa@plain@/apa@display/expandafter/endcsname
+        /csname/apa@display/endcsname
+      /expandafter/edef/csname/apa@display/endcsname{%
+        /noexpand/apadisplaystart
+        /expandafter/noexpand/csname apa@plain@/apa@display/endcsname}}}}
+/makeatother
+
 % --- Headings ---------------------------------------------------------------
 % titlespacing rather than titlespacing*: the starred form takes the indent off
 % the paragraph that follows a heading, which is latex's habit and not APA's.
@@ -1103,12 +1151,8 @@
 % page. The rule over the author note, and over any other note, a third of
 % the measure, which is what typst draws.
 %
-% A displayed equation takes no space above or below it beyond the line it
-% stands on, as a block quotation takes none (/apadocquote). The article
-% class's skips, 12pt and more on either side at this size, set an equation
-% two lines and more from the text around it, where typst sets it a line
-% from it. /normalsize sets the skips afresh every time it is called, so they
-% are taken off there.
+% Displayed equations are set a line from the text in every mode (see
+% Displayed equations, above).
 /makeatletter
 /newcommand{/apadocument}{%
   /setstretch{1.517}%
@@ -1116,12 +1160,7 @@
   /fancyfoot[C]{/thepage}%
   /renewcommand{/footnoterule}{%
     /kern-3/p@/hrule/@width.33/columnwidth/@height.5/p@/kern2.6/p@}%
-  /@ifundefined{cslhangindent}{}{/setlength{/cslhangindent}{/apadocparindent}}%
-  /expandafter/g@addto@macro/csname normalsize /endcsname{%
-    /setlength{/abovedisplayskip}{0pt}%
-    /setlength{/belowdisplayskip}{0pt}%
-    /setlength{/abovedisplayshortskip}{0pt}%
-    /setlength{/belowdisplayshortskip}{0pt}}}
+  /@ifundefined{cslhangindent}{}{/setlength{/cslhangindent}{/apadocparindent}}}
 /makeatother
 
 % A block quotation half an inch in on the left, as in a manuscript, and with
