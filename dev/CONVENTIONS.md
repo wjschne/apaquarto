@@ -31,7 +31,7 @@ For a new filter, option, or change to what a format writes:
 - [ ] Every format the feature applies to handles it, or the gap is recorded ([FMT-1](#formats))
 - [ ] A new filter is listed in `_extension.yml` at the right stage, starts with a header comment, and has a row in ARCHITECTURE.md's run-order table ([FILT](#filters))
 - [ ] A new marker passed between filters has a row in ARCHITECTURE.md's contracts table ([FILT-4](#filters))
-- [ ] A new option has an entry in `options.yml` ([OPT-1](#options-and-metadata))
+- [ ] A new option has an entry in `options.yml` ([OPT-1](#options-and-metadata)); a changed one has its entry changed to match ([OPT-5](#options-and-metadata))
 - [ ] New words have English fallbacks and an entry in `apalanguage.lua`'s defaults ([LANG](#language))
 - [ ] A changelog entry ([CHG](#changelog-and-commits))
 - [ ] `make test` passes, and the reference doc is not left mid-patch ([TEST-5](#tests))
@@ -159,6 +159,17 @@ shape.
 **OPT-4: Renaming an option keeps the old name working.** The old spelling is
 still read (as `section-title-appendixes` is), the new one wins when both are
 given, and the changelog says so.
+
+**OPT-5: A change to what an option does, or to its default, changes its
+entry in `options.yml`.** The entry says what the option now does, including
+a default that differs by mode (as `suppress-author-note`'s does for a
+student paper). apa7maker, the app that writes an apaquarto YAML header,
+keeps a fingerprint of every option's entry and its default in
+`_extension.yml` as they stood when the app last caught up with it
+(`dev/options-reviewed.yml` there), and its weekly check fails when one
+changes. A change that leaves the entry as it was is one the app never
+hears about. *Checked* from apa7maker's side (`dev/check-options.R`), for
+the options it offers.
 
 ## Language
 
