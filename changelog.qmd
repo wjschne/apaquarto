@@ -7,7 +7,7 @@ engine: knitr
 
 # Future Version Wishlist
 
-# Version 7.0.6
+# Version 7.1.0
 - In development
 - A student paper (`documentmode: stu`) leaves out the author note in every format, as APA's student papers do; set `suppress-author-note: false` to keep it.
 - `suppress-author-note: true` leaves out the whole author note; the ORCID lines, CRediT statement and correspondence paragraph had still been printed without its heading.

@@ -249,6 +249,23 @@ path; others may be editing the repository at the same time.
 **CHG-4: Versions follow `_extension.yml`'s `version`**, which is what users
 see in `quarto add`. Bump it with the changelog heading.
 
+**CHG-5: The version says what an existing document will notice.** Compare
+the release with the one before it, and take the largest that applies:
+
+- **Major** (8.0.0): a document that rendered may now fail or need editing.
+  Examples: an option removed or renamed, an option's meaning changed, the
+  oldest supported Quarto (`quarto-required`) raised, the LaTeX class or
+  engine replaced.
+- **Minor** (7.1.0): an unedited document still renders, but prints
+  something it would not have printed before, beyond a fix. Examples: a new
+  option, mode or format feature; a default changed; a mode's layout redone.
+- **Patch** (7.0.6): output moves closer to APA, to the other formats, or to
+  what the docs already say. No new option and no default changed.
+
+A fix that changes every page, such as spacing, is still a patch. A changed
+default is minor even when it follows APA, because a document that did not
+set the option prints differently.
+
 ---
 
 ## Open inconsistencies

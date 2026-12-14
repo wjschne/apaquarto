@@ -6,7 +6,7 @@ Last reviewed: 2026-12-08
 
 ## Before the next release
 
-7.0.5 is dated 2026-12-08. The next is 7.0.6 unless a change calls for 7.1.0; its changelog section is started.
+7.0.5 is dated 2026-12-08. The next is 7.1.0 (CHG-5): a student paper now leaves out its author note by default, and .pdf document mode is set as a continuous article. Its changelog section is started.
 
 - [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
 - [ ] Add a changelog entry for every user-visible change since 7.0.5: check `git log v7.0.5..main`
