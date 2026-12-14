@@ -42,10 +42,10 @@ From [Known structural debt](../ARCHITECTURE.md#known-structural-debt) in `ARCHI
 
 ## Infrastructure
 
-- [ ] Local test runs on Windows stall in `tlmgr` the same way the CI job did, when Rtools' `xz` and `lz4` come first on the PATH. Setting `TEXLIVE_PREFER_OWN=1` fixes it, but only `cross-platform.yml` sets it. Say so in `tests/README.md`, or set it in `tests/run-tests.R`.
+- [x] Local test runs on Windows stall in `tlmgr` the same way the CI job did, when Rtools' `xz` and `lz4` come first on the PATH. Setting `TEXLIVE_PREFER_OWN=1` fixes it, but only `cross-platform.yml` sets it. Say so in `tests/README.md`, or set it in `tests/run-tests.R`. (2026-12-14: `tests/run-tests.R` sets it on Windows, for every worker and render.)
 - [x] `test.yml` failed on renders that had nothing wrong with them: every .pdf on 41fa73f (2026-12-13) and `abstract-section` on ec4a450 (2026-12-14, lualatex: "module 'expl3' not found" on the first line). It left the fixtures' missing LaTeX packages for each render to install, and four renders at once ran tlmgr together. (2026-12-14: it now installs them before the fixtures, as `quarto-versions.yml` and `cross-platform.yml` already did, adding German hyphenation, `hyphen-german`, which the renders had also installed.)
 - [ ] `quarto-versions.yml` failed once on the Quarto pre-release (2026-12-07): `appendix-illustration.qmd` did not render to .pdf, and passed on the next run (2026-12-08). If it fails again, read the run's `failure-quarto-pre-release` artifact for the LaTeX error.
-- [ ] Dropbox syncs this folder, `.git` included, between two machines, and on 2026-12-07 it left stale files over newer commits and four conflicted copies in `_extensions/apaquarto/` (`apaextractfigure`, `apafloatstoend`, `apastriptitle`, `frontmatter`). Compare each copy with its tracked file and delete it; move code between machines with `git push` and `git pull` only.
+- [x] Dropbox syncs this folder, `.git` included, between two machines, and on 2026-12-07 it left stale files over newer commits and four conflicted copies in `_extensions/apaquarto/` (`apaextractfigure`, `apafloatstoend`, `apastriptitle`, `frontmatter`). Compare each copy with its tracked file and delete it; move code between machines with `git push` and `git pull` only. (2026-12-14: the four copies are gone from `_extensions/apaquarto/`.)
 
 ## Package quality
 

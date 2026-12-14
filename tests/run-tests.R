@@ -29,6 +29,13 @@ suppressWarnings(suppressMessages({
   library(yaml)
 }))
 
+# On windows, tlmgr takes an xz or lz4 found on the path over TeX Live's own,
+# and Rtools puts MSYS2's first; with those, a package quarto installs during a
+# render never finishes unpacking and the render stalls. TEXLIVE_PREFER_OWN
+# makes tlmgr use TeX Live's, as cross-platform.yml does. Set here, it reaches
+# every worker and every render they start.
+if (.Platform$OS.type == "windows") Sys.setenv(TEXLIVE_PREFER_OWN = "1")
+
 # ---------------------------------------------------------------- arguments --
 
 args <- commandArgs(trailingOnly = TRUE)
