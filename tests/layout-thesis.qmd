@@ -59,6 +59,10 @@ Afterquote is the body again.
 >
 > --- Rightsource
 
+- Tlistone words of a bulleted item.
+
+1. Tnumone words of a numbered item.
+
 # References
 
 ::: {#refs}

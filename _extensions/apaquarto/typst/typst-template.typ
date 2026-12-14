@@ -734,6 +734,33 @@
   show "TeX": TeX
   show "LaTeX": LaTeX
 
+  // Lists are indented as a word processor's list function indents them, which
+  // is what APA asks for: the bullet or number a quarter inch in, flush left,
+  // and the text, and any line it runs on to, at half an inch, each level
+  // nested half an inch further, as in the .docx, in every mode
+  // (tests/layout-manuscript.qmd). Typst's own set the marker at the margin
+  // and the text 10pt in. The marker is set in a box a quarter inch wide, so
+  // the text starts at the same place whatever the marker's width ("1." or
+  // "10."). Pandoc writes a lettered list's numbering pattern in a set rule
+  // of its own, so the pattern is wrapped in the box by a show rule rather
+  // than replaced; the rule rebuilds the list once, and the rebuilt list's
+  // body-indent of 0pt is what stops it there.
+  let listbox(marker) = box(width: 0.25in, align(start, marker))
+  set list(indent: 0.25in, body-indent: 0pt,
+    marker: level => listbox(([•], [‣], [–]).at(calc.rem(level, 3))))
+  show enum: it => if it.body-indent == 0pt { it } else {
+    let fields = it.fields()
+    let items = fields.remove("children")
+    let pattern = it.numbering
+    fields.insert("numbering", if type(pattern) == function { pattern } else {
+      (..n) => listbox(numbering(pattern, ..n))
+    })
+    fields.insert("indent", 0.25in)
+    fields.insert("body-indent", 0pt)
+    fields.insert("number-align", start + top)
+    enum(..fields, ..items)
+  }
+
   // How a float is set: its number on a line of its own, the caption under it
   // in italics, and the float itself below that. APA sets a figure and a table
   // this way and so does every other kind of float a document declares for

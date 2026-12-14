@@ -61,6 +61,12 @@ td p, th p, li p {text-indent: 0; margin: 0;}
 
 li p {text-indent: 0; margin: 0;}
 
+/* A list's text, and each level nested in it, half an inch in, as a word
+   processor's list function sets it (the .docx, typst, the .pdf); the
+   browser sets the bullet or number just before the text. The table of
+   contents and the other-formats links are left as Bootstrap sets them. */
+#quarto-document-content ul, #quarto-document-content ol {padding-left: 0.5in;}
+
 .subtitle {font-size: 12pt; text-align: center; color: #303030; font-weight: bold;}
 
 blockquote, .blockquote {border: none; margin-left: 0.5in; padding: 0; font-style: normal; color: #303030;}

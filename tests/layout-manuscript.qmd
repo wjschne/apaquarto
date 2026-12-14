@@ -29,7 +29,10 @@ the roman of the body and reads a point or two out from a word beside it.
 A list is a line from the text above and below, and its items a line apart,
 whether or not blank lines stand between them. LaTeX's list spacing set a
 list 37pt from the text in the .pdf, and the items of a loose list 34pt
-apart.
+apart. A list is indented as a word processor's list function indents it,
+which is what APA asks for: the bullet or number a quarter inch in, the text
+at half an inch, a nested level half an inch further, as in the .docx. The
+.pdf had set the text 29pt in and typst 10pt.
 
 The words are made up so that each is found once.
 -->
@@ -58,3 +61,8 @@ Zetaone zetatwo.
 2. Loosetwo words of a loose item.
 
 Etaone etatwo.
+
+- Outerone words of an outer item.
+    - Nestone words of a nested item.
+
+Iotaone iotatwo.

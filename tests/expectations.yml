@@ -2770,6 +2770,14 @@
       # The 0.75in margin and every paragraph's 10pt indent.
       - left: Alphaone
         is: 64
+      # A list's marker a quarter inch and its text half an inch in from
+      # the 0.75in margin.
+      - left: "•"
+        is: 72
+      - left: "Jlistone"
+        is: 90
+      - left: "Jnumone"
+        is: 90
 
 - fixture: layout-journal.qmd
   to: apaquarto-typst
@@ -2809,6 +2817,17 @@
         is: 24
       - gap: [Loosetwo, Etaone]
         is: 24
+      # A list indented as a word processor's list function indents it, as
+      # APA asks: the marker a quarter inch in, flush left, and the text at
+      # half an inch, a nested level half an inch further.
+      - left: "•"
+        is: 90
+      - left: "Tightone"
+        is: 108
+      - left: "Looseone"
+        is: 108
+      - left: "Nestone"
+        is: 144
       # The inch of margin and the half-inch indent, a paragraph's first
       # line and the whole of a block quotation.
       - left: Alphaone
@@ -2848,6 +2867,17 @@
         is: 24
       - gap: [Loosetwo, Etaone]
         is: 24
+      # A list indented as a word processor's list function indents it, as
+      # APA asks: the marker a quarter inch in, flush left, and the text at
+      # half an inch, a nested level half an inch further.
+      - left: "•"
+        is: 90
+      - left: "Tightone"
+        is: 108
+      - left: "Looseone"
+        is: 108
+      - left: "Nestone"
+        is: 144
       - left: Alphaone
         is: 108
       # A block quotation half an inch in.
@@ -2913,6 +2943,14 @@
         is: 144
       - right: Rightsource
         is: 504
+      # A list's marker a quarter inch and its text half an inch in from
+      # the 1.5in margin.
+      - left: "•"
+        is: 126
+      - left: "Tlistone"
+        is: 144
+      - left: "Tnumone"
+        is: 144
 
 - fixture: layout-thesis.qmd
   to: apaquarto-typst
@@ -3490,6 +3528,12 @@
         is: 22
       - gap: [Loosetwo, Etaone]
         is: 22
+      # A list's text at half an inch, as in a manuscript, though the
+      # paragraph indent is a quarter inch.
+      - left: "Tightone"
+        is: 108
+      - left: "Looseone"
+        is: 108
       - gap: [Austen, Masked]
         is: 22
       # A quotation half an inch in on the left and not at all on the right:
@@ -3531,6 +3575,12 @@
         is: 22
       - gap: [Loosetwo, Etaone]
         is: 22
+      # A list's text at half an inch, as in a manuscript, though the
+      # paragraph indent is a quarter inch.
+      - left: "Tightone"
+        is: 108
+      - left: "Looseone"
+        is: 108
       # Reference entries a line apart.
       - gap: [Austen, Masked]
         is: 22

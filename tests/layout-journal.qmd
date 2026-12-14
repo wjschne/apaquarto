@@ -43,3 +43,7 @@ Epsilonone epsilontwo.
 ## Wrapone heading long enough that it has to turn onto a second line wrapend
 
 Zetaone zetatwo.
+
+- Jlistone words of a bulleted item.
+
+1. Jnumone words of a numbered item.

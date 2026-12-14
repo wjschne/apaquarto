@@ -329,6 +329,9 @@ local function meta(m)
     quarto.doc.include_text("in-header", "\\apalists")
   end
 
+  -- Lists indented as a word processor's are, in every mode.
+  quarto.doc.include_text("in-header", "\\apalistindent")
+
   -- A dissertation sets a block quotation, a note and the entries of its
   -- reference list single spaced, indents a quotation half an inch on the
   -- left and the right and a note's first line half an inch, and keeps a page from

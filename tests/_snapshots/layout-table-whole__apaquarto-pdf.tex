@@ -1042,6 +1042,19 @@
   /RequirePackage{enumitem}%
   /setlist{topsep=0pt,partopsep=0pt,itemsep=0pt,parsep=0pt}}
 
+% In every mode, bulleted and numbered lists are indented as a word
+% processor's list function indents them, which is what APA asks for: the
+% bullet or number a quarter inch in, flush left, and the text, and any line
+% it runs on to, at half an inch, each level nested half an inch further, as
+% in the .docx and typst (tests/layout-manuscript.qmd). LaTeX's own set the
+% label flush right against text 2.5em in. Description lists keep their own.
+/newcommand{/apalistindent}{%
+  /RequirePackage{enumitem}%
+  /setlist[itemize]{leftmargin=0.5in,labelwidth=0.25in,labelsep=0pt,
+    itemindent=0pt,align=left}%
+  /setlist[enumerate]{leftmargin=0.5in,labelwidth=0.25in,labelsep=0pt,
+    itemindent=0pt,align=left}}
+
 % A journal indents 16pt (measured from quote.pdf, a Group Dynamics article),
 % which is how the APA journals set one. typst-template.typ's jou layout does
 % the same.
@@ -1271,6 +1284,7 @@
 /setapashorttitle{TABLE WHOLE}
 /apaquote
 /apalists
+/apalistindent
 /usepackage{bookmark}
 /IfFileExists{xurl.sty}{/usepackage{xurl}}{} % add URL line breaks if available
 /urlstyle{same}
