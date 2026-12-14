@@ -440,6 +440,14 @@
 // step by hand.
 #let docleading = 14pt
 
+// The space around a block in document mode's front matter: the byline, the
+// abstract and the author note at the foot of the first page. Closer than the
+// body's line, as the .pdf sets them; at the body's spacing the byline stood
+// 6pt further under the title and the author note lost two lines to the
+// second page. typstfrontmatter.lua sets it at the head of the front matter
+// and puts the body's back where the front matter ends.
+#let docfrontspacing = 8pt
+
 #let apadoctitle(body) = {
   set align(center)
   text(size: doctitlesize, weight: "regular")[#body]
@@ -1138,7 +1146,11 @@
 // that do not need full manuscript formatting.
 #let doc(..args) = apa-layout(
   leading: docleading,
-  spacing: 8pt,
+  // The space around a block -- a quotation, an equation, a list, each
+  // reference entry -- is a line, as in every other mode and in the .pdf.
+  // It was 8pt, which set them 16pt from the text above, short of the 22pt
+  // line (tests/layout-document.qmd, tests/layout-equation-document.qmd).
+  spacing: docleading,
   firstlineindent: docfirstlineindent,
   justify: true,
   headerstyle: "none",
@@ -1205,6 +1217,8 @@
   document,
 )
 
+#set block(spacing: docfrontspacing)
+#set block(spacing: docleading)
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)
@@ -1225,3 +1239,31 @@ Quoteone words of a quotation long enough that it has to run on to several lines
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)
 Bodyone words of a body paragraph long enough that it has to run on to several lines, so that its full lines can be measured from end to end against the text block, bodylast.
+
+= References
+<references>
+References marked with an asterisk indicate studies included in the meta-analysis.
+
+#set par(first-line-indent: 0in, hanging-indent: docfirstlineindent)
+#block[
+#block[
+Austen, J. (1990). #emph[Mansfield Park]. Oxford University Press. (Original work published 1814)
+
+] <ref-austenMansfieldPark1990>
+#block[
+Masked Author. (n.d.). #emph[Masked Title].
+
+] <ref-maskedreference>
+#block[
+Schneider, W. J., & McGrew, K. S. (2018). The cattell-horn-carroll theory of cognitive abilities. In D. P. Flanagan & E. M. McDonough (Eds.), #emph[Contemporary intellectual assessment: Theories, tests, and issues] (4th ed., pp. 73--130). Guilford Press. #link("https://www.guilford.com/books/Contemporary-Intellectual-Assessment/Flanagan-McDonough/9781462552030")
+
+] <ref-schneiderCattellHornCarrollTheoryCognitive2018>
+#block[
+Stevens, S. S. (1946). On the theory of scales of measurement. #emph[Science], #emph[103]/(2684), 677--680. #link("https://doi.org/10.1126/science.103.2684.677")
+
+] <ref-stevensTheoryScalesMeasurement1946>
+] <refs>
+#set par(first-line-indent: apaparindent(docfirstlineindent), hanging-indent: 0in)
+
+
+

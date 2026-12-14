@@ -3413,12 +3413,28 @@
     layout:
       # A line, 22pt in document mode, where the .pdf had set an equation 44pt
       # under the text: the empty line a display opens between paragraphs,
-      # then the equation's own. Typst sets them 17pt from the text, less than
-      # its line (see dev/priorities.md).
+      # then the equation's own.
       - gap: [Beforeone, Eqnumbered]
         is: 22
       - gap: [Eqnumbered, Afterone]
         is: 22
+      - gap: [Beforetwo, Equnnumbered]
+        is: 22
+      - gap: [Equnnumbered, Aftertwo]
+        is: 22
+
+- fixture: layout-equation-document.qmd
+  to: apaquarto-typst
+  expect:
+    layout:
+      # A line, 22pt, as in the .pdf. The doc preset's block spacing of 8pt
+      # had set an equation 17pt from the text above and below. The line
+      # under a numbered one stands 2pt further down, as in a manuscript
+      # (26 against 24; layout-equation.qmd).
+      - gap: [Beforeone, Eqnumbered]
+        is: 22
+      - gap: [Eqnumbered, Afterone]
+        is: 24
       - gap: [Beforetwo, Equnnumbered]
         is: 22
       - gap: [Equnnumbered, Aftertwo]
@@ -3430,6 +3446,15 @@
     layout:
       # The first paragraph after a heading, a line of 22pt under it.
       - gap: [Headone, Gammaone]
+        is: 22
+      # A block quotation and each reference entry a line, 22pt, from the
+      # text above and below, as in the .pdf. The doc preset's block spacing
+      # of 8pt had set them 16pt.
+      - gap: [Gammaone, Quoteone]
+        is: 22
+      - gap: [quotelast, Bodyone]
+        is: 22
+      - gap: [Austen, Masked]
         is: 22
       # A quotation half an inch in on the left and not at all on the right:
       # a full line of it ends at the margin, as the justified body does.
@@ -3453,8 +3478,13 @@
         is: 22
       # A block quotation a line under the paragraph above it, with no space
       # beyond that, as in a manuscript. LaTeX's list had put 12pt more
-      # above it. Typst sets it 16pt under, less than a line.
+      # above it.
       - gap: [Gammaone, Quoteone]
+        is: 22
+      - gap: [quotelast, Bodyone]
+        is: 22
+      # Reference entries a line apart.
+      - gap: [Austen, Masked]
         is: 22
       # The quarter-inch indent, half an inch in a manuscript.
       - left: Alphaone

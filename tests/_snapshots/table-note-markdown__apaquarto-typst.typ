@@ -488,6 +488,14 @@
 // step by hand.
 #let docleading = 14pt
 
+// The space around a block in document mode's front matter: the byline, the
+// abstract and the author note at the foot of the first page. Closer than the
+// body's line, as the .pdf sets them; at the body's spacing the byline stood
+// 6pt further under the title and the author note lost two lines to the
+// second page. typstfrontmatter.lua sets it at the head of the front matter
+// and puts the body's back where the front matter ends.
+#let docfrontspacing = 8pt
+
 #let apadoctitle(body) = {
   set align(center)
   text(size: doctitlesize, weight: "regular")[#body]
@@ -1186,7 +1194,11 @@
 // that do not need full manuscript formatting.
 #let doc(..args) = apa-layout(
   leading: docleading,
-  spacing: 8pt,
+  // The space around a block -- a quotation, an equation, a list, each
+  // reference entry -- is a line, as in every other mode and in the .pdf.
+  // It was 8pt, which set them 16pt from the text above, short of the 22pt
+  // line (tests/layout-document.qmd, tests/layout-equation-document.qmd).
+  spacing: docleading,
   firstlineindent: docfirstlineindent,
   justify: true,
   headerstyle: "none",

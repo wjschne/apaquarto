@@ -427,7 +427,10 @@ local function document(meta, front)
     return false
   end
 
-  local out = List:new {}
+  -- The front matter keeps its own, closer block spacing (docfrontspacing in
+  -- typst-template.typ); the body's is a line, set back where the front
+  -- matter ends.
+  local out = List:new { raw("#set block(spacing: docfrontspacing)") }
   local authornote = List:new {}
   local in_note = false
 
@@ -480,6 +483,7 @@ local function document(meta, front)
     out:extend(authornote)
     out:extend({ raw("]") })
   end
+  out:extend({ raw("#set block(spacing: docleading)") })
 
   return out
 end
