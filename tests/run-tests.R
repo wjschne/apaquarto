@@ -778,8 +778,17 @@ run_job <- function(job) {
   # project, so the workers share .quarto/project-cache, and when they open it
   # at the same moment, as they all do at the start of a run, one can stop at
   # "database is locked (Quarto cache: ...)", as the first job of a run did on
-  # macos in CI (2026-12-07).
-  transient <- c("os error 32", "database is locked")
+  # macos in CI (2026-12-07), or at "disk I/O error (Quarto cache: ...)", as
+  # a docx job did on windows (2026-12-14).
+  #
+  # And the format's resources. Quarto copies apa.csl beside the fixture
+  # after a render and takes it away again, and every fixture is in the one
+  # folder, so one render can find the copy gone before it has set the
+  # copy's time: "No such file or directory (os error 2): utime
+  # '.../tests/apa.csl'", as a typst job did on the Quarto release
+  # (2026-12-14).
+  transient <- c("os error 32", "database is locked",
+                 "disk I/O error (Quarto cache", "(os error 2): utime")
   if (!is.null(status) && status != 0 &&
       any(vapply(transient, function(text) any(grepl(text, rendered, fixed = TRUE)),
                  logical(1)))) {
