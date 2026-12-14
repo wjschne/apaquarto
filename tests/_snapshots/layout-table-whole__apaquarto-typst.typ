@@ -1205,6 +1205,8 @@
   document,
 )
 
+#heading(level: 1, numbering: none)[A Short Table Kept Whole]
+<firstheader>
 #pagebreak()
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]

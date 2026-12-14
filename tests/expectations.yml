@@ -286,6 +286,22 @@
         'begin{apapanel}': 2
         '\captionsetup{type=figure}': 1
 
+# ---------------------------------------- typst, no level-one heading in the body --
+
+- fixture: typst-no-level-one.qmd
+  to: apaquarto-typst
+  expect:
+    typ:
+      contains:
+        # The headings apaquarto adds stay headings. Quarto's shift had made
+        # them level 0, written as plain paragraphs.
+        - '#heading(level: 1, outlined: false, numbering: none)[Zqtitle of a Paper Without a Level-One Heading]'
+        - '#heading(level: 1, outlined: false, numbering: none)[Author Note]'
+        - '#heading(level: 1, outlined: false, numbering: none)[Abstract]'
+        # And a level-two heading stays level two, as in the other formats;
+        # promoted, it was written '= Zqleveltwo'.
+        - '== Zqleveltwo'
+
 # ------------------------------------------- abstract written in the document --
 
 - fixture: abstract-section.qmd

@@ -1205,6 +1205,8 @@
   document,
 )
 
+#heading(level: 1, numbering: none)[A Single-Spaced Table]
+<firstheader>
 #figure([
 #block(breakable: false, ..apasticky)[
 #table(

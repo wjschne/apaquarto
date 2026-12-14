@@ -1205,6 +1205,8 @@
   document,
 )
 
+#heading(level: 1, numbering: none)[A Chunk Figure's Note]
+<firstheader>
 #figure([
 #block(breakable: false, ..apasticky)[
 #box(image("sampleimage.png", width: 4.48in))

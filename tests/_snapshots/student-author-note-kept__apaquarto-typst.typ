@@ -1208,8 +1208,8 @@
 
 /
 /
-Final Paper With a Note
-
+#heading(level: 1, outlined: false, numbering: none)[Final Paper With a Note]
+<title>
 #set align(center)
 #block[
 /
@@ -1239,8 +1239,8 @@ Dr Example
 #set align(left)
 /
 /
-Author Note
-
+#heading(level: 1, outlined: false, numbering: none)[Author Note]
+<author-note>
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)
@@ -1252,8 +1252,8 @@ Correspondence concerning this article should be addressed to Author Name, Quart
 
 #pagebreak()
 
-Final Paper With a Note
-
+#heading(level: 1, numbering: none)[Final Paper With a Note]
+<firstheader>
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)

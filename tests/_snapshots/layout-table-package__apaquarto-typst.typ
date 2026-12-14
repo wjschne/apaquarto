@@ -1205,6 +1205,8 @@
   document,
 )
 
+#heading(level: 1, numbering: none)[A Table a Package Writes]
+<firstheader>
 #table(
   columns: (1.5in, 4in),
   stroke: none,

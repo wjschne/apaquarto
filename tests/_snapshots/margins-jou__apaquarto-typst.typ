@@ -1210,8 +1210,8 @@
 #place(top, scope: "parent", float: true, clearance: 1.5em)[
 #block(width: 100%)[
 #show heading.where(level: 1): set text(size: joutitlesize, weight: "regular")
-Margins in a Journal Article
-
+#heading(level: 1, outlined: false, numbering: none)[Margins in a Journal Article]
+<title>
 #set align(center)
 #block[
 #set par(..joubylinepar)

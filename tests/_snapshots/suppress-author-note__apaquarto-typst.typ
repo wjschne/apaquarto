@@ -1208,8 +1208,8 @@
 
 /
 /
-A Manuscript Without Its Note
-
+#heading(level: 1, outlined: false, numbering: none)[A Manuscript Without Its Note]
+<title>
 #set align(center)
 #block[
 /
@@ -1221,8 +1221,8 @@ Quarto University
 #set align(left)
 #pagebreak()
 
-A Manuscript Without Its Note
-
+#heading(level: 1, numbering: none)[A Manuscript Without Its Note]
+<firstheader>
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)

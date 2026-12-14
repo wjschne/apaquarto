@@ -1208,8 +1208,8 @@
 
 /
 /
-Possessive and Ampersand Citations
-
+#heading(level: 1, outlined: false, numbering: none)[Possessive and Ampersand Citations]
+<title>
 #set align(center)
 #block[
 /
@@ -1221,8 +1221,8 @@ Test University
 #set align(left)
 /
 /
-Author Note
-
+#heading(level: 1, outlined: false, numbering: none)[Author Note]
+<author-note>
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)
@@ -1230,8 +1230,8 @@ Correspondence concerning this article should be addressed to Test Author, Test 
 
 #pagebreak()
 
-Possessive and Ampersand Citations
-
+#heading(level: 1, numbering: none)[Possessive and Ampersand Citations]
+<firstheader>
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)
@@ -1243,8 +1243,7 @@ Ampersand kept: Schneider & McGrew (#link(<ref-schneiderCattellHornCarrollTheory
 
 Both: Schneider & McGrew's (#link(<ref-schneiderCattellHornCarrollTheoryCognitive2018>)[2018]) account.
 
-References
-
+= References
 #set par(first-line-indent: 0in, hanging-indent: 0.5in)
 #block[
 #block[

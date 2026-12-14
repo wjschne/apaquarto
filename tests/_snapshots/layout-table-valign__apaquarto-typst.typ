@@ -1205,6 +1205,8 @@
   document,
 )
 
+#heading(level: 1, numbering: none)[Where a Cell's Text Sits]
+<firstheader>
 #figure([
 #block(breakable: false)[
 #[

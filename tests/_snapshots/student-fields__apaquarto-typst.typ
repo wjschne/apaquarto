@@ -1208,8 +1208,8 @@
 
 /
 /
-Final Paper
-
+#heading(level: 1, outlined: false, numbering: none)[Final Paper]
+<title>
 #set align(center)
 #block[
 /
@@ -1239,8 +1239,8 @@ Dr Example
 #set align(left)
 #pagebreak()
 
-Final Paper
-
+#heading(level: 1, numbering: none)[Final Paper]
+<firstheader>
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)

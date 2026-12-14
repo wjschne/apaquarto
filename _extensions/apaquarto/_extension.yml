@@ -365,6 +365,15 @@ contributes:
       knitr:
         opts_chunk:
           dev: svglite
+      # Headings keep the level they are written at. Quarto moves every
+      # heading up a level in typst when the source has no level-1 heading,
+      # and it decides that from the source, before apaquarto adds the title,
+      # Author Note and Abstract headings: those became level 0, which pandoc
+      # writes as a plain paragraph. A paper with no `#` heading, or with
+      # only `##`, lost all three. Setting the shift stops Quarto's, and a
+      # `##` heading stays APA level 2, as in the .pdf, .docx and .html
+      # (tests/typst-no-level-one.qmd).
+      shift-heading-level-by: 0
       # One column, two columns, or auto to let the length of the note
       # decide. Journal mode only; the other modes do not float the
       # author note.

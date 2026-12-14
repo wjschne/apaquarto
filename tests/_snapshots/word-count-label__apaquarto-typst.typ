@@ -1208,8 +1208,8 @@
 
 /
 /
-A Tally with a Label of Its Own
-
+#heading(level: 1, outlined: false, numbering: none)[A Tally with a Label of Its Own]
+<title>
 #set align(center)
 #block[
 /
@@ -1221,8 +1221,8 @@ Test University
 #set align(left)
 /
 /
-Author Note
-
+#heading(level: 1, outlined: false, numbering: none)[Author Note]
+<author-note>
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)
@@ -1232,8 +1232,8 @@ Correspondence concerning this article should be addressed to Test Author, Test 
 
 #pagebreak()
 
-A Tally with a Label of Its Own
-
+#heading(level: 1, numbering: none)[A Tally with a Label of Its Own]
+<firstheader>
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)

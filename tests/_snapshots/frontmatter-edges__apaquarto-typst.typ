@@ -1207,8 +1207,8 @@
 
 /
 /
-A Title Ending in #emph[Zqemphasis]: Zqsubtitle
-
+#heading(level: 1, outlined: false, numbering: none)[A Title Ending in #emph[Zqemphasis]: Zqsubtitle]
+<title>
 #set align(center)
 #block[
 /
@@ -1220,8 +1220,8 @@ Test University
 #set align(left)
 /
 /
-Author Note
-
+#heading(level: 1, outlined: false, numbering: none)[Author Note]
+<author-note>
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)
@@ -1229,8 +1229,8 @@ Correspondence concerning this article should be addressed to Test Author, Test 
 
 #pagebreak()
 
-A Title Ending in #emph[Zqemphasis]: Zqsubtitle
-
+#heading(level: 1, numbering: none)[A Title Ending in #emph[Zqemphasis]: Zqsubtitle]
+<firstheader>
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)

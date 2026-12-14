@@ -1205,6 +1205,8 @@
   document,
 )
 
+#heading(level: 1, numbering: none)[A Table Spaced on Its Own]
+<firstheader>
 #figure([
 #block(breakable: false)[
 #table(

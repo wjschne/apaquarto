@@ -1219,8 +1219,8 @@ Test University
 
 ]
 #set align(left)
-Abstract
-
+#heading(level: 1, outlined: false, numbering: none)[Abstract]
+<abstract>
 #apadocabstract[
 #block[
 Abstractone words of an abstract long enough that it has to run on to a second line or more, so that the width of its lines can be measured against the text block, abstractlast.

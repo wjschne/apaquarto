@@ -1207,6 +1207,8 @@
   document,
 )
 
+#heading(level: 1, numbering: none)[Attributions Under Quotations]
+<firstheader>
 #[#set par.line(numbering: none)
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)
@@ -1251,8 +1253,7 @@ Paratwo words of the second paragraph of a quotation.
 ]
 ]
 
-References
-
+= References
 #set par(first-line-indent: 0in, hanging-indent: 0.5in)
 #block[
 #block[

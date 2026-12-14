@@ -1207,8 +1207,8 @@
 #place(top, scope: "parent", float: true, clearance: 1.5em)[
 #block(width: 100%)[
 #show heading.where(level: 1): set text(size: joutitlesize, weight: "regular")
-A Journal's Table
-
+#heading(level: 1, outlined: false, numbering: none)[A Journal's Table]
+<title>
 #set align(center)
 #block[
 #set par(..joubylinepar)

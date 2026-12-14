@@ -1205,6 +1205,8 @@
   document,
 )
 
+#heading(level: 1, numbering: none)[A Table's Row Spacing]
+<firstheader>
 #figure([
 #block(breakable: false, ..apasticky)[
 #[
