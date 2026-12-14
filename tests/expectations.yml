@@ -3466,6 +3466,20 @@
         is: 24
       - gap: [Equnnumbered, Aftertwo]
         is: 24
+      # A display taller than a line, a fraction over a sum, kept as clear of
+      # the text as a short one is, about 13pt of white above and below, as
+      # typst keeps it, whether the paragraph ends at the display or runs on
+      # past it. Only TeX's 1pt \lineskip had kept it clear, which set these
+      # 16, 23, 15 and 22. Measured between baselines, which the fraction's
+      # own layout sets a few points apart from typst's.
+      - gap: [Beforethree, Tallnum]
+        is: 24
+      - gap: [Tallden, Afterthree]
+        is: 34
+      - gap: [Beforefour, Runnum]
+        is: 23
+      - gap: [Runden, afterfour]
+        is: 35
 
 - fixture: layout-equation.qmd
   to: apaquarto-typst
@@ -3480,6 +3494,15 @@
         is: 25
       - gap: [Equnnumbered, Aftertwo]
         is: 25
+      # A tall display, as clear of the text as a short one.
+      - gap: [Beforethree, Tallnum]
+        is: 25
+      - gap: [Tallden, Afterthree]
+        is: 28
+      - gap: [Beforefour, Runnum]
+        is: 25
+      - gap: [Runden, afterfour]
+        is: 29
 
 - fixture: layout-equation-document.qmd
   to: apaquarto-pdf

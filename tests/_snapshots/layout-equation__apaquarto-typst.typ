@@ -1260,3 +1260,11 @@ Beforetwo words before the unnumbered equation.
 $ upright("Equnnumbered") = 2 $
 
 Aftertwo words after the unnumbered equation.
+
+Beforethree words before the tall equation.
+
+$ frac(upright("Tallnum"), sum_(i = 1)^n upright("Tallden")) $
+
+Afterthree words after the tall equation.
+
+Beforefour words before a tall equation that the paragraph runs on past $ frac(upright("Runnum"), sum_(i = 1)^n upright("Runden")) $ afterfour words that carry on the same paragraph.

@@ -751,21 +751,50 @@
 % would be pulled up over the line above.
 %
 % With the skips gone, a display taller than a line --- a fraction over a
-% sum --- is kept clear of the text only as TeX keeps any two lines clear,
-% by /lineskip, 1pt, where typst keeps it about half a line clear. Raising
-% /lineskip and /lineskiplimit would give it that, but they govern every
-% line: headings and figures moved with them (example.qmd), so they are
-% left alone (dev/priorities.md).
+% sum --- was kept clear of the text only as TeX keeps any two lines clear,
+% by /lineskip, 1pt, where typst keeps it as clear as a short one, about
+% 13pt of white in a manuscript. Raising /lineskip everywhere moved headings
+% and figures too, so it is raised around a display alone, to what keeps a
+% display as clear as a line of text keeps the next (/apadisplayclear: the
+% line spacing less a capital's height and a descender's depth), and the
+% display stays on the line wherever that is room enough
+% (tests/layout-equation.qmd). Above, inside the display's own group: a
+% display that opens a paragraph follows the empty line /apadisplaystart
+% takes back, whose depth is none, so a descender's depth is added there.
+% Below, the next line's distance is settled when that line is set, after
+% the group: /apadisplayafter ends the paragraph the display leaves open
+% (empty, or the text that runs on after it, which goes on unindented, as it
+% would have) and sets /prevdepth so that the next line stands that far
+% below the display and no nearer.
 /makeatletter
 /expandafter/g@addto@macro/csname normalsize /endcsname{%
   /setlength{/abovedisplayskip}{0pt}%
   /setlength{/belowdisplayskip}{0pt}%
   /setlength{/abovedisplayshortskip}{0pt}%
   /setlength{/belowdisplayshortskip}{0pt}}
+/newcommand{/apadisplayclear}{%
+  /dimexpr/baselineskip-/fontcharht/font`H-/fontchardp/font`g/relax}
 /newcommand{/apadisplaystart}{%
-  /ifvmode/ifinner/else/if@inlabel/else/if@noskipsec/else
-    /vskip-/baselineskip
-  /fi/fi/fi/fi}
+  /ifvmode
+    /ifinner/else/if@inlabel/else/if@noskipsec/else
+      /vskip-/baselineskip
+    /fi/fi/fi
+    /lineskip=/dimexpr/apadisplayclear+/fontchardp/font`g/relax
+  /else
+    /lineskip=/apadisplayclear
+  /fi
+  /lineskiplimit=/lineskip}
+/newcommand{/apadisplayafter}{%
+  /ifhmode
+    /par
+    /ifdim/prevdepth>-1000pt
+      /ifdim/dimexpr/baselineskip-/prevdepth-/fontcharht/font`H/relax
+          </apadisplayclear
+        /prevdepth=/dimexpr/baselineskip-/fontcharht/font`H-/apadisplayclear/relax
+      /fi
+    /fi
+    /noindent
+  /fi}
 % amsmath's displays, each started with /apadisplaystart. At the start of
 % the document, after every package that redefines them has done so.
 /AtBeginDocument{%
@@ -776,7 +805,8 @@
         /csname/apa@display/endcsname
       /expandafter/edef/csname/apa@display/endcsname{%
         /noexpand/apadisplaystart
-        /expandafter/noexpand/csname apa@plain@/apa@display/endcsname}}}}
+        /expandafter/noexpand/csname apa@plain@/apa@display/endcsname}%
+      /AddToHook{env//apa@display/after}{/apadisplayafter}}}}
 /makeatother
 
 % --- Headings ---------------------------------------------------------------

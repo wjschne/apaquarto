@@ -36,3 +36,17 @@ $$
 $$
 
 Aftertwo words after the unnumbered equation.
+
+Beforethree words before the tall equation.
+
+$$
+\frac{\text{Tallnum}}{\displaystyle\sum_{i=1}^{n} \text{Tallden}}
+$$
+
+Afterthree words after the tall equation.
+
+Beforefour words before a tall equation that the paragraph runs on past
+$$
+\frac{\text{Runnum}}{\displaystyle\sum_{i=1}^{n} \text{Runden}}
+$$
+afterfour words that carry on the same paragraph.
