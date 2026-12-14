@@ -321,15 +321,16 @@ local function meta(m)
   end
 
   -- A block quotation half an inch in on the left and not at all on the
-  -- right, with no space around it, and lists with none around them or
-  -- between their items. Journal mode and a dissertation set their own
-  -- quotations below and keep LaTeX's lists.
+  -- right, with no space around it. Journal mode and a dissertation set
+  -- their own quotations below.
   if mode ~= "jou" and mode ~= "thesis" then
     quarto.doc.include_text("in-header", "\\apaquote")
-    quarto.doc.include_text("in-header", "\\apalists")
   end
 
-  -- Lists indented as a word processor's are, in every mode.
+  -- Lists with no space around them or between their items beyond the
+  -- body's own line spacing, and indented as a word processor's are, in
+  -- every mode.
+  quarto.doc.include_text("in-header", "\\apalists")
   quarto.doc.include_text("in-header", "\\apalistindent")
 
   -- A dissertation sets a block quotation, a note and the entries of its

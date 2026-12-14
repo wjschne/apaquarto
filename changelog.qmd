@@ -16,7 +16,7 @@ engine: knitr
 - In typst, a paper whose body has no `#` heading keeps its title, Author Note and Abstract headings, which had been printed as plain text, and its `##` headings stay level 2, as in the other formats, rather than being promoted to level 1.
 - In .pdf manuscripts and student papers, a block quotation stands a line from the text above and below it, as in typst; it had stood about half a line further.
 - In typst document mode, a block quotation, a displayed equation, a list and each reference entry stand a line from the text around them, as in the .pdf; they had stood 16pt off, short of the 22pt line.
-- In .pdf manuscripts, student papers and document mode, a bulleted or numbered list stands a line from the text above and below it and its items a line apart, as in typst; the list had stood about half a line further off, and a loose list's items too.
+- In .pdf, a bulleted or numbered list stands a line from the text above and below it and its items a line apart, in every mode, as in typst; the list had stood about half a line further off, and a loose list's items too.
 - In .pdf, typst and .html, a list is indented as a word processor's list function indents it, as APA asks and as the .docx already did: the bullet or number a quarter inch in and the text half an inch, each level nested half an inch further.
 
 # Version 7.0.5

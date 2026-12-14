@@ -2770,6 +2770,12 @@
       # The 0.75in margin and every paragraph's 10pt indent.
       - left: Alphaone
         is: 64
+      # A list at the line spacing, 12pt from the text and between its
+      # items, as in typst; LaTeX's list spacing had set it 22pt off.
+      - gap: [Zetaone, Jlistone]
+        is: 12
+      - gap: [Jlistone, Jnumone]
+        is: 12
       # A list's marker a quarter inch and its text half an inch in from
       # the 0.75in margin.
       - left: "•"
@@ -2943,6 +2949,12 @@
         is: 144
       - right: Rightsource
         is: 504
+      # A list double spaced, 24pt from the text and between its items, as
+      # in typst; LaTeX's list spacing had set it 35pt off.
+      - gap: [Rightsource, Tlistone]
+        is: 24
+      - gap: [Tlistone, Tnumone]
+        is: 24
       # A list's marker a quarter inch and its text half an inch in from
       # the 1.5in margin.
       - left: "•"
