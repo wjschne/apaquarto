@@ -26,6 +26,11 @@ spacing; APA adds no space around a heading. Measured from body line to body
 line across the heading, since the bold of a heading is boxed taller than
 the roman of the body and reads a point or two out from a word beside it.
 
+A list is a line from the text above and below, and its items a line apart,
+whether or not blank lines stand between them. LaTeX's list spacing set a
+list 37pt from the text in the .pdf, and the items of a loose list 34pt
+apart.
+
 The words are made up so that each is found once.
 -->
 
@@ -42,3 +47,14 @@ Deltaone deltatwo.
 > Quoteone words of a quotation long enough that it has to run on to several lines, so that it is a block quotation and not a line of one, quotelast.
 
 Epsilonone epsilontwo.
+
+- Tightone words of a first item.
+- Tighttwo words of a second item.
+
+Zetaone zetatwo.
+
+1. Looseone words of a loose item.
+
+2. Loosetwo words of a loose item.
+
+Etaone etatwo.

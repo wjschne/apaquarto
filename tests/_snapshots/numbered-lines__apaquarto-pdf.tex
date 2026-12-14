@@ -1029,6 +1029,19 @@
        /topsep=0pt/partopsep=0pt}/item/relax}
     {/endlist}}
 
+% Bulleted and numbered lists, in the same modes, stand a line from the text
+% around them and set their items a line apart, as typst does
+% (tests/layout-manuscript.qmd, tests/layout-document.qmd). LaTeX's /topsep
+% and /partopsep stood a list 37pt from the text on either side in a
+% manuscript, against a line of 24, and /itemsep and /parsep set the items of
+% a loose list (one with blank lines between its items) 34pt apart. enumitem
+% sets these for itemize, enumerate and description alone; zeroing them in
+% /@listi would reach every environment built on a trivlist (center,
+% verbatim, theorems) too.
+/newcommand{/apalists}{%
+  /RequirePackage{enumitem}%
+  /setlist{topsep=0pt,partopsep=0pt,itemsep=0pt,parsep=0pt}}
+
 % A journal indents 16pt (measured from quote.pdf, a Group Dynamics article),
 % which is how the APA journals set one. typst-template.typ's jou layout does
 % the same.
@@ -1257,6 +1270,7 @@
 /renewcommand{/apalisttablename}{List of Tables}
 /setapashorttitle{LINES}
 /apaquote
+/apalists
 /usepackage[nolongtablepatch]{lineno}
 /linenumbers
 /usepackage{bookmark}

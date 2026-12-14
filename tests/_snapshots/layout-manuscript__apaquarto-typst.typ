@@ -1243,3 +1243,20 @@ Quoteone words of a quotation long enough that it has to run on to several lines
 #par()[#text(size:0.5em)[#h(0.0em)]]]
 #context v(-par.spacing)
 Epsilonone epsilontwo.
+
+- Tightone words of a first item.
+- Tighttwo words of a second item.
+
+#[#set par.line(numbering: none)
+#par()[#text(size:0.5em)[#h(0.0em)]]]
+#context v(-par.spacing)
+Zetaone zetatwo.
+
++ Looseone words of a loose item.
+
++ Loosetwo words of a loose item.
+
+#[#set par.line(numbering: none)
+#par()[#text(size:0.5em)[#h(0.0em)]]]
+#context v(-par.spacing)
+Etaone etatwo.

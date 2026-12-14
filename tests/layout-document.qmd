@@ -28,6 +28,10 @@ quotation both end at the margin.
 A block quotation, and each entry of the reference list, stands a line
 (22pt) from the text around it, as in the .pdf. The doc preset's block
 spacing was 8pt, which set them 16pt.
+
+A list is a line from the text above and below, and its items a line apart,
+in both formats. LaTeX's list spacing set a list 35pt from the text in the
+.pdf.
 -->
 
 Alphaone alphatwo.
@@ -39,6 +43,17 @@ Gammaone gammatwo.
 > Quoteone words of a quotation long enough that it has to run on to several lines, so that its full lines can be measured from end to end against the text block, quotelast.
 
 Bodyone words of a body paragraph long enough that it has to run on to several lines, so that its full lines can be measured from end to end against the text block, bodylast.
+
+- Tightone words of a first item.
+- Tighttwo words of a second item.
+
+Zetaone zetatwo.
+
+1. Looseone words of a loose item.
+
+2. Loosetwo words of a loose item.
+
+Etaone etatwo.
 
 # References
 

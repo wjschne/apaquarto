@@ -1240,6 +1240,23 @@ Quoteone words of a quotation long enough that it has to run on to several lines
 #context v(-par.spacing)
 Bodyone words of a body paragraph long enough that it has to run on to several lines, so that its full lines can be measured from end to end against the text block, bodylast.
 
+- Tightone words of a first item.
+- Tighttwo words of a second item.
+
+#[#set par.line(numbering: none)
+#par()[#text(size:0.5em)[#h(0.0em)]]]
+#context v(-par.spacing)
+Zetaone zetatwo.
+
++ Looseone words of a loose item.
+
++ Loosetwo words of a loose item.
+
+#[#set par.line(numbering: none)
+#par()[#text(size:0.5em)[#h(0.0em)]]]
+#context v(-par.spacing)
+Etaone etatwo.
+
 = References
 <references>
 References marked with an asterisk indicate studies included in the meta-analysis.

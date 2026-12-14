@@ -2796,6 +2796,19 @@
         is: 24
       - gap: [quotelast, Epsilonone]
         is: 24
+      # A list a line from the text above and below, its items a line apart,
+      # loose or tight. LaTeX's list spacing set a list 37pt from the text
+      # and a loose list's items 34pt apart.
+      - gap: [Epsilonone, Tightone]
+        is: 24
+      - gap: [Tightone, Tighttwo]
+        is: 24
+      - gap: [Tighttwo, Zetaone]
+        is: 24
+      - gap: [Looseone, Loosetwo]
+        is: 24
+      - gap: [Loosetwo, Etaone]
+        is: 24
       # The inch of margin and the half-inch indent, a paragraph's first
       # line and the whole of a block quotation.
       - left: Alphaone
@@ -2823,6 +2836,17 @@
       - gap: [Deltaone, Quoteone]
         is: 24
       - gap: [quotelast, Epsilonone]
+        is: 24
+      # A list a line from the text and its items a line apart, as in the .pdf.
+      - gap: [Epsilonone, Tightone]
+        is: 24
+      - gap: [Tightone, Tighttwo]
+        is: 24
+      - gap: [Tighttwo, Zetaone]
+        is: 24
+      - gap: [Looseone, Loosetwo]
+        is: 24
+      - gap: [Loosetwo, Etaone]
         is: 24
       - left: Alphaone
         is: 108
@@ -3455,6 +3479,17 @@
         is: 22
       - gap: [quotelast, Bodyone]
         is: 22
+      # A list a line from the text and its items a line apart.
+      - gap: [bodylast, Tightone]
+        is: 22
+      - gap: [Tightone, Tighttwo]
+        is: 22
+      - gap: [Tighttwo, Zetaone]
+        is: 22
+      - gap: [Looseone, Loosetwo]
+        is: 22
+      - gap: [Loosetwo, Etaone]
+        is: 22
       - gap: [Austen, Masked]
         is: 22
       # A quotation half an inch in on the left and not at all on the right:
@@ -3483,6 +3518,18 @@
       - gap: [Gammaone, Quoteone]
         is: 22
       - gap: [quotelast, Bodyone]
+        is: 22
+      # A list a line from the text and its items a line apart, as in
+      # typst. LaTeX's list spacing had set a list 35pt from the text.
+      - gap: [bodylast, Tightone]
+        is: 22
+      - gap: [Tightone, Tighttwo]
+        is: 22
+      - gap: [Tighttwo, Zetaone]
+        is: 22
+      - gap: [Looseone, Loosetwo]
+        is: 22
+      - gap: [Loosetwo, Etaone]
         is: 22
       # Reference entries a line apart.
       - gap: [Austen, Masked]
