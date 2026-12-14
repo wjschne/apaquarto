@@ -18,6 +18,10 @@ of its own. Started between paragraphs, \[ takes back the line it opens
 opened an empty indented line first and stood a line further down than
 \[ (44pt against 22 in document mode). Typst sets both alike.
 
+A display taller than a line, a fraction over a sum, stands as clear of the
+text above and below as a short one, whether the paragraph ends at it or
+runs on past it. The .pdf had kept it only TeX's 1pt \lineskip clear.
+
 The words inside \text{} are there to be measured.
 -->
 

@@ -22,6 +22,10 @@ they were measured against the journal.
 The space between two paragraphs is the space between two lines, 12pt.
 typst's was Typst's own 1.2em instead, 7pt more, from Typst 0.12 until
 typst-template.typ set par's spacing; nothing in the .typ showed it.
+
+A list is a line, 12pt, from the text above it and its items a line apart,
+indented as a word processor's list function indents it. The .pdf had set
+it with LaTeX's list spacing, about half a line further off.
 -->
 
 Alphaone alphatwo.

@@ -37,6 +37,10 @@ the left, which the Graduate School asks for though APA does not. The dash
 attribution under the second is set against the quotation's right edge, so
 the end of its line is where that edge is.
 
+A list is a line, 24pt, from the text above it and its items a line apart,
+indented as a word processor's list function indents it. The .pdf had set
+it with LaTeX's list spacing, about half a line further off.
+
 Each line measured begins with a word made up for it, and a line is ended by
 hand (a backslash) where two lines of one paragraph are wanted.
 -->

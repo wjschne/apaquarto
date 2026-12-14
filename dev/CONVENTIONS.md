@@ -313,7 +313,13 @@ exception recorded under FILT-2), 2 (header comments added to
 own, checked in Quarto's source and recorded in ARCHITECTURE.md). New rows
 take the next number, 7, so that references to old rows stay valid.
 
-No inconsistencies are open.
+Reviewed for 7.1.0 on 2026-12-14, against the code changed since 7.0.5.
+Fixed: TEST-1 comments for the tall displays in `layout-equation.qmd` and
+the lists in `layout-journal.qmd` and `layout-thesis.qmd`; FILT-4, the
+`author-note` heading id that `formatlatex` and `typstfrontmatter` find
+the note by, recorded in ARCHITECTURE.md; CHG-2, the format named in the
+`suppress-author-note` entry. One row is open.
 
 | # | Rule | Departure | Suggested resolution |
 |---|---|---|---|
+| 7 | FILT-3 | `formatlatex.lua` keeps its own `is_spacing`, beside `frontmatterlayout.is_spacing` that `typstfrontmatter` uses. The two disagree: only the .pdf's counts a `Para` or a `Space` as spacing, only typst's a page break. | After 7.1.0: one `is_spacing` in `frontmatterlayout.lua` that takes both shapes, the page break for typst only, with the front-matter fixtures run in both formats. |

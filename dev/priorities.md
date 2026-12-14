@@ -8,7 +8,7 @@ Last reviewed: 2026-12-08
 
 7.0.5 is dated 2026-12-08. The next is 7.1.0 (CHG-5): a student paper now leaves out its author note by default, and .pdf document mode is set as a continuous article. Its changelog section is started.
 
-- [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
+- [x] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
 - [x] Add a changelog entry for every user-visible change since 7.0.5: check `git log v7.0.5..main`
 - [ ] `make test` passes locally, with no new known failures
 - [x] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty

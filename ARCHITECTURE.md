@@ -209,6 +209,7 @@ filter across a stage boundary, breaks a consumer that may be far away.
 | `apa-affiliations-different` | `apastriptitle` | `frontmatter` |
 | `.list-of-contents`, `.list-of-figures`, `.list-of-tables` Divs | `frontmatter` | `htmlcontents`, `docxcontents`, `formatlatex`, `typstfrontmatter` |
 | `Div.apa-frontmatter` (latex, typst) | `frontmatter` | `formatlatex` and `typstfrontmatter`, which lay it out and remove it |
+| Header id `author-note` (its class, `AuthorNote`, is shared with the Abstract and Impact Statement headings) | `frontmatter` | `formatlatex` (document mode) and `typstfrontmatter`, which take the note from under it to the foot of the first page |
 | `FigureNote`, `NoIndent` | `utilsapa.make_note` (via `apanote`, `floatwithsubfigure`, `floatlatex`, `formattypst`) | `formatlatex`, css, reference doc, `docxlayout`, `apatwocolumntypst` |
 | Table custom-style `ApaEquation`, `meta["apa-equation-numbers"]` | `docxequation` | `docxreferencedoc` (writes the `ApaEquation` table style, through `referencedoc.patch_equation_style`, only when the field is set), `docxcolumnwidths` (passes such a table over) |
 | `quote-attribution` div (custom-style `QuoteAttribution`), `meta["apa-quote-attribution"]` | `apaquote` | `formatlatex` (`apaquoteattribution` environment), `formattypst` (right-aligned), `apa.css`, `docxreferencedoc` (writes the `QuoteAttribution` style, through `referencedoc.patch_attribution_style`, only when the field is set) |
@@ -220,7 +221,7 @@ filter across a stage boundary, breaks a consumer that may be far away.
 The class vocabulary each writer understands:
 
 - **latex** (`formatlatex`): Header `.title` (ids `title`, `firstheader`),
-  Header `.AuthorNote`, Div `.Author`, `.AbstractFirstParagraph`,
+  Header `.AuthorNote` (id `author-note`), Div `.Author`, `.AbstractFirstParagraph`,
   `.list-of-*`, `.FigureNote`, and `Div.apa-frontmatter`, which it sorts
   itself into `.JournalMasthead`, `.JournalWide`, `.JournalNarrow` and
   `.JournalNote` in journal mode.
