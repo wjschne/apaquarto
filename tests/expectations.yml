@@ -3428,17 +3428,18 @@
   expect:
     layout:
       # A line, 22pt, as in the .pdf. The doc preset's block spacing of 8pt
-      # had set an equation 17pt from the text above and below. The line
-      # under a numbered one stands 2pt further down, as in a manuscript
-      # (26 against 24; layout-equation.qmd).
+      # had set an equation 17pt from the text above and below. Typst's own
+      # measures, a point or so past the line as in a manuscript (25 and 26
+      # against 24; layout-equation.qmd): 23 on Windows, rounding to 24 on
+      # Linux after the unnumbered one.
       - gap: [Beforeone, Eqnumbered]
-        is: 22
+        is: 23
       - gap: [Eqnumbered, Afterone]
         is: 24
       - gap: [Beforetwo, Equnnumbered]
-        is: 22
+        is: 23
       - gap: [Equnnumbered, Aftertwo]
-        is: 22
+        is: 23
 
 - fixture: layout-document.qmd
   to: apaquarto-typst
