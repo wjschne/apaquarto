@@ -912,10 +912,15 @@
 % which set the paragraphs of a quotation, and the attribution under it,
 % further apart than the lines of the text around it.
 %
-% A manuscript, a student paper and a document indent half an inch.
+% A manuscript, a student paper and a document indent half an inch, and set
+% no space above or below a quotation beyond the lines it is on, which is how
+% typst sets one (tests/layout-manuscript.qmd, tests/layout-document.qmd).
+% LaTeX's list puts its \topsep and \partopsep above and below, which stood a
+% quotation 37pt from the text on either side, against a line of 24.
 \newcommand{\apaquote}{%
   \renewenvironment{quote}
-    {\list{}{\leftmargin=0.5in\rightmargin=0pt\parsep=0pt}\item\relax}
+    {\list{}{\leftmargin=0.5in\rightmargin=0pt\parsep=0pt
+       \topsep=0pt\partopsep=0pt}\item\relax}
     {\endlist}}
 
 % A journal indents 16pt (measured from quote.pdf, a Group Dynamics article),
@@ -1043,17 +1048,6 @@
     \kern-3\p@\hrule\@width.33\columnwidth\@height.5\p@\kern2.6\p@}%
   \@ifundefined{cslhangindent}{}{\setlength{\cslhangindent}{\apadocparindent}}}
 \makeatother
-
-% A block quotation half an inch in on the left, as in a manuscript, and with
-% no space above or below it beyond the lines it is set on, which is how typst
-% sets one in every mode (tests/layout-manuscript.qmd). LaTeX's list puts its
-% topsep and partopsep above and below, which stood a quotation about a third
-% of a line further from the text around it.
-\newcommand{\apadocquote}{%
-  \renewenvironment{quote}
-    {\list{}{\leftmargin=0.5in\rightmargin=0pt\parsep=0pt
-       \topsep=0pt\partopsep=0pt}\item\relax}
-    {\endlist}}
 
 % Justified, with the quarter-inch indent. Written into the body, as the
 % journal's indent is (\apajournalindent): the preamble's half inch would

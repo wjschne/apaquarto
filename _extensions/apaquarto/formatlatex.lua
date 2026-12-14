@@ -321,11 +321,9 @@ local function meta(m)
   end
 
   -- A block quotation half an inch in on the left and not at all on the
-  -- right. Journal mode and a dissertation set their own below, and a plain
-  -- document sets one with no space around it.
-  if mode == "doc" then
-    quarto.doc.include_text("in-header", "\\apadocquote")
-  elseif mode ~= "jou" and mode ~= "thesis" then
+  -- right, with no space around it. Journal mode and a dissertation set
+  -- their own below.
+  if mode ~= "jou" and mode ~= "thesis" then
     quarto.doc.include_text("in-header", "\\apaquote")
   end
 

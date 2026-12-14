@@ -2790,8 +2790,17 @@
       # every heading made this 72pt.
       - gap: [Betaone, Gammaone]
         is: 48
-      # The inch of margin and the half-inch indent.
+      # A block quotation is a line from the text above and below, as in
+      # typst. LaTeX's list topsep stood it about a third of a line further.
+      - gap: [Deltaone, Quoteone]
+        is: 24
+      - gap: [quotelast, Epsilonone]
+        is: 24
+      # The inch of margin and the half-inch indent, a paragraph's first
+      # line and the whole of a block quotation.
       - left: Alphaone
+        is: 108
+      - left: Quoteone
         is: 108
       - size: Betaone
         is: 12

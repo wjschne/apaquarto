@@ -14,6 +14,7 @@ engine: knitr
 - In .pdf document mode (`documentmode: doc`) the paper is set as typst sets it, a continuous article with the title, inset abstract and author note on the first page and the page number at the foot; it had been set as a manuscript without page breaks.
 - In .pdf a displayed equation stands a line from the text above and below it in every mode, as in typst; it had stood two lines down.
 - In typst, a paper whose body has no `#` heading keeps its title, Author Note and Abstract headings, which had been printed as plain text, and its `##` headings stay level 2, as in the other formats, rather than being promoted to level 1.
+- In .pdf manuscripts and student papers, a block quotation stands a line from the text above and below it, as in typst; it had stood about half a line further.
 
 # Version 7.0.5
 - 2026-12-08
