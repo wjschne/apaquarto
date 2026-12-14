@@ -3485,24 +3485,37 @@
   to: apaquarto-typst
   expect:
     layout:
+      # Within 2pt: each gap runs from a word of the text to one of the
+      # equation, which is set in the math font. On macos typst finds Times,
+      # elsewhere Times New Roman, and pdftools boxes a Times word 2pt taller,
+      # so its baseline reads 2pt lower though the line stands where it does
+      # on windows (cross-platform.yml, 2026-12-14).
       # Typst's, which the .pdf follows to within a point or two.
       - gap: [Beforeone, Eqnumbered]
         is: 25
+        within: 2
       - gap: [Eqnumbered, Afterone]
         is: 26
+        within: 2
       - gap: [Beforetwo, Equnnumbered]
         is: 25
+        within: 2
       - gap: [Equnnumbered, Aftertwo]
         is: 25
+        within: 2
       # A tall display, as clear of the text as a short one.
       - gap: [Beforethree, Tallnum]
         is: 25
+        within: 2
       - gap: [Tallden, Afterthree]
         is: 28
+        within: 2
       - gap: [Beforefour, Runnum]
         is: 25
+        within: 2
       - gap: [Runden, afterfour]
         is: 29
+        within: 2
 
 - fixture: layout-equation-document.qmd
   to: apaquarto-pdf
@@ -3524,6 +3537,11 @@
   to: apaquarto-typst
   expect:
     layout:
+      # Within 2pt: each gap runs from a word of the text to one of the
+      # equation, which is set in the math font. On macos typst finds Times,
+      # elsewhere Times New Roman, and pdftools boxes a Times word 2pt taller,
+      # so its baseline reads 2pt lower though the line stands where it does
+      # on windows (cross-platform.yml, 2026-12-14).
       # A line, 22pt, as in the .pdf. The doc preset's block spacing of 8pt
       # had set an equation 17pt from the text above and below. Typst's own
       # measures, a point or so past the line as in a manuscript (25 and 26
@@ -3531,12 +3549,16 @@
       # Linux after the unnumbered one.
       - gap: [Beforeone, Eqnumbered]
         is: 23
+        within: 2
       - gap: [Eqnumbered, Afterone]
         is: 24
+        within: 2
       - gap: [Beforetwo, Equnnumbered]
         is: 23
+        within: 2
       - gap: [Equnnumbered, Aftertwo]
         is: 23
+        within: 2
 
 - fixture: layout-document.qmd
   to: apaquarto-typst

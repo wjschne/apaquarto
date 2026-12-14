@@ -786,9 +786,12 @@ run_job <- function(job) {
   # folder, so one render can find the copy gone before it has set the
   # copy's time: "No such file or directory (os error 2): utime
   # '.../tests/apa.csl'", as a typst job did on the Quarto release
-  # (2026-12-14).
+  # (2026-12-14), or find it gone before it could take it away itself:
+  # "(os error 2): remove '.../tests/apa.csl'", as one did on macos the same
+  # day.
   transient <- c("os error 32", "database is locked",
-                 "disk I/O error (Quarto cache", "(os error 2): utime")
+                 "disk I/O error (Quarto cache", "(os error 2): utime",
+                 "(os error 2): remove")
   if (!is.null(status) && status != 0 &&
       any(vapply(transient, function(text) any(grepl(text, rendered, fixed = TRUE)),
                  logical(1)))) {
