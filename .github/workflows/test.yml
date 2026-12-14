@@ -82,6 +82,32 @@ jobs:
       - name: Install rsvg-convert for svg images in pdf
         run: sudo apt-get install -y librsvg2-bin
 
+      # The LaTeX packages the fixtures need beyond TinyTeX's own, installed
+      # once before they render, as quarto-versions.yml and cross-platform.yml
+      # do. Left to quarto, each render installs what it finds missing, and
+      # with four fixtures rendering at once one render's "updating existing
+      # packages" pulled TeX Live out from under another: lualatex stopped on
+      # the first line with "module 'expl3' not found" (ec4a450, 2026-12-14),
+      # and every .pdf failed the same way on 41fa73f the day before. The
+      # renders had installed orcidlink, selnolig, luatexbase, babel-german
+      # and German hyphenation (hyph-de-1996.tex is in hyphen-german, which
+      # babel-german does not bring). Each file is looked up in TeX Live
+      # rather than named as a package, since a package's name is not always
+      # the file's, and the package taken is the one holding a file of exactly
+      # that name.
+      - name: Install the LaTeX packages the fixtures use
+        run: |
+          tlmgr=$(command -v tlmgr || ls "$HOME"/.TinyTeX/bin/*/tlmgr | head -n 1)
+          "$tlmgr" update --self
+          for file in orcidlink.sty nameref.sty luatexbase.sty selnolig.sty \
+                      ngerman.ldf hyph-de-1996.tex; do
+            package=$("$tlmgr" search --global --file "$file" | awk -v f="/$file" '
+              /^[^\t].*:$/ { p = substr($0, 1, length($0) - 1); next }
+              index($0, f) == length($0) - length(f) + 1 { print p; exit }')
+            echo "$file: ${package:-not found}"
+            if [ -n "$package" ]; then "$tlmgr" install "$package"; fi
+          done
+
       - name: Show versions
         run: |
           quarto --version
