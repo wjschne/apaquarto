@@ -18,8 +18,8 @@ Last reviewed: 2026-12-08
 - [x] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers). Rendering `example.qmd` to .docx at the repository root leaves it patched; put it back with `git restore` afterwards.
 - [x] Render `example.qmd` in every format and mode (`make all`) and look at the pages, beside the same renders from the last release's tag (a `git worktree` of it). For 7.0.5 this found a link lost from the title page that no fixture caught.
 - [x] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
-- [ ] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`
-- [ ] Bump `version` in `_extension.yml` and set the changelog heading and date
+- [x] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`
+- [x] Bump `version` in `_extension.yml` and set the changelog heading and date
 
 ## Known gaps between formats
 
