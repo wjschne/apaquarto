@@ -62,8 +62,6 @@ quarto::quarto_use_template("wjschne/apaquarto")
 
 A prompt will ask if you trust the author (me) not to run malicious code. To proceed, answer `Yes` or just `Y`.
 
-
-
 ### Using the Terminal
 
 If you are not an R user, you can create a new article directly in the terminal. Navigate to the folder where you want to create your file (e.g., `cd path/to/my/folder`), and run this command:

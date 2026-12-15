@@ -885,7 +885,7 @@ window.Quarto = {
 <ul>
 <li><code>manuscript</code> Manuscript: Similar to .docx format</li>
 <li><code>journal</code> Journal: A polished two-column format similar to many APA journals.</li>
-<li><code>document</code> Document: Similar to default <span class="math inline">\(\LaTeX\)</span> articles.</li>
+<li><code>document</code> Document: Similar to default <span class="math inline">\(\LaTeX\)</span> articles: one continuous column with no title page or running head, the title, an inset abstract and the author note (as a footnote) on the first page, and the page number at the foot.</li>
 <li><code>student</code> Student: Formatted for student papers</li>
 <li><code>thesis</code> Thesis/Dissertation: Formatted according to Temple University’s <em>Dissertation &amp; Thesis Handbook</em></li>
 </ul>
@@ -893,7 +893,7 @@ window.Quarto = {
 </dd>
 <dt><code>course</code> <code>professor</code> <code>duedate</code> <code>note</code></dt>
 <dd>
-<p>Fields that are used only for student papers (<code>stu</code> mode).</p>
+<p>Fields that are used only for student papers (<code>stu</code> mode). A student paper leaves out the author note; to include it, set <code>suppress-author-note: false</code>.</p>
 <p>Example:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">course</span><span class="kw">:</span><span class="at"> Introduction to Statistics (EDUC 5101)</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">professor</span><span class="kw">:</span><span class="at"> W. Joel Schneider</span></span>
@@ -1333,7 +1333,8 @@ window.Quarto = {
 </dd>
 <dt><span id="opt-suppress-author-note"><code>suppress-author-note</code></span></dt>
 <dd>
-<p>Suppress the entire author note</p>
+<p>Suppress the entire author note: its heading, the ORCID lines, the status-change and disclosures paragraphs, the CRediT statement, and the correspondence paragraph.</p>
+<p>A student paper (<code>documentmode: stu</code>) has no author note unless the instructor asks for one, so there it is suppressed unless this is set to <code>false</code>. In every other mode it is shown unless this is set to <code>true</code>.</p>
 </dd>
 <dt><span id="opt-suppress-orcid"><code>suppress-orcid</code></span></dt>
 <dd>
