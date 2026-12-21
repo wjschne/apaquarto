@@ -11,6 +11,165 @@
 
 local M = {}
 
+-- A render's turn with the reference document -----------------------------
+--
+-- Pandoc reads the reference document from the one path it was given (the
+-- extension's own copy, relative to the document's folder), and a filter
+-- cannot point it at a copy of its own, so two .docx renders at once share
+-- the file. Each patches it for its own document, and one whose writer read
+-- it after the other had patched it came out with the other's running head,
+-- page size and fonts. So a render takes a turn with the file before it
+-- reads or patches it and keeps the turn until its writer has read it.
+--
+-- The turn is a folder in the system's temporary folder, named for the
+-- reference document's full path, made by whoever takes the turn (making a
+-- folder fails when it is already there, so only one render can). Pandoc
+-- runs no filter after its writer, so a render cannot give its turn back;
+-- the next render takes it over once the render holding it is over:
+--
+-- * On windows the holder keeps the file "owner" in the folder open, and an
+--   open file cannot be deleted. It stays open until pandoc has begun writing
+--   the output, by which time the writer has read the reference document
+--   (checked with pandoc 3.10 on 2026-12-21). Deleting "owner" succeeds only
+--   once the holder is over.
+-- * Elsewhere a file can be deleted while it is open, so "owner" holds the
+--   holder's process id instead, and the holder is over when no pandoc runs
+--   under that id.
+--
+-- A render that waits for a holder still running waits a moment more after
+-- it is over, for the holder's writer to have read the file. A render that
+-- waits longer than kWaitSeconds goes ahead without its turn, as every
+-- render did before turns, with a warning.
+
+local kWaitSeconds = 60
+local kGraceSeconds = 0.3
+local windows = pandoc.system.os == "mingw32"
+
+local function sleep(seconds)
+  if not windows and pcall(pandoc.pipe, "sleep", { tostring(seconds) }, "") then
+    return
+  end
+  -- os.clock counts the processor time this process uses, which a loop that
+  -- does nothing else uses all of.
+  local start = os.clock()
+  while os.clock() - start < seconds do end
+end
+
+local function absolute(path)
+  local cwd = pandoc.system.get_working_directory()
+  local full = path
+  if not (path:match("^/") or path:match("^%a:[/\\]") or path:match("^[/\\][/\\]")) then
+    full = cwd .. "/" .. path
+  end
+  full = full:gsub("\\", "/")
+  if windows then full = full:lower() end
+  return full
+end
+
+local function turn_folder(path)
+  local tmp = os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP")
+    or "/tmp"
+  return tmp .. "/apaquarto-refdoc-" ..
+    pandoc.utils.sha1(absolute(path)):sub(1, 16) .. ".lock"
+end
+
+local function exists(file)
+  local f = io.open(file, "rb")
+  if f then f:close() return true end
+  return false
+end
+
+-- This pandoc's process id, the parent of the shell that prints its own
+-- parent's; nil where there is no shell.
+local function process_id()
+  local ok, out = pcall(pandoc.pipe, "sh", { "-c", "echo $PPID" }, "")
+  if not ok then return nil end
+  return out:match("%d+")
+end
+
+-- true while a pandoc runs under id. A process that cannot be looked up is
+-- taken to be over, so that a missing ps never holds a render up.
+local function pandoc_running(id)
+  local ok, out = pcall(pandoc.pipe, "ps", { "-p", id, "-o", "comm=" }, "")
+  return ok and out:lower():find("pandoc", 1, true) ~= nil
+end
+
+-- Is the holder of the turn whose owner file this is still running? "over"
+-- also means this render deleted the owner file, so that no other render
+-- takes the turn over at the same time; "unknown" when there is no owner
+-- file (a holder that has just made the folder, or one that took it over and
+-- has yet to make it again).
+local function holder(owner)
+  if windows then
+    if os.remove(owner) then return "over" end
+    return exists(owner) and "running" or "unknown"
+  end
+  local f = io.open(owner, "rb")
+  if not f then return "unknown" end
+  local id = f:read("a"):match("%d+")
+  f:close()
+  -- Not written yet, or by a holder that found no shell to ask its id of.
+  if not id then return "unknown" end
+  if pandoc_running(id) then return "running" end
+  if os.remove(owner) then return "over" end
+  return "unknown"
+end
+
+-- Takes this render's turn with the reference document, waiting for another
+-- render's to be over. Kept by the module until pandoc closes it.
+function M.take_turn()
+  if M.turn_taken then return end
+  local path = PANDOC_WRITER_OPTIONS.reference_doc
+  if not path then return end
+  M.turn_taken = true
+  local folder = turn_folder(path)
+  local owner = folder .. "/owner"
+  local start = os.time()
+  local waited = false
+  local unknown_since = nil
+  local id = (not windows) and process_id() or ""
+  while true do
+    if pcall(pandoc.system.make_directory, folder) then
+      local f = io.open(owner, "w")
+      if f then
+        f:write(id or "")
+        f:flush()
+        if windows then
+          -- Open until pandoc closes it; see above.
+          M.owner_handle = f
+        else
+          f:close()
+        end
+      end
+      if waited then sleep(kGraceSeconds) end
+      return
+    end
+    local state = holder(owner)
+    if state == "over" then
+      pcall(pandoc.system.remove_directory, folder, true)
+      unknown_since = nil
+    elseif state == "running" then
+      waited = true
+      unknown_since = nil
+    else
+      unknown_since = unknown_since or os.time()
+      -- A folder left with no owner file for this long was left by a render
+      -- that stopped between making the one and the other.
+      if os.time() - unknown_since > 5 then
+        pcall(pandoc.system.remove_directory, folder, true)
+        unknown_since = nil
+      end
+    end
+    if os.time() - start > kWaitSeconds then
+      quarto.log.warning("Another render has held the reference document " ..
+        path .. " for over " .. kWaitSeconds .. " seconds; going ahead without" ..
+        " waiting for it, so either .docx may take the other's page settings.")
+      return
+    end
+    if state ~= "over" then sleep(0.1) end
+  end
+end
+
 -- The reference document as a zip archive, and its path; nil and a reason
 -- when there is none or it cannot be read.
 function M.read()

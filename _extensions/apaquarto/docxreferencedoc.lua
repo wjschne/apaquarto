@@ -886,6 +886,10 @@ end
 
 function Pandoc(doc)
   if not PANDOC_WRITER_OPTIONS.reference_doc then return nil end
+  --- Before the reference document is read, and kept until the writer has
+  --- read it, so that another .docx render at the same time does not patch
+  --- it in between (see referencedoc.lua).
+  referencedoc.take_turn()
   local landscape = has_landscape(doc)
 
   local mainfont = clean_font(doc.meta.mainfont)

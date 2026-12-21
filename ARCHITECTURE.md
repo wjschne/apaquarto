@@ -380,9 +380,13 @@ Recorded so a change does not make it worse. Roughly in order of payoff.
    finished file (written beside it, then renamed over it) rather than
    emptying and rewriting it, so a render reading it at that moment no
    longer finds it half written; it writes nothing when a render changes
-   nothing. What is left: two renders at once can each find the other's
-   changes in the file, so one .docx may take the other's margins or running
-   head. `run-tests.R` therefore still takes docx renders in turn.
+   nothing. Two renders at once no longer take each other's changes:
+   `referencedoc.take_turn()` gives each a turn with the file, from before
+   `docxreferencedoc` reads it until the render's writer has read it (a
+   folder in the system's temporary folder, taken over once the pandoc
+   holding it is over), so `run-tests.R` runs docx renders alongside one
+   another. What is left: the file in the extension is still changed by a
+   render, which is why `check_reference_doc()` stays.
 3. **Two front-matter systems**: `frontmatter.lua` and `thesisfrontmatter.lua`
    each lay out a first page. In thesis mode `frontmatter.lua` now builds
    only the title and the running head (both still needed) and skips the

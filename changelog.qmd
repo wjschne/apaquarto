@@ -7,6 +7,9 @@ engine: knitr
 
 # Future Version Wishlist
 
+# Version 7.1.1
+- Two documents rendered to .docx at the same time in one project each keep their own page size, margins, fonts and running head; one had come out with the other's.
+
 # Version 7.1.0
 - 2026-12-14
 - A student paper (`documentmode: stu`) leaves out the author note in every format, as APA's student papers do; set `suppress-author-note: false` to keep it.
