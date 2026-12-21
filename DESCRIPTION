@@ -13,7 +13,7 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 SystemRequirements: Quarto (>= 1.9.0)
 Suggests:
-    apa7,
+    apa7 (>= 0.3.0),
     conflicted,
     flextable,
     ftExtra,
