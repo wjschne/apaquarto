@@ -35,7 +35,7 @@ From [Known structural debt](../ARCHITECTURE.md#known-structural-debt) in `ARCHI
 
 ## Package quality
 
-- [ ] `example.qmd` hides a deprecation warning from `apa_chisq(table_width, font_size)` with `warning: false`. Once apa7's new `apa_chisq()` is on CRAN, pipe it to `apa_flextable(table_width = .45, font_size = 10, note = TRUE)` and drop the option.
+- [x] `example.qmd` hides a deprecation warning from `apa_chisq(table_width, font_size)` with `warning: false`. Once apa7's new `apa_chisq()` is on CRAN, pipe it to `apa_flextable(table_width = .45, font_size = 10, note = TRUE)` and drop the option.
 
 ## Backlog
 
