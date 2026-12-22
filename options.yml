@@ -161,7 +161,8 @@ general:
 
       In typst it is given to tables written in markdown or with
       `knitr::kable`, and not to those a package such as flextable writes. A
-      table in .pdf or typst with 15 rows or fewer is kept on one page.
+      table in .pdf or typst with 15 rows or fewer is kept on one page, unless
+      it is too tall to fit there with its title.
   - name: numbered-lines
     description: |
       Numbered lines (every format but .html, which has no pages to number

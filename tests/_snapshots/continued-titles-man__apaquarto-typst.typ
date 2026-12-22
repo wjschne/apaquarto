@@ -264,13 +264,15 @@
 // that the block simply has nothing to hold it.
 #let apasticky = if sys.version >= version(0, 12, 0) { (sticky: true) } else { (:) }
 
-// The body of a table that may break over pages and has a note under it
-// (formattypst.lua's keep_body). typst keeps the whole of a sticky block with
+// The height of a page's text, and of a table set across it.
+//
+// apalongtable is the body of a table that may break over pages and has a
+// note under it (formattypst.lua's keep_body). typst keeps the whole of a sticky block with
 // what follows, so a table that takes no more than three quarters of a page,
 // which leaves room for its title and the start of its note, stays with
 // them. A taller one is let go: held, it went to the next page to be with its
 // note and left its title on a page of its own.
-#let apalongtable(body) = context {
+#let apatableroom(body) = {
   let m = page.margin
   let side(key, axis) = if type(m) == dictionary {
     m.at(key, default: m.at(axis, default: m.at("rest", default: 1in)))
@@ -280,8 +282,27 @@
   }
   let room = height - side("top", "y") - side("bottom", "y")
   let measure-width = width - side("left", "x") - side("right", "x")
-  let whole = measure(block(width: measure-width, body)).height <= 0.75 * room
+  (room: room, height: measure(block(width: measure-width, body)).height)
+}
+#let apalongtable(body) = context {
+  let (room, height) = apatableroom(body)
+  let whole = height <= 0.75 * room
   block(breakable: true, ..if whole { apasticky } else { (:) }, body)
+}
+
+// The body of a table of few rows, which is kept whole unless its cells make
+// it too tall to share a page with its title and the start of its note: about
+// four double-spaced lines, and two more for the note. Held whole, a taller
+// one left its title on a page of its own, and one taller than a page ran off
+// the foot of it (tests/layout-table-tall.qmd).
+#let apashorttable(note: false, body) = context {
+  let (room, height) = apatableroom(body)
+  let need = if note { 11em } else { 8em }
+  if height + need.to-absolute() <= room {
+    block(breakable: false, ..if note { apasticky } else { (:) }, body)
+  } else {
+    block(breakable: true, body)
+  }
 }
 
 // The leading inside a table for each table-spacing, so that its rows stand
@@ -1432,20 +1453,21 @@ supplement: "Table",
 Between.
 
 #figure([
-#block(breakable: false)[
+#apashorttable(note: false)[
 #[
 #show table: set par(leading: apatableleadings.double, spacing: apatableleadings.double)
 #table(
   columns: 2,
   align: (auto,auto,),
-  inset: apatablecells("double", 5, 1).inset , stroke: apatablecells("double", 5, 1).stroke,
-  table.header([#align(bottom + start)[
+  inset: apacontinuedcells(apatablecells("double", 5, 1).inset, 0pt) , stroke: apacontinuedcells(apatablecells("double", 5, 1).stroke, none),
+  table.header(table.cell(align: left, colspan: 2)[#apacontinuedtitle(<apa-continued-2>)[Table 2 (cont.)]],
+    [#align(bottom + start)[
     Item
     ]], [#align(bottom + start)[
     Value
     ]],),
   table.hline(),
-  [Bone1], [1],
+  [#metadata(none) <apa-continued-2>Bone1], [1],
   [Bone2], [2],
   [Bone3], [3],
   [Bone4], [4],
@@ -1476,14 +1498,14 @@ More text.
   columns: 2,
   align: (auto,auto,),
   inset: apacontinuedcells(apatablecells("double", 46, 1).inset, 0pt) , stroke: apacontinuedcells(apatablecells("double", 46, 1).stroke, none),
-  table.header(table.cell(align: left, colspan: 2)[#apacontinuedtitle(<apa-continued-2>)[Table 3 (cont.)]],
+  table.header(table.cell(align: left, colspan: 2)[#apacontinuedtitle(<apa-continued-3>)[Table 3 (cont.)]],
     [#align(bottom + start)[
     Item
     ]], [#align(bottom + start)[
     Value
     ]],),
   table.hline(),
-  [#metadata(none) <apa-continued-2>Cone1], [1],
+  [#metadata(none) <apa-continued-3>Cone1], [1],
   [Cone2], [2],
   [Cone3], [3],
   [Cone4], [4],

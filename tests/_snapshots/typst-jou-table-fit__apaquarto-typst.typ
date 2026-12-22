@@ -264,13 +264,15 @@
 // that the block simply has nothing to hold it.
 #let apasticky = if sys.version >= version(0, 12, 0) { (sticky: true) } else { (:) }
 
-// The body of a table that may break over pages and has a note under it
-// (formattypst.lua's keep_body). typst keeps the whole of a sticky block with
+// The height of a page's text, and of a table set across it.
+//
+// apalongtable is the body of a table that may break over pages and has a
+// note under it (formattypst.lua's keep_body). typst keeps the whole of a sticky block with
 // what follows, so a table that takes no more than three quarters of a page,
 // which leaves room for its title and the start of its note, stays with
 // them. A taller one is let go: held, it went to the next page to be with its
 // note and left its title on a page of its own.
-#let apalongtable(body) = context {
+#let apatableroom(body) = {
   let m = page.margin
   let side(key, axis) = if type(m) == dictionary {
     m.at(key, default: m.at(axis, default: m.at("rest", default: 1in)))
@@ -280,8 +282,27 @@
   }
   let room = height - side("top", "y") - side("bottom", "y")
   let measure-width = width - side("left", "x") - side("right", "x")
-  let whole = measure(block(width: measure-width, body)).height <= 0.75 * room
+  (room: room, height: measure(block(width: measure-width, body)).height)
+}
+#let apalongtable(body) = context {
+  let (room, height) = apatableroom(body)
+  let whole = height <= 0.75 * room
   block(breakable: true, ..if whole { apasticky } else { (:) }, body)
+}
+
+// The body of a table of few rows, which is kept whole unless its cells make
+// it too tall to share a page with its title and the start of its note: about
+// four double-spaced lines, and two more for the note. Held whole, a taller
+// one left its title on a page of its own, and one taller than a page ran off
+// the foot of it (tests/layout-table-tall.qmd).
+#let apashorttable(note: false, body) = context {
+  let (room, height) = apatableroom(body)
+  let need = if note { 11em } else { 8em }
+  if height + need.to-absolute() <= room {
+    block(breakable: false, ..if note { apasticky } else { (:) }, body)
+  } else {
+    block(breakable: true, body)
+  }
 }
 
 // The leading inside a table for each table-spacing, so that its rows stand
@@ -1327,7 +1348,7 @@ Some text before the tables, long enough to fill a few lines of the first column
 
 #apajoufit(need: 12.80em, span: true)[
 #figure([
-#block(breakable: false)[
+#apashorttable(note: false)[
 #table(
   columns: 3,
   align: (auto,right,right,),
@@ -1358,7 +1379,7 @@ supplement: "Table",
 ]
 #apajoufit(need: 36.19em, span: true)[
 #figure([
-#block(breakable: false)[
+#apashorttable(note: false)[
 #table(
   columns: (16.18%, 22.06%, 23.53%, 25%, 13.24%),
   align: (auto,right,right,right,right,),
@@ -1393,7 +1414,7 @@ supplement: "Table",
 ]
 #apajoufit(need: 68.66em, span: true)[
 #figure([
-#block(breakable: false)[
+#apashorttable(note: false)[
 #table(
   columns: (6.98%, 11.63%, 15.5%, 12.4%, 16.28%, 13.18%, 17.05%, 6.98%),
   align: (auto,right,right,right,right,right,right,right,),
@@ -1434,7 +1455,7 @@ supplement: "Table",
 ]
 #apajoufit(need: 34.43em, span: false)[
 #figure([
-#block(breakable: false)[
+#apashorttable(note: false)[
 #table(
   columns: (16.18%, 22.06%, 23.53%, 25%, 13.24%),
   align: (auto,right,right,right,right,),
@@ -1469,7 +1490,7 @@ supplement: "Table",
 ]
 #apajoufit(need: 26.82em, span: true)[
 #figure([
-#block(breakable: false)[
+#apashorttable(note: false)[
 #table(
   columns: 9,
   align: (auto,right,right,right,right,right,right,right,right,),

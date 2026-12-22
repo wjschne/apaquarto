@@ -409,7 +409,9 @@ end
 -- first row at the foot of one page and the other three under a repeated head
 -- on the next. A short table is set as a tabular instead, one box, and moved
 -- whole to the next page with its title when it does not fit
--- (tests/layout-table-whole.qmd).
+-- (tests/layout-table-whole.qmd). One whose cells make it too tall to share a
+-- page with its title is still a longtable, which \apameasuretable
+-- in apalatex.tex sees by measuring it (tests/layout-table-tall.qmd).
 --
 -- Only a table pandoc writes is counted, a markdown or knitr::kable one,
 -- since its rows are there to count; a table a package writes in latex of
@@ -616,9 +618,16 @@ local function processfloat(float)
       -- page.
       blocks:insert(raw("\\setlength{\\LTpre}{16pt}"))
       -- A short table is set as a tabular, one box that cannot break, with
-      -- no indent before it, as journal mode sets every table.
+      -- no indent before it, as journal mode sets every table. It is given
+      -- here, ahead of its title, to be measured: a tall one breaks.
       if short then
-        blocks:insert(raw("\\apalongtableastabular\\setlength{\\parindent}{0pt}"))
+        local noted = record.note ~= nil
+        blocks:insert(raw("\\apameasuretable"))
+        if spacing then blocks:insert(raw(spacing)) end
+        blocks:extend(strip_table_identifier(record.content))
+        if spacing then blocks:insert(raw("\\par\\endgroup")) end
+        blocks:insert(raw("\\apameasuretableend{" .. (noted and "6" or "4")
+          .. "}"))
       end
     end
     if inflow_figure then
@@ -674,16 +683,12 @@ local function processfloat(float)
   -- last line: TeX puts a table under the depth of the line above it, so a
   -- caption whose last line had a p or a g in it stood 2pt further off the
   -- table than one that had none (tests/layout-table-rules.qmd).
-  if not floated and istable then
-    blocks:insert(raw("\\par\\ifdim\\prevdepth>0pt\\vskip-\\prevdepth\\prevdepth=0pt\\fi"))
-  end
-
-  -- The space longtable leaves above a table, \LTpre, which a tabular does
-  -- not: a short table stands under its caption as a long one does. Less
-  -- \lineskip, the point TeX puts between a line and a box as tall as a
-  -- tabular, which a longtable's first row, a rule, is not given.
+  -- \apashorttablehead does this for a short table, and leaves the space
+  -- longtable would above it.
   if short then
-    blocks:insert(raw("\\par\\vspace{\\dimexpr\\LTpre-\\lineskip\\relax}"))
+    blocks:insert(raw("\\apashorttablehead"))
+  elseif not floated and istable then
+    blocks:insert(raw("\\par\\ifdim\\prevdepth>0pt\\vskip-\\prevdepth\\prevdepth=0pt\\fi"))
   end
 
   local panelnotes = nil
@@ -700,7 +705,7 @@ local function processfloat(float)
     -- the body's (\apatablespacing in apalatex.tex).
     if spacing then blocks:insert(raw(spacing)) end
     -- What the table says at the top of each page it runs on to.
-    if continued and istable and not floated and not short then
+    if continued and istable and not floated then
       local title = label_inlines(float)
       title:insert(pandoc.Str(" " .. continuedword))
       blocks:insert(command("apacontinuedtitle", title))
@@ -710,23 +715,14 @@ local function processfloat(float)
   end
 
   local note = note_blocks(record)
-  if short then
-    -- A tabular is one box on a line of its own, hanging below that line
-    -- by most of its height, and the line under it is spaced from that
-    -- depth: the note came within a point or two of the rule. Measured from
-    -- the rule instead, as it is under a longtable, the note is the next
-    -- line under the table.
-    blocks:insert(raw("\\par\\prevdepth=0pt"))
-  end
   if inflow_figure or short then
     -- The box ends with the picture, or with a short table. With a note to
     -- follow, it asks for room for the note's first two lines as well, and
     -- no break is allowed between the picture or table and the note.
-    if note or panelnotes then
-      blocks:insert(raw("\\apafigurekeepend"))
-    else
-      blocks:insert(raw("\\apakeepend{0pt}"))
-    end
+    local keepend = (note or panelnotes) and "\\apafigurekeepend"
+      or "\\apakeepend{0pt}"
+    if short then keepend = "\\apashorttableend{" .. keepend .. "}" end
+    blocks:insert(raw(keepend))
   end
   local out = pandoc.Div({})
   if note then

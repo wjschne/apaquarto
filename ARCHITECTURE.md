@@ -277,7 +277,11 @@ at pre-quarto.
   no package's own latex) is set as a tabular with `\apalongtableastabular`,
   boxed whole with its title and caption and kept with its note the same way,
   so it moves to the next page whole rather than breaking after a row; a
-  longer one stays a longtable (`tests/layout-table-whole.qmd`).
+  longer one stays a longtable (`tests/layout-table-whole.qmd`). So does a
+  short one too tall to share a page with its title: the table is written
+  twice in the .tex, the first time in a box that only measures it
+  (`\apameasuretable`), and typst's `apashorttable` measures it the same way
+  (`tests/layout-table-tall.qmd`).
 - **typst**: `floatwithsubfigure` skips typst → `formattypst` writes the note
   inside the float, whether it was given on the float, its image or a chunk's
   cell (a cell holding one float hands its note down and is marked written),

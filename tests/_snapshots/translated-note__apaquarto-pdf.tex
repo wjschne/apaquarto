@@ -632,6 +632,63 @@
   }}
 /makeatother
 
+% A table of few rows, kept whole unless its cells make it too tall to share
+% a page with its title and the start of its note (floatlatex.lua).
+%
+%   /apameasuretable  <the table>  /apameasuretableend{lines}   before the
+%     title: sets the table in a box, to measure it
+%   /apashorttablehead   after the title: a tall table's title is kept with
+%     its first row alone, as a long table's is
+%   <the table>, in one box or, when tall, as a longtable
+%   /apashorttableend{room}   after it: the end of the box a table kept whole
+%     shares with its title
+%
+% lines is the room the title and note are given, in lines. Held in one box, a
+% taller table left its title on a page of its own, and one taller than a page
+% ran off the foot of it and took its note along
+% (tests/layout-table-tall.qmd).
+%
+% What is set to be measured is thrown away, so the footnotes it numbered are
+% numbered again, and an accessible .pdf is not told of it. The table is
+% written twice in the .tex for this. Kept in a macro and set from there, one
+% with code in a cell, `r$z`, stopped the .pdf: /Verb has to read its text
+% from the file.
+/makeatletter
+/newif/ifapa@tall
+/newcounter{apa@short@footnote}
+/newsavebox{/apa@short@box}
+/newcommand{/apameasuretable}{%
+  /setcounter{apa@short@footnote}{/value{footnote}}%
+  /ifdefined/SuspendTagging/SuspendTagging{apashorttable}/fi
+  /setbox/apa@short@box/vbox/bgroup
+    /apalongtableastabular/setlength{/parindent}{0pt}/hsize/linewidth}
+/newcommand{/apameasuretableend}[1]{%
+  /par/egroup
+  /ifdefined/ResumeTagging/ResumeTagging{apashorttable}/fi
+  /setcounter{footnote}{/value{apa@short@footnote}}%
+  /ifdim/dimexpr/ht/apa@short@box+/dp/apa@short@box
+      +#1/baselineskip/relax>/@colht
+    /apa@talltrue
+  /else
+    /apa@tallfalse
+    /apalongtableastabular/setlength{/parindent}{0pt}%
+  /fi
+  /setbox/apa@short@box/box/voidb@x}
+/newcommand{/apashorttablehead}{%
+  /ifapa@tall/apatablekeepend/fi
+  /par/ifdim/prevdepth>0pt/vskip-/prevdepth/prevdepth=0pt/fi
+  % /LTpre, which a tabular does not leave above itself. Less /lineskip, the
+  % point TeX puts between a line and a box as tall as a tabular, which a
+  % longtable's first row, a rule, is not given.
+  /ifapa@tall/else/par/vspace{/dimexpr/LTpre-/lineskip/relax}/fi}
+/newcommand{/apashorttableend}[1]{%
+  % A tabular is one box on a line of its own, hanging below that line by most
+  % of its height, and the line under it is spaced from that depth: the note
+  % came within a point or two of the rule. Measured from the rule instead, as
+  % it is under a longtable, the note is the next line under the table.
+  /ifapa@tall/else/par/prevdepth=0pt #1/fi}
+/makeatother
+
 % The title of a table on each page it runs on to, "Table 1 (continued)"
 % (floatlatex.lua): /apacontinuedtitle{Table 1 (continued)} before the
 % longtable, in the group it is set in. longtable sets the head that repeats

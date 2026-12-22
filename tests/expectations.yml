@@ -3747,6 +3747,30 @@
         # A row is not split over pages.
         - 'set table.cell(breakable: false)'
 
+- fixture: layout-table-tall.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf: &table-tall-words
+      contains: ['Nearend4', 'Overend7', 'Overnote here.', 'Keptend3', 'Table 2 (continued)', '2 Lastfoot.', 'r$z']
+      absent: ['Table 3 (continued)']
+    layout: &table-tall
+      # A gap is measured on the first word's page: each title on the page its
+      # table's first row is on, and the table that fits a page kept whole.
+      - gap: [Neartitle, Near1]
+        is: 66
+      - gap: [Overtitle, Over1]
+        is: 66
+      - gap: [Kepttitle, Kept1]
+        is: 66
+      - gap: [Kept1, Kept3]
+        is: 145
+
+- fixture: layout-table-tall.qmd
+  to: apaquarto-typst
+  expect:
+    pdf: *table-tall-words
+    layout: *table-tall
+
 - fixture: layout-table-keep.qmd
   to: apaquarto-pdf
   expect:

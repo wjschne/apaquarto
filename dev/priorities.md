@@ -6,20 +6,41 @@ Last reviewed: 2026-12-22
 
 ## Before the next release
 
-7.2.0 is dated 2026-12-22. The next is 7.2.1 unless a change calls for 7.3.0 (CHG-5); start its changelog section with the first user-visible change.
+7.2.0 is dated 2026-12-22. The next is 7.2.1, dated the same day, for table rows lost off the foot of the page.
 
-- [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
-- [ ] Add a changelog entry for every user-visible change since 7.2.0: check `git log v7.2.0..main`
-- [ ] `make test` passes locally, with no new known failures
-- [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
-- [ ] apa7maker is in step with this release: `Rscript dev/check-options.R --apaquarto=<this checkout>` passes in `Dropbox\projects\apa7maker`, or each option it reports has been brought into the app and recorded with `--reviewed` (OPT-5)
+- [x] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
+- [x] Add a changelog entry for every user-visible change since 7.2.0: check `git log v7.2.0..main`
+- [x] `make test` passes locally, with no new known failures
+- [x] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
+- [x] apa7maker is in step with this release: `Rscript dev/check-options.R --apaquarto=<this checkout>` passes in `Dropbox\projects\apa7maker`, or each option it reports has been brought into the app and recorded with `--reviewed` (OPT-5)
 - [ ] All three workflows pass: `test.yml`, `cross-platform.yml` (Windows, macOS, Linux), and `quarto-versions.yml` (oldest supported, release, pre-release).
-- [ ] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
-- [ ] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers). Rendering `example.qmd` to .docx at the repository root leaves it patched; put it back with `git restore` afterwards.
-- [ ] Render `example.qmd` in every format and mode (`make all`) and look at the pages, beside the same renders from the last release's tag (a `git worktree` of it). For 7.0.5 this found a link lost from the title page that no fixture caught.
-- [ ] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
-- [ ] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`. If Dropbox holds `docs/`, `quarto render` empties it and stops: `git restore docs`, render in a copy of the repository elsewhere, and copy the changed files back.
-- [ ] Bump `version` in `_extension.yml` and set the changelog heading and date
+- [x] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
+- [x] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers). Rendering `example.qmd` to .docx at the repository root leaves it patched; put it back with `git restore` afterwards.
+- [x] Render `example.qmd` in every format and mode (`make all`) and look at the pages, beside the same renders from the last release's tag (a `git worktree` of it). For 7.0.5 this found a link lost from the title page that no fixture caught.
+- [x] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
+- [x] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`. If Dropbox holds `docs/`, `quarto render` empties it and stops: `git restore docs`, render in a copy of the repository elsewhere, and copy the changed files back.
+- [x] Bump `version` in `_extension.yml` and set the changelog heading and date
+
+## Bugs
+
+- [x] Rows lost from tall tables of 15 rows or fewer in .pdf and typst, and titles left on a page alone: the table is now measured (`apashorttable`, `\apameasuretable`, `tests/layout-table-tall.qmd`, 2026-12-22)
+- [ ] Journal mode, .pdf and typst: a table taller than a page still runs off the foot of it, since a float cannot break. In 7.1.1 too. At the least, warn
+
+## Tutorial: from .docx or Google Docs to apaquarto
+
+Requested 2026-12-22. A page of its own on the website, for someone with a paper already written in a word processor. "Convert an existing document" in `installation.qmd` only covers a document that is already a .qmd; link it here.
+
+- [ ] Try the conversion on real papers first, and write the tutorial from what goes wrong: `quarto pandoc paper.docx -t markdown --extract-media=. -o paper.qmd` for Word, and for Google Docs both its .docx download and its own Markdown download, to see which keeps more
+- [x] First trial, a dissertation proposal from Word (2026-12-22): headings, italics, links and all the body text came through clean; the title page, committee and copyright page were dropped without a warning; empty headings, "CHAPTER 1:" typed into headings and the typed reference list had to be taken out by hand
+- [ ] Citations took the most work, and 97 typed ones were turned into `@keys` by a script. Matching them to the list found works cited but not listed, listed but not cited, and years that disagreed, so the tutorial should have readers check for these. Records fetched by DOI need checking too: `&amp;` and `<em>` in titles, all-lowercase or capitalised titles, and authors that differ from the typed list
+- [x] Second trial, a proposal with live Zotero citations (2026-12-22): `-f docx+citations` turned all 183 citations into `@keys` and wrote the .bib (`-s -t biblatex`), and 180 printed exactly as the text Zotero had stored for them. The keys are Zotero's numbers (`@46`), so the tutorial needs the small Lua filter that renames them to author and year. The Word reference list is left out, as it should be. The three that differ come from a work stored twice in Zotero, a stored author list that no longer matched the record, and a missing space. Seven had been edited by hand in Word, and such edits are not carried over
+- [x] Tables came through whole, nine of them, but their typed titles ("Table 1. Interview Questions", set as headings) must become captions, and "Table 1" in the text `@tbl-` references. Appendix headings typed as two lines become one with `{#apx-a}`, and highlighting comes through as `{.mark}`
+- [ ] Idea: do this in apa7maker, in the browser. Zotero's data is in the .docx, so R could read the citations and write the .bib; converting the text needs pandoc in the browser or a .docx reader of our own. Try pandoc's WebAssembly build first
+- [ ] Still to try: figures with notes, footnotes, equations, tracked changes, and a Google Docs Markdown download
+- [ ] Say what survives (headings, emphasis, lists, footnotes, simple tables, images) and what must be done by hand: the title page into YAML (apa7maker), captions and notes into `#fig-`/`#tbl-` with `apa-note`, typed "Table 1" and "Figure 1" into cross-references, merged-cell tables, equations, and leftover page breaks and manual formatting
+- [ ] Citations: typed ones into `@keys` with a .bib file; live Zotero ones with pandoc's `docx+citations` reader, if it holds up when tried
+- [ ] Tracked changes and comments: accept or reject them first, or keep them with `--track-changes=all`
+- [ ] Add the page to `_quarto.yml` and link it from `installation.qmd` and the thesis tutorial
 
 ## Continued titles on long tables
 

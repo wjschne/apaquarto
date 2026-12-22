@@ -444,11 +444,16 @@ end
 -- page ran off the foot of it. As in the .pdf (floatlatex.lua), a table
 -- pandoc writes is kept whole up to floatrecord.short_table_rows rows, and a
 -- table a package writes in typst of its own, whose rows are not there to
--- count, may break.
-local function keep_body(blocks, before_note, breakable)
+-- count, may break. So may one of few rows whose cells make it too tall for
+-- a page, which apashorttable in the template measures (`short`,
+-- tests/layout-table-tall.qmd).
+local function keep_body(blocks, before_note, breakable, short)
   local open = "#block(breakable: " .. tostring(breakable == true)
     .. (before_note and ", ..apasticky" or "") .. ")["
   if breakable and before_note then open = "#apalongtable[" end
+  if short then
+    open = "#apashorttable(note: " .. tostring(before_note) .. ")["
+  end
   local out = pandoc.Blocks({ pandoc.RawBlock("typst", open) })
   out:extend(floatrecord.as_blocks(blocks))
   out:insert(pandoc.RawBlock("typst", "]"))
@@ -676,8 +681,9 @@ return {
 
       local note = floatnote(record)
       local long = long_table(record)
-      if long and continued then continue_title(record) end
-      local content = keep_body(record.content, note ~= nil, long)
+      local short = record.kind == "Table" and not long
+      if (long or short) and continued then continue_title(record) end
+      local content = keep_body(record.content, note ~= nil, long, short)
       if note then
         content:insert(pandoc.RawBlock("typst", "#align(left)["))
         content:insert(note)

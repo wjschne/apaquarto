@@ -1,0 +1,99 @@
+---
+title: "A Tall Table of Few Rows"
+shorttitle: "Tall Table"
+suppress-title-page: true
+continued-titles: true
+format:
+  apaquarto-pdf: default
+  apaquarto-typst: default
+---
+
+<!--
+Measured, not read: a table of fifteen rows or fewer is kept whole, but not
+when its cells make it too tall to share a page with its title. It was held in
+a box all the same. One nearly as tall as a page left its title on a page by
+itself, and one taller than a page ran off the foot of it, its last rows not
+printed. Such a table breaks over pages as a long one does, and is titled
+again. Found converting a dissertation proposal from Word.
+
+The footnote is there because the .pdf sets the table once to measure it: its
+number must not be counted twice. So is the code, which stopped the .pdf when
+the table was kept in a macro.
+-->
+
+{{< pagebreak >}}
+
+::: {#tbl-near}
+| Item | Description |
+|:-----|:------------------------------|
+| Near1 | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Nearend1 |
+| Near2 | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Nearend2 |
+| Near3 | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Nearend3 |
+| Near4 | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Nearend4 |
+
+Neartitle
+:::
+
+Nearafter.
+
+{{< pagebreak >}}
+
+::: {#tbl-over apa-note="Overnote here."}
+| Item | Description |
+|:-----|:------------------------------|
+| Over1^[Onefoot.] `r$z`{.r} | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Overend1 |
+| Over2 | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Overend2 |
+| Over3 | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Overend3 |
+| Over4 | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Overend4 |
+| Over5 | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Overend5 |
+| Over6 | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Overend6 |
+| Over7 | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Overend7 |
+
+Overtitle
+:::
+
+Overafter.
+
+Twofoot.^[Lastfoot.]
+
+{{< pagebreak >}}
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+::: {#tbl-kept apa-note="Keptnote here."}
+| Item | Description |
+|:-----|:------------------------------|
+| Kept1 | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Keptend1 |
+| Kept2 | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Keptend2 |
+| Kept3 | words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell words that fill the cell Keptend3 |
+
+Kepttitle
+:::
+
+Keptafter.

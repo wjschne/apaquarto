@@ -264,13 +264,15 @@
 // that the block simply has nothing to hold it.
 #let apasticky = if sys.version >= version(0, 12, 0) { (sticky: true) } else { (:) }
 
-// The body of a table that may break over pages and has a note under it
-// (formattypst.lua's keep_body). typst keeps the whole of a sticky block with
+// The height of a page's text, and of a table set across it.
+//
+// apalongtable is the body of a table that may break over pages and has a
+// note under it (formattypst.lua's keep_body). typst keeps the whole of a sticky block with
 // what follows, so a table that takes no more than three quarters of a page,
 // which leaves room for its title and the start of its note, stays with
 // them. A taller one is let go: held, it went to the next page to be with its
 // note and left its title on a page of its own.
-#let apalongtable(body) = context {
+#let apatableroom(body) = {
   let m = page.margin
   let side(key, axis) = if type(m) == dictionary {
     m.at(key, default: m.at(axis, default: m.at("rest", default: 1in)))
@@ -280,8 +282,27 @@
   }
   let room = height - side("top", "y") - side("bottom", "y")
   let measure-width = width - side("left", "x") - side("right", "x")
-  let whole = measure(block(width: measure-width, body)).height <= 0.75 * room
+  (room: room, height: measure(block(width: measure-width, body)).height)
+}
+#let apalongtable(body) = context {
+  let (room, height) = apatableroom(body)
+  let whole = height <= 0.75 * room
   block(breakable: true, ..if whole { apasticky } else { (:) }, body)
+}
+
+// The body of a table of few rows, which is kept whole unless its cells make
+// it too tall to share a page with its title and the start of its note: about
+// four double-spaced lines, and two more for the note. Held whole, a taller
+// one left its title on a page of its own, and one taller than a page ran off
+// the foot of it (tests/layout-table-tall.qmd).
+#let apashorttable(note: false, body) = context {
+  let (room, height) = apatableroom(body)
+  let need = if note { 11em } else { 8em }
+  if height + need.to-absolute() <= room {
+    block(breakable: false, ..if note { apasticky } else { (:) }, body)
+  } else {
+    block(breakable: true, body)
+  }
 }
 
 // The leading inside a table for each table-spacing, so that its rows stand
@@ -1313,7 +1334,7 @@ An abstract citing Masked Author (#link(<ref-maskedreference>)[n.d.]).
 Earlier work (#link(<ref-maskedreference>)[Masked Author, n.d.]) and work by others (#link(<ref-other2019>)[Otherauthor, 2019]).#footnote[A footnote citing Masked Author (#link(<ref-maskedreference>)[n.d.]).]
 
 #figure([
-#block(breakable: false, ..apasticky)[
+#apashorttable(note: true)[
 #[
 #show table: set par(leading: apatableleadings.double, spacing: apatableleadings.double)
 #table(
