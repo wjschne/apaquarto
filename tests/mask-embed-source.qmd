@@ -1,0 +1,14 @@
+---
+title: "Embedded Figure Source, Masked"
+---
+
+<!--
+Not a fixture of its own: mask-embed.qmd embeds the figure below.
+-->
+
+```{r}
+#| label: fig-emb
+#| fig-cap: "An embedded figure."
+#| apa-note: "Embeddednote from @zqown2020."
+plot(1:3)
+```

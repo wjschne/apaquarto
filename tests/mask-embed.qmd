@@ -1,0 +1,33 @@
+---
+# A masked citation in the apa-note of an embedded figure.
+#
+# Should: be masked, as it is in the paper's own notes.
+#
+# Used to: be printed in full. The note is read out of the other document
+# after the citations of this one had been masked.
+title: "A Masked Paper With an Embed"
+shorttitle: "Masked"
+author:
+  - name: Zqfirst Zqauthor
+    corresponding: true
+    email: zqmail@example.org
+    affiliations:
+      - name: Zquniversity
+mask: true
+masked-citations: [zqown2020]
+references:
+  - id: zqown2020
+    type: book
+    author: [{family: Zqauthor, given: Zqfirst}]
+    issued: 2020
+    title: Zqtitle one
+format:
+  apaquarto-html: default
+  apaquarto-docx: default
+---
+
+# Body
+
+{{< embed mask-embed-source.qmd#fig-emb >}}
+
+See @fig-emb.

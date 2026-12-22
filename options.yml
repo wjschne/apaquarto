@@ -185,7 +185,13 @@ general:
     description: |
       For anonymous peer review, removes identifying information: author
       names, author affiliations, author notes, correspondence information,
-      and references listed in the `masked-citations` field.
+      and references listed in the `masked-citations` field, wherever they
+      are cited, notes to tables and figures included. The authors are left
+      out of the file's metadata as well.
+
+      It cannot find identifying words in the text itself, such as the name
+      of a university in a statement about ethics approval. Nor does it change
+      a dissertation's title page.
 
       If `true`, identifying information is removed.
 

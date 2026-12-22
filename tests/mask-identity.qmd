@@ -1,0 +1,92 @@
+---
+# A paper masked for peer review, with the authors' names wherever a paper
+# can carry them.
+#
+# Should: say nothing in any format, on the page or in the file, that tells a
+# reviewer who wrote it. Every name here that would begins with Zq.
+#
+# Used to: name the authors in the .pdf's and the .html's metadata, and print
+# a masked citation in full, with its entry in the reference list, when it was
+# cited in an apa-note. The .docx's properties kept the keys in nocite.
+title: "A Masked Paper"
+shorttitle: "Masked"
+author:
+  - name: Zqfirst Zqauthor
+    corresponding: true
+    orcid: 0000-0000-0000-0001
+    email: zqmail@example.org
+    roles: [conceptualization]
+    affiliations:
+      - name: Zquniversity
+        department: Zqdepartment
+        city: Zqcity
+  - name: Zqsecond Zqcoauthor
+    affiliations:
+      - name: Zqcollege
+author-note:
+  status-changes:
+    affiliation-change: "Zqsecond is now at Zqelsewhere."
+  disclosures:
+    gratitude: "Thanks to Zqhelper."
+data-sharing: "Data are at Zqrepository."
+abstract: "An abstract citing @zqown2020."
+keywords: [masking]
+mask: true
+masked-citations: [zqown2020, zqown2021, zqown2022]
+nocite: |
+  @zqown2022
+references:
+  - id: zqown2020
+    type: book
+    author: [{family: Zqauthor, given: Zqfirst}]
+    issued: 2020
+    title: Zqtitle one
+  - id: zqown2021
+    type: book
+    author: [{family: Zqauthor, given: Zqfirst}]
+    issued: 2021
+    title: Zqtitle two
+  - id: zqown2022
+    type: book
+    author: [{family: Zqauthor, given: Zqfirst}]
+    issued: 2022
+    title: Zqtitle three
+  - id: other2019
+    type: book
+    author: [{family: Otherauthor, given: Ann}]
+    issued: 2019
+    title: Another title
+format:
+  apaquarto-html: default
+  apaquarto-docx: default
+  apaquarto-typst: default
+  apaquarto-pdf: default
+---
+
+# Body
+
+Earlier work [@zqown2020] and work by others [@other2019].[^1]
+
+[^1]: A footnote citing @zqown2021.
+
+| A | B |
+|---|---|
+| 1 | 2 |
+
+: A table after @zqown2020. {#tbl-one apa-note="Tablenote from @zqown2020 and @other2019."}
+
+```{r}
+#| label: fig-one
+#| fig-cap: "A figure after @zqown2021."
+#| apa-note: "Figurenote from @zqown2021."
+plot(1)
+```
+
+::: {#fig-two apa-note="Divnote from [@zqown2020; @other2019]."}
+
+![](sampleimage.png)
+
+A div figure.
+:::
+
+See @tbl-one, @fig-one and @fig-two.

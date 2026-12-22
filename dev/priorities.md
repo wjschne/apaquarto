@@ -25,9 +25,9 @@ Last reviewed: 2026-12-14
 
 `mask: true` leaves the author's identity in the file. Found 2026-12-22 by rendering a masked paper in all four formats.
 
-- [ ] Leave the authors out of the file's metadata in .pdf and typst, and out of the page's `<meta name="author">` in .html (.docx already does)
-- [ ] Mask `masked-citations` cited in an `apa-note`, in every format; the note names the author and the work stays in the reference list. Check figures and embedded notebooks as well as tables.
-- [ ] A fixture that searches all four outputs for the author's name, affiliation, email and masked references
+- [x] Leave the authors out of the file's metadata in .pdf and typst, and out of the page's `<meta name="author">` in .html (.docx already does, but its custom properties kept `nocite` keys and author note fields written at the top level)
+- [x] Mask `masked-citations` cited in an `apa-note`, in every format; the note names the author and the work stays in the reference list. Check figures and embedded notebooks as well as tables.
+- [x] A fixture that searches all four outputs for the author's name, affiliation, email and masked references
 - [ ] Optional: a way to mask identifying words in the body, such as `[Temple University]{.masked}` (a new option, so 7.2.0 by CHG-5)
 
 ## Next feature: continued titles on long thesis tables

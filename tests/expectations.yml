@@ -2092,6 +2092,59 @@
         # The two items in the table's cell, and no others.
         '<w:pStyle w:val="Compact" /><w:numPr>': 2
 
+# ----------------------------------------------------- masked for review --
+# Nothing that says who wrote the paper, on the page or in the file. Every
+# name that would begins with Zq, and every masked key with zqown. The .tex
+# and .typ are read as well as the page, since the .pdf's metadata is written
+# there and nowhere on the page.
+
+- fixture: mask-identity.qmd
+  to: apaquarto-html
+  expect:
+    html: &masked
+      contains: ['Tablenote', 'Figurenote', 'Divnote', 'Masked Author', 'Another title']
+      absent: ['Zq', 'zqown', 'zqmail', '0000-0000-0000-0001']
+
+- fixture: mask-identity.qmd
+  to: apaquarto-docx
+  expect:
+    docx: *masked
+    docx-xml: *masked
+    docx-props:
+      contains: ['A Masked Paper']
+      absent: ['Zq', 'zqown', 'zqmail']
+
+- fixture: mask-identity.qmd
+  to: apaquarto-typst
+  expect:
+    pdf: *masked
+    typ: *masked
+
+- fixture: mask-identity.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf: *masked
+    tex: *masked
+
+- fixture: mask-embed.qmd
+  to: apaquarto-html
+  expect:
+    html: &masked-embed
+      contains: ['Embeddednote', 'Masked Author']
+      absent: ['Zq', 'zqown', 'zqmail']
+
+- fixture: mask-embed.qmd
+  to: apaquarto-docx
+  expect:
+    docx: *masked-embed
+
+- fixture: nocite-all.qmd
+  to: apaquarto-html
+  expect:
+    html:
+      contains: ['Austen, J. (1990)']
+      absent: ['Masked']
+
 # ------------------------------------------------------------ note sources --
 # Every road an apa-note takes to its float: a code chunk, a markdown image, a
 # fenced div, a markdown table, and a div that is no float at all. Each note
@@ -3021,7 +3074,7 @@
       # the next: two lines of Austen's entry, then a double space.
       - gap: [Schneider, abilities]
         is: 14
-      - gap: [Austen, Masked]
+      - gap: [Austen, Schneider]
         is: 38
       # A quotation half an inch in from both margins: 1.5in and 1in, the
       # handbook's, so 144pt from the paper's left edge and 504pt to the end
@@ -3672,7 +3725,7 @@
         is: 108
       - left: "Looseone"
         is: 108
-      - gap: [Austen, Masked]
+      - gap: [Austen, Schneider]
         is: 22
       # A quotation half an inch in on the left and not at all on the right:
       # a full line of it ends at the margin, as the justified body does.
@@ -3720,7 +3773,7 @@
       - left: "Looseone"
         is: 108
       # Reference entries a line apart.
-      - gap: [Austen, Masked]
+      - gap: [Austen, Schneider]
         is: 22
       # The quarter-inch indent, half an inch in a manuscript.
       - left: Alphaone

@@ -74,6 +74,7 @@ everyone to ignore the suite.
 | `docx` | the `.docx` | words, with the markup taken away |
 | `docx-xml` | the `.docx` | style names, table properties |
 | `docx-styles` | the `.docx` | the stylesheet: what a style is defined as |
+| `docx-props` | the `.docx` | the file's properties: title, author and Pandoc's custom ones |
 | `pdf` | the `.pdf` | words, whatever produced it |
 | `tex` | the `.tex` | structure: environments, labels |
 | `typ` | the `.typ` | structure: grids, alignment |

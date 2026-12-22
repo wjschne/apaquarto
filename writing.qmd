@@ -800,7 +800,7 @@ masked-citations:
 
 If the `mask` field is set to `false`, the masked citations will print as usual. When `mask` is `true`, depending if they are narrative or parenthetical citations, they will be listed as "Masked Citations (n.d)" or "(Masked Citations, n.d)". In parenthetical citations, it is possible to mix masked and unmasked citations.
 
-Setting `mask` to `true` will also remove the authors, affiliations, and author notes from the title page.
+Setting `mask` to `true` will also remove the authors, affiliations, and author notes from the title page, and the authors from the file's metadata. Anything in the text itself that identifies you, such as the name of your university, is yours to find and remove.
 
 The text for masked citations have these defaults:
 

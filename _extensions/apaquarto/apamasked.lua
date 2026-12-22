@@ -3,10 +3,13 @@
 -- citation of maskedreference, and a group of citations with several masked
 -- keys keeps only one of them, so the masked work is cited once.
 --
--- It runs at post-ast, once the citations are parsed and before anything
--- resolves them: citeprocr.lua runs citeproc at post-render, and a key
--- swapped there would already have been looked up. Citations that the note
--- filters create later from apa-note text are not masked.
+-- It runs twice. First at post-ast, once the citations are parsed and before
+-- a filter copies any of them elsewhere, such as into the abstract or a list
+-- of figures. Then at post-render, just before citeprocr.lua looks the
+-- citations up, for those the note filters have made since from the text of
+-- an apa-note, an embedded figure's among them. A citation masked the first
+-- time is left as it is the second. (tests/mask-identity.qmd,
+-- tests/mask-embed.qmd)
 
 local utilsapa = require("utilsapa")
 

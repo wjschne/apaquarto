@@ -1405,10 +1405,6 @@ Austen, J. (1990). #emph[Mansfield Park]. Oxford University Press. (Original wor
 
 ] <ref-austenMansfieldPark1990>
 #block[
-Masked Author. (n.d.). #emph[Masked Title].
-
-] <ref-maskedreference>
-#block[
 Schneider, W. J., & McGrew, K. S. (2018). The cattell-horn-carroll theory of cognitive abilities. In D. P. Flanagan & E. M. McDonough (Eds.), #emph[Contemporary intellectual assessment: Theories, tests, and issues] (4th ed., pp. 73--130). Guilford Press. #link("https://www.guilford.com/books/Contemporary-Intellectual-Assessment/Flanagan-McDonough/9781462552030")
 
 ] <ref-schneiderCattellHornCarrollTheoryCognitive2018>

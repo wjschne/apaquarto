@@ -120,7 +120,7 @@ and still return early; the formats column says where it does real work.
 
 | Filter | Formats | Job |
 |---|---|---|
-| `apamasked.lua` | all | With `mask: true`, replaces the ids of `masked-citations` with `maskedreference` |
+| `apamasked.lua` | all | With `mask: true`, replaces the ids of `masked-citations` with `maskedreference`; runs again at post-render, before `citeprocr`, for citations made from `apa-note` text |
 
 ### pre-quarto
 
@@ -160,6 +160,7 @@ and still return early; the formats column says where it does real work.
 | `docxlayout.lua` | docx | Rebuilds multipanel figures as one table, panel captions above; only a layout grid (one holding images or tables) takes `FigureLayout`, and data tables keep the reference doc's `Table` rules |
 | `apatwocolumntypst.lua` | typst jou | Wraps the block after a wide-float marker in `#place(top, scope: "parent")`, and the block after a fit marker in `#apajoufit(need:, span:)` (typst-template.typ); sets Quarto's landscape pages in one column |
 | `citeprocr.lua` | all | Runs citeproc itself (the yml sets `citeproc: false`), meta-analysis asterisks, masked references |
+| `apamaskmetadata.lua` | all | With `mask: true`, takes the authors, author note and masked keys out of the metadata, and `apa-note` attributes out of html; not in thesis mode |
 | `apaandcite.lua` | all | "&" to "and" in narrative citations, possessives, strips meta-analysis asterisks |
 | `crossreflink.lua` | latex | The whole "Figure 1" is the link |
 | `formatlatex.lua` | latex | The LaTeX writer: sets the page by mode (`geometry`: the mode's options, then the document's `margin`, then its own `geometry`; see Page layout across formats), lays out the front matter by mode (the journal masthead and its parts, from `frontmatterlayout`; in `doc` the title, inset abstract and an author note raised as an unmarked footnote, as `typstfrontmatter.lua` lays them out), then wraps the class vocabulary in `apalatex.tex` commands; in `jou`, sets Quarto's landscape pages in one column |
@@ -304,6 +305,7 @@ rendered output back apart (`apacaption`, `apaextractfigure`).
    anything resolves them.
 3. Note filters (post-quarto and post-render) parse `apa-note` text, which
    can create new `Cite` elements. This is why citeproc has to run late.
+   `apamasked` runs again just before `citeprocr` to mask those.
 4. `citeprocr` (post-render) removes the `'s` and `&` suffix tokens, records
    them in `citations[1].hash`, adds the references, and calls
    `pandoc.utils.citeproc`. In typst it also sets `citeproc = true` and drops

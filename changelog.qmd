@@ -13,6 +13,9 @@ engine: knitr
 - In every format `keywords` written as one string, `keywords: "One, two"`, has a space after its label.
 - In .pdf manuscripts, student papers, document mode and dissertations `fontsize: 11pt` and `fontsize: 10pt` are followed; the text had stayed at 12pt.
 - In .docx a list written without blank lines between its items is double spaced, as in .pdf and typst; it had been single spaced.
+- With `mask: true` the authors are left out of the file's metadata in every format; the .pdf's properties and the .html's head had named them.
+- With `mask: true` a work in `masked-citations` is masked in an `apa-note` too, in every format; it had been cited by name there and listed in the references.
+- In every format `nocite: "@*"` no longer adds a "Masked Author" entry to the references of a paper that is not masked.
 
 # Version 7.1.0
 - 2026-12-14

@@ -220,7 +220,12 @@ return {
         title = pandoc.Inlines(maskedtitle),
         type = "book"
       }
-      doc.meta.references:insert(maskedref)
+      -- Only in a masked paper. nocite: "@*" lists every reference there is,
+      -- and had listed this one in papers that mask nothing.
+      -- (tests/nocite-all.qmd)
+      if utilsapa.flag(doc.meta, "mask") then
+        doc.meta.references:insert(maskedref)
+      end
       doc.meta.bibliography = nil
 
       --look up nocite references

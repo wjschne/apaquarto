@@ -1,0 +1,26 @@
+---
+# Every work in the bibliography listed with nocite, in a paper not masked.
+#
+# Should: list those works and no others.
+#
+# Used to: add "Masked Author. (n.d.). Masked Title." to them, the entry that
+# stands in for masked works, whether or not anything was masked.
+title: "Every Reference"
+shorttitle: "References"
+author:
+  - name: A B
+    corresponding: true
+    email: a@b.edu
+    affiliations:
+      - name: X
+meta-analysis: false
+bibliography: references.bib
+nocite: |
+  @*
+format:
+  apaquarto-html: default
+---
+
+# Body
+
+Text.

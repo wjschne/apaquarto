@@ -142,13 +142,14 @@ quarto_bin <- function() {
   stop("quarto is not on the path")
 }
 
-# What each key in an expectation is read from. Three of them look at the same
+# What each key in an expectation is read from. Four of them look at the same
 # .docx: "docx" reads the words, which is what a check about wording wants,
 # "docx-xml" the markup of the document underneath, which is where a style a
-# paragraph or a run is given lives, and "docx-styles" the stylesheet, which
-# is where the style itself is defined.
+# paragraph or a run is given lives, "docx-styles" the stylesheet, which
+# is where the style itself is defined, and "docx-props" the file's own
+# properties, its title and author among them.
 # `squash` runs every stretch of whitespace together into one space, which the
-# three readers that look at words want and the three that look at structure do
+# three readers that look at words want and the ones that look at structure do
 # not. A .pdf wraps a table cell over as many lines as it needs and pads the
 # columns out with spaces, so a check for a phrase would otherwise have to know
 # where the renderer happened to break it.
@@ -157,6 +158,7 @@ readers <- list(
   docx     = list(ext = "docx", how = "docx-text", squash = TRUE),
   "docx-xml" = list(ext = "docx", how = "docx-xml", squash = FALSE),
   "docx-styles" = list(ext = "docx", how = "docx-styles", squash = FALSE),
+  "docx-props" = list(ext = "docx", how = "docx-props", squash = FALSE),
   pdf      = list(ext = "pdf",  how = "pdf", squash = TRUE),
   tex      = list(ext = "tex",  how = "plain", squash = FALSE),
   typ      = list(ext = "typ",  how = "plain", squash = FALSE),
@@ -477,6 +479,8 @@ text_of <- function(path, how, squash = FALSE) {
     "docx-text" = docx_text(path),
     "docx-xml" = canonical_xml(docx_xml(path)),
     "docx-styles" = canonical_xml(docx_part(path, "word/styles[.]xml$")),
+    "docx-props" = paste(docx_part(path, "docProps/core[.]xml$"),
+                         docx_part(path, "docProps/custom[.]xml$")),
     "pdf" = {
       if (!requireNamespace("pdftools", quietly = TRUE)) {
         stop("the pdftools package is needed to read .pdf output")

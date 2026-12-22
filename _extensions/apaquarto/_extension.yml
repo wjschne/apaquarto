@@ -164,9 +164,15 @@ contributes:
         # Span apa-twocolumn figures across both columns in typst journal mode
         - at: post-render
           path: apatwocolumntypst.lua
+        # Mask the citations made from apa-note text since the first pass
+        - at: post-render
+          path: apamasked.lua
         # Process citations, adds asterisks for meta-analysis citations
         - at: post-render
           path: citeprocr.lua
+        # Take a masked paper's authors out of the file's metadata
+        - at: post-render
+          path: apamaskmetadata.lua
         # Process APA in-text citations (ampersand to and, possessive citation)
         - at: post-render
           path: apaandcite.lua
