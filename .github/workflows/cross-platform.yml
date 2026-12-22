@@ -146,7 +146,7 @@ jobs:
           echo "tlmgr: ${tlmgr:-not found}"
           "$tlmgr" update --self
           for file in orcidlink.sty nameref.sty luatexbase.sty selnolig.sty \
-                      ngerman.ldf DejaVuSans.ttf; do
+                      ngerman.ldf lua-ul.sty luacolor.sty DejaVuSans.ttf; do
             package=$("$tlmgr" search --global --file "$file" | awk -v f="/$file" '
               /^[^\t].*:$/ { p = substr($0, 1, length($0) - 1); next }
               index($0, f) == length($0) - length(f) + 1 { print p; exit }')
