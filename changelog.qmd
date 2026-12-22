@@ -8,6 +8,7 @@ engine: knitr
 # Future Version Wishlist
 
 # Version 7.2.2
+- 2026-12-22
 - In journal mode, a .pdf or typst table taller than a page continues on the next page with its headings repeated; it had lost its last rows.
 - In journal mode, a table that cannot be divided this way, such as one with a cell spanning several rows, is named in a warning.
 - A typst journal article with `apa-twocolumn: true` on a figure or table in a landscape section renders; it had stopped with an error.
