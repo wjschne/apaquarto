@@ -40,6 +40,8 @@ writing.qmd
 resources.qmd
 changelog.qmd
 thesis-tutorial.qmd
+convert.qmd
+readable-keys.lua
 img
 references.bib
 apa.csl

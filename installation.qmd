@@ -72,7 +72,7 @@ At the [same link for installing Quarto](https://quarto.org/docs/get-started/), 
 
 # Install apaquarto
 
-What do you wish to do with apaquarto? You can create a new template file in a new project folder, or you can add the apaquarto format to an existing Quarto file.
+What do you wish to do with apaquarto? You can create a new template file in a new project folder, or you can add the apaquarto format to an existing Quarto file. If your paper is in Word or Google Docs, see how to [convert it](convert.qmd) after you install apaquarto.
 
 There are two ways to install Quarto extensions like apaquarto: Anyone can use the terminal method. If you are an R user, you might prefer the R console method using the quarto package. If you are a Positron user, it is especially easy to install extensions with Mickaël Canouil's [Quarto Wizard](https://github.com/mcanouil/quarto-wizard).
 

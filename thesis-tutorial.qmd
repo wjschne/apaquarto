@@ -826,6 +826,7 @@ Thesis mode sets margins, spacing, fonts, and page numbering to follow the Gradu
 
 # Where to Go from Here
 
+- Already have chapters in Word or Google Docs? See how to [convert them](convert.qmd).
 - The [writing page](writing.qmd) covers tables, figures, notes, and citations in more detail.
 - The [options page](options.qmd) lists every setting.
 - The [Quarto documentation](https://quarto.org/docs/guide/) explains everything beneath apaquarto.

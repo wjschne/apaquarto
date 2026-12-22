@@ -32,15 +32,17 @@ Requested 2026-12-22. A page of its own on the website, for someone with a paper
 
 - [ ] Try the conversion on real papers first, and write the tutorial from what goes wrong: `quarto pandoc paper.docx -t markdown --extract-media=. -o paper.qmd` for Word, and for Google Docs both its .docx download and its own Markdown download, to see which keeps more
 - [x] First trial, a dissertation proposal from Word (2026-12-22): headings, italics, links and all the body text came through clean; the title page, committee and copyright page were dropped without a warning; empty headings, "CHAPTER 1:" typed into headings and the typed reference list had to be taken out by hand
-- [ ] Citations took the most work, and 97 typed ones were turned into `@keys` by a script. Matching them to the list found works cited but not listed, listed but not cited, and years that disagreed, so the tutorial should have readers check for these. Records fetched by DOI need checking too: `&amp;` and `<em>` in titles, all-lowercase or capitalised titles, and authors that differ from the typed list
+- [x] Citations took the most work, and 97 typed ones were turned into `@keys` by a script. Matching them to the list found works cited but not listed, listed but not cited, and years that disagreed, so the tutorial should have readers check for these. Records fetched by DOI need checking too: `&amp;` and `<em>` in titles, all-lowercase or capitalised titles, and authors that differ from the typed list
 - [x] Second trial, a proposal with live Zotero citations (2026-12-22): `-f docx+citations` turned all 183 citations into `@keys` and wrote the .bib (`-s -t biblatex`), and 180 printed exactly as the text Zotero had stored for them. The keys are Zotero's numbers (`@46`), so the tutorial needs the small Lua filter that renames them to author and year. The Word reference list is left out, as it should be. The three that differ come from a work stored twice in Zotero, a stored author list that no longer matched the record, and a missing space. Seven had been edited by hand in Word, and such edits are not carried over
 - [x] Tables came through whole, nine of them, but their typed titles ("Table 1. Interview Questions", set as headings) must become captions, and "Table 1" in the text `@tbl-` references. Appendix headings typed as two lines become one with `{#apx-a}`, and highlighting comes through as `{.mark}`
 - [ ] Idea: do this in apa7maker, in the browser. Zotero's data is in the .docx, so R could read the citations and write the .bib; converting the text needs pandoc in the browser or a .docx reader of our own. Try pandoc's WebAssembly build first
-- [ ] Still to try: figures with notes, footnotes, equations, tracked changes, and a Google Docs Markdown download
-- [ ] Say what survives (headings, emphasis, lists, footnotes, simple tables, images) and what must be done by hand: the title page into YAML (apa7maker), captions and notes into `#fig-`/`#tbl-` with `apa-note`, typed "Table 1" and "Figure 1" into cross-references, merged-cell tables, equations, and leftover page breaks and manual formatting
-- [ ] Citations: typed ones into `@keys` with a .bib file; live Zotero ones with pandoc's `docx+citations` reader, if it holds up when tried
-- [ ] Tracked changes and comments: accept or reject them first, or keep them with `--track-changes=all`
-- [ ] Add the page to `_quarto.yml` and link it from `installation.qmd` and the thesis tutorial
+- [x] Third trial, a made-up paper (2026-12-22): footnotes, equations, figures, quotations and merged cells come through; comments are dropped and tracked changes accepted, both without a warning
+- [x] Draft written, `convert.qmd` with `readable-keys.lua` to download, linked from the installation page and the thesis tutorial; its commands were run as printed on the trial papers
+- [ ] Still to try: a Google Doc, with typed citations and with Zotero ones moved over by "Switch word processors"; and typed citations replaced in Word with the Zotero plugin first
+- [x] Say what survives (headings, emphasis, lists, footnotes, simple tables, images) and what must be done by hand: the title page into YAML (apa7maker), captions and notes into `#fig-`/`#tbl-` with `apa-note`, typed "Table 1" and "Figure 1" into cross-references, merged-cell tables, equations, and leftover page breaks and manual formatting
+- [x] Citations: typed ones into `@keys` with a .bib file; live Zotero ones with pandoc's `docx+citations` reader, if it holds up when tried
+- [x] Tracked changes and comments: accept or reject them first, or keep them with `--track-changes=all`
+- [x] Add the page to `_quarto.yml` and link it from `installation.qmd` and the thesis tutorial
 
 ## Continued titles on long tables
 

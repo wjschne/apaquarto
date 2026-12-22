@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: docs
+  # Downloaded from convert.qmd
+  resources:
+    - readable-keys.lua
   render: 
     - index.qmd
     - installation.qmd
@@ -8,6 +11,7 @@ project:
     - options.qmd
     - writing.qmd
     - thesis-tutorial.qmd
+    - convert.qmd
     - resources.qmd
     - changelog.qmd
 
@@ -29,6 +33,8 @@ website:
         href: writing.qmd       
       - text: Thesis Tutorial
         href: thesis-tutorial.qmd
+      - text: Convert
+        href: convert.qmd
       - resources.qmd
       - changelog.qmd
     right: 
