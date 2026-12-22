@@ -35,6 +35,7 @@ local fields = {
   { field = "citation-last-author-separator",  default = "and" },
   { field = "citation-masked-author",          default = "Masked Author" },
   { field = "citation-masked-title",           default = "Masked Title" },
+  { field = "masked-text",                     default = "[masked]" },
   { field = "citation-masked-date",            default = "n.d." },
   { field = "email",                           default = "Email" },
   { field = "figure-table-note",               default = "Note" },

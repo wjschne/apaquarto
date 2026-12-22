@@ -59,6 +59,9 @@ contributes:
         # Sets language defaults other than English
         - at: pre-ast
           path: apalanguage.lua
+        # Hide the words marked with .masked, before anything copies them
+        - at: pre-ast
+          path: apamaskbody.lua
         # An abstract or impact statement written as a section of the
         # document rather than as a yaml field. Runs after apalanguage.lua,
         # whose defaults say what such a section is called.
@@ -165,6 +168,8 @@ contributes:
         - at: post-render
           path: apatwocolumntypst.lua
         # Mask the citations made from apa-note text since the first pass
+        - at: post-render
+          path: apamaskbody.lua
         - at: post-render
           path: apamasked.lua
         # Process citations, adds asterisks for meta-analysis citations

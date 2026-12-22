@@ -23,7 +23,7 @@ Last reviewed: 2026-12-22
 
 ## Masking words in the body
 
-- [ ] Optional: a way to mask identifying words in the text of a paper with `mask: true`, such as `[Temple University]{.masked}` (a new option, so 7.2.0 by CHG-5). The rest of masking was finished in 7.1.1.
+- [x] Identifying words in the text are hidden with `mask: true` where they are marked, `[Temple University]{.masked}` (`apamaskbody.lua`, `masked-text`, `tests/mask-body.qmd`, 2026-12-22)
 
 ## Continued titles on long tables
 
@@ -31,7 +31,7 @@ Last reviewed: 2026-12-22
 
 - [x] Print "Table 1 (continued)" over the repeated headings in .pdf and typst, and at the foot of the page header in .docx, where Word cannot vary a repeated row (`docxcontinued.lua`; checked in Word 16)
 - [x] Words for it in `apalanguage.lua` (`table-continued`), fixtures (`tests/continued-titles-*.qmd`), and the list of tables naming each table once
-- [ ] Confirm the wording with the Graduate School or whoever asked for it: the handbook (revised 2025-11-11) says nothing of continued tables
+- [x] Wording settled as "Table 1 (continued)": Temple's Graduate School asked for continued titles, and most of the continued tables in theses in Temple's library repository are titled that way. The handbook (revised 2025-11-11) says nothing of them, so the documentation does not call it a rule
 - [ ] typst: a table a package writes itself, such as flextable's, gets no continued title
 
 ## Known gaps between formats

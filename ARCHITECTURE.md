@@ -107,6 +107,7 @@ and still return early; the formats column says where it does real work.
 |---|---|---|
 | `documentmode.lua` | all | Turns journal/manuscript/document/student/dissertation into `jou`/`man`/`doc`/`stu`/`thesis`; thesis turns on `suppress-title-page` |
 | `apalanguage.lua` | all | Fills `meta.language.*` from the document's `language:` or top-level key, then `crossref.*`, then Quarto's translation for `lang`, then its own English defaults. It holds the only list of those defaults; `_extension.yml` deliberately has no `language:` block, so no apaquarto default can override a Quarto translation |
+| `apamaskbody.lua` | all | With `mask: true`, puts `language.masked-text` in place of whatever has the class `masked`, in the body, the metadata and attribute strings (`apa-note`, `fig-alt`), and makes such a heading's identifier again; without it, takes the class away. Runs again at post-render, before `apamasked`, for text parsed since |
 | `abstractsection.lua` | all | Moves an `# Abstract` / `# Impact Statement` section into `meta.abstract` / `meta["impact-statement"]` |
 | `introductionheading.lua` | all | Removes a leading level-1 "Introduction" heading (not in thesis mode) |
 | `markdowntable.lua` | all | Parses a markdown table caption's `{#tbl-x ...}` into id, classes and attributes, and keeps its `apa-note` as written in `meta["apa-table-notes"]`, before Quarto flattens the caption |

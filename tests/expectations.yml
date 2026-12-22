@@ -2126,6 +2126,68 @@
     pdf: *masked
     tex: *masked
 
+# Words in the body with the class masked. The .docx is searched as xml too,
+# where bookmarks and image descriptions are.
+
+- fixture: mask-body.qmd
+  to: apaquarto-html
+  expect:
+    html: &masked-body
+      contains: ['(hidden)', 'Photonote', 'Chunknote', 'Tablenote', 'Figure 2', 'Table 1']
+      absent: ['Zq', 'zq', '.masked', '?@']
+
+- fixture: mask-body.qmd
+  to: apaquarto-docx
+  expect:
+    docx: *masked-body
+    docx-xml:
+      absent: ['Zq', 'zq', '.masked']
+    docx-props:
+      contains: ['A Study at (hidden)']
+      absent: ['Zq', 'zq', '.masked']
+
+- fixture: mask-body.qmd
+  to: apaquarto-typst
+  expect:
+    pdf: *masked-body
+    typ:
+      absent: ['Zq', 'zq', '.masked']
+
+- fixture: mask-body.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf: *masked-body
+    tex:
+      absent: ['Zq', 'zq', '.masked']
+
+- fixture: mask-body-off.qmd
+  to: apaquarto-html
+  expect:
+    html: &unmasked-body
+      contains: ['A Study at Zquniversity', 'Zqgrant', 'Zqdonor', 'Zqlab', 'Zqcampus', 'Zqschool', 'Zqtown', 'Zqcode']
+      absent: ['.masked', 'class="masked"', '[masked]', '?@']
+
+- fixture: mask-body-off.qmd
+  to: apaquarto-docx
+  expect:
+    docx: *unmasked-body
+    docx-xml:
+      absent: ['.masked']
+
+- fixture: mask-body-off.qmd
+  to: apaquarto-typst
+  expect:
+    pdf: *unmasked-body
+    typ:
+      absent: ['.masked']
+
+- fixture: mask-body-off.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf: *unmasked-body
+    tex:
+      absent: ['.masked']
+
 - fixture: mask-embed.qmd
   to: apaquarto-html
   expect:

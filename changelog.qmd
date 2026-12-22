@@ -9,6 +9,7 @@ engine: knitr
 
 # Version 7.2.0
 - In .docx, .pdf and typst a dissertation's table that runs onto another page is titled *Table 1 (continued)* there, and `continued-titles: true` does the same in manuscripts and student papers. Thanks [Davood Tofighi](https://github.com/Data-Wise) for suggesting it for manuscripts!
+- With `mask: true` words marked in the text, as in `[Temple University]{.masked}`, print as *[masked]* in every format, headings, captions, notes and image descriptions included.
 - In typst the title of a long table with an `apa-note` stays with its table; it had been left on a page by itself.
 
 # Version 7.1.1

@@ -210,9 +210,21 @@ general:
       are cited, notes to tables and figures included. The authors are left
       out of the file's metadata as well.
 
-      It cannot find identifying words in the text itself, such as the name
-      of a university in a statement about ethics approval. Nor does it change
-      a dissertation's title page. The `supplemental-materials` field is still
+      Words in the text that identify you, such as the name of a university,
+      are hidden where you mark them with the class `masked`:
+
+      ```markdown
+      Participants were recruited at [Temple University]{.masked}.
+      ```
+
+      They print as [`masked-text`](#opt-masked-text) when `mask` is `true`
+      and as written when it is not. The title, abstract, headings, captions,
+      notes and image descriptions can be marked too. Words you do not mark
+      are not found for you, and neither are the names of image files, or
+      words inside a picture or a table that a package such as flextable
+      writes.
+
+      A dissertation's title page keeps its author and committee. The `supplemental-materials` field is still
       printed, with a warning when the paper is rendered: give reviewers an
       anonymous link there, or set `suppress-supplemental-materials: true`.
 
@@ -1002,6 +1014,11 @@ language-apaquarto:
     default: '*Masked Author*'
     description: |
       The phrase to replace author names in masked citations.
+  - name: masked-text
+    default: '*[masked]*'
+    description: |
+      What is printed in place of words marked with the class `masked` when
+      [`mask`](#opt-mask) is `true`
   - name: citation-masked-date
     default: '*n.d.*'
     description: |

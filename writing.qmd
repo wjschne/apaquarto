@@ -800,15 +800,32 @@ masked-citations:
 
 If the `mask` field is set to `false`, the masked citations will print as usual. When `mask` is `true`, depending if they are narrative or parenthetical citations, they will be listed as "Masked Citations (n.d)" or "(Masked Citations, n.d)". In parenthetical citations, it is possible to mix masked and unmasked citations.
 
-Setting `mask` to `true` will also remove the authors, affiliations, and author notes from the title page, and the authors from the file's metadata. Anything in the text itself that identifies you, such as the name of your university, is yours to find and remove.
+Setting `mask` to `true` will also remove the authors, affiliations, and author notes from the title page, and the authors from the file's metadata.
 
-The text for masked citations have these defaults:
+Words in the text itself that identify you, such as the name of your university, can be marked with the class `masked`:
+
+``` markdown
+Participants were recruited at [Temple University]{.masked}.
+```
+
+When `mask` is `true`, that sentence reads "Participants were recruited at [masked]." Otherwise it reads as you wrote it, so the same file serves for review and for publication. You can mark words in the title, abstract, headings, captions, notes, and image descriptions. To hide whole paragraphs, put them in a div:
+
+``` markdown
+::: {.masked}
+This study was approved by the Temple University IRB.
+:::
+```
+
+A figure or table with the class keeps its number, but its content, title, and note are hidden. Words you do not mark are not found for you, so read the masked paper through before you submit it.
+
+The text for masked citations and masked words has these defaults:
 
 ``` yaml
 language:
   citation-masked-author: "Masked Citation"
   citation-masked-date: "n.d."
   citation-masked-title: "Masked Title"
+  masked-text: "[masked]"
 ```
 
 They can be changed to another language or alternate text in English in your YAML header. For example:

@@ -1,0 +1,68 @@
+---
+# A paper masked for peer review, with the class masked on every kind of text
+# that can name a place.
+#
+# Should: print the stand-in words, here "(hidden)", for each, and leave none
+# of what they stand for anywhere in the file: not in the anchor of a heading,
+# a bookmark, a list, a description of an image or the file's properties.
+# Every word that has to go begins with Zq.
+#
+# Used to: print the words, the masked class meaning nothing.
+title: "A Study at [Zquniversity]{.masked}"
+shorttitle: "Study"
+author:
+  - name: A B
+    corresponding: true
+    email: a@b.edu
+    affiliations:
+      - name: X
+abstract: "An abstract naming [Zquniversity]{.masked}."
+impact-statement: "An impact on [Zqcity]{.masked}."
+keywords: ["[Zqkeyword]{.masked}", other]
+list-of-contents: true
+list-of-figures: true
+list-of-tables: true
+mask: true
+language:
+  masked-text: "(hidden)"
+format:
+  apaquarto-html:
+    toc: true
+  apaquarto-docx: default
+  apaquarto-typst: default
+  apaquarto-pdf: default
+---
+
+# Method
+
+## Participants at [Zquniversity]{.masked}
+
+People at [**Zquniversity**]{.masked} took part, and [the *Zqcity* board]{.masked} approved.[^1] See [the participants](#participants-at-zquniversity), @fig-photo, @fig-campus, @fig-chunk and @tbl-sites.
+
+[^1]: A footnote about [Zqclinic]{.masked}.
+
+::: {.masked}
+A paragraph about Zqgrant.
+
+A second about [Zqdonor]{.underline}.
+:::
+
+![Photo of [Zqlab]{.masked}](sampleimage.png){#fig-photo fig-alt="Door of the [Zqlab]{.masked} building" apa-note="Photonote from [Zqlab]{.masked}."}
+
+![A picture of Zqcampus](sampleimage.png){#fig-campus .masked}
+
+```{r}
+#| label: fig-chunk
+#| fig-cap: "Scores at [Zqschool]{.masked}"
+#| fig-alt: "Scores at the [Zqschool]{.masked} site"
+#| apa-note: "Chunknote from [Zqschool]{.masked}."
+plot(1)
+```
+
+| Site | N |
+|---|---|
+| [Zqsite]{.masked} | 2 |
+
+: Sites near [Zqtown]{.masked}. {#tbl-sites apa-note="Tablenote from [Zqtown]{.masked}."}
+
+Closing [Zqend, `Zqcode`]{.masked} words.
