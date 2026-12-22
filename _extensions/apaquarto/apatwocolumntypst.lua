@@ -99,6 +99,32 @@ local function landscape_rule(block)
   end
 end
 
+-- Whether a block is one of the rules above, or holds one, and if so whether
+-- the last of them leaves the page turned. A float asking to span both columns
+-- is not placed on a turned page, which has one column to span. The marker for
+-- it stands before the landscape div and so before the div's page rule, which
+-- was placed in its stead, and typst stops at a page rule inside a container:
+-- "page configuration is not allowed inside of containers"
+-- (tests/typst-jou-landscape-span.qmd).
+local function turns_page(block)
+  local turned = nil
+  local function look(raw)
+    if raw.format == "typst" then
+      if raw.text:match("^%s*#set page%(flipped: true") then
+        turned = true
+      elseif raw.text:match("^%s*#set page%(flipped: false") then
+        turned = false
+      end
+    end
+  end
+  if block.t == "RawBlock" then
+    look(block)
+  else
+    block:walk({ RawBlock = look })
+  end
+  return turned
+end
+
 function Pandoc(doc)
   if not is_journal_mode(doc.meta) then
     return doc
@@ -116,13 +142,21 @@ function Pandoc(doc)
   local blocks = pandoc.List()
   local pending_marker = nil
   local pending_fit = nil
+  local turned = false
   local i = 1
   while i <= #doc.blocks do
     local block = doc.blocks[i]
     local marked_id = marker_id(block)
     local need, span = fit_marker(block)
 
-    if marked_id then
+    local turns = turns_page(block)
+
+    if turns ~= nil then
+      turned = turns
+      pending_marker = nil
+      pending_fit = nil
+      blocks:insert(block)
+    elseif marked_id then
       pending_marker = marked_id
     elseif need then
       pending_fit = { need = need, span = span }
@@ -135,7 +169,7 @@ function Pandoc(doc)
       blocks:insert(block)
       pending_fit = nil
       blocks:insert(pandoc.RawBlock("typst", "]"))
-    elseif pending_marker or wants_two_columns(block) then
+    elseif not turned and (pending_marker or wants_two_columns(block)) then
       -- Placed across both columns: apawidefloat in typst-template.typ
       blocks:insert(pandoc.RawBlock("typst", "#apawidefloat["))
       blocks:insert(block)

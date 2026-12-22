@@ -9,6 +9,7 @@ engine: knitr
 
 # Version 7.2.2
 - In journal mode, rendering to .pdf or typst prints a warning that names any table taller than a page, whose last rows are lost.
+- A typst journal article with `apa-twocolumn: true` on a figure or table in a landscape section renders; it had stopped with an error.
 
 # Version 7.2.1
 - 2026-12-22

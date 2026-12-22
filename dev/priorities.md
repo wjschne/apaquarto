@@ -26,7 +26,7 @@ Last reviewed: 2026-12-22
 
 - [x] Journal mode: the render names each table taller than a page, whose end is lost (`\apatoolall`, `apatoolall`, `tests/jou-table-tall.qmd`, 2026-12-22)
 - [ ] Journal mode: let such a table break. In typst one in a single column does already; one spanning both columns, and every table in .pdf, does not
-- [ ] typst journal mode: a table with `apa-twocolumn: true` in a `landscape` div does not render ("page configuration is not allowed inside of containers"), since the whole div is placed. In 7.2.1 too
+- [x] typst journal mode: a figure or table with `apa-twocolumn: true` in a `landscape` div renders (`tests/typst-jou-landscape-span.qmd`, 2026-12-22)
 
 ## Tutorial: from .docx or Google Docs to apaquarto
 

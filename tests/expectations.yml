@@ -4321,6 +4321,20 @@
       - right: Landend
         is: 732
 
+# Floats asking to span both columns, on a turned page and either side of it.
+# The turned page's rule had been placed in the float's stead, and typst
+# stopped the render at it.
+- fixture: typst-jou-landscape-span.qmd
+  to: apaquarto-typst
+  expect:
+    typ:
+      count:
+        # The tables before and after the turned page, and none on it
+        '#apawidefloat[': 2
+      order: ['#apawidefloat[', '<tbl-before>', '#set page(flipped: true, columns: 1)', '<tbl-turned>', '<fig-turned>', '#set page(flipped: false, columns: 2)', '#apawidefloat[', '<tbl-after>']
+    pdf:
+      order: ['Beforetwo', 'Turnedtwo', 'Turnedtext', 'Aftertwo', 'Lastword']
+
 - fixture: landscape-floats.qmd
   to: apaquarto-docx
   expect:

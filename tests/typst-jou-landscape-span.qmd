@@ -1,0 +1,53 @@
+---
+title: Spanning Floats on a Turned Page
+shorttitle: Turned Page
+author:
+  - name: A B
+    corresponding: true
+    affiliations:
+      - name: X
+abstract: A turned page has one column to span.
+documentmode: jou
+---
+
+A float asking for both columns, on a landscape page and off it.
+
+::: {#tbl-before apa-twocolumn="true"}
+
+| Before | B |
+|:--|:--|
+| Beforeone | 1 |
+| Beforetwo | 2 |
+
+Before the Turn
+:::
+
+::: {.landscape}
+
+::: {#tbl-turned apa-twocolumn="true"}
+
+| Turned | B |
+|:--|:--|
+| Turnedone | 1 |
+| Turnedtwo | 2 |
+
+On the Turned Page
+:::
+
+![A Figure on the Turned Page](sampleimage.png){#fig-turned apa-twocolumn="true" width="3in"}
+
+Turnedtext here.
+
+:::
+
+::: {#tbl-after apa-twocolumn="true"}
+
+| After | B |
+|:--|:--|
+| Afterone | 1 |
+| Aftertwo | 2 |
+
+After the Turn
+:::
+
+Lastword.
