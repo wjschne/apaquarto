@@ -240,3 +240,8 @@ In the terminal, run
 ``` bash
 quarto remove wjschne/apaquarto
 ```
+
+## Acknowledgement
+
+Code and documentation drafted with AI assistance (Claude, Anthropic).
+Reviewed and edited by W. Joel Schneider.

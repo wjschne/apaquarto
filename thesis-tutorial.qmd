@@ -832,7 +832,3 @@ Thesis mode sets margins, spacing, fonts, and page numbering to follow the Gradu
 - Found something confusing on this page? Please [tell us](https://github.com/wjschne/apaquarto/issues). If you are stuck, someone else probably is too, and the page can be made better.
 
 You can do this. Good luck with your thesis!
-
-<br>
-
-*Drafted with AI assistance (Claude Sonnet 5.5, Anthropic). Reviewed and edited by W. Joel Schneider, CEHD, Temple University.*

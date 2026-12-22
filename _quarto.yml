@@ -35,6 +35,10 @@ website:
       - icon: github
         href: https://github.com/wjschne/apaquarto
         text: Source
+  page-footer:
+    left: |
+      Originally coded and written the old-fashioned way. Subsequent extensions and documentation drafted with AI assistance (Claude, Anthropic).
+    border: true
 
 bibliography: bibliography.bib
 
