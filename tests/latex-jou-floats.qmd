@@ -27,7 +27,7 @@ into, not the picture.
 A successful run produces:
 
   - figure* for both wide figures, the one written as an image and the one
-    written as a chunk, and table* for the wide table;
+    written as a chunk, and a table asked to span for the wide table;
   - figure for the narrow figure, which asked for nothing and should be set
     in its column like any other;
   - one note for each float, inside the float rather than left behind in the

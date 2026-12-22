@@ -415,7 +415,8 @@
         # author note, which is a figure* of its own at the foot of the page,
         # is not counted as one of them.
         '\begin{figure*}[tbp]': 2
-        '\begin{table*}[tbp]': 1
+        # The table's float is chosen by latex: the 2 is "asked to span".
+        '\apajoufitbegin{tbp}{2}': 1
         # The narrow figure, which asked for nothing and is set in its column.
         '\begin{figure}[H]': 1
         # Each note written once. A note the filter writes into the float and
@@ -3771,36 +3772,58 @@
     pdf: *table-tall-words
     layout: *table-tall
 
-# A table taller than the page loses its end in journal mode, where a float
-# cannot break. The render says which tables: in .pdf every one too tall, in
-# typst only one that spans both columns, since one in a column breaks. The
-# tables that fit must not be named. Typst's message is the name of a font,
-# which it prints in lower case.
+# A journal's table taller than the page, cut between its rows into floats
+# (\apajoufitbegin, apacuttable): 7.2.1 lost the last rows. Its rows, the title
+# on each float after the first, and the note under the last. In typst a table in
+# one column breaks by itself, and has no title of its own on the next.
 - fixture: jou-table-tall.qmd
   to: apaquarto-pdf
   expect:
     log:
-      contains:
-        - 'WARNING (apaquarto): Table 3 is taller than a page'
-        - 'WARNING (apaquarto): Table 4 is taller than a page'
-        - 'WARNING (apaquarto): Table 5 is taller than a page'
-        - 'WARNING (apaquarto): Table A1 is taller than a page'
-        - 'two tables, or use another documentmode.'
-      absent: ['Table 1 is taller', 'Table 2 is taller']
+      absent: ['is taller than a page', 'compilation failed']
     pdf:
-      contains: ['Fit10', 'Sfit10', 'Lastword']
+      contains: ['Fit10', 'Sfit10', 'Col1', 'Col70', 'Span51', 'Span70',
+        'Wide45', 'App70', 'Spannote', 'Lastword', 'Table 3 (continued)',
+        'Table 4 (continued)', 'Table 5 (continued)', 'Table A1 (continued)']
+      absent: ['Table 1 (continued)', 'Table 2 (continued)']
 
 - fixture: jou-table-tall.qmd
   to: apaquarto-typst
   expect:
     log:
-      contains:
-        - 'a warning from apaquarto) table 4 is taller than a page'
-        - 'a warning from apaquarto) table 5 is taller than a page'
-        - 'a warning from apaquarto) table a1 is taller than a page'
-      absent: ['table 1 is taller', 'table 2 is taller', 'table 3 is taller']
+      absent: ['is taller than a page']
     pdf:
-      contains: ['Fit10', 'Sfit10', 'Col70', 'Lastword']
+      contains: ['Fit10', 'Sfit10', 'Col1', 'Col70', 'Span51', 'Span70',
+        'Wide45', 'App70', 'Spannote', 'Lastword', 'Table 4 (continued)',
+        'Table 5 (continued)', 'Table A1 (continued)']
+      absent: ['Table 1 (continued)', 'Table 2 (continued)']
+
+# What cannot be cut is named in a warning. Typst's message is the name of a
+# font, which it prints in lower case.
+- fixture: jou-table-uncut.qmd
+  to: apaquarto-pdf
+  expect:
+    log:
+      contains:
+        - 'WARNING (apaquarto): Table 1 is taller than a page'
+        - 'WARNING (apaquarto): Table 2 is taller than a page'
+        - 'or use another documentmode.'
+      absent: ['Table 3 is taller', 'Table 4 is taller']
+    pdf:
+      contains: ['Sca1', 'Sca70', 'Noh70', 'Table 3 (cont.)',
+        'Table 4 (cont.)', 'Lastword']
+
+- fixture: jou-table-uncut.qmd
+  to: apaquarto-typst
+  expect:
+    log:
+      contains:
+        - 'a warning from apaquarto) table 1 is taller than a page'
+        - 'a warning from apaquarto) table 2 is taller than a page'
+      absent: ['table 3 is taller', 'table 4 is taller']
+    pdf:
+      contains: ['Sca1', 'Sca70', 'Noh70', 'Table 3 (cont.)',
+        'Table 4 (cont.)', 'Lastword']
       absent: ['a warning from apaquarto']
 
 - fixture: layout-table-keep.qmd

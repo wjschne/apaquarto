@@ -598,7 +598,14 @@
 /newtoks/apa@lt@foot
 /long/def/apa@lt@firsthead#1/endhead{/apa@lt@head}
 /def/apa@lt@head{/apa@lt@grab}
-/long/def/apa@lt@grab#1/endlastfoot{/noalign{/global/apa@lt@foot{#1}}}
+/long/def/apa@lt@grab#1/endlastfoot{%
+  /noalign{/apa@lt@headend/global/apa@lt@foot{#1}}}
+% What a journal's table changes so that it can be cut between its rows: the
+% break after its head, what is done before the tabular, and the tabular's
+% position (/apajoufitbegin). The rule at the foot stays with the last row.
+/let/apa@lt@headend/relax
+/let/apa@lt@begin/relax
+/def/apa@lt@position{c}
 /newcommand{/apalongtableastabular}{%
   /renewenvironment{longtable}[2][]{%
     /global/apa@lt@foot{}%
@@ -606,9 +613,9 @@
     /let/endhead/apa@lt@head
     /let/endfoot/relax
     /let/endlastfoot/relax
-    /begin{tabular}{##2}%
+    /apa@lt@begin/begin{tabular}[/apa@lt@position]{##2}%
   }{%
-    /the/apa@lt@foot
+    /noalign{/nobreak}/the/apa@lt@foot
     /end{tabular}%
     % The space after /end{longtable} ignored, as after a list or a
     % quotation. It sat on the tabular's line, and when the table ran the
@@ -712,34 +719,80 @@
 % scaled down to it if it has to be.
 %
 %   /apajoufitbegin{placement}{span}{need}  <the table>  /apajoufitend
+%   /apajoucontinued{title}
 %   /apajoufloatbegin  title, caption  /apajoufittable  note  /apajoufloatend
 %
 % placement is the float's should it stay in its column (H or htbp); span is
-% 1 when the table may span both columns and 0 when it may not; need is the
-% line a table of shares needs for each column to hold its longest word
-% (floatlatex.lua works it out, in ems and /tabcolsep), and 0pt for a table
-% of natural widths. A table of shares is judged by its need before it is
-% set, since spanning means setting its shares of the page's width rather
-% than the column's; a table of natural widths is set first and judged by
-% its width, with a point to spare.
+% 1 when the table may span both columns, 0 when it may not and 2 when its
+% author asked for it to; need is the line a table of shares needs for each
+% column to hold its longest word (floatlatex.lua works it out, in ems and
+% /tabcolsep), and 0pt for a table of natural widths. A table of shares is
+% judged by its need before it is set, since spanning means setting its shares
+% of the page's width rather than the column's; a table of natural widths is
+% set first and judged by its width, with a point to spare.
 %
 % A table of shares that needs more than the room it is given (the page's
 % width, or its column's when it may not span) is set against a line of just
 % the width it needs, so that every column holds its longest word, and is
 % then scaled down to that room as a table of natural widths is: at its
 % shares of the room it broke its words.
+%
+% A float cannot break, so a table taller than the page lost its last rows. It
+% is cut between its rows into floats no taller than the page, so that the
+% article's text goes on around them: the first has the table's title, the
+% others /apajoucontinued's, "Table 1 (continued)", and the table's head
+% again, and the last the note. For that the rows are kept in a box of their
+% own, /apa@rows, as the tabular sets them (/apa@grabrows), with a forced
+% break after the head, and /vsplit takes a page's worth at a time. The title
+% and the note of a table that may need it are set in boxes too, to be
+% measured with it. typst-template.typ's apacuttable does the same
+% (tests/jou-table-tall.qmd).
 /makeatletter
 /newsavebox{/apa@jou@table}
 /newif/ifapa@jou@line
 /newdimen/apa@jou@need
 /newdimen/apa@jou@line
+/newif/ifapa@jou@tall
+/newif/ifapa@jou@cuttable
+/newbox/apa@rows
+/newbox/apa@rowhead
+/newbox/apa@piece
+/newbox/apa@jou@title
+/newbox/apa@jou@note
+/newdimen/apa@jou@width
+/newdimen/apa@jou@room
+/newdimen/apa@jou@titledepth
+% The first /vtop of a tabular set with [t] is the box of its rows. It is
+% kept, and set in place, as [c] would have set it, by the /@arrayright that
+% follows. A /vtop inside a cell, a column of text's, is let alone, and so is
+% a tabular inside one, which is some groups further in. Latex set a tabular
+% in math until 2026, and sets it in text now.
+/let/apa@vtop/vtop
+/protected/def/apa@grabrows{%
+  /let/vtop/apa@vtop
+  /chardef/apa@rowslevel/currentgrouplevel
+  /let/@arrayright/apa@putrows
+  /global/setbox/apa@rows/vbox}
+/def/apa@putrows{/ifnum/currentgrouplevel=/apa@rowslevel
+  /ifmmode/vcenter{/copy/apa@rows}/else/vcenter@text{/copy/apa@rows}/fi/fi}
+% A table with a cell over several rows is not cut (floatlatex.lua)
+/newcommand{/apajouwhole}{/apa@jou@cuttablefalse}
+/newcommand{/apajoucontinued}[1]{/def/apa@jou@continued{#1}}
+% The ends of the lines around a table are spaces in its box, and set it in a
+% little. One its author asked to span both columns has never been set in.
+/def/apa@jou@trim{/unskip/unskip/unskip}
 /newcommand{/apajoufitbegin}[3]{%
   /def/apa@jou@env{table}/def/apa@jou@place{#1}/def/apa@jou@span{#2}%
   /apa@jou@need=/dimexpr#3/relax
   /apa@jou@linefalse
+  /ifnum#2=2
+    /apa@jou@linetrue
+    /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
+    /apa@jou@line=/textwidth
+  /fi
   /ifdim/apa@jou@need>/columnwidth
     /apa@jou@linetrue
-    /ifnum#2=1
+    /ifnum#2>0
       /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
       /apa@jou@line=/textwidth
       /ifdim/apa@jou@need>/textwidth /apa@jou@line=/apa@jou@need /fi
@@ -747,37 +800,159 @@
       /apa@jou@line=/apa@jou@need
     /fi
   /fi
+  /global/setbox/apa@rows/box/voidb@x
   /setbox/apa@jou@table/hbox/bgroup
+    /def/apa@lt@position{t}%
+    /def/apa@lt@begin{%
+      /ifnum/apa@jou@span=2 /apa@jou@trim/fi
+      /let/vtop/apa@grabrows}%
+    /def/apa@lt@headend{/penalty-10000 }%
     /ifapa@jou@line/linewidth/apa@jou@line/fi}
 /newcommand{/apajoufitend}{%
+  /ifnum/apa@jou@span=2 /apa@jou@trim/fi
   /egroup
+  /apa@jou@width=/columnwidth
+  /edef/apa@jou@full{/the/wd/apa@jou@table}%
+  /def/apa@jou@scaled{0}%
+  /ifnum/apa@jou@span=2 /apa@jou@width=/textwidth /fi
   /ifdim/wd/apa@jou@table>/dimexpr/columnwidth+1pt/relax
-    /ifnum/apa@jou@span=1
+    /ifnum/apa@jou@span>0
       /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
+      /apa@jou@width=/textwidth
       /ifdim/wd/apa@jou@table>/dimexpr/textwidth+1pt/relax
         /PackageWarning{apaquarto}{A table is wider than the page and has
           been scaled down to fit it}%
-        /sbox/apa@jou@table{/resizebox{/textwidth}{!}{/usebox/apa@jou@table}}%
+        /def/apa@jou@scaled{1}%
       /fi
     /else
       /PackageWarning{apaquarto}{A table with apa-twocolumn: false is wider
         than its column and has been scaled down to fit it}%
-      /sbox/apa@jou@table{/resizebox{/columnwidth}{!}{/usebox/apa@jou@table}}%
+      /def/apa@jou@scaled{1}%
     /fi
-  /fi}
+  /fi
+  /ifnum/apa@jou@scaled=1
+    /sbox/apa@jou@table{/resizebox{/apa@jou@width}{!}{/usebox/apa@jou@table}}%
+  /fi
+  % Half a page and more: with its title and note it may be too tall
+  /apa@jou@tallfalse
+  /ifapa@jou@cuttable/ifvoid/apa@rows/else
+    /ifdim/apa@total/apa@jou@table>.5/textheight /apa@jou@talltrue/fi
+  /fi/fi
+  /apa@jou@cuttabletrue}
+/apa@jou@cuttabletrue
+/def/apa@total#1{/dimexpr/ht#1+/dp#1/relax}
+% The title or note, in a box as wide as the float it goes in
+/def/apa@jou@setpart#1{%
+  /setbox#1/vbox/bgroup
+    /hsize/apa@jou@width /columnwidth/hsize /@parboxrestore
+    /reset@font/normalsize}
 /newcommand{/apajoufloatbegin}{%
-  /edef/apa@jou@begin{/noexpand/begin{/apa@jou@env}[/apa@jou@place]}%
-  /apa@jou@begin}
-/newcommand{/apajoufittable}{/par/noindent/usebox{/apa@jou@table}/par}
+  /ifapa@jou@tall
+    /apa@jou@setpart/apa@jou@title/@setminipage
+  /else
+    /edef/apa@jou@begin{/noexpand/begin{/apa@jou@env}[/apa@jou@place]}%
+    /apa@jou@begin
+  /fi}
+% The space under the title comes of its depth, and that over the note of the
+% table's, which is more than a line: both go into the box they are used from.
+/newcommand{/apa@jou@titleend}{%
+  /par/global/apa@jou@titledepth/prevdepth/egroup}
+/newcommand{/apajoufittable}{%
+  /ifapa@jou@tall
+    /apa@jou@titleend
+    /apa@jou@setpart/apa@jou@note/prevdepth/textheight
+  /else
+    /par/noindent/usebox{/apa@jou@table}/par
+  /fi}
 % Expanded, as /apajoufloatbegin's is: /end checks its name against the one
 % /begin recorded, which is table or table*, not the macro holding it.
 /newcommand{/apajoufloatend}{%
+  /ifapa@jou@tall
+    /par/egroup
+    /apa@jou@cut
+  /else
+    /edef/apa@jou@end{/noexpand/end{/apa@jou@env}}%
+    /apa@jou@end
+  /fi}
+% A float of the title in its box, a table and what follows
+/def/apa@jou@float#1#2#3{%
+  /edef/apa@jou@begin{/noexpand/begin{/apa@jou@env}[#1]}%
+  /apa@jou@begin
+  /unvbox/apa@jou@title/prevdepth/apa@jou@titledepth
+  /noindent/box#2/par#3%
   /edef/apa@jou@end{/noexpand/end{/apa@jou@env}}%
   /apa@jou@end}
+/def/apa@jou@cut{%
+  /ifdim/dimexpr/apa@total/apa@jou@title+/apa@total/apa@jou@table
+      +/apa@total/apa@jou@note+/lineskip/relax>/textheight
+    /begingroup
+    % No depth for free: a row of several lines is nearly all depth
+    /splittopskip/z@skip /splitmaxdepth/z@
+    /vbadness/@M /vfuzz/maxdimen
+    /edef/apa@jou@inset{/the/dimexpr/apa@jou@full-/wd/apa@rows/relax}%
+    /setbox/apa@rowhead/vsplit/apa@rows to/maxdimen
+    /setbox/apa@rowhead/vbox{/unvbox/apa@rowhead}%
+    /global/setbox/apa@rows/vbox{/unvbox/apa@rows}%
+    % How much taller the rows are than they are set, 1 unless scaled down
+    /def/apa@jou@ratio{1}%
+    /ifnum/apa@jou@scaled=1
+      /edef/apa@jou@ratio{/strip@pt/dimexpr
+        1pt*/dimexpr/apa@jou@full/relax//apa@jou@width/relax}%
+    /fi
+    /apa@jou@pieces
+    /endgroup
+  /else
+    /apa@jou@float/apa@jou@place/apa@jou@table{/unvbox/apa@jou@note}%
+  /fi}
+% The room for rows under the title, less #1, and in the size of the rows
+/def/apa@jou@measure#1{%
+  /apa@jou@room=/dimexpr/textheight-/apa@total/apa@jou@title-/lineskip-1pt-#1/relax
+  /apa@jou@room=/apa@jou@ratio/apa@jou@room
+  /advance/apa@jou@room-/apa@total/apa@rowhead}
+/def/apa@jou@pieces{%
+  /apa@jou@measure{/apa@total/apa@jou@note}%
+  /ifdim/apa@total/apa@rows>/apa@jou@room
+    /apa@jou@measure/z@
+    % Rows that would fit without the note leave their last one to go with it
+    /ifdim/apa@total/apa@rows>/apa@jou@room/else
+      /apa@jou@room=/dimexpr/apa@total/apa@rows-1pt/relax
+    /fi
+    /setbox/apa@piece/vsplit/apa@rows to/apa@jou@room
+    /ifvoid/apa@rows % one row left, and too tall: warned of (/apatoolall)
+      /global/setbox/apa@rows/vbox{/unvbox/apa@piece}%
+      /let/apa@jou@next/apa@jou@lastpiece
+    /else
+      /apa@jou@setpiece
+      /apa@jou@float{tbp}/apa@piece{}%
+      /global/setbox/apa@rows/vbox{/unvbox/apa@rows}%
+      /apa@jou@setpart/apa@jou@title/@setminipage
+        /let/apakeepnumber/relax
+        /apafloattitle{/apa@jou@continued}%
+      /apa@jou@titleend
+      /let/apa@jou@next/apa@jou@pieces
+    /fi
+  /else
+    /let/apa@jou@next/apa@jou@lastpiece
+  /fi
+  /apa@jou@next}
+/def/apa@jou@lastpiece{%
+  /setbox/apa@piece/box/apa@rows
+  /apa@jou@setpiece
+  /apa@jou@float{tbp}/apa@piece{/unvbox/apa@jou@note}}
+% The table's head over some of its rows, as far in as the whole table is
+% set, and scaled down if the table was
+/def/apa@jou@setpiece{%
+  /setbox/apa@piece/hbox{/kern/apa@jou@inset
+    /vbox{/unvcopy/apa@rowhead/unvbox/apa@piece}}%
+  /ifnum/apa@jou@scaled=1
+    /setbox/apa@piece/hbox{/resizebox{/apa@jou@width}{!}{/box/apa@piece}}%
+  /fi}
 /makeatother
 
-% A float is one box, and what of it is taller than the page is set past the
-% foot and lost. Latex says "Float too large for page", but only in its log,
+% A table too tall for the page is cut between its rows (/apajoufitbegin), but
+% not one a package writes, one with a cell over several rows, or a row taller
+% than the page. A float is one box, and what of it is taller than the page is
+% set past the foot and lost. Latex says "Float too large for page", but only in its log,
 % which quarto deletes, and under batchmode not on the terminal. So a table's
 % float too tall for the page is named on the terminal, which quarto shows:
 % /scrollmode lets the message out, and the mode it was in comes back after.
@@ -795,8 +970,8 @@
     /ifdim/dimexpr/ht/@currbox+/dp/@currbox/relax>/dimexpr/textheight+1pt/relax
       /apaterminal{WARNING (apaquarto): Table /apa@floatnumber/space is taller than a
         page, and its end is missing.^^J%
-        A table cannot break over pages in journal mode. Split it into^^J%
-        two tables, or use another documentmode.}%
+        It could not be broken between its rows. Split it into two tables,^^J%
+        or use another documentmode.}%
     /fi
   /fi}
 /AtBeginDocument{/g@addto@macro/@endfloatbox{/apatoolall}}

@@ -148,7 +148,8 @@ general:
       of that page, over the repeated column headings: *Table 1 (continued)*.
       The word after the number is
       [`table-continued`](#opt-table-continued). Applies to .docx, .pdf and
-      typst, but not to journal mode, whose tables do not break over pages.
+      typst, but not to journal mode, which always titles the later pages of a
+      table it divides.
 
       ```yaml
       continued-titles: true

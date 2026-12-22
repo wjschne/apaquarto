@@ -330,42 +330,182 @@
 #let apatableheavyrule = 0.08em
 #let apatablelightrule = 0.05em
 
-// A float that spans both columns is placed, and what is placed cannot break,
-// so the end of a table taller than the page is lost. Typst has no command for
-// a warning, and its own reach the terminal, so the message is given as the
-// name of a font: "unknown font family: ...". It is measured, not set, and
-// leaves nothing in the document. A table in one column breaks over columns
-// and pages and needs no warning. apalatex.tex's /apatoolall says the same
+// A float that spans both columns of a journal article is placed, and what is
+// placed cannot break. A table taller than the page is cut between its rows
+// instead, into floats no taller than the page (apacuttable), so that the
+// article's text goes on around them: the first has the table's title, the
+// others "Table 1 (continued)" and the table's head again, and the last its
+// note. Whole, such a table ran off the foot of the page and lost its last
+// rows. A table in one column breaks over columns and pages by itself.
+// apalatex.tex's /apa@jou@cut does the same for the .pdf
 // (tests/jou-table-tall.qmd).
-#let apatablein(it) = {
+//
+// What is cut is the table inside the figure, and typst cannot look into a
+// context, which apalongtable and apashorttable are. So in a journal article
+// formattypst.lua sets the table by apajoutable, which leaves it in a
+// metadata too, where apatablein finds it.
+#let apajoutable(set-by, body) = [#metadata((apatable: body))#set-by(body)]
+
+// The first content of a kind inside some content, or none
+#let apafirst(it, wanted) = {
   if type(it) != content { return none }
-  if it.func() == figure {
-    return if it.kind == "quarto-float-tbl" { it }
+  if wanted(it) { return it }
+  let fields = it.fields()
+  if it.func() == metadata {
+    if type(it.value) != dictionary { return none }
+    return apafirst(it.value.at("apatable", default: none), wanted)
   }
-  for child in it.fields().at("children", default: ()) {
-    let found = apatablein(child)
+  for inner in ("body", "child") {
+    let found = apafirst(fields.at(inner, default: none), wanted)
+    if found != none { return found }
+  }
+  for child in fields.at("children", default: ()) {
+    let found = apafirst(child, wanted)
     if found != none { return found }
   }
 }
-#let apatoolall(body, fitted) = {
-  let table = apatablein(body)
-  if table == none { return }
-  let (room, height) = apatableroom(fitted)
-  if height <= room + 1pt { return }
-  let number = counter(figure.where(kind: table.kind)).get().first() + 1
+#let apatablein(it) = apafirst(it, el => el.func() == table)
+#let apatablefigure(it) = apafirst(it, el => (
+  el.func() == figure and el.at("kind", default: none) == "quarto-float-tbl"))
+
+// "Table 1", or "Table A1" in an appendix, for the figure about to be set
+#let apatablename(figure-el) = {
+  let number = counter(figure.where(kind: figure-el.kind)).get().first() + 1
   let appendix = appendixcounter.get().first()
-  let name = ("Table " + if appendix > 0 { numbering("A", appendix) }
-    + str(number))
-  let _ = measure(text(font: "(not a font, a warning from apaquarto) " + name
-    + " is taller than a page and its end is missing. A table that spans both"
-    + " columns cannot break over pages. Split it into two tables or use"
+  (if appendix > 0 { numbering("A", appendix) } else { "" }) + str(number)
+}
+
+// What cannot be cut, a row taller than the page or a cell that spans rows,
+// still loses its end, and the render names it. Typst has no command for a
+// warning, and its own reach the terminal, so the message is given as the
+// name of a font: "unknown font family: ...". It is measured, not set, and
+// leaves nothing in the document.
+#let apatoolall(body) = {
+  let fig = apatablefigure(body)
+  if fig == none { return }
+  let _ = measure(text(font: "(not a font, a warning from apaquarto) Table "
+    + apatablename(fig) + " is taller than a page and its end is missing. It"
+    + " could not be broken between its rows. Split it into two tables or use"
     + " another documentmode.")[x])
 }
 
+// The floats a table too tall for the page is cut into, or none if it cannot
+// be. fit sets a float at its width (apajoufit); continued is the word after
+// the title.
+#let apacuttable(body, fit, continued) = {
+  let fig = apatablefigure(body)
+  if fig == none { return none }
+  let whole = apatablein(fig.body)
+  if whole == none { return none }
+  let parts = fig.body.fields().at("children", default: (fig.body,))
+  let place-of = parts.position(part => apatablein(part) != none)
+  let before = parts.slice(0, place-of).join()
+  let note = parts.slice(place-of + 1).join()
+
+  let given = whole.fields()
+  let children = given.remove("children")
+  let _ = given.remove("label", default: none)
+  let columns = given.at("columns", default: 1)
+  let columns = if type(columns) == int { columns } else {
+    calc.max(1, columns.len()) }
+  // The head with the rule under it, and the rows after it
+  let (head, rows, row, filled) = ((), (), (), 0)
+  let headrows = 0
+  for child in children {
+    let kind = child.func()
+    if kind == table.header {
+      head.push(child)
+      let cells = child.children.filter(c => c.func() != table.hline)
+      if cells.any(c => c.at("rowspan", default: 1) > 1) { return none }
+      headrows += calc.ceil(cells.map(c => c.at("colspan", default: 1))
+        .sum(default: 0) / columns)
+    } else if kind == table.footer {
+      return none
+    } else if kind == table.hline or kind == table.vline {
+      if child.at("y", default: auto) not in (auto, none) { return none }
+      if rows.len() == 0 and row.len() == 0 { head.push(child) }
+      else { row.push(child) }
+    } else {
+      if (child.at("rowspan", default: 1) > 1
+          or child.at("y", default: auto) != auto) { return none }
+      row.push(child)
+      filled += child.at("colspan", default: 1)
+      if filled >= columns { rows.push(row); (row, filled) = ((), 0) }
+    }
+  }
+  if rows.len() == 0 or filled > 0 { return none }
+  rows.last() += row
+
+  // The rows from a up to b. What the table gives by the row, its padding and
+  // rules, is asked for by the row's place in the whole table, save that the
+  // first row has the space over it that the first row under the head has.
+  let cut(a, b) = {
+    let shift(own) = if type(own) != function { own } else {
+      (x, y) => if y < headrows { own(x, y) } else {
+        let here = own(x, y + a)
+        if y > headrows or a == 0 { here } else {
+          let first = own(x, headrows)
+          if (type(here) == dictionary and type(first) == dictionary
+              and "bottom" in here) { first + (bottom: here.bottom) }
+          else { here }
+        }
+      }
+    }
+    let own = given
+    for key in ("inset", "stroke", "fill", "align") {
+      if key in own { own.insert(key, shift(own.at(key))) }
+    }
+    table(..own, ..head, ..rows.slice(a, b).flatten())
+  }
+  let name = [#fig.supplement #apatablename(fig) #continued]
+  let piece(a, b) = fit({
+    let end = if b == rows.len() { note }
+    if a == 0 {
+      [#figure({ before; block(cut(a, b)); end }, caption: fig.caption,
+        kind: fig.kind, supplement: fig.supplement)#fig.at("label",
+        default: none)]
+    } else {
+      set align(left)
+      block(above: 0pt, below: 0.65em, text(weight: "bold", name))
+      block(cut(a, b))
+      end
+    }
+  })
+  let fits(a, b) = {
+    let (room, height) = apatableroom(piece(a, b))
+    height <= room
+  }
+  // As many rows to each float as fit, found by halving
+  let (floats, a) = ((), 0)
+  while a < rows.len() {
+    let (low, high) = (a, rows.len())
+    while low < high {
+      let middle = calc.ceil((low + high) / 2)
+      if fits(a, middle) { low = middle } else { high = middle - 1 }
+    }
+    if low == a { return none }
+    floats.push(piece(a, low))
+    a = low
+  }
+  floats
+}
+
+// A float across both columns, or the floats it is cut into
+#let apaplaced(body, fit, continued) = {
+  let floats = (fit(body),)
+  let (room, height) = apatableroom(floats.first())
+  if height > room + 1pt {
+    let cut = apacuttable(body, fit, continued)
+    if cut == none { apatoolall(body) } else { floats = cut }
+  }
+  for float in floats {
+    place(top, scope: "parent", float: true, clearance: 1.5em, float)
+  }
+}
+
 // A float its author asked to span both columns (apatwocolumntypst.lua).
-#let apawidefloat(body) = context {
-  apatoolall(body, body)
-  place(top, scope: "parent", float: true, clearance: 1.5em, body)
+#let apawidefloat(continued: "(continued)", body) = context {
+  apaplaced(body, it => it, continued)
 }
 
 // A journal article's table float, fitted to the page as the .pdf fits one
@@ -383,7 +523,7 @@
 // text, typst's default gutter being 4% (jounotecolumn, below). Not from
 // layout(): a parent-scoped float inside it stays in the column, and a table
 // given the page's width there only ran on past the column's edge.
-#let apajoufit(need: 0em, span: true, body) = context {
+#let apajoufit(need: 0em, span: true, continued: "(continued)", body) = context {
   let m = page.margin
   let side(key) = if type(m) == dictionary {
     m.at(key, default: m.at("x", default: m.at("rest", default: 1in)))
@@ -397,7 +537,7 @@
   let needed = need.to-absolute()
   // The table alone is scaled, as in the .pdf, so that the figure's number,
   // title and note keep their size; scaling the whole float shrank them too.
-  let shrunk(room) = {
+  let shrunk(room, body) = {
     let ratio = room / needed * 100%
     show table: t => scale(x: ratio, y: ratio, reflow: true,
       block(width: needed, t))
@@ -406,15 +546,13 @@
   if needed <= column-width + 1pt {
     body
   } else if span {
-    let fitted = if needed <= text-width + 1pt {
-      block(width: 100%, body)
+    apaplaced(body, it => if needed <= text-width + 1pt {
+      block(width: 100%, it)
     } else {
-      shrunk(text-width)
-    }
-    apatoolall(body, fitted)
-    place(top, scope: "parent", float: true, clearance: 1.5em, fitted)
+      shrunk(text-width, it)
+    }, continued)
   } else {
-    shrunk(column-width)
+    shrunk(column-width, body)
   }
 }
 #let apatablecells(spacing, rows, head) = {
@@ -1411,7 +1549,7 @@ supplement: "Figure",
 ]
 #apawidefloat[
 #figure([
-#apashorttable(note: true)[
+#apajoutable(apashorttable.with(note: true))[
 #table(
   columns: 3,
   align: (auto,right,right,),

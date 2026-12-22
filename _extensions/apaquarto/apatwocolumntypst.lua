@@ -139,6 +139,13 @@ function Pandoc(doc)
     end,
   })
 
+  -- The word after the title of a table cut over pages, when it is not the
+  -- template's own (table-continued under language)
+  local continued = utilsapa.lang(doc.meta, "table-continued", "(continued)")
+  continued = continued ~= "(continued)"
+    and string.format('continued: "%s"', continued:gsub('[\\"]', "\\%0"))
+    or nil
+
   local blocks = pandoc.List()
   local pending_marker = nil
   local pending_fit = nil
@@ -164,14 +171,15 @@ function Pandoc(doc)
       -- A table float fitted to the page: apajoufit in typst-template.typ
       -- keeps it in its column, spans both with it, or scales it down.
       blocks:insert(pandoc.RawBlock("typst", string.format(
-        "#apajoufit(need: %sem, span: %s)[", pending_fit.need,
-        pending_fit.span and "true" or "false")))
+        "#apajoufit(need: %sem, span: %s%s)[", pending_fit.need,
+        pending_fit.span and "true" or "false",
+        continued and ", " .. continued or "")))
       blocks:insert(block)
       pending_fit = nil
       blocks:insert(pandoc.RawBlock("typst", "]"))
     elseif not turned and (pending_marker or wants_two_columns(block)) then
       -- Placed across both columns: apawidefloat in typst-template.typ
-      blocks:insert(pandoc.RawBlock("typst", "#apawidefloat["))
+      blocks:insert(pandoc.RawBlock("typst", "#apawidefloat" .. (continued and "(" .. continued .. ")" or "") .. "["))
       blocks:insert(block)
       pending_marker = nil
 

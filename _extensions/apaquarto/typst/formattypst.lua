@@ -386,6 +386,7 @@ end
 local continued = false
 local tableword = "Table"
 local continuedword = "(continued)"
+local journal = false
 local continued_count = 0
 
 -- Gives a long table a row at the top of its head that titles it again on
@@ -447,12 +448,19 @@ end
 -- count, may break. So may one of few rows whose cells make it too tall for
 -- a page, which apashorttable in the template measures (`short`,
 -- tests/layout-table-tall.qmd).
-local function keep_body(blocks, before_note, breakable, short)
+local function keep_body(blocks, before_note, breakable, short, is_table)
   local open = "#block(breakable: " .. tostring(breakable == true)
     .. (before_note and ", ..apasticky" or "") .. ")["
   if breakable and before_note then open = "#apalongtable[" end
   if short then
     open = "#apashorttable(note: " .. tostring(before_note) .. ")["
+  end
+  -- In a journal article a table can be cut over pages, and is set where the
+  -- template can find it (apajoutable)
+  if journal and is_table then
+    open = short
+      and "#apajoutable(apashorttable.with(note: " .. tostring(before_note) .. "))["
+      or breakable and before_note and "#apajoutable(apalongtable)[" or open
   end
   local out = pandoc.Blocks({ pandoc.RawBlock("typst", open) })
   out:extend(floatrecord.as_blocks(blocks))
@@ -637,6 +645,7 @@ return {
       panelword = utilsapa.lang(meta, "figure-panel", panelword)
       continued = utilsapa.continued_titles(meta)
       tableword = utilsapa.lang(meta, "crossref-tbl-title", tableword)
+      journal = utilsapa.mode(meta) == "jou"
       continuedword = utilsapa.lang(meta, "table-continued", continuedword)
       set_body_indent(meta)
       -- table-spacing, read once and handed to the template as the word for
@@ -683,7 +692,7 @@ return {
       local long = long_table(record)
       local short = record.kind == "Table" and not long
       if (long or short) and continued then continue_title(record) end
-      local content = keep_body(record.content, note ~= nil, long, short)
+      local content = keep_body(record.content, note ~= nil, long, short, true)
       if note then
         content:insert(pandoc.RawBlock("typst", "#align(left)["))
         content:insert(note)

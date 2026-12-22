@@ -25,7 +25,8 @@ Last reviewed: 2026-12-22
 ## Bugs
 
 - [x] Journal mode: the render names each table taller than a page, whose end is lost (`\apatoolall`, `apatoolall`, `tests/jou-table-tall.qmd`, 2026-12-22)
-- [ ] Journal mode: let such a table break. In typst one in a single column does already; one spanning both columns, and every table in .pdf, does not
+- [x] Journal mode: such a table cut between its rows into floats a page tall, titled "(continued)" (`\apajoufitbegin`, `apacuttable`, `tests/jou-table-tall.qmd`, `tests/jou-table-uncut.qmd`)
+- [ ] Journal mode: what still loses its end, and is named: a table with a cell over several rows, one a package writes in .pdf (flextable), and a row taller than the page
 - [x] typst journal mode: a figure or table with `apa-twocolumn: true` in a `landscape` div renders (`tests/typst-jou-landscape-span.qmd`, 2026-12-22)
 
 ## Tutorial: from .docx or Google Docs to apaquarto

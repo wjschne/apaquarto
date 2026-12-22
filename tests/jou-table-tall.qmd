@@ -6,14 +6,14 @@ author:
     corresponding: true
     affiliations:
       - name: X
-abstract: A table taller than the page is named in a warning.
+abstract: A table taller than the page is cut between its rows.
 documentmode: jou
 ---
 
-A float cannot break over pages, so the end of a table taller than the page is
-lost in journal mode: in .pdf any table, and in typst one that spans both
-columns. @tbl-fits and @tbl-spanfits fit and must not be named. @tbl-column
-fits typst's columns, where it breaks, and is lost in .pdf only.
+A float cannot break over pages, so a table taller than the page lost its last
+rows in journal mode: in .pdf any table, and in typst one that spans both
+columns. It is cut into floats a page tall. @tbl-fits and @tbl-spanfits fit and
+stay whole. @tbl-column breaks by itself in typst's columns.
 
 ::: {#tbl-fits}
 
@@ -129,7 +129,7 @@ Spans and Fits
 In a Column
 :::
 
-::: {#tbl-span apa-twocolumn="true"}
+::: {#tbl-span apa-twocolumn="true" apa-note="Under the last rows, Spannote."}
 
 | A | B |
 |:--|:--|
