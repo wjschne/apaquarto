@@ -513,6 +513,27 @@
   }}
 \makeatother
 
+% The title of a table on each page it runs on to, "Table 1 (continued)"
+% (floatlatex.lua): \apacontinuedtitle{Table 1 (continued)} before the
+% longtable, in the group it is set in. longtable sets the head that repeats
+% in a box, \LT@head, and one for the first page, \LT@firsthead, only when it
+% is given one. So before the table starts, the first page is given the head
+% as it stands, and the title goes on top of the one that repeats, as far
+% over the rule as the caption is on the first page (\LTpre in floatlatex.lua).
+\makeatletter
+\newcommand{\apacontinuedtitle}[1]{\def\apa@continued{#1}}
+\let\apa@LT@start\LT@start
+\def\LT@start{%
+  \ifx\apa@continued\@undefined\else
+    \ifvoid\LT@firsthead\global\setbox\LT@firsthead\copy\LT@head\fi
+    \global\setbox\LT@head\vbox{%
+      \setbox\z@\hbox{\normalfont\bfseries\apa@continued}%
+      \dp\z@\z@\box\z@\kern16pt
+      \unvbox\LT@head}%
+  \fi
+  \apa@LT@start}
+\makeatother
+
 % A journal article's table, fitted to the page (floatlatex.lua). In two
 % columns a table pandoc writes went wrong two ways. One whose columns have
 % their natural width (a table of short lines in the source) ran on into the

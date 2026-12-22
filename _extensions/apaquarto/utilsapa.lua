@@ -828,6 +828,21 @@ function M.xml_escape(text)
   return (text:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
 end
 
+-- Whether a table that runs onto another page has "Table 1 (continued)" at
+-- the top of it: in a dissertation unless it says otherwise, and in any other
+-- document that asks. Never in a journal article, whose tables do not break.
+function M.continued_titles(meta)
+  local mode = M.mode(meta)
+  if mode == "jou" and FORMAT ~= "docx" and FORMAT ~= "html" then return false end
+  return M.flag(meta, "continued-titles", mode == "thesis")
+end
+
+-- What marks the table in a given place among a .docx document's tables, and
+-- in place 0 no table: see docxcontinued.lua.
+function M.continued_marker(place)
+  return string.rep("\u{200b}", place + 1)
+end
+
 -- Inlines as Word runs, for raw openxml: words in bold or italic where the
 -- inlines say so, and in a colour (six hex digits) when one is given.
 -- Anything else is written as the text it stringifies to, which is what a

@@ -330,6 +330,10 @@ contributes:
         # for a document that has one.
         - at: post-render
           path: docxequation.lua
+        # Mark where each table starts and ends, for "Table 1 (continued)" in
+        # the page header. Before docxreferencedoc.lua, which writes it.
+        - at: post-render
+          path: docxcontinued.lua
         # Set the docx fonts, page size and link colour styles from the
         # mainfont, monofont, papersize and *color options. The one filter
         # that writes the reference document (see referencedoc.lua).

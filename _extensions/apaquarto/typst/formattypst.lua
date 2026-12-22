@@ -379,11 +379,63 @@ local function panel_cell(panel, index)
   return blocks
 end
 
+-- Whether a table that breaks over pages is titled again on each, and the
+-- words before and after its number there
+local continued = false
+local tableword = "Table"
+local continuedword = "(continued)"
+local continued_count = 0
+
+-- Gives a long table a row at the top of its head that titles it again on
+-- each page it runs on to (apacontinuedtitle in the template). A table a
+-- package writes in typst, whose rows are not there to add to, goes without.
+local function continue_title(record)
+  local title = floatrecord.label(record.float, tableword) .. " "
+    .. continuedword
+  record.content = record.content:walk {
+    Table = function(tbl)
+      local first = nil
+      for _, body in ipairs(tbl.bodies) do
+        first = first or body.body[1]
+      end
+      if not first or not first.cells[1] then return nil end
+      continued_count = continued_count + 1
+      local label = "<apa-continued-" .. continued_count .. ">"
+
+      local start = pandoc.RawInline("typst", "#metadata(none) " .. label)
+      local cell = first.cells[1]
+      local block = cell.contents[1]
+      if block and (block.t == "Plain" or block.t == "Para") then
+        block.content:insert(1, start)
+        cell.contents[1] = block
+      else
+        cell.contents:insert(1, pandoc.Plain({ start }))
+      end
+
+      tbl.head.rows:insert(1, pandoc.Row({ pandoc.Cell(pandoc.Plain({
+        pandoc.RawInline("typst", "#apacontinuedtitle(" .. label .. ")["),
+        pandoc.Str(title),
+        pandoc.RawInline("typst", "]"),
+      }), "AlignLeft", 1, #tbl.colspecs) }))
+      local attributes = tbl.attr.attributes
+      for name, own in pairs({ inset = "0pt", stroke = "none" }) do
+        local key = "typst:" .. name
+        attributes[key] = "apacontinuedcells(" .. attributes[key] .. ", "
+          .. own .. ")"
+      end
+      return tbl
+    end
+  }
+end
+
 -- The body of a float, the picture, table or grid of panels, in a block that
 -- cannot break. The template lets the float itself break, so that a note too
 -- long for the rest of the page runs on to the next one rather than off the
 -- foot of it (#171); what may not be parted is held together here instead.
 -- Followed by a note, the block stays on the page with the note's first line.
+-- Not one that may break: typst keeps the whole of it with the note, and a
+-- table longer than a page went to the next page to do so, its title left on
+-- a page of its own (tests/continued-titles-thesis.qmd).
 --
 -- A long table is the exception, and may break over pages: held whole, it
 -- went to the next page and left its title behind, and one taller than a
@@ -394,7 +446,7 @@ end
 local function keep_body(blocks, before_note, breakable)
   local out = pandoc.Blocks({
     pandoc.RawBlock("typst", "#block(breakable: " .. tostring(breakable == true)
-      .. (before_note and ", ..apasticky" or "") .. ")[")
+      .. (before_note and not breakable and ", ..apasticky" or "") .. ")[")
   })
   out:extend(floatrecord.as_blocks(blocks))
   out:insert(pandoc.RawBlock("typst", "]"))
@@ -576,6 +628,9 @@ return {
       end
       noteword = utilsapa.lang(meta, "figure-table-note", noteword)
       panelword = utilsapa.lang(meta, "figure-panel", panelword)
+      continued = utilsapa.continued_titles(meta)
+      tableword = utilsapa.lang(meta, "crossref-tbl-title", tableword)
+      continuedword = utilsapa.lang(meta, "table-continued", continuedword)
       set_body_indent(meta)
       -- table-spacing, read once and handed to the template as the word for
       -- it: single, onehalf or double.
@@ -618,8 +673,9 @@ return {
       end
 
       local note = floatnote(record)
-      local content = keep_body(record.content, note ~= nil,
-        long_table(record))
+      local long = long_table(record)
+      if long and continued then continue_title(record) end
+      local content = keep_body(record.content, note ~= nil, long)
       if note then
         content:insert(pandoc.RawBlock("typst", "#align(left)["))
         content:insert(note)

@@ -358,6 +358,26 @@
   )
 }
 
+// The title of a table on each page it runs on to, "Table 1 (continued)"
+// (formattypst.lua). It is a row of its own at the top of the table's head,
+// which typst repeats: empty on the page the table starts on, where start, a
+// label in its first row, is, and the title on the pages after. The title is
+// placed rather than set, so that a table narrower than it is not widened,
+// its baseline as far over the rule as the caption's is.
+#let apacontinuedtitle(start, title) = context {
+  if here().page() > locate(start).page() {
+    block(width: 0pt, inset: (bottom: 15.75pt), box(width: 0pt, height: 0.7em,
+      place(bottom + left, box(width: page.width, align(left, text(
+        weight: "bold", top-edge: "cap-height", bottom-edge: "baseline",
+        title))))))
+  }
+}
+// The inset or stroke of a table given that row: none for the row, and for
+// the others what they had before it was put on top of them.
+#let apacontinuedcells(cells, own) = (x, y) => {
+  if y == 0 { own } else if type(cells) == function { cells(x, y - 1) } else { cells }
+}
+
 // first-line-indent takes a plain length before typst 0.13 and accepts a
 // dictionary from 0.13 on, where all: true indents the paragraph that opens a
 // section as well as the ones that follow. Everything that sets the indent
@@ -1297,7 +1317,7 @@ supplement: "Table",
 Some text between the tables.
 
 #figure([
-#block(breakable: true, ..apasticky)[
+#block(breakable: true)[
 #[
 #show table: set par(leading: apatableleadings.double, spacing: apatableleadings.double)
 #table(

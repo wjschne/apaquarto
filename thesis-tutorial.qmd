@@ -571,6 +571,7 @@ The simplest table is drawn with vertical bars and dashes. Give it a label that 
 
 - `#tbl-scales` is the table's **label**. In your text, `@tbl-scales` becomes "Table 1" (and the number updates itself if you add a table earlier!).
 - `apa-note` is optional and puts a note below the table.
+- If a table runs onto another page, apaquarto adds "Table 1 (continued)" at the top of that page for you. In Word, look for it in **Print Layout** view.
 - The colons in the second row control alignment: `:---` left, `:---:` center, `---:` right.
 
 Typing a table by hand is fiddly. If you switch to **Visual** mode (Step 7), RStudio offers *Insert → Table* with a friendly grid. You can also build a table in a spreadsheet and copy the layout. 

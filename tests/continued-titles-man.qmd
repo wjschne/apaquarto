@@ -1,0 +1,165 @@
+---
+# The same tables in a manuscript, which asks for continued titles and has
+# words of its own for them.
+#
+# Should: open the later pages with "Table 1 (cont.)".
+title: "Long Tables in a Manuscript"
+shorttitle: "Long Tables"
+author:
+  - name: A B
+    corresponding: true
+    email: a@b.edu
+    affiliations:
+      - name: X
+continued-titles: true
+language:
+  table-continued: "(cont.)"
+format:
+  apaquarto-docx: default
+  apaquarto-typst: default
+  apaquarto-pdf: default
+---
+
+# Body
+
+Opening text, with @tbl-long, @tbl-short and @tbl-next.
+
+| Item | Value |
+|---|---|
+| Aone1 | 1 |
+| Aone2 | 2 |
+| Aone3 | 3 |
+| Aone4 | 4 |
+| Aone5 | 5 |
+| Aone6 | 6 |
+| Aone7 | 7 |
+| Aone8 | 8 |
+| Aone9 | 9 |
+| Aone10 | 10 |
+| Aone11 | 11 |
+| Aone12 | 12 |
+| Aone13 | 13 |
+| Aone14 | 14 |
+| Aone15 | 15 |
+| Aone16 | 16 |
+| Aone17 | 17 |
+| Aone18 | 18 |
+| Aone19 | 19 |
+| Aone20 | 20 |
+| Aone21 | 21 |
+| Aone22 | 22 |
+| Aone23 | 23 |
+| Aone24 | 24 |
+| Aone25 | 25 |
+| Aone26 | 26 |
+| Aone27 | 27 |
+| Aone28 | 28 |
+| Aone29 | 29 |
+| Aone30 | 30 |
+| Aone31 | 31 |
+| Aone32 | 32 |
+| Aone33 | 33 |
+| Aone34 | 34 |
+| Aone35 | 35 |
+| Aone36 | 36 |
+| Aone37 | 37 |
+| Aone38 | 38 |
+| Aone39 | 39 |
+| Aone40 | 40 |
+| Aone41 | 41 |
+| Aone42 | 42 |
+| Aone43 | 43 |
+| Aone44 | 44 |
+| Aone45 | 45 |
+| Aone46 | 46 |
+| Aone47 | 47 |
+| Aone48 | 48 |
+| Aone49 | 49 |
+| Aone50 | 50 |
+| Aone51 | 51 |
+| Aone52 | 52 |
+| Aone53 | 53 |
+| Aone54 | 54 |
+| Aone55 | 55 |
+| Aone56 | 56 |
+| Aone57 | 57 |
+| Aone58 | 58 |
+| Aone59 | 59 |
+| Aone60 | 60 |
+| Aone61 | 61 |
+| Aone62 | 62 |
+| Aone63 | 63 |
+| Aone64 | 64 |
+| Aone65 | 65 |
+| Aone66 | 66 |
+| Aone67 | 67 |
+| Aone68 | 68 |
+| Aone69 | 69 |
+| Aone70 | 70 |
+
+: The long one. {#tbl-long apa-note="Longnote here."}
+
+Between.
+
+| Item | Value |
+|---|---|
+| Bone1 | 1 |
+| Bone2 | 2 |
+| Bone3 | 3 |
+| Bone4 | 4 |
+
+: The short one. {#tbl-short}
+
+More text.
+
+| Item | Value |
+|---|---|
+| Cone1 | 1 |
+| Cone2 | 2 |
+| Cone3 | 3 |
+| Cone4 | 4 |
+| Cone5 | 5 |
+| Cone6 | 6 |
+| Cone7 | 7 |
+| Cone8 | 8 |
+| Cone9 | 9 |
+| Cone10 | 10 |
+| Cone11 | 11 |
+| Cone12 | 12 |
+| Cone13 | 13 |
+| Cone14 | 14 |
+| Cone15 | 15 |
+| Cone16 | 16 |
+| Cone17 | 17 |
+| Cone18 | 18 |
+| Cone19 | 19 |
+| Cone20 | 20 |
+| Cone21 | 21 |
+| Cone22 | 22 |
+| Cone23 | 23 |
+| Cone24 | 24 |
+| Cone25 | 25 |
+| Cone26 | 26 |
+| Cone27 | 27 |
+| Cone28 | 28 |
+| Cone29 | 29 |
+| Cone30 | 30 |
+| Cone31 | 31 |
+| Cone32 | 32 |
+| Cone33 | 33 |
+| Cone34 | 34 |
+| Cone35 | 35 |
+| Cone36 | 36 |
+| Cone37 | 37 |
+| Cone38 | 38 |
+| Cone39 | 39 |
+| Cone40 | 40 |
+| Cone41 | 41 |
+| Cone42 | 42 |
+| Cone43 | 43 |
+| Cone44 | 44 |
+| Cone45 | 45 |
+
+: The next one. {#tbl-next}
+
+Closing text.

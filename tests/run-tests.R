@@ -146,8 +146,9 @@ quarto_bin <- function() {
 # .docx: "docx" reads the words, which is what a check about wording wants,
 # "docx-xml" the markup of the document underneath, which is where a style a
 # paragraph or a run is given lives, "docx-styles" the stylesheet, which
-# is where the style itself is defined, and "docx-props" the file's own
-# properties, its title and author among them.
+# is where the style itself is defined, "docx-props" the file's own
+# properties, its title and author among them, and "docx-header" the page
+# headers, all of them.
 # `squash` runs every stretch of whitespace together into one space, which the
 # three readers that look at words want and the ones that look at structure do
 # not. A .pdf wraps a table cell over as many lines as it needs and pads the
@@ -159,6 +160,7 @@ readers <- list(
   "docx-xml" = list(ext = "docx", how = "docx-xml", squash = FALSE),
   "docx-styles" = list(ext = "docx", how = "docx-styles", squash = FALSE),
   "docx-props" = list(ext = "docx", how = "docx-props", squash = FALSE),
+  "docx-header" = list(ext = "docx", how = "docx-header", squash = FALSE),
   pdf      = list(ext = "pdf",  how = "pdf", squash = TRUE),
   tex      = list(ext = "tex",  how = "plain", squash = FALSE),
   typ      = list(ext = "typ",  how = "plain", squash = FALSE),
@@ -481,6 +483,11 @@ text_of <- function(path, how, squash = FALSE) {
     "docx-styles" = canonical_xml(docx_part(path, "word/styles[.]xml$")),
     "docx-props" = paste(docx_part(path, "docProps/core[.]xml$"),
                          docx_part(path, "docProps/custom[.]xml$")),
+    "docx-header" = paste(vapply(
+      grep("^word/header[0-9]*[.]xml$", unzip(path, list = TRUE)$Name,
+           value = TRUE),
+      function(part) docx_part(path, paste0(part, "$")), character(1)),
+      collapse = "\n"),
     "pdf" = {
       if (!requireNamespace("pdftools", quietly = TRUE)) {
         stop("the pdftools package is needed to read .pdf output")

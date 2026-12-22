@@ -141,6 +141,27 @@ general:
 
       : Results {#tbl-results table-spacing="double"}
       ````
+  - name: continued-titles
+    default: "`true` in dissertations and theses, `false` otherwise"
+    description: |
+      Whether a table that runs onto another page is titled again at the top
+      of that page, over the repeated column headings: *Table 1 (continued)*.
+      The word after the number is
+      [`table-continued`](#opt-table-continued). Applies to .docx, .pdf and
+      typst, but not to journal mode, whose tables do not break over pages.
+
+      ```yaml
+      continued-titles: true
+      ```
+
+      In .docx the title is in the page header, just above the table, because
+      Word repeats a table's headings exactly as they are on its first page.
+      Word fills it in when it lays out the pages; other programs may leave
+      it out.
+
+      In typst it is given to tables written in markdown or with
+      `knitr::kable`, and not to those a package such as flextable writes. A
+      table in .pdf or typst with 15 rows or fewer is kept on one page.
   - name: numbered-lines
     description: |
       Numbered lines (every format but .html, which has no pages to number
@@ -998,6 +1019,11 @@ language-apaquarto:
     description: |
       The translation for "Note" in table and figure notes. If not set,
       Quarto's translation of `callout-note-title` for `lang` is used.
+  - name: table-continued
+    default: '*(continued)*'
+    description: |
+      What follows a table's number at the top of a page the table runs on
+      to, with [`continued-titles`](#opt-continued-titles)
   - name: title-block-author-note
     default: '*Author Note*'
     description: |

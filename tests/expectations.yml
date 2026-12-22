@@ -2178,6 +2178,78 @@
     log:
       contains: ['mask is true, but supplemental-materials']
 
+# ------------------------------------------------- continued table titles --
+#
+# "Table 1 (continued)" over the repeated headings of a table that runs onto
+# another page. Word repeats the first page's heading row as it stands, so in
+# .docx the words are in the page header: a field there reads the markers
+# docxcontinued.lua puts at a table's start and end, and which pages show
+# them only Word can say. Checked in Word 16 on 2026-12-22.
+
+- fixture: continued-titles-thesis.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf:
+      contains: ['Longnote here.', 'Aone70', 'Cone45', 'Table 1 (continued) Item Value', 'Table 3 (continued) Item Value']
+      absent: ['Table 2 (continued)']
+
+- fixture: continued-titles-thesis.qmd
+  to: apaquarto-typst
+  expect:
+    pdf:
+      contains: ['Longnote here.', 'Aone70', 'The long one. Item Value Aone1 1', 'Cone45', 'Table 1 (continued) Item Value', 'Table 3 (continued) Item Value']
+      absent: ['Table 2 (continued)']
+
+- fixture: continued-titles-thesis.qmd
+  to: apaquarto-docx
+  expect:
+    docx-header:
+      contains: ['"Table 1 (continued)"', '"Table 2 (continued)"', '"Table 3 (continued)"', 'STYLEREF "ApaTableMarker"']
+    docx-styles:
+      contains: ['w:styleId="ApaTableMarker"']
+    docx-xml:
+      count:
+        '<w:rStyle w:val="ApaTableMarker"/>': 12
+      absent: ['(continued)']
+
+- fixture: continued-titles-man.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf:
+      contains: ['Longnote here.', 'Aone70', 'Cone45', 'Table 1 (cont.) Item Value', 'Table 3 (cont.) Item Value']
+      absent: ['Table 2 (cont.)']
+
+- fixture: continued-titles-man.qmd
+  to: apaquarto-typst
+  expect:
+    pdf:
+      contains: ['Longnote here.', 'Aone70', 'Cone45', 'Table 1 (cont.) Item Value', 'Table 3 (cont.) Item Value']
+      absent: ['Table 2 (cont.)']
+
+- fixture: continued-titles-man.qmd
+  to: apaquarto-docx
+  expect:
+    docx-header:
+      contains: ['"Table 1 (cont.)"', 'LONG TABLES']
+
+- fixture: continued-titles-off.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf: &nocontinued
+      contains: ['Aone70']
+      absent: ['continued']
+
+- fixture: continued-titles-off.qmd
+  to: apaquarto-typst
+  expect:
+    pdf: *nocontinued
+
+- fixture: continued-titles-off.qmd
+  to: apaquarto-docx
+  expect:
+    docx-xml:
+      absent: ['ApaTableMarker', 'w:headerReference']
+
 # ------------------------------------------------------------ note sources --
 # Every road an apa-note takes to its float: a code chunk, a markdown image, a
 # fenced div, a markdown table, and a div that is no float at all. Each note

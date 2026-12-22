@@ -186,6 +186,26 @@ end
 
 -- The most rows a table pandoc writes may have and still be kept whole on
 -- one page, in the .pdf (floatlatex.lua) and typst (formattypst.lua):
+-- A float's number. apaquarto works one out that accounts for appendices
+-- and leaves it as an attribute; quarto's own count stands in when it has not.
+function M.number(float)
+  local attributes = float.attributes or {}
+  local given = attributes.fignum or attributes.tblnum or attributes.floatnum
+  if given and given ~= "" then return tostring(given) end
+  if type(float.order) == "table" and float.order.order then
+    return tostring(float.order.order)
+  end
+  return nil
+end
+
+-- A word and the float's number, "Table 1", or "Table A1" in an appendix,
+-- where apaquarto leaves the letter in a prefix attribute.
+function M.label(float, word)
+  local n = M.number(float)
+  if not n then return word end
+  return word .. " " .. ((float.attributes or {}).prefix or "") .. n
+end
+
 -- fifteen double-spaced rows, with the title, caption and head, come to
 -- about three quarters of a page, and a longer table is better broken over
 -- pages than pushed whole to the next one.

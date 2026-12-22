@@ -332,6 +332,28 @@ function M.patch_attribution_style(xml, wanted)
     .. attribution_close .. stripped:sub(first)
 end
 
+-- The style of the markers docxcontinued.lua puts at the start and end of a
+-- table, which the page header's field looks for by name. They have no width
+-- and look like nothing, so the style changes nothing. Written, between
+-- markers, only for a document that has them.
+
+local marker_open = "<!-- apaquarto-table-marker -->"
+local marker_close = "<!-- /apaquarto-table-marker -->"
+
+local kMarkerStyle = table.concat({
+  '<w:style w:type="character" w:customStyle="1" w:styleId="ApaTableMarker">',
+  '<w:name w:val="ApaTableMarker"/><w:rPr><w:noProof/></w:rPr></w:style>',
+})
+
+function M.patch_marker_style(xml, wanted)
+  local stripped = xml:gsub(
+    "<!%-%- apaquarto%-table%-marker %-%->.-<!%-%- /apaquarto%-table%-marker %-%->", "")
+  local first = wanted and stripped:find("</w:styles>", 1, true)
+  if not first then return stripped end
+  return stripped:sub(1, first - 1) .. marker_open .. kMarkerStyle
+    .. marker_close .. stripped:sub(first)
+end
+
 -- The table a numbered equation is set in (docxequation.lua) ---------------
 --
 -- No borders and no cell margins, the cells' contents centred down the row,

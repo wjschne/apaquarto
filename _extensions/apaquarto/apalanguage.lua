@@ -39,6 +39,7 @@ local fields = {
   { field = "email",                           default = "Email" },
   { field = "figure-table-note",               default = "Note" },
   { field = "figure-panel",                    default = "Panel" },
+  { field = "table-continued",                 default = "(continued)" },
   { field = "journal-volume",                  default = "Vol." },
   { field = "journal-issue",                   default = "No." },
   { field = "section-title-abstract",          default = "Abstract" },

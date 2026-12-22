@@ -26,6 +26,10 @@ local noteword = "Note"
 -- The notes of markdown tables as they were written, by identifier
 local tablenotes = {}
 local floatsintext = true
+-- Whether a table that breaks over pages is titled again on each, and the
+-- words after its number there
+local continued = false
+local continuedword = "(continued)"
 local mode = "man"
 
 -- A float a document declared for itself, under crossref.custom: what it is
@@ -50,6 +54,8 @@ local function meta(m)
   tableword = utilsapa.lang(m, "crossref-tbl-title", tableword)
   noteword = utilsapa.lang(m, "figure-table-note", noteword)
   floatsintext = utilsapa.flag(m, "floatsintext", floatsintext)
+  continued = utilsapa.continued_titles(m)
+  continuedword = utilsapa.lang(m, "table-continued", continuedword)
 end
 
 local function raw(text)
@@ -68,18 +74,6 @@ local function command(name, inlines)
   return pandoc.Para(out)
 end
 
--- The float's number. apaquarto works one out that accounts for appendices
--- and leaves it as an attribute; quarto's own count stands in when it has not.
-local function number(float)
-  local attributes = float.attributes or {}
-  local given = attributes.fignum or attributes.tblnum or attributes.floatnum
-  if given and given ~= "" then return tostring(given) end
-  if type(float.order) == "table" and float.order.order then
-    return tostring(float.order.order)
-  end
-  return nil
-end
-
 -- "Figure 1", or "Figure A1" in an appendix, where apaquarto leaves the letter
 -- in a prefix attribute.
 local function label_inlines(float)
@@ -89,10 +83,7 @@ local function label_inlines(float)
   elseif float.type and float.type ~= "" and float.type ~= "Figure" then
     word = tostring(float.type)
   end
-  local n = number(float)
-  if not n then return pandoc.Inlines({ pandoc.Str(word) }) end
-  local prefix = (float.attributes or {}).prefix or ""
-  return pandoc.Inlines({ pandoc.Str(word .. " " .. prefix .. n) })
+  return pandoc.Inlines({ pandoc.Str(floatrecord.label(float, word)) })
 end
 
 -- \label on its own refers to whatever counter was last stepped, which for a
@@ -115,7 +106,7 @@ local function label_blocks(float)
     counter = customfloats[float.type]
   end
   local out = pandoc.List({})
-  local n = number(float)
+  local n = floatrecord.number(float)
   if n and n:match("^%d+$") then
     out:insert(raw("\\setcounter{" .. counter .. "}{" .. (tonumber(n) - 1) .. "}"))
   end
@@ -285,7 +276,7 @@ end
 -- figure under them.
 local function panel_grid(record)
   local ncol = record.columns
-  local parentnumber = number(record.float)
+  local parentnumber = floatrecord.number(record.float)
   local notes = pandoc.List({})
   local pieces = {}
   local width = 0.98 / ncol
@@ -706,6 +697,12 @@ local function processfloat(float)
     -- less, in a group of their own so that the note under the table keeps
     -- the body's (\apatablespacing in apalatex.tex).
     if spacing then blocks:insert(raw(spacing)) end
+    -- What the table says at the top of each page it runs on to.
+    if continued and istable and not floated and not short then
+      local title = label_inlines(float)
+      title:insert(pandoc.Str(" " .. continuedword))
+      blocks:insert(command("apacontinuedtitle", title))
+    end
     blocks:extend(strip_table_identifier(record.content))
     if spacing then blocks:insert(raw("\\par\\endgroup")) end
   end
