@@ -243,5 +243,6 @@ quarto remove wjschne/apaquarto
 
 ## Acknowledgement
 
-Code and documentation drafted with AI assistance (Claude, Anthropic).
-Reviewed and edited by W. Joel Schneider.
+Originally coded and written the old-fashioned way. Subsequent
+extensions and documentation drafted with AI assistance (Claude,
+Anthropic).
