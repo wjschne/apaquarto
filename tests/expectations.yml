@@ -3530,6 +3530,21 @@
       - gap: [Pandwrap, pandlater]
         is: 24
 
+- fixture: layout-table-package-note.qmd
+  to: apaquarto-typst
+  expect:
+    layout:
+      # A gap is measured on the first word's page, so each fails if the
+      # second word went over to the next page.
+      - gap: [Packcap, Packrow1]
+        is: 29
+      - gap: [Packrow6, Packnote]
+        is: 29
+      - gap: [Tallbefore, Tallcap]
+        is: 72
+      - gap: [Tallcap, Tallrow1]
+        is: 29
+
 - fixture: layout-table-spacing-own.qmd
   to: apaquarto-pdf
   expect:

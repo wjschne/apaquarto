@@ -9,6 +9,8 @@
 --   4. A note on a code cell around one float handed down to the float.
 --   5. Every float's note written inside the float, from floatrecord.lua, and
 --      a laid-out figure's panels built into a `#grid` with APA panel labels.
+--      A table that breaks over pages is titled again on each
+--      (`continue_title`, for `continued-titles`).
 --   6. `\LaTeX` and `\TeX` math as plain text.
 --   7. Hanging references (`#refs`) and `NoIndent` divs.
 --   8. The whole document: line numbers, the spacer before a first paragraph,
@@ -433,9 +435,9 @@ end
 -- long for the rest of the page runs on to the next one rather than off the
 -- foot of it (#171); what may not be parted is held together here instead.
 -- Followed by a note, the block stays on the page with the note's first line.
--- Not one that may break: typst keeps the whole of it with the note, and a
--- table longer than a page went to the next page to do so, its title left on
--- a page of its own (tests/continued-titles-thesis.qmd).
+-- One that may break does so only when it is not too tall to share a page
+-- with it, which apalongtable in the template measures
+-- (tests/continued-titles-thesis.qmd, tests/layout-table-package-note.qmd).
 --
 -- A long table is the exception, and may break over pages: held whole, it
 -- went to the next page and left its title behind, and one taller than a
@@ -444,10 +446,10 @@ end
 -- table a package writes in typst of its own, whose rows are not there to
 -- count, may break.
 local function keep_body(blocks, before_note, breakable)
-  local out = pandoc.Blocks({
-    pandoc.RawBlock("typst", "#block(breakable: " .. tostring(breakable == true)
-      .. (before_note and not breakable and ", ..apasticky" or "") .. ")[")
-  })
+  local open = "#block(breakable: " .. tostring(breakable == true)
+    .. (before_note and ", ..apasticky" or "") .. ")["
+  if breakable and before_note then open = "#apalongtable[" end
+  local out = pandoc.Blocks({ pandoc.RawBlock("typst", open) })
   out:extend(floatrecord.as_blocks(blocks))
   out:insert(pandoc.RawBlock("typst", "]"))
   return out

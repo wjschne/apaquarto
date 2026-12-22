@@ -35,6 +35,9 @@
 --- the binding in place for Word and gives every other viewer something to
 --- show.
 ---
+--- With continued-titles the page header also holds the fields that title a
+--- table on the pages it runs on to; docxcontinued.lua says how they work.
+---
 --- The link colours are written here too: a character style for each of
 --- linkcolor, urlcolor, citecolor and filecolor, which docxlinkcolor.lua
 --- hands to the links themselves.

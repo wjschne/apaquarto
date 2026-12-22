@@ -264,6 +264,26 @@
 // that the block simply has nothing to hold it.
 #let apasticky = if sys.version >= version(0, 12, 0) { (sticky: true) } else { (:) }
 
+// The body of a table that may break over pages and has a note under it
+// (formattypst.lua's keep_body). typst keeps the whole of a sticky block with
+// what follows, so a table that takes no more than three quarters of a page,
+// which leaves room for its title and the start of its note, stays with
+// them. A taller one is let go: held, it went to the next page to be with its
+// note and left its title on a page of its own.
+#let apalongtable(body) = context {
+  let m = page.margin
+  let side(key, axis) = if type(m) == dictionary {
+    m.at(key, default: m.at(axis, default: m.at("rest", default: 1in)))
+  } else if type(m) == length { m } else { 1in }
+  let (width, height) = if page.flipped { (page.height, page.width) } else {
+    (page.width, page.height)
+  }
+  let room = height - side("top", "y") - side("bottom", "y")
+  let measure-width = width - side("left", "x") - side("right", "x")
+  let whole = measure(block(width: measure-width, body)).height <= 0.75 * room
+  block(breakable: true, ..if whole { apasticky } else { (:) }, body)
+}
+
 // The leading inside a table for each table-spacing, so that its rows stand
 // 14.5pt, 18pt or 24pt apart at 12pt, as the .pdf sets them with setspace: a
 // line stands its leading plus a capital's height, 0.66em, below the one

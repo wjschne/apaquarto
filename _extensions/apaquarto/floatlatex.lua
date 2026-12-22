@@ -4,7 +4,9 @@
 -- environment with a \caption under it. APA wants something else: the number
 -- on its own line in bold, the title under it in italics, both above the
 -- figure, and the note below. So the float is taken apart here and written
--- back out in that order, using the commands apalatex.tex defines.
+-- back out in that order, using the commands apalatex.tex defines. A table
+-- that breaks over pages is given its title for each page it runs on to
+-- (continued-titles, \apacontinuedtitle).
 --
 -- It runs at post-quarto, which is the last point at which a float is still a
 -- FloatRefTarget that can be read. By post-render the writer has already made

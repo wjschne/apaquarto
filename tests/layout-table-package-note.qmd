@@ -1,0 +1,150 @@
+---
+title: "A Package Table and Its Note"
+shorttitle: "Package Note"
+suppress-title-page: true
+format:
+  apaquarto-typst: default
+---
+
+<!--
+Measured, not read: a table a package writes in typst stays on the page with
+its title and note when the three can share one. After the filler the table
+fits its page and its note does not, so all of it goes to the next. The raw
+typst stands in for a flextable. A table too tall for a page may break, and
+its title stays with its start.
+
+In a draft of 7.2.0, never released, the table stayed and its note went to
+the next page alone.
+-->
+
+{{< pagebreak >}}
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+::: {#tbl-pack apa-note="Packnote under the table."}
+```{=typst}
+#table(
+  columns: 2,
+  stroke: none,
+  table.cell(inset: 5pt)[Packrow1], table.cell(inset: 5pt)[1],
+  table.cell(inset: 5pt)[Packrow2], table.cell(inset: 5pt)[2],
+  table.cell(inset: 5pt)[Packrow3], table.cell(inset: 5pt)[3],
+  table.cell(inset: 5pt)[Packrow4], table.cell(inset: 5pt)[4],
+  table.cell(inset: 5pt)[Packrow5], table.cell(inset: 5pt)[5],
+  table.cell(inset: 5pt)[Packrow6], table.cell(inset: 5pt)[6],
+)
+```
+
+Packcap title
+:::
+
+{{< pagebreak >}}
+
+Tallbefore.
+
+::: {#tbl-tall apa-note="Tallnote under the table."}
+```{=typst}
+#table(
+  columns: 2,
+  stroke: none,
+  table.cell(inset: 5pt)[Tallrow1], table.cell(inset: 5pt)[1],
+  table.cell(inset: 5pt)[Tallrow2], table.cell(inset: 5pt)[2],
+  table.cell(inset: 5pt)[Tallrow3], table.cell(inset: 5pt)[3],
+  table.cell(inset: 5pt)[Tallrow4], table.cell(inset: 5pt)[4],
+  table.cell(inset: 5pt)[Tallrow5], table.cell(inset: 5pt)[5],
+  table.cell(inset: 5pt)[Tallrow6], table.cell(inset: 5pt)[6],
+  table.cell(inset: 5pt)[Tallrow7], table.cell(inset: 5pt)[7],
+  table.cell(inset: 5pt)[Tallrow8], table.cell(inset: 5pt)[8],
+  table.cell(inset: 5pt)[Tallrow9], table.cell(inset: 5pt)[9],
+  table.cell(inset: 5pt)[Tallrow10], table.cell(inset: 5pt)[10],
+  table.cell(inset: 5pt)[Tallrow11], table.cell(inset: 5pt)[11],
+  table.cell(inset: 5pt)[Tallrow12], table.cell(inset: 5pt)[12],
+  table.cell(inset: 5pt)[Tallrow13], table.cell(inset: 5pt)[13],
+  table.cell(inset: 5pt)[Tallrow14], table.cell(inset: 5pt)[14],
+  table.cell(inset: 5pt)[Tallrow15], table.cell(inset: 5pt)[15],
+  table.cell(inset: 5pt)[Tallrow16], table.cell(inset: 5pt)[16],
+  table.cell(inset: 5pt)[Tallrow17], table.cell(inset: 5pt)[17],
+  table.cell(inset: 5pt)[Tallrow18], table.cell(inset: 5pt)[18],
+  table.cell(inset: 5pt)[Tallrow19], table.cell(inset: 5pt)[19],
+  table.cell(inset: 5pt)[Tallrow20], table.cell(inset: 5pt)[20],
+  table.cell(inset: 5pt)[Tallrow21], table.cell(inset: 5pt)[21],
+  table.cell(inset: 5pt)[Tallrow22], table.cell(inset: 5pt)[22],
+  table.cell(inset: 5pt)[Tallrow23], table.cell(inset: 5pt)[23],
+  table.cell(inset: 5pt)[Tallrow24], table.cell(inset: 5pt)[24],
+  table.cell(inset: 5pt)[Tallrow25], table.cell(inset: 5pt)[25],
+  table.cell(inset: 5pt)[Tallrow26], table.cell(inset: 5pt)[26],
+  table.cell(inset: 5pt)[Tallrow27], table.cell(inset: 5pt)[27],
+  table.cell(inset: 5pt)[Tallrow28], table.cell(inset: 5pt)[28],
+  table.cell(inset: 5pt)[Tallrow29], table.cell(inset: 5pt)[29],
+  table.cell(inset: 5pt)[Tallrow30], table.cell(inset: 5pt)[30],
+  table.cell(inset: 5pt)[Tallrow31], table.cell(inset: 5pt)[31],
+  table.cell(inset: 5pt)[Tallrow32], table.cell(inset: 5pt)[32],
+  table.cell(inset: 5pt)[Tallrow33], table.cell(inset: 5pt)[33],
+  table.cell(inset: 5pt)[Tallrow34], table.cell(inset: 5pt)[34],
+  table.cell(inset: 5pt)[Tallrow35], table.cell(inset: 5pt)[35],
+  table.cell(inset: 5pt)[Tallrow36], table.cell(inset: 5pt)[36],
+  table.cell(inset: 5pt)[Tallrow37], table.cell(inset: 5pt)[37],
+  table.cell(inset: 5pt)[Tallrow38], table.cell(inset: 5pt)[38],
+  table.cell(inset: 5pt)[Tallrow39], table.cell(inset: 5pt)[39],
+  table.cell(inset: 5pt)[Tallrow40], table.cell(inset: 5pt)[40],
+  table.cell(inset: 5pt)[Tallrow41], table.cell(inset: 5pt)[41],
+  table.cell(inset: 5pt)[Tallrow42], table.cell(inset: 5pt)[42],
+  table.cell(inset: 5pt)[Tallrow43], table.cell(inset: 5pt)[43],
+  table.cell(inset: 5pt)[Tallrow44], table.cell(inset: 5pt)[44],
+  table.cell(inset: 5pt)[Tallrow45], table.cell(inset: 5pt)[45],
+  table.cell(inset: 5pt)[Tallrow46], table.cell(inset: 5pt)[46],
+  table.cell(inset: 5pt)[Tallrow47], table.cell(inset: 5pt)[47],
+  table.cell(inset: 5pt)[Tallrow48], table.cell(inset: 5pt)[48],
+  table.cell(inset: 5pt)[Tallrow49], table.cell(inset: 5pt)[49],
+  table.cell(inset: 5pt)[Tallrow50], table.cell(inset: 5pt)[50],
+  table.cell(inset: 5pt)[Tallrow51], table.cell(inset: 5pt)[51],
+  table.cell(inset: 5pt)[Tallrow52], table.cell(inset: 5pt)[52],
+  table.cell(inset: 5pt)[Tallrow53], table.cell(inset: 5pt)[53],
+  table.cell(inset: 5pt)[Tallrow54], table.cell(inset: 5pt)[54],
+  table.cell(inset: 5pt)[Tallrow55], table.cell(inset: 5pt)[55],
+  table.cell(inset: 5pt)[Tallrow56], table.cell(inset: 5pt)[56],
+  table.cell(inset: 5pt)[Tallrow57], table.cell(inset: 5pt)[57],
+  table.cell(inset: 5pt)[Tallrow58], table.cell(inset: 5pt)[58],
+  table.cell(inset: 5pt)[Tallrow59], table.cell(inset: 5pt)[59],
+  table.cell(inset: 5pt)[Tallrow60], table.cell(inset: 5pt)[60],
+)
+```
+
+Tallcap title
+:::

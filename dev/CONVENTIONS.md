@@ -324,6 +324,11 @@ Reviewed for 7.1.1 on 2026-12-22, against the code changed since 7.1.0.
 Fixed: FILT-2, `apamaskmetadata.lua` tests `FORMAT == "html"`; CODE-4,
 `example-html.html` added to `.quartoignore`. Row 7 is still open.
 
+Reviewed for 7.2.0 on 2026-12-22, against the code changed since 7.1.1.
+Fixed: FILT-1, the header comments of `floatlatex.lua`, `formattypst.lua`
+and `docxreferencedoc.lua` say what they do for `continued-titles`. Row 7 is
+still open.
+
 | # | Rule | Departure | Suggested resolution |
 |---|---|---|---|
 | 7 | FILT-3 | `formatlatex.lua` keeps its own `is_spacing`, beside `frontmatterlayout.is_spacing` that `typstfrontmatter` uses. The two disagree: only the .pdf's counts a `Para` or a `Space` as spacing, only typst's a page break. | After 7.1.0: one `is_spacing` in `frontmatterlayout.lua` that takes both shapes, the page break for typst only, with the front-matter fixtures run in both formats. |
