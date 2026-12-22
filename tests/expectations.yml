@@ -3771,6 +3771,38 @@
     pdf: *table-tall-words
     layout: *table-tall
 
+# A table taller than the page loses its end in journal mode, where a float
+# cannot break. The render says which tables: in .pdf every one too tall, in
+# typst only one that spans both columns, since one in a column breaks. The
+# tables that fit must not be named. Typst's message is the name of a font,
+# which it prints in lower case.
+- fixture: jou-table-tall.qmd
+  to: apaquarto-pdf
+  expect:
+    log:
+      contains:
+        - 'WARNING (apaquarto): Table 3 is taller than a page'
+        - 'WARNING (apaquarto): Table 4 is taller than a page'
+        - 'WARNING (apaquarto): Table 5 is taller than a page'
+        - 'WARNING (apaquarto): Table A1 is taller than a page'
+        - 'two tables, or use another documentmode.'
+      absent: ['Table 1 is taller', 'Table 2 is taller']
+    pdf:
+      contains: ['Fit10', 'Sfit10', 'Lastword']
+
+- fixture: jou-table-tall.qmd
+  to: apaquarto-typst
+  expect:
+    log:
+      contains:
+        - 'a warning from apaquarto) table 4 is taller than a page'
+        - 'a warning from apaquarto) table 5 is taller than a page'
+        - 'a warning from apaquarto) table a1 is taller than a page'
+      absent: ['table 1 is taller', 'table 2 is taller', 'table 3 is taller']
+    pdf:
+      contains: ['Fit10', 'Sfit10', 'Col70', 'Lastword']
+      absent: ['a warning from apaquarto']
+
 - fixture: layout-table-keep.qmd
   to: apaquarto-pdf
   expect:

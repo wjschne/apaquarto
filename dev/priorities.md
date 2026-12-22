@@ -24,7 +24,9 @@ Last reviewed: 2026-12-22
 
 ## Bugs
 
-- [ ] Journal mode, .pdf and typst: a table taller than a page still runs off the foot of it, since a float cannot break. In 7.1.1 too. At the least, warn
+- [x] Journal mode: the render names each table taller than a page, whose end is lost (`\apatoolall`, `apatoolall`, `tests/jou-table-tall.qmd`, 2026-12-22)
+- [ ] Journal mode: let such a table break. In typst one in a single column does already; one spanning both columns, and every table in .pdf, does not
+- [ ] typst journal mode: a table with `apa-twocolumn: true` in a `landscape` div does not render ("page configuration is not allowed inside of containers"), since the whole div is placed. In 7.2.1 too
 
 ## Tutorial: from .docx or Google Docs to apaquarto
 

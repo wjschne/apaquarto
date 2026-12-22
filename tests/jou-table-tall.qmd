@@ -1,0 +1,348 @@
+---
+title: Tall Tables in a Journal
+shorttitle: Tall Tables
+author:
+  - name: A B
+    corresponding: true
+    affiliations:
+      - name: X
+abstract: A table taller than the page is named in a warning.
+documentmode: jou
+---
+
+A float cannot break over pages, so the end of a table taller than the page is
+lost in journal mode: in .pdf any table, and in typst one that spans both
+columns. @tbl-fits and @tbl-spanfits fit and must not be named. @tbl-column
+fits typst's columns, where it breaks, and is lost in .pdf only.
+
+::: {#tbl-fits}
+
+| A | B |
+|:--|:--|
+| Fit1 | ab |
+| Fit2 | ab |
+| Fit3 | ab |
+| Fit4 | ab |
+| Fit5 | ab |
+| Fit6 | ab |
+| Fit7 | ab |
+| Fit8 | ab |
+| Fit9 | ab |
+| Fit10 | ab |
+
+Fits
+:::
+
+::: {#tbl-spanfits apa-twocolumn="true"}
+
+| A | B |
+|:--|:--|
+| Sfit1 | ab |
+| Sfit2 | ab |
+| Sfit3 | ab |
+| Sfit4 | ab |
+| Sfit5 | ab |
+| Sfit6 | ab |
+| Sfit7 | ab |
+| Sfit8 | ab |
+| Sfit9 | ab |
+| Sfit10 | ab |
+
+Spans and Fits
+:::
+
+::: {#tbl-column}
+
+| A | B |
+|:--|:--|
+| Col1 | ab |
+| Col2 | ab |
+| Col3 | ab |
+| Col4 | ab |
+| Col5 | ab |
+| Col6 | ab |
+| Col7 | ab |
+| Col8 | ab |
+| Col9 | ab |
+| Col10 | ab |
+| Col11 | ab |
+| Col12 | ab |
+| Col13 | ab |
+| Col14 | ab |
+| Col15 | ab |
+| Col16 | ab |
+| Col17 | ab |
+| Col18 | ab |
+| Col19 | ab |
+| Col20 | ab |
+| Col21 | ab |
+| Col22 | ab |
+| Col23 | ab |
+| Col24 | ab |
+| Col25 | ab |
+| Col26 | ab |
+| Col27 | ab |
+| Col28 | ab |
+| Col29 | ab |
+| Col30 | ab |
+| Col31 | ab |
+| Col32 | ab |
+| Col33 | ab |
+| Col34 | ab |
+| Col35 | ab |
+| Col36 | ab |
+| Col37 | ab |
+| Col38 | ab |
+| Col39 | ab |
+| Col40 | ab |
+| Col41 | ab |
+| Col42 | ab |
+| Col43 | ab |
+| Col44 | ab |
+| Col45 | ab |
+| Col46 | ab |
+| Col47 | ab |
+| Col48 | ab |
+| Col49 | ab |
+| Col50 | ab |
+| Col51 | ab |
+| Col52 | ab |
+| Col53 | ab |
+| Col54 | ab |
+| Col55 | ab |
+| Col56 | ab |
+| Col57 | ab |
+| Col58 | ab |
+| Col59 | ab |
+| Col60 | ab |
+| Col61 | ab |
+| Col62 | ab |
+| Col63 | ab |
+| Col64 | ab |
+| Col65 | ab |
+| Col66 | ab |
+| Col67 | ab |
+| Col68 | ab |
+| Col69 | ab |
+| Col70 | ab |
+
+In a Column
+:::
+
+::: {#tbl-span apa-twocolumn="true"}
+
+| A | B |
+|:--|:--|
+| Span1 | ab |
+| Span2 | ab |
+| Span3 | ab |
+| Span4 | ab |
+| Span5 | ab |
+| Span6 | ab |
+| Span7 | ab |
+| Span8 | ab |
+| Span9 | ab |
+| Span10 | ab |
+| Span11 | ab |
+| Span12 | ab |
+| Span13 | ab |
+| Span14 | ab |
+| Span15 | ab |
+| Span16 | ab |
+| Span17 | ab |
+| Span18 | ab |
+| Span19 | ab |
+| Span20 | ab |
+| Span21 | ab |
+| Span22 | ab |
+| Span23 | ab |
+| Span24 | ab |
+| Span25 | ab |
+| Span26 | ab |
+| Span27 | ab |
+| Span28 | ab |
+| Span29 | ab |
+| Span30 | ab |
+| Span31 | ab |
+| Span32 | ab |
+| Span33 | ab |
+| Span34 | ab |
+| Span35 | ab |
+| Span36 | ab |
+| Span37 | ab |
+| Span38 | ab |
+| Span39 | ab |
+| Span40 | ab |
+| Span41 | ab |
+| Span42 | ab |
+| Span43 | ab |
+| Span44 | ab |
+| Span45 | ab |
+| Span46 | ab |
+| Span47 | ab |
+| Span48 | ab |
+| Span49 | ab |
+| Span50 | ab |
+| Span51 | ab |
+| Span52 | ab |
+| Span53 | ab |
+| Span54 | ab |
+| Span55 | ab |
+| Span56 | ab |
+| Span57 | ab |
+| Span58 | ab |
+| Span59 | ab |
+| Span60 | ab |
+| Span61 | ab |
+| Span62 | ab |
+| Span63 | ab |
+| Span64 | ab |
+| Span65 | ab |
+| Span66 | ab |
+| Span67 | ab |
+| Span68 | ab |
+| Span69 | ab |
+| Span70 | ab |
+
+Asked to Span
+:::
+
+::: {#tbl-wide}
+
+| A | B |
+|:--|:--|
+| Wide1 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide2 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide3 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide4 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide5 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide6 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide7 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide8 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide9 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide10 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide11 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide12 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide13 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide14 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide15 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide16 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide17 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide18 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide19 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide20 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide21 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide22 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide23 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide24 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide25 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide26 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide27 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide28 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide29 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide30 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide31 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide32 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide33 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide34 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide35 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide36 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide37 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide38 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide39 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide40 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide41 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide42 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide43 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide44 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+| Wide45 | Abcdefghijklmnopqrstuvwxyzabcdefghij kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk |
+
+Too Wide for a Column
+:::
+
+# References
+
+::: {#refs}
+:::
+
+# More Tables {#apx-more}
+
+::: {#tbl-appendix apa-twocolumn="true"}
+
+| A | B |
+|:--|:--|
+| App1 | ab |
+| App2 | ab |
+| App3 | ab |
+| App4 | ab |
+| App5 | ab |
+| App6 | ab |
+| App7 | ab |
+| App8 | ab |
+| App9 | ab |
+| App10 | ab |
+| App11 | ab |
+| App12 | ab |
+| App13 | ab |
+| App14 | ab |
+| App15 | ab |
+| App16 | ab |
+| App17 | ab |
+| App18 | ab |
+| App19 | ab |
+| App20 | ab |
+| App21 | ab |
+| App22 | ab |
+| App23 | ab |
+| App24 | ab |
+| App25 | ab |
+| App26 | ab |
+| App27 | ab |
+| App28 | ab |
+| App29 | ab |
+| App30 | ab |
+| App31 | ab |
+| App32 | ab |
+| App33 | ab |
+| App34 | ab |
+| App35 | ab |
+| App36 | ab |
+| App37 | ab |
+| App38 | ab |
+| App39 | ab |
+| App40 | ab |
+| App41 | ab |
+| App42 | ab |
+| App43 | ab |
+| App44 | ab |
+| App45 | ab |
+| App46 | ab |
+| App47 | ab |
+| App48 | ab |
+| App49 | ab |
+| App50 | ab |
+| App51 | ab |
+| App52 | ab |
+| App53 | ab |
+| App54 | ab |
+| App55 | ab |
+| App56 | ab |
+| App57 | ab |
+| App58 | ab |
+| App59 | ab |
+| App60 | ab |
+| App61 | ab |
+| App62 | ab |
+| App63 | ab |
+| App64 | ab |
+| App65 | ab |
+| App66 | ab |
+| App67 | ab |
+| App68 | ab |
+| App69 | ab |
+| App70 | ab |
+
+In an Appendix
+:::
+
+Lastword.

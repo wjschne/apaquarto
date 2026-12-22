@@ -136,7 +136,8 @@ function Pandoc(doc)
       pending_fit = nil
       blocks:insert(pandoc.RawBlock("typst", "]"))
     elseif pending_marker or wants_two_columns(block) then
-      blocks:insert(pandoc.RawBlock("typst", '#place(top, scope: "parent", float: true, clearance: 1.5em)['))
+      -- Placed across both columns: apawidefloat in typst-template.typ
+      blocks:insert(pandoc.RawBlock("typst", "#apawidefloat["))
       blocks:insert(block)
       pending_marker = nil
 

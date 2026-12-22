@@ -777,6 +777,32 @@
   /apa@jou@end}
 /makeatother
 
+% A float is one box, and what of it is taller than the page is set past the
+% foot and lost. Latex says "Float too large for page", but only in its log,
+% which quarto deletes, and under batchmode not on the terminal. So a table's
+% float too tall for the page is named on the terminal, which quarto shows:
+% /scrollmode lets the message out, and the mode it was in comes back after.
+% Every table float comes through /@endfloatbox, float's [H] and table* among
+% them. Only journal mode sets tables in floats (floatlatex.lua). It is said
+% on each run of latex, and in lines short enough for the terminal not to cut.
+% typst-template.typ's apatoolall says the same (tests/jou-table-tall.qmd).
+/makeatletter
+/newcommand{/apaterminal}[1]{%
+  /edef/apa@interaction{/the/interactionmode}%
+  /scrollmode/typeout{#1}/interactionmode=/apa@interaction/relax}
+/newcommand{/apatoolall}{%
+  /def/apa@float{table}%
+  /ifx/@captype/apa@float
+    /ifdim/dimexpr/ht/@currbox+/dp/@currbox/relax>/dimexpr/textheight+1pt/relax
+      /apaterminal{WARNING (apaquarto): Table /apa@floatnumber/space is taller than a
+        page, and its end is missing.^^J%
+        A table cannot break over pages in journal mode. Split it into^^J%
+        two tables, or use another documentmode.}%
+    /fi
+  /fi}
+/AtBeginDocument{/g@addto@macro/@endfloatbox{/apatoolall}}
+/makeatother
+
 % --- Displayed equations -----------------------------------------------------
 % A displayed equation is set a line under the text above it and a line over
 % the text below, numbered or not, in every mode, as typst sets one
@@ -954,7 +980,13 @@
 % A table outside journal mode is set in the text flow, where no float keeps
 % its number and title with it, so neither may be parted from what follows,
 % nor a title of two lines split between pages.
+% The number a float is given, "A1" in an appendix, is kept for /apatoolall,
+% which names the float after its group has ended.
+/makeatletter
+/newcommand{/apakeepnumber}{/xdef/apa@floatnumber{/@currentlabel}}
+/makeatother
 /newcommand{/apafloattitle}[1]{%
+  /apakeepnumber
   {/par/noindent/bfseries #1/par/nopagebreak}}
 /newcommand{/apafloatcaption}[1]{%
   {/par/noindent/itshape/interlinepenalty10000 #1/par/nopagebreak}}

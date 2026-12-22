@@ -330,6 +330,44 @@
 #let apatableheavyrule = 0.08em
 #let apatablelightrule = 0.05em
 
+// A float that spans both columns is placed, and what is placed cannot break,
+// so the end of a table taller than the page is lost. Typst has no command for
+// a warning, and its own reach the terminal, so the message is given as the
+// name of a font: "unknown font family: ...". It is measured, not set, and
+// leaves nothing in the document. A table in one column breaks over columns
+// and pages and needs no warning. apalatex.tex's /apatoolall says the same
+// (tests/jou-table-tall.qmd).
+#let apatablein(it) = {
+  if type(it) != content { return none }
+  if it.func() == figure {
+    return if it.kind == "quarto-float-tbl" { it }
+  }
+  for child in it.fields().at("children", default: ()) {
+    let found = apatablein(child)
+    if found != none { return found }
+  }
+}
+#let apatoolall(body, fitted) = {
+  let table = apatablein(body)
+  if table == none { return }
+  let (room, height) = apatableroom(fitted)
+  if height <= room + 1pt { return }
+  let number = counter(figure.where(kind: table.kind)).get().first() + 1
+  let appendix = appendixcounter.get().first()
+  let name = ("Table " + if appendix > 0 { numbering("A", appendix) }
+    + str(number))
+  let _ = measure(text(font: "(not a font, a warning from apaquarto) " + name
+    + " is taller than a page and its end is missing. A table that spans both"
+    + " columns cannot break over pages. Split it into two tables or use"
+    + " another documentmode.")[x])
+}
+
+// A float its author asked to span both columns (apatwocolumntypst.lua).
+#let apawidefloat(body) = context {
+  apatoolall(body, body)
+  place(top, scope: "parent", float: true, clearance: 1.5em, body)
+}
+
 // A journal article's table float, fitted to the page as the .pdf fits one
 // (/apajoufitbegin in apalatex.tex). need is the width the table needs, worked
 // out from its words by apatwocolumntypstcollect.lua; span is false when its
@@ -368,12 +406,13 @@
   if needed <= column-width + 1pt {
     body
   } else if span {
-    place(top, scope: "parent", float: true, clearance: 1.5em,
-      if needed <= text-width + 1pt {
-        block(width: 100%, body)
-      } else {
-        shrunk(text-width)
-      })
+    let fitted = if needed <= text-width + 1pt {
+      block(width: 100%, body)
+    } else {
+      shrunk(text-width)
+    }
+    apatoolall(body, fitted)
+    place(top, scope: "parent", float: true, clearance: 1.5em, fitted)
   } else {
     shrunk(column-width)
   }

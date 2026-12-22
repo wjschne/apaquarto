@@ -7,6 +7,9 @@ engine: knitr
 
 # Future Version Wishlist
 
+# Version 7.2.2
+- In journal mode, rendering to .pdf or typst prints a warning that names any table taller than a page, whose last rows are lost.
+
 # Version 7.2.1
 - 2026-12-22
 - In .pdf and typst a table of 15 rows or fewer that is too tall to share a page with its title breaks over pages; its last rows had run off the foot of the page, or its title had been left on a page by itself.
