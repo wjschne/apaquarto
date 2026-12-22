@@ -413,7 +413,8 @@ window.Quarto = {
 </dd>
 <dt><span id="opt-mask"><code>mask</code></span></dt>
 <dd>
-<p>For anonymous peer review, removes identifying information: author names, author affiliations, author notes, correspondence information, and references listed in the <code>masked-citations</code> field.</p>
+<p>For anonymous peer review, removes identifying information: author names, author affiliations, author notes, correspondence information, and references listed in the <code>masked-citations</code> field, wherever they are cited, notes to tables and figures included. The authors are left out of the file’s metadata as well.</p>
+<p>It cannot find identifying words in the text itself, such as the name of a university in a statement about ethics approval. Nor does it change a dissertation’s title page. The <code>supplemental-materials</code> field is still printed, with a warning when the paper is rendered: give reviewers an anonymous link there, or set <code>suppress-supplemental-materials: true</code>.</p>
 <p>If <code>true</code>, identifying information is removed.</p>
 <p>If <code>false</code> or omitted, all information is left as is.</p>
 </dd>

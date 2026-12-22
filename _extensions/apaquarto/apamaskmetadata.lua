@@ -5,8 +5,9 @@
 -- they stayed in the metadata, where pandoc's and quarto's templates write
 -- them into the .pdf's properties and the .html's head for any reviewer to
 -- read. Pandoc also writes every field that is plain text into a .docx's
--- custom properties, the author note's and nocite's among them. An .html float also keeps its apa-note as it was typed, in an
--- attribute, citation keys and all, and a key often holds an author's name.
+-- custom properties, the author note's and nocite's among them. An .html
+-- float also keeps its apa-note as it was typed, in an attribute, citation
+-- keys and all, and a key often holds an author's name.
 --
 -- A dissertation is passed over: its title page names its author and
 -- committee whatever mask says.
@@ -58,7 +59,7 @@ return {
           "you are, such as a view-only link from OSF, or set " ..
           "suppress-supplemental-materials: true.")
       end
-      if FORMAT:match("html") then
+      if FORMAT == "html" then
         for _, field in ipairs({ "citation", "google-scholar" }) do
           if utilsapa.flag(meta, field) then
             quarto.log.warning("mask is true, but " .. field ..
@@ -73,7 +74,7 @@ return {
       return meta
     end
   },
-  FORMAT:match("html") and {
+  FORMAT == "html" and {
     Div = drop_note,
     Span = drop_note,
     Table = drop_note,

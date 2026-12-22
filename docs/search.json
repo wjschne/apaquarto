@@ -445,21 +445,28 @@
     "href": "writing.html#masked-citations-for-anonymous-peer-review",
     "title": "APA Style via Markdown",
     "section": "Masked Citations for Anonymous Peer Review",
-    "text": "Masked Citations for Anonymous Peer Review\nSuppose you want to cite a previous reference of yours, but your anonymity is supposed to be protected in the review process. You can “mask” any citation you wish by setting the mask field in the metadata yaml to true. Then list all citations that need to be masked in the masked-citations field like so:\nmask: true\nmasked-citations:\n  - schneider2015intelligence\n  - schneider2012cattell\nIf the mask field is set to false, the masked citations will print as usual. When mask is true, depending if they are narrative or parenthetical citations, they will be listed as “Masked Citations (n.d)” or “(Masked Citations, n.d)”. In parenthetical citations, it is possible to mix masked and unmasked citations.\nSetting mask to true will also remove the authors, affiliations, and author notes from the title page.\nThe text for masked citations have these defaults:\nlanguage:\n  citation-masked-author: \"Masked Citation\"\n  citation-masked-date: \"n.d.\"\n  citation-masked-title: \"Masked Title\"\nThey can be changed to another language or alternate text in English in your YAML header. For example:\nlanguage:\n  citation-masked-author: \"Author masked for review\"\n  citation-masked-date: \"Date masked\"\n  citation-masked-title: \"Title masked for review\""
+    "text": "Masked Citations for Anonymous Peer Review\nSuppose you want to cite a previous reference of yours, but your anonymity is supposed to be protected in the review process. You can “mask” any citation you wish by setting the mask field in the metadata yaml to true. Then list all citations that need to be masked in the masked-citations field like so:\nmask: true\nmasked-citations:\n  - schneider2015intelligence\n  - schneider2012cattell\nIf the mask field is set to false, the masked citations will print as usual. When mask is true, depending if they are narrative or parenthetical citations, they will be listed as “Masked Citations (n.d)” or “(Masked Citations, n.d)”. In parenthetical citations, it is possible to mix masked and unmasked citations.\nSetting mask to true will also remove the authors, affiliations, and author notes from the title page, and the authors from the file’s metadata. Anything in the text itself that identifies you, such as the name of your university, is yours to find and remove.\nThe text for masked citations have these defaults:\nlanguage:\n  citation-masked-author: \"Masked Citation\"\n  citation-masked-date: \"n.d.\"\n  citation-masked-title: \"Masked Title\"\nThey can be changed to another language or alternate text in English in your YAML header. For example:\nlanguage:\n  citation-masked-author: \"Author masked for review\"\n  citation-masked-date: \"Date masked\"\n  citation-masked-title: \"Title masked for review\""
   },
   {
     "objectID": "resources.html",
     "href": "resources.html",
     "title": "Resources",
     "section": "",
-    "text": "APA Style (apa.org)\nAPA Style Blog"
+    "text": "These tutorials and tools are about apaquarto or were made to work with it.\n\n\n\nCreating an APA7 Manuscript in Quarto: A step-by-step guide for students, from installing Quarto to writing the paper in RStudio.\nQuarto (and R Markdown): An appendix of the open textbook Experimentology that introduces Markdown, code, and citations in Quarto, and ends with writing an APA-format paper with apaquarto.\n\n\n\n\n\napa7: Makes APA-style tables from fitted models and data frames, and formats statistics for text. It was designed to work with apaquarto.\napaTables: Makes complete APA-style tables from the output of an analysis, for Word and for Quarto. Its setup functions install its own copy of apaquarto, which differs a little from the standard release.\napabayes: Reports Bayesian models (brms, bmm) and structural equation models (lavaan, blavaan) in APA style, in text and in tables. It is still in development.\n\n\n\n\n\napaquasi: Styles the first page of a .pdf as a preprint, with open science badges, a DOI, and links to materials, and leaves the rest to apaquarto. It is a prototype.\n\n\n\n\n\nformat-apa-report: Instructions that help Claude and other AI agents format a report with apaquarto or papaja. apaquarto is a Quarto extension, not an R package, so install it as described here rather than as the skill says."
+  },
+  {
+    "objectID": "resources.html#working-with-apaquarto",
+    "href": "resources.html#working-with-apaquarto",
+    "title": "Resources",
+    "section": "",
+    "text": "These tutorials and tools are about apaquarto or were made to work with it.\n\n\n\nCreating an APA7 Manuscript in Quarto: A step-by-step guide for students, from installing Quarto to writing the paper in RStudio.\nQuarto (and R Markdown): An appendix of the open textbook Experimentology that introduces Markdown, code, and citations in Quarto, and ends with writing an APA-format paper with apaquarto.\n\n\n\n\n\napa7: Makes APA-style tables from fitted models and data frames, and formats statistics for text. It was designed to work with apaquarto.\napaTables: Makes complete APA-style tables from the output of an analysis, for Word and for Quarto. Its setup functions install its own copy of apaquarto, which differs a little from the standard release.\napabayes: Reports Bayesian models (brms, bmm) and structural equation models (lavaan, blavaan) in APA style, in text and in tables. It is still in development.\n\n\n\n\n\napaquasi: Styles the first page of a .pdf as a preprint, with open science badges, a DOI, and links to materials, and leaves the rest to apaquarto. It is a prototype.\n\n\n\n\n\nformat-apa-report: Instructions that help Claude and other AI agents format a report with apaquarto or papaja. apaquarto is a Quarto extension, not an R package, so install it as described here rather than as the skill says."
   },
   {
     "objectID": "resources.html#apa-style-online",
     "href": "resources.html#apa-style-online",
     "title": "Resources",
-    "section": "",
-    "text": "APA Style (apa.org)\nAPA Style Blog"
+    "section": "APA-Style Online",
+    "text": "APA-Style Online\n\nAPA Style (apa.org)\nAPA Style Blog"
   },
   {
     "objectID": "resources.html#apa-style-books",

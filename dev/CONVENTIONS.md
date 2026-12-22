@@ -320,6 +320,10 @@ the lists in `layout-journal.qmd` and `layout-thesis.qmd`; FILT-4, the
 the note by, recorded in ARCHITECTURE.md; CHG-2, the format named in the
 `suppress-author-note` entry. One row is open.
 
+Reviewed for 7.1.1 on 2026-12-22, against the code changed since 7.1.0.
+Fixed: FILT-2, `apamaskmetadata.lua` tests `FORMAT == "html"`; CODE-4,
+`example-html.html` added to `.quartoignore`. Row 7 is still open.
+
 | # | Rule | Departure | Suggested resolution |
 |---|---|---|---|
 | 7 | FILT-3 | `formatlatex.lua` keeps its own `is_spacing`, beside `frontmatterlayout.is_spacing` that `typstfrontmatter` uses. The two disagree: only the .pdf's counts a `Para` or a `Space` as spacing, only typst's a page break. | After 7.1.0: one `is_spacing` in `frontmatterlayout.lua` that takes both shapes, the page break for typst only, with the front-matter fixtures run in both formats. |
