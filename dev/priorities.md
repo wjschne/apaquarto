@@ -6,31 +6,25 @@ Last reviewed: 2026-12-22
 
 ## Before the next release
 
-7.1.1 is dated 2026-12-22. The next is 7.2.0 (CHG-5): `continued-titles` is a new option, and a dissertation prints them by default. Its changelog section is started.
+7.2.0 is dated 2026-12-22. The next is 7.2.1 unless a change calls for 7.3.0 (CHG-5); start its changelog section with the first user-visible change.
 
-- [x] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
-- [x] Add a changelog entry for every user-visible change since 7.1.1: check `git log v7.1.1..main`
-- [x] `make test` passes locally, with no new known failures
-- [x] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
-- [x] apa7maker is in step with this release: `Rscript dev/check-options.R --apaquarto=<this checkout>` passes in `Dropbox\projects\apa7maker`, or each option it reports has been brought into the app and recorded with `--reviewed` (OPT-5)
+- [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
+- [ ] Add a changelog entry for every user-visible change since 7.2.0: check `git log v7.2.0..main`
+- [ ] `make test` passes locally, with no new known failures
+- [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
+- [ ] apa7maker is in step with this release: `Rscript dev/check-options.R --apaquarto=<this checkout>` passes in `Dropbox\projects\apa7maker`, or each option it reports has been brought into the app and recorded with `--reviewed` (OPT-5)
 - [ ] All three workflows pass: `test.yml`, `cross-platform.yml` (Windows, macOS, Linux), and `quarto-versions.yml` (oldest supported, release, pre-release).
-- [x] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
-- [x] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers). Rendering `example.qmd` to .docx at the repository root leaves it patched; put it back with `git restore` afterwards.
-- [x] Render `example.qmd` in every format and mode (`make all`) and look at the pages, beside the same renders from the last release's tag (a `git worktree` of it). For 7.0.5 this found a link lost from the title page that no fixture caught.
-- [x] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
-- [x] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`. If Dropbox holds `docs/`, `quarto render` empties it and stops: `git restore docs`, render in a copy of the repository elsewhere, and copy the changed files back.
-- [x] Bump `version` in `_extension.yml` and set the changelog heading and date
-
-## Masking words in the body
-
-- [x] Identifying words in the text are hidden with `mask: true` where they are marked, `[Temple University]{.masked}` (`apamaskbody.lua`, `masked-text`, `tests/mask-body.qmd`, 2026-12-22)
+- [ ] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
+- [ ] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers). Rendering `example.qmd` to .docx at the repository root leaves it patched; put it back with `git restore` afterwards.
+- [ ] Render `example.qmd` in every format and mode (`make all`) and look at the pages, beside the same renders from the last release's tag (a `git worktree` of it). For 7.0.5 this found a link lost from the title page that no fixture caught.
+- [ ] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
+- [ ] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`. If Dropbox holds `docs/`, `quarto render` empties it and stops: `git restore docs`, render in a copy of the repository elsewhere, and copy the changed files back.
+- [ ] Bump `version` in `_extension.yml` and set the changelog heading and date
 
 ## Continued titles on long tables
 
-`continued-titles`, on by default in `documentmode: thesis` (2026-12-22).
+`continued-titles`, on by default in `documentmode: thesis` (7.2.0).
 
-- [x] Print "Table 1 (continued)" over the repeated headings in .pdf and typst, and at the foot of the page header in .docx, where Word cannot vary a repeated row (`docxcontinued.lua`; checked in Word 16)
-- [x] Words for it in `apalanguage.lua` (`table-continued`), fixtures (`tests/continued-titles-*.qmd`), and the list of tables naming each table once
 - [x] Wording settled as "Table 1 (continued)": Temple's Graduate School asked for continued titles, and most of the continued tables in theses in Temple's library repository are titled that way. The handbook (revised 2025-11-11) says nothing of them, so the documentation does not call it a rule
 - [ ] typst: a table a package writes itself, such as flextable's, gets no continued title
 
@@ -64,3 +58,4 @@ Move finished items here at each release, and copy them to `changelog.qmd`.
 - [x] Quoted `"false"` read as off for every yes/no option, the title page's words read through `utilsapa.lang` with their markup kept, the Windows CI LaTeX install fixed, a fixture for the 7.0.3 blank page, and CONVENTIONS rows 4 to 6 closed (7.0.5, 2026-12-08)
 - [x] A student paper's author note left out by default and `suppress-author-note` covering all of it, .pdf document mode set as typst's continuous article, .pdf equations (tall ones too), block quotations and lists a line from the text, lists indented as a word processor indents them, typst heading levels kept, a versioning rule (CHG-5), and CI's LaTeX installs and retries for clashing workers (7.1.0, 2026-12-14)
 - [x] Masked papers no longer name their authors in the file's metadata or notes, author note fields written as blocks printed, math in table notes, string `keywords`, `fontsize` in .pdf, tight .docx lists, .docx renders taking turns with the reference doc, `apa_chisq()` piped to `apa_flextable()` in `example.qmd`, and a list of resources on the website (7.1.1, 2026-12-22)
+- [x] Long tables titled again on each page they run on to (`continued-titles`, `table-continued`), words in the body masked with `{.masked}` (`masked-text`), a long typst table kept with its title, and the main test on Quarto 1.11.10 (7.2.0, 2026-12-22)
