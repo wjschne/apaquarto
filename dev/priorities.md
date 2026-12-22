@@ -8,26 +8,23 @@ Last reviewed: 2026-12-22
 
 7.2.2 is dated 2026-12-22. The next is 7.2.3 unless a change calls for 7.3.0 (CHG-5); start its changelog section with the first user-visible change.
 
-- [x] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
-- [x] Add a changelog entry for every user-visible change since 7.2.1: check `git log v7.2.1..main`
-- [x] `make test` passes locally, with no new known failures
-- [x] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
-- [x] apa7maker is in step with this release: `Rscript dev/check-options.R --apaquarto=<this checkout>` passes in `Dropbox\projects\apa7maker`, or each option it reports has been brought into the app and recorded with `--reviewed` (OPT-5)
-- [x] All three workflows pass: `test.yml`, `cross-platform.yml` (Windows, macOS, Linux), and `quarto-versions.yml` (oldest supported, release, pre-release).
-- [x] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
-- [x] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers). Rendering `example.qmd` to .docx at the repository root leaves it patched; put it back with `git restore` afterwards.
-- [x] Render `example.qmd` in every format and mode (`make all`) and look at the pages, beside the same renders from the last release's tag (a `git worktree` of it). For 7.0.5 this found a link lost from the title page that no fixture caught.
-- [x] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
-- [x] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`. If Dropbox holds `docs/`, `quarto render` empties it and stops: `git restore docs`, render in a copy of the repository elsewhere, and copy the changed files back.
-- [x] Bump `version` in `_extension.yml` and set the changelog heading and date
+- [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
+- [ ] Add a changelog entry for every user-visible change since 7.2.2: check `git log v7.2.2..main`
+- [ ] `make test` passes locally, with no new known failures
+- [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
+- [ ] apa7maker is in step with this release: `Rscript dev/check-options.R --apaquarto=<this checkout>` passes in `Dropbox\projects\apa7maker`, or each option it reports has been brought into the app and recorded with `--reviewed` (OPT-5)
+- [ ] All three workflows pass: `test.yml`, `cross-platform.yml` (Windows, macOS, Linux), and `quarto-versions.yml` (oldest supported, release, pre-release).
+- [ ] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
+- [ ] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers). Rendering `example.qmd` to .docx at the repository root leaves it patched; put it back with `git restore` afterwards.
+- [ ] Render `example.qmd` in every format and mode (`make all`) and look at the pages, beside the same renders from the last release's tag (a `git worktree` of it). For 7.0.5 this found a link lost from the title page that no fixture caught.
+- [ ] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
+- [ ] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`. If Dropbox holds `docs/`, `quarto render` empties it and stops: `git restore docs`, render in a copy of the repository elsewhere, and copy the changed files back.
+- [ ] Bump `version` in `_extension.yml` and set the changelog heading and date
 - [ ] Publish before pushing any change to `.github/workflows/`. If one is pushed first, `gh release create --target` stops with "workflow scope may be required": push the tag with git, then create the release with `--verify-tag`
 
 ## Bugs
 
-- [x] Journal mode: the render names each table taller than a page, whose end is lost (`\apatoolall`, `apatoolall`, `tests/jou-table-tall.qmd`, 2026-12-22)
-- [x] Journal mode: such a table cut between its rows into floats a page tall, titled "(continued)" (`\apajoufitbegin`, `apacuttable`, `tests/jou-table-tall.qmd`, `tests/jou-table-uncut.qmd`)
 - [ ] Journal mode: what still loses its end, and is named: a table with a cell over several rows, one a package writes in .pdf (flextable), and a row taller than the page
-- [x] typst journal mode: a figure or table with `apa-twocolumn: true` in a `landscape` div renders (`tests/typst-jou-landscape-span.qmd`, 2026-12-22)
 
 ## Tutorial: from .docx or Google Docs to apaquarto
 
@@ -40,12 +37,7 @@ Requested 2026-12-22. A page of its own on the website, for someone with a paper
 - [x] Tables came through whole, nine of them, but their typed titles ("Table 1. Interview Questions", set as headings) must become captions, and "Table 1" in the text `@tbl-` references. Appendix headings typed as two lines become one with `{#apx-a}`, and highlighting comes through as `{.mark}`
 - [ ] Idea: do this in apa7maker, in the browser. Zotero's data is in the .docx, so R could read the citations and write the .bib; converting the text needs pandoc in the browser or a .docx reader of our own. Try pandoc's WebAssembly build first
 - [x] Third trial, a made-up paper (2026-12-22): footnotes, equations, figures, quotations and merged cells come through; comments are dropped and tracked changes accepted, both without a warning
-- [x] Draft written, `convert.qmd` with `readable-keys.lua` to download, linked from the installation page and the thesis tutorial; its commands were run as printed on the trial papers
 - [ ] Still to try: a Google Doc, with typed citations and with Zotero ones moved over by "Switch word processors"; and typed citations replaced in Word with the Zotero plugin first
-- [x] Say what survives (headings, emphasis, lists, footnotes, simple tables, images) and what must be done by hand: the title page into YAML (apa7maker), captions and notes into `#fig-`/`#tbl-` with `apa-note`, typed "Table 1" and "Figure 1" into cross-references, merged-cell tables, equations, and leftover page breaks and manual formatting
-- [x] Citations: typed ones into `@keys` with a .bib file; live Zotero ones with pandoc's `docx+citations` reader, if it holds up when tried
-- [x] Tracked changes and comments: accept or reject them first, or keep them with `--track-changes=all`
-- [x] Add the page to `_quarto.yml` and link it from `installation.qmd` and the thesis tutorial
 
 ## Continued titles on long tables
 
@@ -65,6 +57,7 @@ From [Known structural debt](../ARCHITECTURE.md#known-structural-debt) in `ARCHI
 ## Infrastructure
 
 - [ ] `quarto-versions.yml` failed once on the Quarto pre-release (2026-12-07): `appendix-illustration.qmd` did not render to .pdf, and passed on the next run (2026-12-08). If it fails again, read the run's `failure-quarto-pre-release` artifact for the LaTeX error.
+- [ ] `cross-platform.yml` failed once on Windows (2026-12-22): lualatex could not read its format file ("Could not undump") on the second run of `table-note-markdown.qmd`, and passed when rerun. If it fails again, see whether another worker was installing a LaTeX package at the time. The macOS job is sometimes cancelled before it starts, when GitHub has no Mac free: rerun it.
 
 ## Backlog
 
@@ -86,3 +79,4 @@ Move finished items here at each release, and copy them to `changelog.qmd`.
 - [x] Masked papers no longer name their authors in the file's metadata or notes, author note fields written as blocks printed, math in table notes, string `keywords`, `fontsize` in .pdf, tight .docx lists, .docx renders taking turns with the reference doc, `apa_chisq()` piped to `apa_flextable()` in `example.qmd`, and a list of resources on the website (7.1.1, 2026-12-22)
 - [x] Long tables titled again on each page they run on to (`continued-titles`, `table-continued`), words in the body masked with `{.masked}` (`masked-text`), a long typst table kept with its title, and the main test on Quarto 1.11.10 (7.2.0, 2026-12-22)
 - [x] Tables of few rows too tall for a page broken over pages in .pdf and typst, with none of their rows lost (`tests/layout-table-tall.qmd`; 7.2.1, 2026-12-22)
+- [x] A journal's table taller than a page continued on the next, in .pdf and typst, and one that cannot be cut named in a warning (`tests/jou-table-tall.qmd`, `tests/jou-table-uncut.qmd`), a typst journal's spanning float in a landscape section, and the tutorial on converting a Word or Google Docs paper (`convert.qmd`) (7.2.2, 2026-12-22)
