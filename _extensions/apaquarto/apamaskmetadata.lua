@@ -14,6 +14,10 @@
 -- Quarto writes the authors itself for citation and google-scholar, from the
 -- yaml rather than from what the filters leave of it, so those get a warning.
 --
+-- A pointer to supplemental materials stays, since reviewers may need it, with
+-- a warning that the address may say whose they are.
+-- (tests/mask-supplemental.qmd)
+--
 -- It runs at post-render, once every filter that reads the authors, an
 -- apa-note or nocite has done so, and before formatlatex.lua, which writes
 -- the authors into the .pdf's metadata. (tests/mask-identity.qmd)
@@ -47,6 +51,13 @@ return {
         return nil
       end
       masked = true
+      if utilsapa.meta_inlines(meta["supplemental-materials"])
+          and not utilsapa.flag(meta, "suppress-supplemental-materials") then
+        quarto.log.warning("mask is true, but supplemental-materials is " ..
+          "still printed. Give reviewers an address that does not say who " ..
+          "you are, such as a view-only link from OSF, or set " ..
+          "suppress-supplemental-materials: true.")
+      end
       if FORMAT:match("html") then
         for _, field in ipairs({ "citation", "google-scholar" }) do
           if utilsapa.flag(meta, field) then

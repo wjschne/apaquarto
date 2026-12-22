@@ -40,7 +40,7 @@ In `documentmode: thesis` a table that runs onto another page needs a continued 
 
 ## Documentation website
 
-- [ ] A list on `resources.qmd` of tutorials and tools made for or covering apaquarto, a line on each saying what it is for. apaTables is there already, among the APA helper functions. All six answered on 2026-12-22 and mention apaquarto:
+- [x] A list on `resources.qmd` of tutorials and tools made for or covering apaquarto, a line on each saying what it is for. apaTables is there already, among the APA helper functions. All six answered on 2026-12-22 and mention apaquarto:
   - Tutorials: [Creating an APA7 Manuscript in Quarto](https://nrdowling.com/d2mr/resources/guides/quarto-apa.html) (D2MR) and [Writing APA-format papers](https://experimentology.io/102-rmarkdown.html#writing-apa-format-papers) (*Experimentology*, Appendix C)
   - R packages: [apa7](https://cran.r-project.org/web/packages/apa7/vignettes/apa7.html), [apaTables](https://dstanley4.github.io/apaTables/), and [apabayes](https://www.gfrischkorn.org/apabayes/) (Bayesian and structural equation models)
   - Claude skill: [format-apa-report](https://www.skillsdirectory.com/skills/pjt222-format-apa-report-39575fa8)

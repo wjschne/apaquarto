@@ -16,6 +16,8 @@ engine: knitr
 - With `mask: true` the authors are left out of the file's metadata in every format; the .pdf's properties and the .html's head had named them.
 - With `mask: true` a work in `masked-citations` is masked in an `apa-note` too, in every format; it had been cited by name there and listed in the references.
 - In every format `nocite: "@*"` no longer adds a "Masked Author" entry to the references of a paper that is not masked.
+- With `mask: true` a paper that prints `supplemental-materials` gives a warning, since the link may say who the authors are.
+- In every format an author note field written as a block of text, such as `gratitude: |`, is printed; it had taken its whole paragraph of the author note away with it, without a warning.
 
 # Version 7.1.0
 - 2026-12-14

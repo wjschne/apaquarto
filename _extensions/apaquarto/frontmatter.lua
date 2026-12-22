@@ -178,7 +178,11 @@ end
 local extend_paragraph = function(para, meta_item, sep)
   sep = sep or pandoc.Space()
 
-
+  -- Blocks put among a paragraph's inlines lose the whole paragraph, without
+  -- an error.
+  if meta_item and pandoc.utils.type(meta_item) == "Blocks" then
+    meta_item = utilsapa.meta_inlines(meta_item)
+  end
 
   if meta_item and #meta_item > 0 then
     if #para.content > 1 then
@@ -572,7 +576,8 @@ local function correspondence(ctx)
   local corresponding_paragraph = pandoc.Para(pandoc.Str(""))
   local check_corresponding = false
   if meta["author-note"] and meta["author-note"]["correspondence-note"] then
-    corresponding_paragraph.content:extend(meta["author-note"]["correspondence-note"])
+    corresponding_paragraph.content:extend(
+      meta_inlines(meta["author-note"]["correspondence-note"]) or {})
   else
     if byauthor then
       for i, a in ipairs(byauthor) do

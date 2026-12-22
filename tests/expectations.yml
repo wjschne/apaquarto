@@ -2145,6 +2145,39 @@
       contains: ['Austen, J. (1990)']
       absent: ['Masked']
 
+# An author note's fields written as blocks. The second paragraph of the
+# gratitude field runs on from the first, in the one paragraph APA gives them.
+
+- fixture: author-note-blocks.qmd
+  to: apaquarto-html
+  expect:
+    html:
+      contains: ['Zqmoved to another place.', 'Zqdata are online. Zqthanks to <em>one</em>. Zqthanks to another.', 'Zqwrite to the first author.']
+
+- fixture: author-note-blocks.qmd
+  to: apaquarto-docx
+  expect:
+    docx: &noteblocks
+      contains: ['Zqmoved to another place.', 'Zqdata are online. Zqthanks to one. Zqthanks to another.', 'Zqwrite to the first author.']
+
+- fixture: author-note-blocks.qmd
+  to: apaquarto-typst
+  expect:
+    pdf: *noteblocks
+
+- fixture: author-note-blocks.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf: *noteblocks
+
+- fixture: mask-supplemental.qmd
+  to: apaquarto-html
+  expect:
+    html:
+      contains: ['https://osf.io/zqsupp']
+    log:
+      contains: ['mask is true, but supplemental-materials']
+
 # ------------------------------------------------------------ note sources --
 # Every road an apa-note takes to its float: a code chunk, a markdown image, a
 # fenced div, a markdown table, and a div that is no float at all. Each note

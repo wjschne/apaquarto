@@ -1,0 +1,24 @@
+---
+# A masked paper that points to supplemental materials.
+#
+# Should: keep the pointer, since reviewers may need it, and warn that the
+# address may say whose it is.
+#
+# Used to: keep it and say nothing.
+title: "A Masked Paper With Materials"
+shorttitle: "Masked"
+author:
+  - name: A B
+    corresponding: true
+    email: a@b.edu
+    affiliations:
+      - name: X
+mask: true
+supplemental-materials: "https://osf.io/zqsupp"
+format:
+  apaquarto-html: default
+---
+
+# Body
+
+Text.

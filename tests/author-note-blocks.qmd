@@ -1,0 +1,38 @@
+---
+# Fields of the author note written as blocks of text, with | and a blank
+# line in one of them.
+#
+# Should: print them all, each paragraph running on from the one before it.
+#
+# Used to: drop the whole paragraph they belong to, the fields written on one
+# line with it, and say nothing.
+title: "An Author Note in Blocks"
+shorttitle: "Author Note"
+author:
+  - name: A B
+    corresponding: true
+    email: a@b.edu
+    affiliations:
+      - name: X
+author-note:
+  status-changes:
+    affiliation-change: |
+      Zqmoved to another place.
+  disclosures:
+    data-sharing: "Zqdata are online."
+    gratitude: |
+      Zqthanks to *one*.
+
+      Zqthanks to another.
+  correspondence-note: |
+    Zqwrite to the first author.
+format:
+  apaquarto-html: default
+  apaquarto-docx: default
+  apaquarto-typst: default
+  apaquarto-pdf: default
+---
+
+# Body
+
+Text.

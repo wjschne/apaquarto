@@ -117,11 +117,17 @@ function M.stringify(s, default)
   return pandoc.utils.stringify(s)
 end
 
---- Coerce a metadata value to Inlines, or nil when it is absent or empty
+--- Coerce a metadata value to Inlines, or nil when it is absent or empty. A
+--- field written as a block of text, with | in the yaml, holds paragraphs;
+--- they run on from one another with their markup kept.
+--- (tests/author-note-blocks.qmd)
 function M.meta_inlines(meta_item)
   if meta_item and M.stringify(meta_item) ~= "" then
     if pandoc.utils.type(meta_item) == "Inlines" then
       return meta_item
+    end
+    if pandoc.utils.type(meta_item) == "Blocks" then
+      return pandoc.utils.blocks_to_inlines(meta_item, { pandoc.Space() })
     end
     return pandoc.Inlines({ pandoc.Str(M.stringify(meta_item)) })
   end

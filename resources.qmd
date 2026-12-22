@@ -5,6 +5,29 @@ suppress-bibliography: true
 bibliography: bibliography.bib
 ---
 
+## Working With apaquarto
+
+These tutorials and tools are about apaquarto or were made to work with it.
+
+### Tutorials
+
+* [Creating an APA7 Manuscript in Quarto](https://nrdowling.com/d2mr/resources/guides/quarto-apa.html): A step-by-step guide for students, from installing Quarto to writing the paper in RStudio.
+* [Quarto (and R Markdown)](https://experimentology.io/102-rmarkdown.html#writing-apa-format-papers): An appendix of the open textbook *Experimentology* that introduces Markdown, code, and citations in Quarto, and ends with writing an APA-format paper with apaquarto.
+
+### R Packages
+
+* [apa7](https://cran.r-project.org/web/packages/apa7/vignettes/apa7.html): Makes APA-style tables from fitted models and data frames, and formats statistics for text. It was designed to work with apaquarto.
+* [apaTables](https://dstanley4.github.io/apaTables/): Makes complete APA-style tables from the output of an analysis, for Word and for Quarto. Its setup functions install its own copy of apaquarto, which differs a little from the standard release.
+* [apabayes](https://www.gfrischkorn.org/apabayes/): Reports Bayesian models (brms, bmm) and structural equation models (lavaan, blavaan) in APA style, in text and in tables. It is still in development.
+
+### Templates Built on apaquarto
+
+* [apaquasi](https://github.com/DominiqueMakowski/apaquasi): Styles the first page of a .pdf as a preprint, with open science badges, a DOI, and links to materials, and leaves the rest to apaquarto. It is a prototype.
+
+### AI Skills
+
+* [format-apa-report](https://www.skillsdirectory.com/skills/pjt222-format-apa-report-39575fa8): Instructions that help Claude and other AI agents format a report with apaquarto or papaja. apaquarto is a Quarto extension, not an R package, so [install it as described here](installation.qmd) rather than as the skill says.
+
 ## APA-Style Online
 
 * [APA Style (apa.org)](https://apastyle.apa.org/)
