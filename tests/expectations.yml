@@ -2011,6 +2011,87 @@
     tex:
       contains: ['\emph{zqemph}', '\textbf{zqbold}', '\texttt{zqcode}']
 
+# Math with braces in the note, which used to print as its source. The first
+# table's note is also what gives it its number.
+
+- fixture: table-note-math.qmd
+  to: apaquarto-html
+  expect:
+    html:
+      count:
+        # Two in the first note, one in the second caption, one in its note.
+        '<span class="math inline">': 4
+
+- fixture: table-note-math.qmd
+  to: apaquarto-docx
+  expect:
+    docx:
+      absent: ['a_{1}', 'd_{4}', 'apa-note']
+    docx-xml:
+      contains: ['<m:f>']
+      count:
+        '<m:sSub>': 3
+
+- fixture: table-note-math.qmd
+  to: apaquarto-typst
+  expect:
+    typ:
+      contains: ['$a_1$', '$b / 2$', '$d_4$']
+
+- fixture: table-note-math.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf:
+      contains: ['Table 1', 'Table 2']
+      absent: ['a_{1}', 'd_{4}']
+    tex:
+      contains: ['\(a_{1}\)', '\(\frac{b}{2}\)', '\(d_{4}\)']
+
+# --------------------------------------------------------- keywords, a string --
+
+- fixture: keywords-string.qmd
+  to: apaquarto-html
+  expect:
+    html:
+      contains: ['<em>Keywords</em>: Zqalpha, zqbeta']
+
+- fixture: keywords-string.qmd
+  to: apaquarto-docx
+  expect:
+    docx:
+      contains: ['Keywords: Zqalpha, zqbeta']
+
+- fixture: keywords-string.qmd
+  to: apaquarto-typst
+  expect:
+    typ:
+      contains: ['#emph[Keywords]: Zqalpha, zqbeta']
+
+- fixture: keywords-string.qmd
+  to: apaquarto-pdf
+  expect:
+    tex:
+      contains: ['\emph{Keywords}: Zqalpha, zqbeta']
+
+# ---------------------------------------------------------------- type size --
+
+- fixture: layout-fontsize.qmd
+  to: apaquarto-pdf
+  expect:
+    layout:
+      - size: Alphaone
+        is: 10.9
+
+# -------------------------------------------------------------- tight lists --
+
+- fixture: docx-tight-list.qmd
+  to: apaquarto-docx
+  expect:
+    docx-xml:
+      count:
+        # The two items in the table's cell, and no others.
+        '<w:pStyle w:val="Compact" /><w:numPr>': 2
+
 # ------------------------------------------------------------ note sources --
 # Every road an apa-note takes to its float: a code chunk, a markdown image, a
 # fenced div, a markdown table, and a div that is no float at all. Each note

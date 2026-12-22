@@ -708,7 +708,7 @@ local function abstract_and_keywords(ctx)
     local keywords_paragraph = pandoc.Para({ pandoc.Emph(keywordsword), pandoc.Str(":") })
 
     if pandoc.utils.type(meta.keywords) == "Inlines" then
-      keywords_paragraph.content:extend(meta.keywords)
+      keywords_paragraph = extend_paragraph(keywords_paragraph, meta.keywords)
     else
       for i, k in ipairs(meta.keywords) do
         if i == 1 then

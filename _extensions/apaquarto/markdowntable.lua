@@ -42,6 +42,26 @@ local function mask_values(text)
   return text
 end
 
+-- The attribute text at the end of a caption: what is between the closing
+-- brace and the brace that opens it.
+--
+-- A quoted value may hold braces of its own, the ones of math in a note
+-- (apa-note="Where $a_{1}$ is..."), and so may the caption before the
+-- attributes. So each opening brace is tried in turn, and the attributes are
+-- what follows the first with no brace after it outside a quoted value.
+-- (tests/table-note-math.qmd)
+local function attribute_text(caption)
+  local body = caption:match("^(.*)%}%s*$")
+  if not body then return nil end
+  local open = body:find("{", 1, true)
+  while open do
+    local inside = body:sub(open + 1)
+    if not mask_values(inside):find("[{}]") then return inside end
+    open = body:find("{", open + 1, true)
+  end
+  return nil
+end
+
 -- The caption written back out as markdown, on one line
 local function caption_markdown(tb)
   local ok, md = pcall(pandoc.write, pandoc.Pandoc(tb.caption.long), "markdown")
@@ -64,7 +84,7 @@ end
 
 local function add_caption_attributes(tb)
   local caption = pandoc.utils.stringify(tb.caption.long)
-  local attr_text = caption:match("%{([^{}]-)%}%s*$")
+  local attr_text = attribute_text(caption)
 
   if not attr_text then
     return

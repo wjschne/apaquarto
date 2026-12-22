@@ -21,6 +21,30 @@ Last reviewed: 2026-12-14
 - [ ] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`
 - [ ] Bump `version` in `_extension.yml` and set the changelog heading and date
 
+## Next feature: complete masking for peer review
+
+`mask: true` leaves the author's identity in the file. Found 2026-12-22 by rendering a masked paper in all four formats.
+
+- [ ] Leave the authors out of the file's metadata in .pdf and typst, and out of the page's `<meta name="author">` in .html (.docx already does)
+- [ ] Mask `masked-citations` cited in an `apa-note`, in every format; the note names the author and the work stays in the reference list. Check figures and embedded notebooks as well as tables.
+- [ ] A fixture that searches all four outputs for the author's name, affiliation, email and masked references
+- [ ] Optional: a way to mask identifying words in the body, such as `[Temple University]{.masked}` (a new option, so 7.2.0 by CHG-5)
+
+## Next feature: continued titles on long thesis tables
+
+In `documentmode: thesis` a table that runs onto another page needs a continued title at the top of each following page. Rendered 2026-12-22 with a 70-row markdown table: .pdf, typst and .docx repeat the column headings there, but no table number or title.
+
+- [ ] Settle the wording and placement. The Graduate School handbook (revised 2025-11-11) says nothing of continued tables, so ask the Graduate School, or whoever asked for it, for an example.
+- [ ] Print the continued title over the repeated headings in .pdf, typst and .docx (Word has no field for it, so look first at what .docx can do); .html has no pages
+- [ ] Words for it in `apalanguage.lua` (LANG), a fixture, and the lists of tables still naming each table once
+
+## Documentation website
+
+- [ ] A list on `resources.qmd` of tutorials and tools made for or covering apaquarto, a line on each saying what it is for. apaTables is there already, among the APA helper functions. All six answered on 2026-12-22 and mention apaquarto:
+  - Tutorials: [Creating an APA7 Manuscript in Quarto](https://nrdowling.com/d2mr/resources/guides/quarto-apa.html) (D2MR) and [Writing APA-format papers](https://experimentology.io/102-rmarkdown.html#writing-apa-format-papers) (*Experimentology*, Appendix C)
+  - R packages: [apa7](https://cran.r-project.org/web/packages/apa7/vignettes/apa7.html), [apaTables](https://dstanley4.github.io/apaTables/), and [apabayes](https://www.gfrischkorn.org/apabayes/) (Bayesian and structural equation models)
+  - Claude skill: [format-apa-report](https://www.skillsdirectory.com/skills/pjt222-format-apa-report-39575fa8)
+
 ## Known gaps between formats
 
 From the changelog wishlist and `tests/README.md`. Each is a departure from FMT-1.

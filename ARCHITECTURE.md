@@ -168,6 +168,7 @@ and still return early; the formats column says where it does real work.
 | `htmlcontents.lua` | html | Fills the `list-of-contents` marker |
 | `htmllinkcolor.lua` | html | Link colours as scoped CSS |
 | `docxformatlatexsymbol.lua` | docx | `\LaTeX` and `\TeX` math as plain text |
+| `docxtightlist.lua` | docx | Makes the items of a list without blank lines between them `Para` rather than `Plain`, so pandoc gives them the text's double-spaced style rather than `Compact`; passes over lists in tables and footnotes |
 | `docxequation.lua` | docx | A numbered equation that is a paragraph to itself becomes a borderless three-column table (`ApaEquation`): the equation centred, alone in its paragraph so Word keeps it a display, and its number flush right, taken out of Quarto's `\qquad(1)`; sets `meta["apa-equation-numbers"]` |
 | `docxreferencedoc.lua` | docx | The one writer of the reference doc, once a render: fonts, paper size, margins (thesis, then the document's `margin`), line numbers, running head, link-colour styles; gives Quarto's landscape section breaks the document's own section properties, and an unsized image on a turned page a height that fits it |
 | `docxcontents.lua` | docx | Table of contents and lists of figures/tables as openxml fields, and the run-in level-4/5 headings (`apa-runin`) with their formatting and bookmarks; after `docxreferencedoc`, whose page size it measures |

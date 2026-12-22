@@ -1,0 +1,48 @@
+---
+# Lists written without blank lines between their items, in .docx.
+#
+# Should: be double spaced, as the text and a list with blank lines are, and
+# as every list is in .pdf and typst. A list in a table's cell stays single
+# spaced, like the rest of the cell.
+#
+# Used to: be single spaced. pandoc gives the items of such a list the Compact
+# style, which is also the style of a table's cells.
+title: "Tight Lists"
+shorttitle: "Tight Lists"
+author:
+  - name: A B
+    corresponding: true
+    email: a@b.edu
+    affiliations:
+      - name: X
+format:
+  apaquarto-docx: default
+---
+
+# Body
+
+Text before the lists.
+
+- Zqbullet one
+- Zqbullet two
+    1. Zqnested one
+    2. Zqnested two
+
+1. Zqnumber one
+2. Zqnumber two
+
+> Quoted.
+>
+> - Zqquoted one
+> - Zqquoted two
+
++---------------+---------------+
+| Head A        | Head B        |
++===============+===============+
+| - Zqcell one  | Plain         |
+| - Zqcell two  |               |
++---------------+---------------+
+
+: A table. {#tbl-cell}
+
+See @tbl-cell.

@@ -1,0 +1,26 @@
+---
+# Keywords written as one string rather than as a list.
+#
+# Should: stand a space after the "Keywords:" label, as a list's do.
+#
+# Used to: run on from it, "Keywords:Zqalpha", in every format.
+title: "Keywords in One String"
+shorttitle: "Keywords"
+author:
+  - name: A B
+    corresponding: true
+    email: a@b.edu
+    affiliations:
+      - name: X
+abstract: "An abstract."
+keywords: "Zqalpha, zqbeta"
+format:
+  apaquarto-html: default
+  apaquarto-docx: default
+  apaquarto-typst: default
+  apaquarto-pdf: default
+---
+
+# Body
+
+Text.

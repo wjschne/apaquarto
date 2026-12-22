@@ -1,0 +1,24 @@
+---
+# A type size asked for with fontsize in a .pdf manuscript.
+#
+# Should: set the body at that size. LaTeX's 11pt is 10.95 of its own points,
+# which is 10.91 in the .pdf's.
+#
+# Used to: set it at 12pt. The format's own 12pt class option stayed beside
+# the one asked for, and LaTeX takes the larger whatever their order.
+title: "Type Size"
+shorttitle: "Type Size"
+author:
+  - name: A B
+    corresponding: true
+    email: a@b.edu
+    affiliations:
+      - name: X
+fontsize: 11pt
+format:
+  apaquarto-pdf: default
+---
+
+# Body
+
+Alphaone is a word to measure.

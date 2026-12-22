@@ -316,6 +316,9 @@ contributes:
         # Format Latex symbol
         - at: post-render
           path: docxformatlatexsymbol.lua
+        # Set a list without blank lines between its items double spaced.
+        - at: post-render
+          path: docxtightlist.lua
         # Set a numbered equation in a borderless table, its number flush
         # right. Before docxreferencedoc.lua, which writes the table's style
         # for a document that has one.

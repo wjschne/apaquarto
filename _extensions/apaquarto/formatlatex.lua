@@ -67,6 +67,29 @@ local function asked_for_size(m)
   return nil
 end
 
+-- The class options with only the size the writer asked for among them.
+--
+-- The manifest's 12pt stays in the list beside a size asked for with fontsize
+-- or classoption, and the article class, given two sizes, takes the larger
+-- whatever their order: fontsize: 11pt was set at 12pt. Only for a size the
+-- class knows. Any other it ignores, and without the 12pt it would fall back
+-- to its own ten points. (tests/layout-fontsize.qmd)
+local class_sizes = { ["10pt"] = true, ["11pt"] = true, ["12pt"] = true }
+
+local function one_class_size(m)
+  local size = asked_for_size(m)
+  if not (size and class_sizes[size] and m.classoption) then
+    return m.classoption
+  end
+  local options = pandoc.MetaList({ pandoc.MetaString(size) })
+  for _, option in ipairs(m.classoption) do
+    if not class_sizes[utilsapa.stringify(option)] then
+      options:insert(option)
+    end
+  end
+  return options
+end
+
 -- Whether the writer asked for numbered lines, which APA wants on a
 -- manuscript sent out for review.
 local function asked_for_line_numbers(m)
@@ -346,6 +369,10 @@ local function meta(m)
     quarto.doc.include_text("in-header", "\\apathesispenalties")
     quarto.doc.include_text("in-header",
       "\\AtBeginDocument{\\apathesisreferences}")
+  end
+
+  if mode ~= "jou" then
+    m.classoption = one_class_size(m)
   end
 
   -- A published article is set in two columns and carries the authors' names

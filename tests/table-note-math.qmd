@@ -1,0 +1,39 @@
+---
+# Math with braces in the apa-note of a plain markdown table.
+#
+# Should: set the math as math in every format, under a table that keeps its
+# own number, whatever braces the caption itself holds.
+#
+# Used to: print the source, a_{1}. markdowntable.lua looked for the caption's
+# attributes as a pair of braces with none inside, so a note holding any was
+# not read, and the note came from Quarto's flattened copy instead.
+title: "A Table Note With Math"
+shorttitle: "Note Math"
+author:
+  - name: A B
+    corresponding: true
+    email: a@b.edu
+    affiliations:
+      - name: X
+format:
+  apaquarto-html: default
+  apaquarto-docx: default
+  apaquarto-typst: default
+  apaquarto-pdf: default
+---
+
+# Body
+
+| A | B |
+|---|---|
+| 1 | 2 |
+
+: Zqfirst table. {#tbl-one apa-note="Zqnote of $a_{1}$ and $\frac{b}{2}$."}
+
+| A | B |
+|---|---|
+| 3 | 4 |
+
+: Zqsecond of $c_{3}$. {#tbl-two apa-note="Zqother of $d_{4}$."}
+
+See @tbl-one and @tbl-two.

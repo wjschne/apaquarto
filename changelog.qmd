@@ -9,6 +9,10 @@ engine: knitr
 
 # Version 7.1.1
 - Two documents rendered to .docx at the same time in one project each keep their own page size, margins, fonts and running head; one had come out with the other's.
+- In every format, math with braces in it, such as `$a_{1}$`, is set as math in the `apa-note` of a markdown table; it had been printed as its source, and a fraction had stopped the .pdf.
+- In every format `keywords` written as one string, `keywords: "One, two"`, has a space after its label.
+- In .pdf manuscripts, student papers, document mode and dissertations `fontsize: 11pt` and `fontsize: 10pt` are followed; the text had stayed at 12pt.
+- In .docx a list written without blank lines between its items is double spaced, as in .pdf and typst; it had been single spaced.
 
 # Version 7.1.0
 - 2026-12-14
