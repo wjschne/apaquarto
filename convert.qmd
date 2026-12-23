@@ -10,6 +10,20 @@ This tutorial is for people who already have a paper, thesis, or proposal in Mic
 
 Most of your time will go to tables, figures, and (if you typed them yourself) citations. Your original file is never changed, so you can start over as often as you like.
 
+:::{.callout-tip}
+## The easy way: let apa7maker do it
+
+[apa7maker](https://wjschne.github.io/apa7maker/), a free web page, can do Steps 2, 3, and most of 4 for you, with nothing to install:
+
+1. Get your document ready ([Step 1](#step-1)).
+2. In apa7maker, choose your file under **Start from a Word Paper**. It fills in the title, abstract, and keywords it finds. Your paper is converted in your browser and is not sent anywhere.
+3. Fill in your authors and anything else that is missing.
+4. Click **Make Document** in the side menu, then **Update**, then **Download .zip**.
+5. Unzip the download into your project folder. It has your paper, its references and pictures, and a list of what is left to do.
+
+Then go on from [Step 5](#step-5).
+:::
+
 :::{.callout-note}
 ## What you need first
 

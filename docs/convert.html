@@ -253,6 +253,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>This tutorial is for people who already have a paper, thesis, or proposal in Microsoft Word or Google Docs and want to finish it in apaquarto. One command does most of the work: it turns your document into a <code>.qmd</code> file. Then you tidy up a few things by hand.</p>
 <p>Most of your time will go to tables, figures, and (if you typed them yourself) citations. Your original file is never changed, so you can start over as often as you like.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>The easy way: let apa7maker do it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="https://wjschne.github.io/apa7maker/">apa7maker</a>, a free web page, can do Steps 2, 3, and most of 4 for you, with nothing to install:</p>
+<ol type="1">
+<li>Get your document ready (<a href="#step-1">Step 1</a>).</li>
+<li>In apa7maker, choose your file under <strong>Start from a Word Paper</strong>. It fills in the title, abstract, and keywords it finds. Your paper is converted in your browser and is not sent anywhere.</li>
+<li>Fill in your authors and anything else that is missing.</li>
+<li>Click <strong>Make Document</strong> in the side menu, then <strong>Update</strong>, then <strong>Download .zip</strong>.</li>
+<li>Unzip the download into your project folder. It has your paper, its references and pictures, and a list of what is left to do.</li>
+</ol>
+<p>Then go on from <a href="#step-5">Step 5</a>.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -424,7 +445,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -433,7 +454,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Add <code>--track-changes=all</code> to the first command, and they are written into the <code>.qmd</code> file with the reviewer’s name. This is useful for looking something up, but the file is hard to read. Use a different name for it, such as <code>-o comments.qmd</code>.</p>
 </div>
@@ -574,7 +595,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Any citation you edited by hand</strong> in Word needs your edit again. See <a href="./writing.html#citations">citations</a> for prefixes, page numbers, and other patterns.</li>
 </ul>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -583,7 +604,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><code>references.bib</code> is a snapshot. It does not change when you change something in Zotero. That is fine for finishing a paper.</p>
 <p>If you will be adding many more sources, you may want a file that keeps itself up to date, as <a href="./thesis-tutorial.html#step-11">Step 11 of the thesis tutorial</a> describes. The keys in that file will be different from the ones in your converted paper, so list both files, and use the new file for the sources you add:</p>
@@ -643,7 +664,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Keep your old list open next to the new one, and compare them. A source that is in the old list but not in the new one was never cited, or you have not replaced its citation yet.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -652,7 +673,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>It can be, if you are comfortable with Zotero in Word. Replace each typed citation in Word using the Zotero plugin, and then start this tutorial at Step 1. It is the same amount of replacing, but you do it by searching for an author’s name, and the conversion does the rest.</p>
 </div>
