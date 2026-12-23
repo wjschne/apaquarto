@@ -3978,6 +3978,19 @@
         'Kablefoot': 1
         'Tinyfoot': 1
 
+# One that cannot be cut is named there too.
+- fixture: latex-man-table-uncut.qmd
+  to: apaquarto-pdf
+  expect:
+    log:
+      contains:
+        - 'WARNING (apaquarto): Table 1 is taller than a page'
+        - 'WARNING (apaquarto): Table 2 is taller than a page'
+      absent: ['Table 3 is taller', 'or use another documentmode',
+        'compilation failed']
+    pdf:
+      contains: ['Sho5', 'Shortnote', 'Lastword']
+
 # kableExtra's longtable, which stopped the .pdf.
 - fixture: latex-jou-table-groups.qmd
   to: apaquarto-pdf

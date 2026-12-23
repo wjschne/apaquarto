@@ -1142,7 +1142,29 @@
       \dp\z@\z@\box\z@\nobreak\vskip\LTpre\nobreak
     \fi}}
 \def\apa@flow@tootall#1{%
-  \ifdim\apa@total#1>\dimexpr\textheight+1pt\relax\apasaytootall\fi}
+  \ifdim\apa@total#1>\dimexpr\textheight+1pt\relax\apasaytootall{}\fi}
+% A table in the text that is not known here, as one in an environment of its
+% own, is set as it is, but measured on the way: its end is lost too if a part
+% of it that no page can break is taller than the page.
+%
+%   \apaflowmeasure  <the table> \apaflowmeasured
+\newbox\apa@flow@box
+\newcommand{\apaflowmeasure}{\par\setbox\apa@flow@box\vbox\bgroup\prevdepth\z@}
+\newcommand{\apaflowmeasured}{%
+  \par\global\apatablekeepdepth\prevdepth\egroup
+  \begingroup
+    \splittopskip\z@skip \splitmaxdepth\maxdimen \vbadness\@M \vfuzz\maxdimen
+    \setbox\apa@rows\copy\apa@flow@box
+    \loop\ifvoid\apa@rows\else
+      \setbox\apa@piece\vsplit\apa@rows to\textheight
+      \setbox\apa@piece\vbox{\unvbox\apa@piece}%
+      \ifdim\apa@total\apa@piece>\dimexpr\textheight+1pt\relax
+        \apasaytootall{}\setbox\apa@rows\box\voidb@x
+      \fi
+    \repeat
+  \endgroup
+  \unvbox\apa@flow@box
+  \prevdepth\apatablekeepdepth}
 % tabularray sets a table one row at a time, and is asked here for the rows of
 % a tall one by themselves, each with the line under it, and the head and the
 % notes with theirs. It has no command of its own for that, so a tabularray
@@ -1266,24 +1288,24 @@
 % batchmode not on the terminal. So a table's float too tall for the page is named on the terminal, which quarto shows:
 % \scrollmode lets the message out, and the mode it was in comes back after.
 % Every table float comes through \@endfloatbox, float's [H] and table* among
-% them. Only journal mode sets tables in floats (floatlatex.lua); a table a
-% package writes says it in the text (\apa@flow@tootall). It is said
+% them. Only journal mode sets tables in floats (floatlatex.lua); one in
+% the text says it itself (\apa@flow@tootall, \apaflowmeasured). It is said
 % on each run of latex, and in lines short enough for the terminal not to cut.
 % typst-template.typ's apatoolall says the same (tests/jou-table-tall.qmd).
 \makeatletter
 \newcommand{\apaterminal}[1]{%
   \edef\apa@interaction{\the\interactionmode}%
   \scrollmode\typeout{#1}\interactionmode=\apa@interaction\relax}
-\newcommand{\apasaytootall}{%
+% #1 is more advice, for journal mode
+\newcommand{\apasaytootall}[1]{%
   \apaterminal{WARNING (apaquarto): Table \apa@floatnumber\space is taller than a
     page, and its end is missing.^^J%
-    It could not be broken between its rows. Split it into two tables,^^J%
-    or use another documentmode.}}
+    It could not be broken between its rows. Split it into two tables#1.}}
 \newcommand{\apatoolall}{%
   \def\apa@float{table}%
   \ifx\@captype\apa@float
     \ifdim\dimexpr\ht\@currbox+\dp\@currbox\relax>\dimexpr\textheight+1pt\relax
-      \apasaytootall
+      \apasaytootall{,^^Jor use another documentmode}%
     \fi
   \fi}
 \AtBeginDocument{\g@addto@macro\@endfloatbox{\apatoolall}}

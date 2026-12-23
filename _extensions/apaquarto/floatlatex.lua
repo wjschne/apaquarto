@@ -621,6 +621,26 @@ local function as_threeparttable(source)
     .. "\\end{tablenotes}\n\\end{threeparttable}" .. after
 end
 
+-- Whether a table in the text has a tabular in it and nothing that breaks the
+-- page, so that it can be set in a box and measured (\apaflowmeasure).
+local function measurable(content)
+  local tabular, breaks = false, false
+  pandoc.Blocks(floatrecord.as_blocks(content)):walk {
+    RawBlock = function(block)
+      if not block.format:match("tex") then return end
+      if block.text:find("\\begin%s*{tabular") or block.text:find("tblr%s*}") then
+        tabular = true
+      end
+      for _, word in ipairs({ "longt", "xltabular", "ThreePartTable",
+        "supertabular", "xtabular", "newpage", "clearpage", "pagebreak",
+        "landscape" }) do
+        if block.text:find(word, 1, true) then breaks = true end
+      end
+    end,
+  }
+  return tabular and not breaks
+end
+
 -- The float's one table, marked to be cut: its latex, whether the package
 -- scales it to the line, and the rows of a tabularray head. Nil for any other,
 -- as is one that breaks over pages by itself, in the text (inflow).
@@ -1048,7 +1068,11 @@ local function processfloat(float)
       title:insert(pandoc.Str(" " .. continuedword))
       blocks:insert(command("apacontinuedtitle", title))
     end
+    local measured = istable and not floated and not short
+      and measurable(record.content)
+    if measured then blocks:insert(raw("\\apaflowmeasure")) end
     blocks:extend(strip_table_identifier(record.content))
+    if measured then blocks:insert(raw("\\apaflowmeasured")) end
     if spacing then blocks:insert(raw("\\par\\endgroup")) end
   end
 

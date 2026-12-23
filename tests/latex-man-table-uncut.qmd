@@ -1,0 +1,54 @@
+---
+title: Tables That Cannot Be Cut, in the Text
+shorttitle: Uncut Tables
+author:
+  - name: A B
+    corresponding: true
+    affiliations:
+      - name: X
+abstract: A table that cannot be cut is named by the render.
+documentmode: man
+---
+
+Outside journal mode a table is in the text, not in a float, and one that
+cannot be cut lost its end with nothing said: the warning looked only at
+floats. @tbl-row has a row taller than the page. @tbl-inside is in an
+environment that is not known. @tbl-short is in the same one, but fits, and
+has no warning.
+
+```{r}
+#| include: false
+latex <- function(...) {
+  knitr::asis_output(paste(c("```{=latex}", ..., "```"), collapse = "\n"))
+}
+inside <- function(name, n) {
+  latex("\\begin{center}", "\\begin{tabular}{lr}", "Item & Value\\\\",
+    "\\hline", paste0(name, seq_len(n), " & ", seq_len(n), " \\\\"),
+    "\\end{tabular}", "\\end{center}")
+}
+```
+
+```{r}
+#| echo: false
+#| label: tbl-row
+#| tbl-cap: "A Row Taller Than the Page"
+latex("\\begin{tabular}{lr}", "Item & Value\\\\", "\\hline", "Row1 & 1\\\\",
+  "\\rule{1pt}{700pt} & 2\\\\", "\\end{tabular}")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-inside
+#| tbl-cap: "In an Environment"
+inside("Ins", 60)
+```
+
+```{r}
+#| echo: false
+#| label: tbl-short
+#| tbl-cap: "One That Fits"
+#| apa-note: "Shortnote."
+inside("Sho", 5)
+```
+
+Lastword.

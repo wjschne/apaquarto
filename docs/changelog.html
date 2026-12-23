@@ -188,6 +188,7 @@ window.Quarto = {
    
   <ul>
   <li><a href="#future-version-wishlist" id="toc-future-version-wishlist" class="nav-link active" data-scroll-target="#future-version-wishlist">Future Version Wishlist</a></li>
+  <li><a href="#version-7.3.2" id="toc-version-7.3.2" class="nav-link" data-scroll-target="#version-7.3.2">Version 7.3.2</a></li>
   <li><a href="#version-7.3.1" id="toc-version-7.3.1" class="nav-link" data-scroll-target="#version-7.3.1">Version 7.3.1</a></li>
   <li><a href="#version-7.3.0" id="toc-version-7.3.0" class="nav-link" data-scroll-target="#version-7.3.0">Version 7.3.0</a></li>
   <li><a href="#version-7.2.2" id="toc-version-7.2.2" class="nav-link" data-scroll-target="#version-7.2.2">Version 7.2.2</a></li>
@@ -312,6 +313,18 @@ window.Quarto = {
 
 <section id="future-version-wishlist" class="level1">
 <h1>Future Version Wishlist</h1>
+</section>
+<section id="version-7.3.2" class="level1">
+<h1>Version 7.3.2</h1>
+<ul>
+<li>2026-12-23</li>
+<li>In journal mode, a .pdf table taller than a page made with kableExtra’s <code>footnote(threeparttable = TRUE)</code> continues on the next page with its notes under its last rows; it had lost its last rows and its notes.</li>
+<li>In journal mode, a .pdf with a kableExtra <code>longtable</code> that has such notes renders; it had stopped with an error.</li>
+<li>In every other mode, a .pdf table taller than a page made with gt, tinytable or kableExtra continues on the next page with its headings repeated; it had lost its last rows without a warning.</li>
+<li>Outside journal mode, a .pdf table made with gt, tinytable or kableExtra is no longer indented, stands clear of its title and note, and stays on the same page as its title.</li>
+<li>Outside journal mode, a .pdf names a table taller than a page that it cannot divide in a warning, as journal mode does; its last rows had been lost without one.</li>
+<li>In a .pdf, the footnote of a tall tinytable table stays with its last row; it could go to the next page alone.</li>
+</ul>
 </section>
 <section id="version-7.3.1" class="level1">
 <h1>Version 7.3.1</h1>
