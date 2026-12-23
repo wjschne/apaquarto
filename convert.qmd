@@ -13,10 +13,10 @@ Most of your time will go to tables, figures, and (if you typed them yourself) c
 :::{.callout-tip}
 ## The easy way: let apa7maker do it
 
-[apa7maker](https://wjschne.github.io/apa7maker/), a free web page, can do Steps 2, 3, and most of 4 for you, with nothing to install:
+[apa7maker](https://wjschne.github.io/apa7maker/), a free web page, can do Steps 2, 3, and much of 4 and 6 for you, with nothing to install:
 
 1. Get your document ready ([Step 1](#step-1)).
-2. In apa7maker, choose your file under **Start from a Word Paper**. It fills in the title, abstract, and keywords it finds. Your paper is converted in your browser and is not sent anywhere.
+2. In apa7maker, choose your file under **Start from a Word Paper**. It fills in the title, abstract, and keywords it finds. Tables and figures that are titled in APA style get their titles, notes, and labels, and "see Table 1" in the text becomes a link. Your paper is converted in your browser and is not sent anywhere.
 3. Fill in your authors and anything else that is missing.
 4. Click **Make Document** in the side menu, then **Update**, then **Download .zip**.
 5. Unzip the download into your project folder. It has your paper, its references and pictures, and a list of what is left to do.
