@@ -550,6 +550,10 @@ normalize <- function(text) {
   text <- gsub("\\{([/\\\\])fontspec\\{[^}]*\\} ", "{\\1fontspec{<font>} ", text)
   text <- gsub("(baselineskip\\}\\{)[0-9.]+(bp\\}[/\\\\]textcolor\\[HTML\\]\\{[0-9A-Fa-f]+\\}\\{[/\\\\]fontsize\\{[0-9.]+\\}\\{)[0-9.]+",
                "\\1<height>\\2<height>", text)
+  # From rmarkdown 2.33, a package a table asks for is loaded only if it has
+  # not been already. Either way of writing it is read as the older one.
+  text <- gsub("/csname @ifpackageloaded/endcsname\\{([^{}]*)\\}\\{\\}\\{(/usepackage(\\[[^]]*\\])?\\{\\1\\})\\}",
+               "\\2", text, perl = TRUE)
   text <- gsub("[ \t]+\n", "\n", text)
   text
 }
