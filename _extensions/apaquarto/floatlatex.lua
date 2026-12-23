@@ -622,8 +622,9 @@ local function as_threeparttable(source)
 end
 
 -- The float's one table, marked to be cut: its latex, whether the package
--- scales it to the line, and the rows of a tabularray head. Nil for any other.
-local function package_tabular(content)
+-- scales it to the line, and the rows of a tabularray head. Nil for any other,
+-- as is one that breaks over pages by itself, in the text (inflow).
+local function package_tabular(content, inflow)
   local sources, other = {}, false
   pandoc.Blocks(floatrecord.as_blocks(content)):walk {
     RawBlock = function(block)
@@ -637,7 +638,8 @@ local function package_tabular(content)
     CodeBlock = function() other = true end,
   }
   if other or #sources == 0 then return nil end
-  local source = as_threeparttable(table.concat(sources, "\n\n"))
+  local source = table.concat(sources, "\n\n")
+  if not inflow then source = as_threeparttable(source) end
 
   local first, _, name = source:find("\\begin%s*{(.-)}")
   -- kableExtra's footnote(threeparttable = TRUE)
@@ -647,6 +649,7 @@ local function package_tabular(content)
   end
   if not name then return nil end
   local tabularray = name == "tblr" or name == "talltblr" or name == "longtblr"
+  if inflow and name == "longtblr" then return nil end
   if not tabularray and name ~= "tabular" and name ~= "tabular*"
     and name ~= "tabularx" then
     return nil
@@ -813,8 +816,8 @@ local function processfloat(float)
   local fit = package or mode == "jou" and istable
     and not record.columns and native_table(record.content)
   local packed = nil
-  if mode == "jou" and istable and not record.columns and not fit then
-    packed = package_tabular(record.content)
+  if istable and not record.columns and not fit then
+    packed = package_tabular(record.content, mode ~= "jou")
   end
   -- floatsintext asks for the float to stay where it was written, which is
   -- what the H placement means; otherwise latex is left to place it.
@@ -892,7 +895,7 @@ local function processfloat(float)
     blocks:insert(raw("\\apajoufitend"))
     blocks:insert(continued_title())
     blocks:insert(raw("\\apajoufloatbegin"))
-  elseif packed then
+  elseif packed and floated then
     blocks:insert(continued_title())
     blocks:insert(raw("\\apajoupackbegin{" .. placement:gsub("[%[%]]", "")
       .. "}{" .. (asked_span and "1" or "0")
@@ -956,6 +959,12 @@ local function processfloat(float)
       -- the render outside a float. This says the group is a figure.
       blocks:insert(raw("\\captionsetup{type=figure}"))
     end
+    -- The title over each page after a tall table's first, where asked for
+    if packed and continued then
+      local title = label_inlines(float)
+      title:insert(pandoc.Str(" " .. continuedword))
+      blocks:insert(command("apacontinuedtitle", title))
+    end
     -- The title and caption, kept with the start of the table, or with the
     -- picture and the start of the note: see \apatablekeep in apalatex.tex.
     blocks:insert(raw("\\apatablekeep"))
@@ -992,7 +1001,12 @@ local function processfloat(float)
   addline:insert(pandoc.RawInline("latex", "}"))
   blocks:insert(pandoc.Plain(addline))
   -- A short table's box holds the table as well, and ends after it.
-  if not floated and istable and not short then
+  if not floated and packed then
+    blocks:insert(raw("\\apaflowpackbegin{" .. (packed.scaled and "1" or "0")
+      .. "}{" .. packed.headrows .. "}"))
+    blocks:insert(raw(packed.latex))
+    blocks:insert(raw("\\apaflowpackend"))
+  elseif not floated and istable and not short then
     blocks:insert(raw("\\apatablekeepend"))
   end
 
@@ -1004,7 +1018,7 @@ local function processfloat(float)
   -- longtable would above it.
   if short then
     blocks:insert(raw("\\apashorttablehead"))
-  elseif not floated and istable then
+  elseif not floated and istable and not packed then
     blocks:insert(raw("\\par\\ifdim\\prevdepth>0pt\\vskip-\\prevdepth\\prevdepth=0pt\\fi"))
   end
 
@@ -1017,9 +1031,12 @@ local function processfloat(float)
     -- The table, set and measured before the float began
     blocks:insert(raw("\\apajoufittable"))
   elseif packed then
-    blocks:insert(raw("\\apajoupacktable"))
-    blocks:insert(raw(packed.latex))
-    blocks:insert(raw("\\apajoupackend"))
+    -- One in the text is there already
+    if floated then
+      blocks:insert(raw("\\apajoupacktable"))
+      blocks:insert(raw(packed.latex))
+      blocks:insert(raw("\\apajoupackend"))
+    end
   else
     -- Its rows at the table spacing, double unless table-spacing asks for
     -- less, in a group of their own so that the note under the table keeps
@@ -1066,7 +1083,7 @@ local function processfloat(float)
 
   if fit then
     blocks:insert(raw("\\apajoufloatend"))
-  elseif packed then
+  elseif packed and floated then
     blocks:insert(raw("\\apajoupackfloatend"))
   elseif floated then
     blocks:insert(raw("\\end{" .. environment .. "}"))

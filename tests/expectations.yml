@@ -990,7 +990,9 @@
         # One in front of each of the three lists, so each has a page, and a
         # fourth before the body: document mode has no title page to clear
         # it, so without that one the paper began under the list of tables.
-        'clearpage': 4
+        # At the start of a line: apalatex.tex has some of its own, indented.
+        - text: "\n\\clearpage"
+          times: 4
 
 - fixture: jou-mode-lists.qmd
   to: apaquarto-pdf
@@ -1011,7 +1013,9 @@
         # typst's does, and nothing else in a jou paper clears a page: the
         # masthead's own break belongs to 	wocolumn. Every other mode puts
         # one in front of each list.
-        'clearpage': 0
+        # At the start of a line: apalatex.tex has some of its own, indented.
+        - text: "\n\\clearpage"
+          times: 0
 
 - fixture: link-colours.qmd
   to: apaquarto-docx
@@ -1235,10 +1239,14 @@
         - '\section*{CHAPTER 3}'
         - 'CHAPTER 1}}\setbox0'
       count:
-        # Six pages of front matter: the title page, the copyright page, the
-        # abstract, the dedication, the acknowledgments and the contents.
-        - text: '\clearpage'
-          times: 6
+        # Five between the six pages of front matter (the title page, the
+        # copyright page, the abstract, the dedication, the acknowledgments
+        # and the contents), one before each of the three lists, and one
+        # before the body, the second chapter, the references and the two
+        # appendices. Only at the start of a line: apalatex.tex has some of
+        # its own, indented.
+        - text: "\n\\clearpage"
+          times: 13
     layout:
       # The copyright page's lines single spaced, half a line of space
       # before by, and a 0.5pt rule between the author and the rights with
@@ -3943,6 +3951,32 @@
         'Longhead': 2
         'Longfoot': 1
         'Longnote': 1
+
+# The same outside journal mode, where they are in the text. Tall ones lost
+# their last rows without a warning.
+- fixture: latex-man-table-package.qmd
+  to: apaquarto-pdf
+  expect:
+    log:
+      absent: ['is taller than a page', 'compilation failed']
+    pdf:
+      contains:
+        - 'Table 2 (continued)'
+        - 'Table 3 (continued)'
+        - 'Table 4 (continued)'
+        - 'Fitnote'
+        - 'Gt50'
+        - 'Kable50'
+        - 'Tiny50'
+        - 'Lastword'
+      order: ['Gt50', 'Gtsource', 'Gtnote', 'Kable50', 'Kablefoot',
+              'Kablenote', 'Tiny50', 'Tinyfoot', 'Tinynote', 'Lastword']
+      absent: ['Table 1 (continued)', 'Table 5']
+      count:
+        'Fithead': 1
+        'Gtsource': 1
+        'Kablefoot': 1
+        'Tinyfoot': 1
 
 # kableExtra's longtable, which stopped the .pdf.
 - fixture: latex-jou-table-groups.qmd

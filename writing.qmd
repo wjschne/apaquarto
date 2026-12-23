@@ -622,6 +622,8 @@ When creating tables and figures in journal mode, care must be taken not to make
 
 In journal mode, a table taller than a page is divided between its rows, with the column headings repeated and the title *Table 1 (continued)* on each page after the first. (In Typst, a table that fits in one column continues in the next one without a title.) A cell that spans several rows is not divided unless it is taller than a page. Some tables cannot be divided, and their last rows are lost: a table with a single row taller than a page, and, in .pdf, a table whose LaTeX code puts it inside an environment that apaquarto does not know. The render prints a warning that names the table. Split it into two tables, or use another `documentmode`.
 
+In the other modes, a table taller than a page also continues on the next with its column headings repeated, including one made with gt, tinytable or kableExtra. The same tables cannot be divided in .pdf, and the render names them. The later pages have the title *Table 1 (continued)* if [`continued-titles`](options.qmd) is `true`, as it is by default in `documentmode: thesis`.
+
 You can make figures and tables span the two columns by setting the `apa-twocolumn` chunk option to `true`. This affects .pdf and Typst documents when in journal mode (i.e., `documentmode: jou`).
 
 ```{r}

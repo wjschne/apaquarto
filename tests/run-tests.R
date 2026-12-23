@@ -850,8 +850,15 @@ run_job <- function(job) {
         note_failure(id, paste0(key, " should not contain: ", needle))
       }
     }
-    for (needle in names(wanted$count)) {
-      expected <- as.integer(wanted$count[[needle]])
+    # Written "text: times", or, for a text yaml would not take as a name, as
+    # a list of `text` and `times`.
+    counts <- wanted$count
+    if (length(counts) > 0 && is.null(names(counts))) {
+      counts <- setNames(lapply(counts, `[[`, "times"),
+                         vapply(counts, `[[`, "", "text"))
+    }
+    for (needle in names(counts)) {
+      expected <- as.integer(counts[[needle]])
       actual <- count_of(text, looked_for(needle))
       if (actual != expected) {
         note_failure(id, paste0(key, " has ", actual, " of [", needle,

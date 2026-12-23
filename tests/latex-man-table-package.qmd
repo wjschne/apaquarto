@@ -1,0 +1,86 @@
+---
+title: Tables a Package Writes, in the Text
+shorttitle: Package Tables
+author:
+  - name: A B
+    corresponding: true
+    affiliations:
+      - name: X
+abstract: A package's tabular taller than the page continues on the next.
+documentmode: man
+continued-titles: true
+header-includes: |
+  \usepackage{threeparttable}
+  \usepackage{tabularray}
+---
+
+Outside journal mode a table is set in the text, where a longtable breaks over
+pages by itself. gt, kableExtra and tinytable write a tabular or a table of
+tabularray's, which do not: one taller than the page lost its last rows, with
+nothing said, and left its title on the page before. Each is cut between its
+rows, with its head again and its continued title. They are written out here as
+the packages write them, so that the tests need none of the packages.
+
+@tbl-fits fits, and is set where a table of pandoc's would be: at the left,
+clear of its title, and with its note on the line under it. It was indented,
+and ran into both.
+
+```{r}
+#| include: false
+rows <- function(name, n) paste0(name, seq_len(n), " & ", seq_len(n), " \\\\")
+latex <- function(...) {
+  knitr::asis_output(paste(c("```{=latex}", ..., "```"), collapse = "\n"))
+}
+```
+
+```{r}
+#| echo: false
+#| label: tbl-fits
+#| tbl-cap: "Fits"
+#| apa-note: "Fitnote."
+latex("\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lr}",
+  "\\toprule", "Item & Fithead \\\\ ", "\\midrule\\addlinespace[2.5pt]",
+  rows("Fit", 5), "\\bottomrule", "\\end{tabular*}")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-gt
+#| tbl-cap: "In the Way of gt"
+#| apa-note: "Gtnote."
+latex("\\fontsize{12.0pt}{14.0pt}\\selectfont",
+  "\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lr}", "\\toprule",
+  "Item & Gthead \\\\ ", "\\midrule\\addlinespace[2.5pt]", rows("Gt", 50),
+  "\\bottomrule", "\\end{tabular*}", "\\begin{minipage}{\\linewidth}",
+  "\\vspace{.05em}", "Gtsource.\\\\", "\\end{minipage}")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-kable
+#| tbl-cap: "In the Way of kableExtra"
+#| apa-note: "Kablenote."
+latex("\\centering", "\\begin{threeparttable}", "\\begin{tabular}[t]{lr}",
+  "\\toprule", "Item & Kablehead\\\\", "\\midrule", rows("Kable", 50),
+  "\\bottomrule", "\\end{tabular}", "\\begin{tablenotes}",
+  "\\item \\textit{Note: } ", "\\item Kablefoot.", "\\end{tablenotes}",
+  "\\end{threeparttable}")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-tiny
+#| tbl-cap: "In the Way of tinytable"
+#| apa-note: "Tinynote."
+latex("\\centering", "\\begin{talltblr}[         %% tabularray outer open",
+  "entry=none,label=none,", "note{}={Tinyfoot.},",
+  "]                     %% tabularray outer close",
+  "{                     %% tabularray inner open", "colspec={Q[]Q[]},",
+  "hline{2}={1-2}{solid, black, 0.05em},",
+  "hline{1}={1-2}{solid, black, 0.08em},",
+  "hline{52}={1-2}{solid, black, 0.08em},",
+  "}                     %% tabularray inner close", "Item & Tinyhead \\\\",
+  rows("Tiny", 50), "\\end{talltblr}")
+```
+
+Lastword.

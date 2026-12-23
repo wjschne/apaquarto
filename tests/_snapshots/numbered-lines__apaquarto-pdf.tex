@@ -976,7 +976,8 @@
     /def/apa@jou@place{tbp}%
   /fi}
 % The table's rows, /apa@jou@inset further in than the line, in floats
-/def/apa@jou@cutrows{%
+/def/apa@jou@cutrows{/apa@jou@cuthead/apa@jou@pieces}
+/def/apa@jou@cuthead{%
     /splitmaxdepth/z@
     % A package's table may have no head that repeats
     /setbox/apa@rowhead/box/voidb@x
@@ -990,20 +991,28 @@
     /ifnum/apa@jou@scaled=1
       /edef/apa@jou@ratio{/strip@pt/dimexpr
         1pt*/dimexpr/apa@jou@full/relax//apa@jou@width/relax}%
-    /fi
-    /apa@jou@pieces}
+    /fi}
+/def/apa@jou@pageroom{/textheight}
+/def/apa@jou@noteroom{/z@}
+% The title of the pieces after the first
+/def/apa@jou@nexttitle{%
+  /apa@jou@setpart/apa@jou@title/@setminipage
+    /let/apakeepnumber/relax
+    /apafloattitle{/apa@jou@continued}%
+  /apa@jou@titleend}
 % The room for rows under the title, less #1, and in the size of the rows
 /def/apa@jou@measure#1{%
-  /apa@jou@room=/dimexpr/textheight-/apa@total/apa@jou@title-/lineskip-1pt-#1/relax
+  /apa@jou@room=/dimexpr/apa@jou@pageroom-/apa@total/apa@jou@title-/lineskip-1pt-#1/relax
   /apa@jou@room=/apa@jou@ratio/apa@jou@room
   /advance/apa@jou@room-/apa@total/apa@rowhead}
 /def/apa@jou@pieces{%
-  /apa@jou@measure{/apa@total/apa@jou@note}%
+  /apa@jou@measure{(/apa@total/apa@jou@note+/apa@jou@noteroom)}%
   /ifdim/apa@total/apa@rows>/apa@jou@room
     /apa@jou@measure/z@
-    % Rows that would fit without the note leave their last one to go with it
-    /ifdim/apa@total/apa@rows>/apa@jou@room/else
-      /apa@jou@room=/dimexpr/apa@total/apa@rows-1pt/relax
+    % Rows that would fit without the note leave their last one to go with it,
+    % and not just the rule under it, which is less than 6pt tall
+    /ifdim/apa@jou@room>/dimexpr/apa@total/apa@rows-6pt/relax
+      /apa@jou@room=/dimexpr/apa@total/apa@rows-6pt/relax
     /fi
     /setbox/apa@piece/vsplit/apa@rows to/apa@jou@room
     /ifvoid/apa@rows % one row left, and too tall: warned of (/apatoolall)
@@ -1013,10 +1022,7 @@
       /apa@jou@setpiece
       /apa@jou@float{tbp}/apa@piece{}%
       /global/setbox/apa@rows/vbox{/unvbox/apa@rows}%
-      /apa@jou@setpart/apa@jou@title/@setminipage
-        /let/apakeepnumber/relax
-        /apafloattitle{/apa@jou@continued}%
-      /apa@jou@titleend
+      /apa@jou@nexttitle
       /let/apa@jou@next/apa@jou@pieces
     /fi
   /else
@@ -1056,19 +1062,23 @@
   /else
     /def/apa@jou@env{table}/def/apa@jou@place{#1}/apa@jou@width=/columnwidth
   /fi
-  /def/apa@jou@scaled{#3}/def/apa@jou@headrows{#4}%
+  /apa@jou@packnew{#3}{#4}%
+  /apa@jou@setpart/apa@jou@title/@setminipage}
+/def/apa@jou@packnew#1#2{%
+  /def/apa@jou@scaled{#1}/def/apa@jou@headrows{#2}%
   /global/setbox/apa@rows/box/voidb@x
   /global/let/apa@jou@hashead/relax
   /global/let/apa@jou@align/@empty
   /global/setbox/apa@jou@tablenotes/box/voidb@x
-  /global/apa@spanrows/z@
-  /apa@jou@setpart/apa@jou@title/@setminipage}
+  /global/apa@spanrows/z@}
 /newcommand{/apajoupacktable}{%
   /apa@jou@titleend
   /apa@jou@setpart/apa@jou@table/prevdepth/apa@jou@titledepth
-    /let/apa@tabarray@/@tabarray
-    /def/@tabarray{/@ifnextchar[/apa@tabarray{/apa@tabarray[c]}}%
-    /apa@tblr@start}
+    /apa@jou@packgrab}
+/def/apa@jou@packgrab{%
+  /let/apa@tabarray@/@tabarray
+  /def/@tabarray{/@ifnextchar[/apa@tabarray{/apa@tabarray[c]}}%
+  /apa@tblr@start}
 % The rows are taken from a tabular at the top, and set where it asked
 /def/apa@tabarray[#1]{%
   /let/@tabarray/apa@tabarray@
@@ -1128,13 +1138,7 @@
   /fi
   /ifapa@jou@tall
     /begingroup
-    /splittopskip/z@skip /splitmaxdepth/maxdimen
-    /savingvdiscards/@ne /vbadness/@M /vfuzz/maxdimen
-    /setbox/apa@piece/vsplit/apa@jou@table to/maxdimen
-    /edef/apa@jou@full{/the/wd/apa@rows}/def/apa@jou@inset{0pt}%
-    /ifdim/wd/apa@rows>/apa@jou@width/else/def/apa@jou@scaled{0}/fi
-    /setbox/apa@jou@note/vbox{/apa@jou@putnotes
-      /splitdiscards/unvbox/apa@jou@table/unvbox/apa@jou@note}%
+    /apa@jou@packsplit{/unvbox/apa@jou@note}%
     /apa@jou@cutrows
     /endgroup
   /else
@@ -1146,6 +1150,105 @@
     /apa@jou@end
   /fi
   /global/let/apa@jou@align/@empty}
+% What is under the table, and #1, for under the last of its pieces
+/def/apa@jou@packsplit#1{%
+  /splittopskip/z@skip /splitmaxdepth/maxdimen
+  /savingvdiscards/@ne /vbadness/@M /vfuzz/maxdimen
+  /setbox/apa@piece/vsplit/apa@jou@table to/maxdimen
+  /edef/apa@jou@full{/the/wd/apa@rows}/def/apa@jou@inset{0pt}%
+  /ifdim/wd/apa@rows>/apa@jou@width/else/def/apa@jou@scaled{0}/fi
+  /setbox/apa@jou@note/vbox{/apa@jou@putnotes
+    /splitdiscards/unvbox/apa@jou@table#1}}
+%
+% The same table in the text, in every other mode. A tabular cannot break over
+% pages as a longtable does: one taller than the page lost its last rows
+% without a word, and left its title on the page before.
+%
+%   /apatablekeep  title, caption
+%   /apaflowpackbegin{scaled}{rows of head}  <the table> /apajoupackmark
+%     what follows it  /apaflowpackend
+%
+% One that fits a page is kept whole, with its title; a taller one starts under
+% the text, if there is room for its title, head and three lines, and is cut to
+% what each page has room for. It stands where a longtable would: at the left
+% unless the package places it, /LTpre under its title and with its note on the
+% next line (tests/latex-man-table-package.qmd).
+/newif/ifapa@flow@first
+% The first line of the note under it, which the page has to have room for
+/def/apa@flow@noteroom{/dimexpr/baselineskip+/dp/strutbox/relax}
+/newcommand{/apaflowpackbegin}[2]{%
+  /par/global/apatablekeepdepth/prevdepth/egroup
+  /apa@jou@width=/linewidth
+  /apa@jou@packnew{#1}{#2}%
+  /apa@jou@setpart/apa@jou@table
+    /apa@jou@packgrab}
+/newcommand{/apaflowpackend}{%
+  /par/egroup
+  /setbox/apa@jou@title/vbox{/unvbox/apatablekeepbox/nobreak
+    /ifdim/apatablekeepdepth>/z@/vskip-/apatablekeepdepth/fi
+    /vskip/LTpre/nobreak}%
+  /apa@jou@tallfalse
+  /ifvoid/apa@rows/else
+    /ifdim/dimexpr/apa@total/apa@jou@title+/apa@total/apa@jou@table/relax
+        >/textheight
+      /apa@jou@talltrue
+    /fi
+  /fi
+  /ifapa@jou@tall
+    /begingroup
+    /parskip/z@skip
+    /let/apa@jou@float/apa@flow@float
+    /let/apa@jou@nexttitle/apa@flow@nexttitle
+    /def/apa@jou@noteroom{/apa@flow@noteroom}%
+    /apa@jou@packsplit{}%
+    % In one box, for the last rows: it starts with /apajoupackmark's break
+    /setbox/apa@jou@note/vbox{/box/apa@jou@note}%
+    /apa@jou@cuthead
+    % Hands what is waiting to the page, for /pagetotal
+    /penalty/@M
+    /ifdim/pagetotal>/z@
+      /edef/apa@jou@pageroom{/the/dimexpr/pagegoal-/pagetotal/relax}%
+      /ifdim/dimexpr/apa@total/apa@jou@title+/apa@total/apa@rowhead
+          +3/baselineskip/relax>/apa@jou@pageroom
+        /clearpage
+        /def/apa@jou@pageroom{/textheight}%
+      /fi
+    /fi
+    /apa@flow@firsttrue
+    /apa@jou@pieces
+    /endgroup
+  /else
+    /apaaskroom{/apa@total/apa@jou@title+/apa@total/apa@jou@table
+      +/apa@flow@noteroom}%
+    /apa@flow@tootall/apa@jou@table
+    /unvbox/apa@jou@title/nointerlineskip/box/apa@jou@table
+  /fi
+  /prevdepth/z@
+  /global/let/apa@jou@align/@empty}
+% A piece of it, on a page of its own after the first. /clearpage, since a
+% figure waiting for a page would take the room the piece was cut to.
+/def/apa@flow@float#1#2#3{%
+  /ifapa@flow@first
+    /apa@flow@firstfalse
+    % Rows that stay together may have taken more than was left of the page
+    /ifdim/dimexpr/apa@total/apa@jou@title+/apa@total#2/relax>/apa@jou@pageroom
+      /clearpage
+    /fi
+  /else
+    /clearpage
+  /fi
+  /def/apa@jou@pageroom{/textheight}%
+  /apa@flow@tootall#2%
+  /unvbox/apa@jou@title/nointerlineskip
+  {/apa@jou@align/noindent/box#2/par}#3}
+/def/apa@flow@nexttitle{%
+  /setbox/apa@jou@title/vbox{%
+    /ifx/apa@continued/@undefined/else
+      /setbox/z@/hbox{/normalfont/bfseries/apa@continued}%
+      /dp/z@/z@/box/z@/nobreak/vskip/LTpre/nobreak
+    /fi}}
+/def/apa@flow@tootall#1{%
+  /ifdim/apa@total#1>/dimexpr/textheight+1pt/relax/apasaytootall/fi}
 % tabularray sets a table one row at a time, and is asked here for the rows of
 % a tall one by themselves, each with the line under it, and the head and the
 % notes with theirs. It has no command of its own for that, so a tabularray
@@ -1225,8 +1328,11 @@
               {##1} {##1} /c_false_bool /c_true_bool
             /apa_tblr_put:
             % Not inside a cell over several rows, nor under a row that is
-            % one cell, the name of a group
-            /bool_lazy_or:nnTF
+            % one cell, the name of a group, nor between the last row and the
+            % table's notes
+            /bool_lazy_any:nTF
+              {
+              { /int_compare_p:nNn {##1} = { /c@rowcount } }
               {
                 /int_compare_p:nNn
                   {
@@ -1242,6 +1348,7 @@
                       { /__tblr_data_item:neen { cell } {##1} {1} { colspan } + 0 }
                       = { /c@colcount }
                   }
+              }
               }
               { /nobreak }
               { /penalty 0 /scan_stop: }
@@ -1259,27 +1366,30 @@
 
 % A table too tall for the page is cut between its rows (/apajoufitbegin,
 % /apajoupackbegin), but not a row taller than the page, or a table a package
-% puts inside an environment of its own, as threeparttable. A float is one box, and what of it is taller than the page is
-% set past the foot and lost. Latex says "Float too large for page", but only in its log,
-% which quarto deletes, and under batchmode not on the terminal. So a table's
-% float too tall for the page is named on the terminal, which quarto shows:
+% puts inside an environment not known here. A float is one box, and what of
+% it is taller than the page is set past the foot and lost. Latex says "Float
+% too large for page", but only in its log, which quarto deletes, and under
+% batchmode not on the terminal. So a table's float too tall for the page is named on the terminal, which quarto shows:
 % /scrollmode lets the message out, and the mode it was in comes back after.
 % Every table float comes through /@endfloatbox, float's [H] and table* among
-% them. Only journal mode sets tables in floats (floatlatex.lua). It is said
+% them. Only journal mode sets tables in floats (floatlatex.lua); a table a
+% package writes says it in the text (/apa@flow@tootall). It is said
 % on each run of latex, and in lines short enough for the terminal not to cut.
 % typst-template.typ's apatoolall says the same (tests/jou-table-tall.qmd).
 /makeatletter
 /newcommand{/apaterminal}[1]{%
   /edef/apa@interaction{/the/interactionmode}%
   /scrollmode/typeout{#1}/interactionmode=/apa@interaction/relax}
+/newcommand{/apasaytootall}{%
+  /apaterminal{WARNING (apaquarto): Table /apa@floatnumber/space is taller than a
+    page, and its end is missing.^^J%
+    It could not be broken between its rows. Split it into two tables,^^J%
+    or use another documentmode.}}
 /newcommand{/apatoolall}{%
   /def/apa@float{table}%
   /ifx/@captype/apa@float
     /ifdim/dimexpr/ht/@currbox+/dp/@currbox/relax>/dimexpr/textheight+1pt/relax
-      /apaterminal{WARNING (apaquarto): Table /apa@floatnumber/space is taller than a
-        page, and its end is missing.^^J%
-        It could not be broken between its rows. Split it into two tables,^^J%
-        or use another documentmode.}%
+      /apasaytootall
     /fi
   /fi}
 /AtBeginDocument{/g@addto@macro/@endfloatbox{/apatoolall}}
@@ -1508,6 +1618,11 @@
   /setbox/apatablekeepbox/vbox/bgroup/prevdepth/apatablekeepdepth}
 /newcommand{/apakeepend}[1]{%
   /par/global/apatablekeepdepth/prevdepth/egroup
+  /apaaskroom{/ht/apatablekeepbox+/dp/apatablekeepbox+#1}%
+  /unvbox/apatablekeepbox
+  /prevdepth/apatablekeepdepth}
+% Ends the page unless it has room for #1.
+/newcommand{/apaaskroom}[1]{%
   % A penalty no page may break at, which hands what is waiting to the page
   % so that /pagetotal counts it.
   /penalty10000
@@ -1520,12 +1635,9 @@
   % page has not run by then, and /pagetotal still holds the overfull page.
   /ifdim/pagetotal>/pagegoal
     /penalty0
-  /else/ifdim/dimexpr/ht/apatablekeepbox+/dp/apatablekeepbox+#1/relax
-      >/dimexpr/pagegoal-/pagetotal/relax
+  /else/ifdim/dimexpr#1/relax>/dimexpr/pagegoal-/pagetotal/relax
     /vfil/penalty-10000
-  /fi/fi
-  /unvbox/apatablekeepbox
-  /prevdepth/apatablekeepdepth}
+  /fi/fi}
 /newcommand{/apatablekeepend}{/apakeepend{3/baselineskip}}
 % A figure's: the note's first two lines, held to the picture.
 /newcommand{/apafigurekeepend}{/apakeepend{2/baselineskip}/nopagebreak}

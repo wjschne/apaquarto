@@ -10,6 +10,9 @@ engine: knitr
 # Version 7.3.2
 - In journal mode, a .pdf table taller than a page made with kableExtra's `footnote(threeparttable = TRUE)` continues on the next page with its notes under its last rows; it had lost its last rows and its notes.
 - In journal mode, a .pdf with a kableExtra `longtable` that has such notes renders; it had stopped with an error.
+- In every other mode, a .pdf table taller than a page made with gt, tinytable or kableExtra continues on the next page with its headings repeated; it had lost its last rows without a warning.
+- Outside journal mode, a .pdf table made with gt, tinytable or kableExtra is no longer indented, stands clear of its title and note, and stays on the same page as its title.
+- In a .pdf, the footnote of a tall tinytable table stays with its last row; it could go to the next page alone.
 
 # Version 7.3.1
 - 2026-12-23
