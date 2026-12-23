@@ -641,6 +641,28 @@ local function measurable(content)
   return tabular and not breaks
 end
 
+-- The environments that only place what is in them, and the commands that do it
+local placings = { center = "\\centering", flushleft = "\\raggedright",
+  flushright = "\\raggedleft" }
+
+-- A table in one of them with the command in its place, since the environment
+-- cannot be cut through (tests/latex-man-table-center.qmd). What follows the
+-- environment is set as it was, at the left and in the text's size.
+local function without_placing(source)
+  local before, name, inside = source:match("^(.-)\\begin%s*{(%a+)}(.*)$")
+  local command = name and placings[name]
+  if not command then return source end
+  local ending = "\\end{" .. name .. "}"
+  local at, to = inside:find(ending, 1, true)
+  if not at or inside:find(ending, to + 1, true) then return source end
+  local after = inside:sub(to + 1)
+  if after:find("%S") then
+    after = "\\par\\vskip\\topsep\\normalsize\\leftskip=0pt\\rightskip=0pt"
+      .. "\\parfillskip=0pt plus 1fil\\relax\n" .. after
+  end
+  return before .. command .. "\n" .. inside:sub(1, at - 1) .. after
+end
+
 -- The float's one table, marked to be cut: its latex, whether the package
 -- scales it to the line, and the rows of a tabularray head. Nil for any other,
 -- as is one that breaks over pages by itself, in the text (inflow).
@@ -658,7 +680,7 @@ local function package_tabular(content, inflow)
     CodeBlock = function() other = true end,
   }
   if other or #sources == 0 then return nil end
-  local source = table.concat(sources, "\n\n")
+  local source = without_placing(table.concat(sources, "\n\n"))
   if not inflow then source = as_threeparttable(source) end
 
   local first, _, name = source:find("\\begin%s*{(.-)}")

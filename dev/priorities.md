@@ -24,7 +24,7 @@ Last reviewed: 2026-12-23
 
 ## Bugs
 
-- [ ] What still loses its end, and is named: a row taller than the page (journal mode, and in any mode of .pdf in a table a package writes), and in .pdf a tall table inside an environment other than threeparttable
+- [ ] What still loses its end, and is named: a row taller than the page (journal mode, and in any mode of .pdf in a table a package writes), and in .pdf a tall table inside an environment other than threeparttable, center, flushleft and flushright
 
 ## Tutorial: from .docx or Google Docs to apaquarto
 

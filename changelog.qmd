@@ -7,6 +7,9 @@ engine: knitr
 
 # Future Version Wishlist
 
+# Version 7.3.3
+- A .pdf table taller than a page inside a LaTeX `center`, `flushleft` or `flushright` environment continues on the next page with its headings repeated; it had lost its last rows.
+
 # Version 7.3.2
 - 2026-12-23
 - In journal mode, a .pdf table taller than a page made with kableExtra's `footnote(threeparttable = TRUE)` continues on the next page with its notes under its last rows; it had lost its last rows and its notes.

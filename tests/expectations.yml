@@ -3978,6 +3978,20 @@
         'Kablefoot': 1
         'Tinyfoot': 1
 
+# One in a center environment, which was named as one that cannot be cut.
+- fixture: latex-man-table-center.qmd
+  to: apaquarto-pdf
+  expect:
+    log:
+      absent: ['is taller than a page', 'compilation failed']
+    pdf:
+      contains: ['Table 1 (continued)', 'Tall1', 'Tall60', 'Right5',
+        'Rightnote']
+      absent: ['Table 2 (continued)']
+      order: ['Tall60', 'Aftertall', 'Tallnote', 'Lastword']
+      count:
+        'Aftertall': 1
+
 # One that cannot be cut is named there too.
 - fixture: latex-man-table-uncut.qmd
   to: apaquarto-pdf

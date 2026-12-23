@@ -22,9 +22,9 @@ latex <- function(...) {
   knitr::asis_output(paste(c("```{=latex}", ..., "```"), collapse = "\n"))
 }
 inside <- function(name, n) {
-  latex("\\begin{center}", "\\begin{tabular}{lr}", "Item & Value\\\\",
+  latex("\\begin{minipage}{\\linewidth}", "\\begin{tabular}{lr}", "Item & Value\\\\",
     "\\hline", paste0(name, seq_len(n), " & ", seq_len(n), " \\\\"),
-    "\\end{tabular}", "\\end{center}")
+    "\\end{tabular}", "\\end{minipage}")
 }
 ```
 

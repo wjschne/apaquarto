@@ -1,0 +1,46 @@
+---
+title: A Table in a Center Environment
+shorttitle: Centered Tables
+author:
+  - name: A B
+    corresponding: true
+    affiliations:
+      - name: X
+abstract: A tall table in a center environment continues on the next page.
+documentmode: man
+continued-titles: true
+---
+
+A table written by hand is often in a center environment, which cannot be cut
+through: @tbl-tall lost its last rows. The environment only places the table,
+so it is taken for the command that does the same. What follows it stays at
+the left, in the text's size, and both tables stay where they were placed.
+
+```{r}
+#| include: false
+placed <- function(place, name, n, after = NULL) {
+  knitr::asis_output(paste(c("```{=latex}", paste0("\\begin{", place, "}"),
+    "\\small", "\\begin{tabular}{lr}", "\\hline", "Item & Value\\\\",
+    "\\hline", paste0(name, seq_len(n), " & ", seq_len(n), " \\\\"),
+    "\\hline", "\\end{tabular}", paste0("\\end{", place, "}"), after, "```"),
+    collapse = "\n"))
+}
+```
+
+```{r}
+#| echo: false
+#| label: tbl-tall
+#| tbl-cap: "Centered and Tall"
+#| apa-note: "Tallnote."
+placed("center", "Tall", 60, "Aftertall.")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-right
+#| tbl-cap: "At the Right"
+#| apa-note: "Rightnote."
+placed("flushright", "Right", 5)
+```
+
+Lastword.
