@@ -1,0 +1,93 @@
+---
+# Long tables packages write in typst themselves, with continued titles.
+#
+# Should: open the later pages of each with its number and "(continued)" over
+# the head, and leave a table that fits its page as it was. A cell styled by
+# tinytable keeps its style (the yellow one says Tiny30; written out here, so
+# that the tests need no tinytable), and the last table, written by hand with no
+# head, has the title alone.
+#
+# Used to: have continued titles on the tables pandoc writes only.
+title: "Long Tables a Package Writes"
+shorttitle: "Package Tables"
+author:
+  - name: A B
+    corresponding: true
+    affiliations:
+      - name: X
+continued-titles: true
+format:
+  apaquarto-typst: default
+---
+
+```{r}
+#| include: false
+library(flextable)
+rows <- function(name, n) data.frame(Item = paste0(name, 1:n), Value = 1:n)
+```
+
+@tbl-flex is long, @tbl-short is not, @tbl-tiny is styled by the row, and
+@tbl-hand has no head.
+
+```{r}
+#| echo: false
+#| label: tbl-flex
+#| tbl-cap: "A Long Flextable"
+#| apa-note: "Flexnote."
+add_footer_lines(flextable(rows("Flex", 60)), "Footline.")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-short
+#| tbl-cap: "A Short Flextable"
+flextable(rows("Short", 4))
+```
+
+::: {#tbl-tiny}
+
+```{=typst}
+#block[
+  #let style-dict = ("30_0": 0)
+  #let style-array = ((bold: true, background: rgb("#FFFF00")),)
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+  #show table.cell: it => {
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    let tmp = it
+    if ("bold" in style) { tmp = strong(tmp) }
+    tmp
+  }
+  #table(
+    columns: 2, stroke: none, align: left,
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+    table.hline(y: 1, start: 0, end: 2, stroke: 0.05em),
+    table.hline(y: 61, start: 0, end: 2, stroke: 0.08em),
+    table.hline(y: 0, start: 0, end: 2, stroke: 0.08em),
+    table.header(repeat: true, [Item], [Value]),
+    ..range(1, 61).map(i => ([Tiny#i], [#i])).flatten(),
+  )
+]
+```
+
+A Table in the Way Tinytable Writes One
+:::
+
+::: {#tbl-hand}
+
+```{=typst}
+#table(columns: 2, stroke: none,
+  table.hline(), ..range(1, 61).map(i => ([Hand#i], [b])).flatten(),
+  table.hline(y: 60))
+```
+
+By Hand
+:::
+
+Lastword.

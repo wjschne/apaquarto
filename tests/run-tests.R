@@ -543,6 +543,13 @@ normalize <- function(text) {
   # a change to it still shows. The leading class keeps monofont: out.
   text <- gsub("(^|[^[:alnum:]_-])font: \\([^)]*,\\)",
                "\\1font: (<fonts>)", text)
+  # flextable names a font in every cell, Arial on windows and DejaVu Sans on
+  # a linux box, and in latex a line height measured from it.
+  text <- gsub("(#text\\(size: [0-9.]+pt, fill: rgb\\(\"[0-9a-fA-F]+\"\\), font: )\"[^\"]*\"",
+               "\\1<font>", text)
+  text <- gsub("\\{([/\\\\])fontspec\\{[^}]*\\} ", "{\\1fontspec{<font>} ", text)
+  text <- gsub("(baselineskip\\}\\{)[0-9.]+(bp\\}[/\\\\]textcolor\\[HTML\\]\\{[0-9A-Fa-f]+\\}\\{[/\\\\]fontsize\\{[0-9.]+\\}\\{)[0-9.]+",
+               "\\1<height>\\2<height>", text)
   text <- gsub("[ \t]+\n", "\n", text)
   text
 }

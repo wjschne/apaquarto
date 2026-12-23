@@ -420,10 +420,50 @@ local continued_count = 0
 
 -- Gives a long table a row at the top of its head that titles it again on
 -- each page it runs on to (apacontinuedtitle in the template). A table a
--- package writes in typst, whose rows are not there to add to, goes without.
+-- package writes in typst, whose rows are not there to add to, is given to
+-- the template to do the same (apacontinuedtable). tinytable styles its cells
+-- by the number of their row, in a show rule the template cannot reach, so the
+-- rule is made to count from the row under the title. A table with another
+-- such rule goes without, since the styles would move off the rows they are
+-- for, and so do two tables in one float.
+local tinytable_row = "get%-style%(it%.x,%s*it%.y%)"
+local function continue_package_title(record, title)
+  local tables, by_row = 0, false
+  record.content:walk {
+    Table = function() by_row = true end,
+    RawBlock = function(raw)
+      if raw.format ~= "typst" then return nil end
+      local text = raw.text:gsub("set%s+table%(", "")
+      for _ in text:gmatch("%f[%w%.]table%(") do tables = tables + 1 end
+      if text:find("show%s+table%.cell") and not text:find(tinytable_row) then
+        by_row = true
+      end
+    end,
+  }
+  if tables ~= 1 or by_row then return end
+  record.content = record.content:walk {
+    RawBlock = function(raw)
+      if raw.format ~= "typst" then return nil end
+      raw.text = raw.text:gsub(tinytable_row, "get-style(it.x, it.y - 1)")
+      return raw
+    end,
+  }
+  continued_count = continued_count + 1
+  local content = pandoc.Blocks({ pandoc.Plain({
+    pandoc.RawInline("typst", "#apacontinuedtable(<apa-continued-"
+      .. continued_count .. ">)["),
+    pandoc.Str(title),
+    pandoc.RawInline("typst", "]["),
+  }) })
+  content:extend(floatrecord.as_blocks(record.content))
+  content:insert(pandoc.RawBlock("typst", "]"))
+  record.content = content
+end
+
 local function continue_title(record)
   local title = floatrecord.label(record.float, tableword) .. " "
     .. continuedword
+  continue_package_title(record, title)
   record.content = record.content:walk {
     Table = function(tbl)
       local first = nil

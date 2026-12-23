@@ -46,7 +46,7 @@ Requested 2026-12-22. A page of its own on the website, for someone with a paper
 `continued-titles`, on by default in `documentmode: thesis` (7.2.0).
 
 - [x] Wording settled as "Table 1 (continued)": Temple's Graduate School asked for continued titles, and most of the continued tables in theses in Temple's library repository are titled that way. The handbook (revised 2025-11-11) says nothing of them, so the documentation does not call it a rule
-- [ ] typst: a table a package writes itself, such as flextable's, gets no continued title
+- [x] typst: a table a package writes itself, such as flextable's or tinytable's, gets a continued title too (`tests/continued-titles-package.qmd`, 2026-12-22)
 
 ## Known gaps between formats
 

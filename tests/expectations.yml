@@ -2295,6 +2295,15 @@
     docx-header:
       contains: ['"Table 1 (cont.)"', 'LONG TABLES']
 
+- fixture: continued-titles-package.qmd
+  to: apaquarto-typst
+  expect:
+    pdf:
+      contains: ['Table 1 (continued) Item Value', 'Flex60', 'Footline.',
+        'Flexnote.', 'Table 3 (continued) Item Value', 'Tiny60',
+        'Table 4 (continued) Hand', 'Hand60', 'Lastword.']
+      absent: ['Table 2 (continued)']
+
 - fixture: continued-titles-off.qmd
   to: apaquarto-pdf
   expect:

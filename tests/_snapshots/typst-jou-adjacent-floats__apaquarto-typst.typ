@@ -655,7 +655,84 @@
 // The inset or stroke of a table given that row: none for the row, and for
 // the others what they had before it was put on top of them.
 #let apacontinuedcells(cells, own) = (x, y) => {
-  if y == 0 { own } else if type(cells) == function { cells(x, y - 1) } else { cells }
+  if y == 0 { own } else if type(cells) == function { cells(x, y - 1) }
+  else if type(cells) == array {
+    if cells.len() > 0 { cells.at(calc.rem(x, cells.len())) }
+  } else { cells }
+}
+// The same for a table a package writes in typst of its own, such as
+// flextable's, whose rows formattypst.lua cannot add to: the table is taken
+// apart and put together again with the title over its head, or for a head if
+// it has none, and with every row it names by number a row further down. The
+// table put together is a table too, and is known by its label
+// (tests/continued-titles-package.qmd).
+#let apacontinuedtable(start, title, body) = {
+  let down(child, ..keys) = {
+    let own = child.fields()
+    let changed = false
+    for key in keys.pos() {
+      if type(own.at(key, default: auto)) == int {
+        own.insert(key, own.at(key) + 1)
+        changed = true
+      }
+    }
+    if child.func() == table.vline and own.at("start", default: 0) in (0, none) {
+      own.insert("start", 1)
+      changed = true
+    }
+    if not changed { return child }
+    let _ = own.remove("label", default: none)
+    if child.func() != table.cell { return child.func()(..own) }
+    let text = own.remove("body")
+    table.cell(..own, text)
+  }
+  let moved(child) = {
+    if child.func() == table.vline { down(child, "start", "end") }
+    else { down(child, "y") }
+  }
+  show table: it => {
+    if it.at("label", default: none) == <apa-continued-table> { return it }
+    let own = it.fields()
+    let children = own.remove("children")
+    let _ = own.remove("label", default: none)
+    let count = if type(own.columns) == array { calc.max(1, own.columns.len()) }
+      else { own.columns }
+    for (key, first) in (inset: 0pt, stroke: none, fill: none, align: left) {
+      own.insert(key, apacontinuedcells(own.at(key), first))
+    }
+    for (key, first) in (rows: auto, row-gutter: 0pt) {
+      let given = own.at(key)
+      if type(given) == array and given.len() > 0 {
+        own.insert(key, (first, ..given))
+      }
+    }
+    let top = table.cell(colspan: count, apacontinuedtitle(start, title))
+    // Rules written ahead of the head go under the title with it
+    let (over, rest, head, marked) = ((), (), none, false)
+    for child in children {
+      let kind = child.func()
+      if kind == table.header and head == none {
+        let fields = child.fields()
+        let inside = fields.remove("children").map(moved)
+        fields.insert("repeat", true)
+        head = table.header(..fields, top, ..over, ..inside)
+      } else if kind == table.header or kind == table.footer {
+        let fields = child.fields()
+        let inside = fields.remove("children").map(moved)
+        rest.push(kind(..fields, ..inside))
+      } else if kind == table.cell and not marked {
+        marked = true
+        let cell = moved(child).fields()
+        let text = cell.remove("body")
+        let _ = cell.remove("label", default: none)
+        rest.push(table.cell(..cell, [#metadata(none)#start#text]))
+      } else if head == none and not marked { over.push(moved(child)) }
+      else { rest.push(moved(child)) }
+    }
+    if head == none { head = table.header(top, ..over) }
+    [#table(..own, head, ..rest)<apa-continued-table>]
+  }
+  body
 }
 
 // first-line-indent takes a plain length before typst 0.13 and accepts a
@@ -1739,17 +1816,17 @@ supplement: "Figure",
   columns: (0.75in, 0.75in),
   stroke: none,
   table.header(
-  table.cell(align: left + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: 1.5pt + rgb("666666"), bottom: 1.5pt + rgb("666666"), left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: "Arial")[A]],
-  table.cell(align: right + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: 1.5pt + rgb("666666"), bottom: 1.5pt + rgb("666666"), left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: "Arial")[B]],
+  table.cell(align: left + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: 1.5pt + rgb("666666"), bottom: 1.5pt + rgb("666666"), left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: <font>)[A]],
+  table.cell(align: right + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: 1.5pt + rgb("666666"), bottom: 1.5pt + rgb("666666"), left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: <font>)[B]],
   ),
-  table.cell(align: left + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: none, left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: "Arial")[Four1]],
-  table.cell(align: right + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: none, left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: "Arial")[1]],
-  table.cell(align: left + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: none, left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: "Arial")[Four2]],
-  table.cell(align: right + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: none, left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: "Arial")[2]],
-  table.cell(align: left + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: none, left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: "Arial")[Four3]],
-  table.cell(align: right + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: none, left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: "Arial")[3]],
-  table.cell(align: left + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: 1.5pt + rgb("666666"), left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: "Arial")[Four4]],
-  table.cell(align: right + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: 1.5pt + rgb("666666"), left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: "Arial")[4]],
+  table.cell(align: left + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: none, left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: <font>)[Four1]],
+  table.cell(align: right + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: none, left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: <font>)[1]],
+  table.cell(align: left + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: none, left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: <font>)[Four2]],
+  table.cell(align: right + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: none, left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: <font>)[2]],
+  table.cell(align: left + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: none, left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: <font>)[Four3]],
+  table.cell(align: right + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: none, left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: <font>)[3]],
+  table.cell(align: left + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: 1.5pt + rgb("666666"), left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: <font>)[Four4]],
+  table.cell(align: right + horizon, inset: (left: 5pt, right: 5pt, top: 5pt, bottom: 5pt), stroke: (top: none, bottom: 1.5pt + rgb("666666"), left: none, right: none))[#text(size: 11pt, fill: rgb("000000"), font: <font>)[4]],
 )
 ]
 ]
