@@ -39,7 +39,7 @@ You need Quarto, a project folder, and apaquarto installed in that folder. If yo
 | Headings that are only bold text | Become bold paragraphs ([Step 5](#step-5)) |
 | Lists, block quotations, footnotes, equations | Carried over |
 | Citations made with Zotero's Word plugin | Become working citations, with a reference list |
-| Citations typed by hand | Stay as plain text ([Step 7](#step-7)) |
+| Citations typed by hand | Stay as plain text, unless you give apa7maker a `.bib` file ([Step 7](#step-7)) |
 | Tables | Carried over, but their titles and notes need work ([Step 6](#step-6)) |
 | Images | Saved in a folder called `media`; their titles and notes need work ([Step 6](#step-6)) |
 | "Table 1" and "Figure 1" in sentences | Stay as plain text ([Step 6](#step-6)) |
@@ -311,11 +311,12 @@ Cite each source from only one of the two files, or it will be in your reference
 
 ## If you typed your citations
 
-Typed citations such as `(Austen, 1990)` have to be replaced one at a time. There is no way around it, but it only has to be done once, and it tends to turn up mistakes.
+Typed citations such as `(Austen, 1990)` have to be replaced with citation keys. [apa7maker](https://wjschne.github.io/apa7maker/) can do most of them for you, once your sources are in a `.bib` file.
 
 1. **Put your sources in Zotero.** Copy the DOIs from your reference list, click the magic wand (*Add Item(s) by Identifier*), and paste them in, one to a line. Zotero looks them all up. Add the ones without a DOI yourself. [Step 11 of the thesis tutorial](thesis-tutorial.qmd#step-11) explains how, and how to export them to your project folder.
 2. **Check what Zotero found.** Look for titles in odd capitals, bits of code such as `&amp;` or `<em>`, and missing authors.
-3. **Replace each citation** with its key:
+3. **Let apa7maker replace the citations.** Under **Start from a Word Paper**, choose your Word file and your `.bib` file. A citation is replaced when its authors and year agree with exactly one source. The others stay as you typed them, and you get a list of them with what seems to be wrong, such as a year that differs. Often the mistake is in the paper. Correct the paper or the `.bib` file, and choose it again.
+4. **Replace the rest by hand**, or all of them if you are not using apa7maker:
 
 | Typed | Becomes |
 |:------|:--------|
@@ -326,7 +327,7 @@ Typed citations such as `(Austen, 1990)` have to be replaced one at a time. Ther
 
 : Typed citations and what to replace them with
 
-4. **Delete your typed reference list**, and put this in its place:
+5. **Delete your typed reference list**, and put this in its place. If apa7maker replaced your citations, it has already done this, or has put it above your old list so that you can compare the two:
 
 ````markdown
 # References
