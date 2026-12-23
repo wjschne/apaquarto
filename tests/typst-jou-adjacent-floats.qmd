@@ -1,0 +1,116 @@
+---
+title: One Float After Another
+shorttitle: Adjacent Floats
+author:
+  - name: A B
+    corresponding: true
+    affiliations:
+      - name: X
+abstract: Floats with nothing between them.
+documentmode: jou
+---
+
+@tbl-one spans both columns and is taller than the page. @fig-two comes straight
+after it, from a code chunk and with a note of its own, which was taken for the
+note of the first: the figure was put in the first one's wrapper, and lost when
+that was cut over pages. So was a flextable, @tbl-four. @fig-three spans, and
+its own note goes with it.
+
+::: {#tbl-one apa-twocolumn="true"}
+
+| A | B |
+|:--|:--|
+| One1 | ab |
+| One2 | ab |
+| One3 | ab |
+| One4 | ab |
+| One5 | ab |
+| One6 | ab |
+| One7 | ab |
+| One8 | ab |
+| One9 | ab |
+| One10 | ab |
+| One11 | ab |
+| One12 | ab |
+| One13 | ab |
+| One14 | ab |
+| One15 | ab |
+| One16 | ab |
+| One17 | ab |
+| One18 | ab |
+| One19 | ab |
+| One20 | ab |
+| One21 | ab |
+| One22 | ab |
+| One23 | ab |
+| One24 | ab |
+| One25 | ab |
+| One26 | ab |
+| One27 | ab |
+| One28 | ab |
+| One29 | ab |
+| One30 | ab |
+| One31 | ab |
+| One32 | ab |
+| One33 | ab |
+| One34 | ab |
+| One35 | ab |
+| One36 | ab |
+| One37 | ab |
+| One38 | ab |
+| One39 | ab |
+| One40 | ab |
+| One41 | ab |
+| One42 | ab |
+| One43 | ab |
+| One44 | ab |
+| One45 | ab |
+| One46 | ab |
+| One47 | ab |
+| One48 | ab |
+| One49 | ab |
+| One50 | ab |
+| One51 | ab |
+| One52 | ab |
+| One53 | ab |
+| One54 | ab |
+| One55 | ab |
+| One56 | ab |
+| One57 | ab |
+| One58 | ab |
+| One59 | ab |
+| One60 | ab |
+| One61 | ab |
+| One62 | ab |
+| One63 | ab |
+| One64 | ab |
+| One65 | ab |
+| One66 | ab |
+| One67 | ab |
+| One68 | ab |
+| One69 | ab |
+| One70 | ab |
+
+Table One
+:::
+
+```{r}
+#| echo: false
+#| label: fig-two
+#| fig-cap: "Figure Two"
+#| apa-note: "Twonote."
+#| fig-height: 2
+plot(1:3)
+```
+
+![Figure Three](sampleimage.png){#fig-three apa-twocolumn="true" apa-note="Threenote." width="2in"}
+
+```{r}
+#| echo: false
+#| label: tbl-four
+#| tbl-cap: "Table Four"
+#| apa-note: "Fournote."
+flextable::flextable(data.frame(A = paste0("Four", 1:4), B = 1:4))
+```
+
+Lastword.

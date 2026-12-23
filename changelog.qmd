@@ -7,6 +7,12 @@ engine: knitr
 
 # Future Version Wishlist
 
+# Version 7.2.3
+- In journal mode, a .pdf or typst table taller than a page with a cell spanning several rows continues on the next page, as does a flextable in .pdf; each had lost its last rows.
+- In a typst journal article a figure or flextable from a code chunk with an `apa-note` keeps its place straight after a figure or table that spans both columns; it had been set across both columns too, or lost.
+- In typst the rule at the foot of a table runs under a merged cell in its last rows; it had stopped short of it.
+- In journal mode, a .pdf with a kableExtra `longtable` whose header repeats renders; it had stopped with an error.
+
 # Version 7.2.2
 - 2026-12-22
 - In journal mode, a .pdf or typst table taller than a page continues on the next page with its headings repeated; it had lost its last rows.

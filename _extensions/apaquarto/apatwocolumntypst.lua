@@ -52,11 +52,20 @@ local function wants_two_columns(block)
   return found
 end
 
+-- A figure's note, and not the next float with a note inside it: that one was
+-- put in this float's wrapper, spanned both columns with it, and was lost when
+-- this one was a table cut over pages (tests/typst-jou-adjacent-floats.qmd).
 local function is_figure_note(block)
   if block.t ~= "Div" then
     return false
   end
 
+  local float = false
+  local function opens_float(raw)
+    if raw.format == "typst" and raw.text:find("#figure(", 1, true) then
+      float = true
+    end
+  end
   local found = block.classes and block.classes:includes("FigureNote")
   block:walk {
     Div = function(div)
@@ -64,9 +73,11 @@ local function is_figure_note(block)
         found = true
       end
     end,
+    RawBlock = opens_float,
+    RawInline = opens_float,
   }
 
-  return found
+  return found and not float
 end
 
 -- The width a table float needs and whether it may span, from the marker

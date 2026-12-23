@@ -613,8 +613,11 @@
     /global/apa@lt@foot{}%
     /let/endfirsthead/apa@lt@firsthead
     /let/endhead/apa@lt@head
-    /let/endfoot/relax
-    /let/endlastfoot/relax
+    % Nothing at all, not /relax: collected with the foot, as in kableExtra's
+    % table with a head that repeats, it stands between two rows, where
+    % /relax opened a cell and the rule after it stopped the .pdf.
+    /let/endfoot/@empty
+    /let/endlastfoot/@empty
     /apa@lt@begin/begin{tabular}[/apa@lt@position]{##2}%
   }{%
     /noalign{/nobreak}/the/apa@lt@foot
@@ -726,7 +729,8 @@
 %
 % placement is the float's should it stay in its column (H or htbp); span is
 % 1 when the table may span both columns, 0 when it may not and 2 when its
-% author asked for it to; need is the line a table of shares needs for each
+% author asked for it to, and 3 (in its column) or 4 (across both) for a
+% longtable a package writes, which is set at its own width; need is the line a table of shares needs for each
 % column to hold its longest word (floatlatex.lua works it out, in ems and
 % /tabcolsep), and 0pt for a table of natural widths. A table of shares is
 % judged by its need before it is set, since spanning means setting its shares
@@ -755,7 +759,6 @@
 /newdimen/apa@jou@need
 /newdimen/apa@jou@line
 /newif/ifapa@jou@tall
-/newif/ifapa@jou@cuttable
 /newbox/apa@rows
 /newbox/apa@rowhead
 /newbox/apa@piece
@@ -772,17 +775,74 @@
 /let/apa@vtop/vtop
 /protected/def/apa@grabrows{%
   /let/vtop/apa@vtop
+  /let/halign/apa@countrows
+  /let/multirow/apa@multirow
+  /let/nopagebreak/apa@nopagebreak
+  /let/pagebreak/apa@pagebreak
+  /let/cline/apa@cline
+  /let/hhline/apa@hhline
+  /let/cmidrule/apa@cmidrule
+  /let/bottomrule/apa@bottomrule
   /chardef/apa@rowslevel/currentgrouplevel
   /let/@arrayright/apa@putrows
   /global/setbox/apa@rows/vbox}
 /def/apa@putrows{/ifnum/currentgrouplevel=/apa@rowslevel
   /ifmmode/vcenter{/copy/apa@rows}/else/vcenter@text{/copy/apa@rows}/fi/fi}
-% A table with a cell over several rows is not cut (floatlatex.lua)
-/newcommand{/apajouwhole}{/apa@jou@cuttablefalse}
+% No cut goes through a cell over several rows. /multirow says how many it
+% covers, and the end of each row but its last forbids the cut there. One that
+% would fill a page by itself may be cut, and has its text at its top.
+/newcount/apa@spanrows
+/let/apa@halign/halign
+/def/apa@countrows{%
+  /let/halign/apa@halign
+  /everycr/expandafter{/the/everycr/noalign{/apa@rowend}}%
+  /halign}
+/def/apa@rowend{/ifnum/apa@spanrows>/z@
+  /nobreak/global/advance/apa@spanrows/m@ne/fi}
+% A rule stays with the row over it. flextable's are rows of their own.
+/AtBeginDocument{%
+  /let/apa@multirow@/multirow
+  /let/apa@nopagebreak@/nopagebreak
+  /let/apa@pagebreak@/pagebreak
+  /let/apa@cline@/cline
+  /let/apa@hhline@/hhline
+  /let/apa@cmidrule@/cmidrule
+  /let/apa@bottomrule@/bottomrule}
+% kableExtra writes /nopagebreak before each row of a group but the first, and
+% /pagebreak[0] before that. At the start of a row (in no cell yet, which
+% /ifvmode tells) each is a penalty there, over the space under a rule; it
+% went into the row's first cell, and came out after the row.
+/def/apa@atrowstart{%
+  /ifnum/ifvmode/currentgrouptype/else/z@/fi=6
+    /expandafter/@firstoftwo/else/expandafter/@secondoftwo/fi}
+/def/apa@rowpenalty#1{/skip@/lastskip/unskip/penalty#1/vskip/skip@}
+/def/apa@nopagebreak{%
+  /apa@atrowstart{/noalign{/apa@rowpenalty/@M}}{/apa@nopagebreak@}}
+/def/apa@pagebreak{%
+  /apa@atrowstart{/noalign{/ifnum0=`}/fi
+    /@ifnextchar[/apa@pagebreak@row{/apa@pagebreak@row[]}}{/apa@pagebreak@}}
+/def/apa@pagebreak@row[#1]{/apa@rowpenalty/z@/ifnum0=`{/fi}}
+/def/apa@cline{/noalign{/nobreak}/apa@cline@}
+/def/apa@hhline{/noalign{/nobreak}/apa@hhline@}
+/def/apa@cmidrule{/noalign{/nobreak}/apa@cmidrule@}
+/def/apa@bottomrule{/noalign{/nobreak}/apa@bottomrule@}
+/def/apa@multirow{/@ifnextchar[/apa@multirow@at{/apa@multirow@at[c]}}
+/def/apa@multirow@at[#1]#2{%
+  /ifdim/dimexpr#2/ht/@arstrutbox+#2/dp/@arstrutbox/relax
+      >/dimexpr/textheight-4/baselineskip/relax
+    /def/apa@next{/apa@multirow@[t]{#2}}%
+  /else
+    /ifnum#2>/apa@spanrows
+      /global/apa@spanrows/numexpr#2-1/relax
+    /fi
+    /def/apa@next{/apa@multirow@[#1]{#2}}%
+  /fi
+  /apa@next}
 /newcommand{/apajoucontinued}[1]{/def/apa@jou@continued{#1}}
 % The ends of the lines around a table are spaces in its box, and set it in a
-% little. One its author asked to span both columns has never been set in.
-/def/apa@jou@trim{/unskip/unskip/unskip}
+% little. One its author asked to span both columns has never been set in, nor
+% one a package writes.
+/def/apa@jou@trim{/loop/ifdim/lastskip>/z@/unskip/repeat}
 /newcommand{/apajoufitbegin}[3]{%
   /def/apa@jou@env{table}/def/apa@jou@place{#1}/def/apa@jou@span{#2}%
   /apa@jou@need=/dimexpr#3/relax
@@ -791,6 +851,9 @@
     /apa@jou@linetrue
     /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
     /apa@jou@line=/textwidth
+  /fi
+  /ifnum#2=4
+    /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
   /fi
   /ifdim/apa@jou@need>/columnwidth
     /apa@jou@linetrue
@@ -803,20 +866,25 @@
     /fi
   /fi
   /global/setbox/apa@rows/box/voidb@x
+  /global/let/apa@jou@hashead/relax
+  /global/apa@spanrows/z@
   /setbox/apa@jou@table/hbox/bgroup
     /def/apa@lt@position{t}%
     /def/apa@lt@begin{%
-      /ifnum/apa@jou@span=2 /apa@jou@trim/fi
+      /ifnum/apa@jou@span>1 /apa@jou@trim/fi
       /let/vtop/apa@grabrows}%
-    /def/apa@lt@headend{/penalty-10000 }%
+    /def/apa@lt@headend{/global/let/apa@jou@hashead/@empty/penalty-10000 }%
+    /ifnum#2=4 /hsize/textwidth/columnwidth/hsize/linewidth/hsize/fi
     /ifapa@jou@line/linewidth/apa@jou@line/fi}
 /newcommand{/apajoufitend}{%
-  /ifnum/apa@jou@span=2 /apa@jou@trim/fi
+  /ifnum/apa@jou@span>1 /apa@jou@trim/fi
   /egroup
   /apa@jou@width=/columnwidth
   /edef/apa@jou@full{/the/wd/apa@jou@table}%
   /def/apa@jou@scaled{0}%
   /ifnum/apa@jou@span=2 /apa@jou@width=/textwidth /fi
+  /ifnum/apa@jou@span=4 /apa@jou@width=/textwidth /fi
+  /ifnum/apa@jou@span>2 /else
   /ifdim/wd/apa@jou@table>/dimexpr/columnwidth+1pt/relax
     /ifnum/apa@jou@span>0
       /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
@@ -831,17 +899,15 @@
         than its column and has been scaled down to fit it}%
       /def/apa@jou@scaled{1}%
     /fi
-  /fi
+  /fi/fi
   /ifnum/apa@jou@scaled=1
     /sbox/apa@jou@table{/resizebox{/apa@jou@width}{!}{/usebox/apa@jou@table}}%
   /fi
   % Half a page and more: with its title and note it may be too tall
   /apa@jou@tallfalse
-  /ifapa@jou@cuttable/ifvoid/apa@rows/else
+  /ifvoid/apa@rows/else
     /ifdim/apa@total/apa@jou@table>.5/textheight /apa@jou@talltrue/fi
-  /fi/fi
-  /apa@jou@cuttabletrue}
-/apa@jou@cuttabletrue
+  /fi}
 /def/apa@total#1{/dimexpr/ht#1+/dp#1/relax}
 % The title or note, in a box as wide as the float it goes in
 /def/apa@jou@setpart#1{%
@@ -892,7 +958,11 @@
     /splittopskip/z@skip /splitmaxdepth/z@
     /vbadness/@M /vfuzz/maxdimen
     /edef/apa@jou@inset{/the/dimexpr/apa@jou@full-/wd/apa@rows/relax}%
-    /setbox/apa@rowhead/vsplit/apa@rows to/maxdimen
+    % A package's table may have no head that repeats
+    /setbox/apa@rowhead/box/voidb@x
+    /ifx/apa@jou@hashead/@empty
+      /setbox/apa@rowhead/vsplit/apa@rows to/maxdimen
+    /fi
     /setbox/apa@rowhead/vbox{/unvbox/apa@rowhead}%
     /global/setbox/apa@rows/vbox{/unvbox/apa@rows}%
     % How much taller the rows are than they are set, 1 unless scaled down
@@ -952,8 +1022,8 @@
 /makeatother
 
 % A table too tall for the page is cut between its rows (/apajoufitbegin), but
-% not one a package writes, one with a cell over several rows, or a row taller
-% than the page. A float is one box, and what of it is taller than the page is
+% not one a package writes as anything but a longtable, or a row taller than
+% the page. A float is one box, and what of it is taller than the page is
 % set past the foot and lost. Latex says "Float too large for page", but only in its log,
 % which quarto deletes, and under batchmode not on the terminal. So a table's
 % float too tall for the page is named on the terminal, which quarto shows:
@@ -1661,7 +1731,7 @@ X
 
 /begin{apanoindent}
 
-What cannot be cut between its rows is named in a warning.
+Tables that are hard to cut between their rows, and one that cannot be.
 
 /end{apanoindent}
 
@@ -1682,23 +1752,22 @@ Correspondence concerning this article should be addressed to A B, X
 /end{apajounote}
 
 A table too tall for a journal's page is cut between its rows, but not
-one with a cell over several rows
-(/hyperref[tbl-merged]{Table~/ref*{tbl-merged}}) or a row taller than
-the page (/hyperref[tbl-row]{Table~/ref*{tbl-row}}): their ends are
-lost, and the render names them.
-/hyperref[tbl-scaled]{Table~/ref*{tbl-scaled}} is wider than the page
-too, and is cut and scaled down;
+one with a row taller than the page
+(/hyperref[tbl-row]{Table~/ref*{tbl-row}}): its end is lost, and the
+render names it. /hyperref[tbl-merged]{Table~/ref*{tbl-merged}} has
+cells over seven rows, which no cut goes through, and in
+/hyperref[tbl-whole]{Table~/ref*{tbl-whole}} one cell is over more rows
+than a page holds. /hyperref[tbl-scaled]{Table~/ref*{tbl-scaled}} is
+wider than the page too, and is cut and scaled down;
 /hyperref[tbl-nohead]{Table~/ref*{tbl-nohead}} has no headings to
 repeat.
 
-/apajouwhole
-
-/apajoufitbegin{tbp}{2}{25.19em+2/tabcolsep}
+/apajoufitbegin{tbp}{2}{22.39em+2/tabcolsep}
 
 {/def/LTcaptype{none} % do not increment counter
 /begin{longtable}[]{@{}
-  >{/raggedright/arraybackslash}p{(/linewidth - 2/tabcolsep) * /real{0.1111}}
-  >{/raggedright/arraybackslash}p{(/linewidth - 2/tabcolsep) * /real{0.1111}}@{}}
+  >{/raggedright/arraybackslash}p{(/linewidth - 2/tabcolsep) * /real{0.1250}}
+  >{/raggedright/arraybackslash}p{(/linewidth - 2/tabcolsep) * /real{0.1250}}@{}}
 /toprule/noalign{}
 /begin{minipage}[b]{/linewidth}/raggedright
 A
@@ -1709,78 +1778,76 @@ B
 /endhead
 /bottomrule/noalign{}
 /endlastfoot
-/multirow{2}{=}{Mer0} & two //
-& rows //
-Mer1 & x //
-Mer2 & x //
-Mer3 & x //
-Mer4 & x //
-Mer5 & x //
-Mer6 & x //
-Mer7 & x //
-Mer8 & x //
-Mer9 & x //
-Mer10 & x //
-Mer11 & x //
-Mer12 & x //
-Mer13 & x //
-Mer14 & x //
-Mer15 & x //
-Mer16 & x //
-Mer17 & x //
-Mer18 & x //
-Mer19 & x //
-Mer20 & x //
-Mer21 & x //
-Mer22 & x //
-Mer23 & x //
-Mer24 & x //
-Mer25 & x //
-Mer26 & x //
-Mer27 & x //
-Mer28 & x //
-Mer29 & x //
-Mer30 & x //
-Mer31 & x //
-Mer32 & x //
-Mer33 & x //
-Mer34 & x //
-Mer35 & x //
-Mer36 & x //
-Mer37 & x //
-Mer38 & x //
-Mer39 & x //
-Mer40 & x //
-Mer41 & x //
-Mer42 & x //
-Mer43 & x //
-Mer44 & x //
-Mer45 & x //
-Mer46 & x //
-Mer47 & x //
-Mer48 & x //
-Mer49 & x //
-Mer50 & x //
-Mer51 & x //
-Mer52 & x //
-Mer53 & x //
-Mer54 & x //
-Mer55 & x //
-Mer56 & x //
-Mer57 & x //
-Mer58 & x //
-Mer59 & x //
-Mer60 & x //
-Mer61 & x //
-Mer62 & x //
-Mer63 & x //
-Mer64 & x //
-Mer65 & x //
-Mer66 & x //
-Mer67 & x //
-Mer68 & x //
-Mer69 & x //
-Mer70 & x //
+/multirow{7}{=}{Grp1} & Mer1 //
+& Mer2 //
+& Mer3 //
+& Mer4 //
+& Mer5 //
+& Mer6 //
+& Mer7 //
+/multirow{7}{=}{Grp2} & Mer8 //
+& Mer9 //
+& Mer10 //
+& Mer11 //
+& Mer12 //
+& Mer13 //
+& Mer14 //
+/multirow{7}{=}{Grp3} & Mer15 //
+& Mer16 //
+& Mer17 //
+& Mer18 //
+& Mer19 //
+& Mer20 //
+& Mer21 //
+/multirow{7}{=}{Grp4} & Mer22 //
+& Mer23 //
+& Mer24 //
+& Mer25 //
+& Mer26 //
+& Mer27 //
+& Mer28 //
+/multirow{7}{=}{Grp5} & Mer29 //
+& Mer30 //
+& Mer31 //
+& Mer32 //
+& Mer33 //
+& Mer34 //
+& Mer35 //
+/multirow{7}{=}{Grp6} & Mer36 //
+& Mer37 //
+& Mer38 //
+& Mer39 //
+& Mer40 //
+& Mer41 //
+& Mer42 //
+/multirow{7}{=}{Grp7} & Mer43 //
+& Mer44 //
+& Mer45 //
+& Mer46 //
+& Mer47 //
+& Mer48 //
+& Mer49 //
+/multirow{7}{=}{Grp8} & Mer50 //
+& Mer51 //
+& Mer52 //
+& Mer53 //
+& Mer54 //
+& Mer55 //
+& Mer56 //
+/multirow{7}{=}{Grp9} & Mer57 //
+& Mer58 //
+& Mer59 //
+& Mer60 //
+& Mer61 //
+& Mer62 //
+& Mer63 //
+/multirow{7}{=}{Grp10} & Mer64 //
+& Mer65 //
+& Mer66 //
+& Mer67 //
+& Mer68 //
+& Mer69 //
+& Mer70 //
 /end{longtable}
 }
 
@@ -1799,9 +1866,9 @@ Mer70 & x //
 
 /apafloattitle{Table 1}
 
-/apafloatcaption{A Merged Cell}
+/apafloatcaption{Merged Cells}
 
-/addcontentsline{lot}{table}{Table 1. A Merged Cell}
+/addcontentsline{lot}{table}{Table 1. Merged Cells}
 
 /apajoufittable
 
@@ -2214,6 +2281,118 @@ Noh70 & ab //
 /apafloatcaption{No Headings}
 
 /addcontentsline{lot}{table}{Table 4. No Headings}
+
+/apajoufittable
+
+/apajoufloatend
+
+/apajoufitbegin{tbp}{2}{24.73em+2/tabcolsep}
+
+{/def/LTcaptype{none} % do not increment counter
+/begin{longtable}[]{@{}
+  >{/raggedright/arraybackslash}p{(/linewidth - 2/tabcolsep) * /real{0.1250}}
+  >{/raggedright/arraybackslash}p{(/linewidth - 2/tabcolsep) * /real{0.1250}}@{}}
+/toprule/noalign{}
+/begin{minipage}[b]{/linewidth}/raggedright
+A
+/end{minipage} & /begin{minipage}[b]{/linewidth}/raggedright
+B
+/end{minipage} //
+/midrule/noalign{}
+/endhead
+/bottomrule/noalign{}
+/endlastfoot
+/multirow{70}{=}{Whole} & Who1 //
+& Who2 //
+& Who3 //
+& Who4 //
+& Who5 //
+& Who6 //
+& Who7 //
+& Who8 //
+& Who9 //
+& Who10 //
+& Who11 //
+& Who12 //
+& Who13 //
+& Who14 //
+& Who15 //
+& Who16 //
+& Who17 //
+& Who18 //
+& Who19 //
+& Who20 //
+& Who21 //
+& Who22 //
+& Who23 //
+& Who24 //
+& Who25 //
+& Who26 //
+& Who27 //
+& Who28 //
+& Who29 //
+& Who30 //
+& Who31 //
+& Who32 //
+& Who33 //
+& Who34 //
+& Who35 //
+& Who36 //
+& Who37 //
+& Who38 //
+& Who39 //
+& Who40 //
+& Who41 //
+& Who42 //
+& Who43 //
+& Who44 //
+& Who45 //
+& Who46 //
+& Who47 //
+& Who48 //
+& Who49 //
+& Who50 //
+& Who51 //
+& Who52 //
+& Who53 //
+& Who54 //
+& Who55 //
+& Who56 //
+& Who57 //
+& Who58 //
+& Who59 //
+& Who60 //
+& Who61 //
+& Who62 //
+& Who63 //
+& Who64 //
+& Who65 //
+& Who66 //
+& Who67 //
+& Who68 //
+& Who69 //
+& Who70 //
+/end{longtable}
+}
+
+/apajoufitend
+
+/apajoucontinued{Table 5 (cont.)}
+
+/apajoufloatbegin
+
+/setcounter{table}{4}
+
+/def/theHtable{/arabic{table}}%
+/refstepcounter{table}%
+/makeatletter/def/@currentlabel{5}/makeatother%
+/label{tbl-whole}
+
+/apafloattitle{Table 5}
+
+/apafloatcaption{One Cell Over Every Row}
+
+/addcontentsline{lot}{table}{Table 5. One Cell Over Every Row}
 
 /apajoufittable
 

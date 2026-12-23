@@ -440,27 +440,24 @@ local function native_table(content)
   return tables == 1 and not raw_table, rows
 end
 
--- Whether a table has a cell over several rows, between which it is not cut
-local function spans_rows(content)
-  local found = false
+-- Whether a float holds one longtable a package writes, as flextable does, and
+-- nothing else that takes up room or places the table: \apajoufitbegin sets it
+-- in a box, on a line, where neither would do what it did in the float.
+local function package_longtable(content)
+  local source, other = "", false
   pandoc.Blocks(floatrecord.as_blocks(content)):walk {
-    Table = function(tbl)
-      local function look(rows)
-        for _, row in ipairs(rows) do
-          for _, cell in ipairs(row.cells) do
-            if cell.row_span > 1 then found = true end
-          end
-        end
-      end
-      look(tbl.head.rows)
-      for _, body in ipairs(tbl.bodies) do
-        look(body.head)
-        look(body.body)
-      end
-      look(tbl.foot.rows)
+    RawBlock = function(block)
+      if block.format:match("tex") then source = source .. block.text end
     end,
+    Table = function() other = true end,
+    Para = function() other = true end,
+    Plain = function() other = true end,
+    CodeBlock = function() other = true end,
   }
-  return found
+  local _, begun = source:gsub("\\begin%s*{", "")
+  local outside = source:gsub("\\begin{longtable.*\\end{longtable%*?}", "")
+  return not other and begun == 1 and source:find("\\begin{longtable", 1, true)
+    and not outside:find("\\centering") and not outside:find("\\caption")
 end
 
 -- The line a journal's table of shares needs, for \apajoufitbegin: each of
@@ -535,9 +532,13 @@ local function processfloat(float)
   -- A journal's table that pandoc writes is fitted to the page: set in a box
   -- before its float begins, the float chosen from the box's width, and the
   -- box cut between its rows if it is taller than the page (\apajoufitbegin
-  -- in apalatex.tex). Not a panel grid, and not a table a package writes, which
-  -- brings environments of its own (tests/latex-jou-table-fit.qmd).
-  local fit = mode == "jou" and istable
+  -- in apalatex.tex). A longtable a package writes is cut too, but keeps the
+  -- width it asks for and the float it would have had. Not a panel grid, and
+  -- not what else a package writes, which brings environments of its own
+  -- (tests/latex-jou-table-fit.qmd).
+  local package = mode == "jou" and istable and not record.columns
+    and package_longtable(record.content)
+  local fit = package or mode == "jou" and istable
     and not record.columns and native_table(record.content)
   -- floatsintext asks for the float to stay where it was written, which is
   -- what the H placement means; otherwise latex is left to place it.
@@ -597,11 +598,11 @@ local function processfloat(float)
     -- measure chose; the box goes where the table was (below). The
     -- placement is the float's should it stay in its column; spanning both,
     -- it is latex's only choice for that, tbp.
-    if spans_rows(record.content) then blocks:insert(raw("\\apajouwhole")) end
     blocks:insert(raw("\\apajoufitbegin{" .. placement:gsub("[%[%]]", "")
-      .. "}{" .. (asked_span and "2" or asked_span == false and "0" or "1")
+      .. "}{" .. (package and (asked_span and "4" or "3")
+        or asked_span and "2" or asked_span == false and "0" or "1")
       .. "}{"
-      .. fit_need(record.content) .. "}"))
+      .. (package and "0pt" or fit_need(record.content)) .. "}"))
     if spacing then blocks:insert(raw(spacing)) end
     blocks:extend(strip_table_identifier(record.content))
     if spacing then blocks:insert(raw("\\par\\endgroup")) end

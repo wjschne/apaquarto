@@ -612,8 +612,11 @@
     /global/apa@lt@foot{}%
     /let/endfirsthead/apa@lt@firsthead
     /let/endhead/apa@lt@head
-    /let/endfoot/relax
-    /let/endlastfoot/relax
+    % Nothing at all, not /relax: collected with the foot, as in kableExtra's
+    % table with a head that repeats, it stands between two rows, where
+    % /relax opened a cell and the rule after it stopped the .pdf.
+    /let/endfoot/@empty
+    /let/endlastfoot/@empty
     /apa@lt@begin/begin{tabular}[/apa@lt@position]{##2}%
   }{%
     /noalign{/nobreak}/the/apa@lt@foot
@@ -725,7 +728,8 @@
 %
 % placement is the float's should it stay in its column (H or htbp); span is
 % 1 when the table may span both columns, 0 when it may not and 2 when its
-% author asked for it to; need is the line a table of shares needs for each
+% author asked for it to, and 3 (in its column) or 4 (across both) for a
+% longtable a package writes, which is set at its own width; need is the line a table of shares needs for each
 % column to hold its longest word (floatlatex.lua works it out, in ems and
 % /tabcolsep), and 0pt for a table of natural widths. A table of shares is
 % judged by its need before it is set, since spanning means setting its shares
@@ -754,7 +758,6 @@
 /newdimen/apa@jou@need
 /newdimen/apa@jou@line
 /newif/ifapa@jou@tall
-/newif/ifapa@jou@cuttable
 /newbox/apa@rows
 /newbox/apa@rowhead
 /newbox/apa@piece
@@ -771,17 +774,74 @@
 /let/apa@vtop/vtop
 /protected/def/apa@grabrows{%
   /let/vtop/apa@vtop
+  /let/halign/apa@countrows
+  /let/multirow/apa@multirow
+  /let/nopagebreak/apa@nopagebreak
+  /let/pagebreak/apa@pagebreak
+  /let/cline/apa@cline
+  /let/hhline/apa@hhline
+  /let/cmidrule/apa@cmidrule
+  /let/bottomrule/apa@bottomrule
   /chardef/apa@rowslevel/currentgrouplevel
   /let/@arrayright/apa@putrows
   /global/setbox/apa@rows/vbox}
 /def/apa@putrows{/ifnum/currentgrouplevel=/apa@rowslevel
   /ifmmode/vcenter{/copy/apa@rows}/else/vcenter@text{/copy/apa@rows}/fi/fi}
-% A table with a cell over several rows is not cut (floatlatex.lua)
-/newcommand{/apajouwhole}{/apa@jou@cuttablefalse}
+% No cut goes through a cell over several rows. /multirow says how many it
+% covers, and the end of each row but its last forbids the cut there. One that
+% would fill a page by itself may be cut, and has its text at its top.
+/newcount/apa@spanrows
+/let/apa@halign/halign
+/def/apa@countrows{%
+  /let/halign/apa@halign
+  /everycr/expandafter{/the/everycr/noalign{/apa@rowend}}%
+  /halign}
+/def/apa@rowend{/ifnum/apa@spanrows>/z@
+  /nobreak/global/advance/apa@spanrows/m@ne/fi}
+% A rule stays with the row over it. flextable's are rows of their own.
+/AtBeginDocument{%
+  /let/apa@multirow@/multirow
+  /let/apa@nopagebreak@/nopagebreak
+  /let/apa@pagebreak@/pagebreak
+  /let/apa@cline@/cline
+  /let/apa@hhline@/hhline
+  /let/apa@cmidrule@/cmidrule
+  /let/apa@bottomrule@/bottomrule}
+% kableExtra writes /nopagebreak before each row of a group but the first, and
+% /pagebreak[0] before that. At the start of a row (in no cell yet, which
+% /ifvmode tells) each is a penalty there, over the space under a rule; it
+% went into the row's first cell, and came out after the row.
+/def/apa@atrowstart{%
+  /ifnum/ifvmode/currentgrouptype/else/z@/fi=6
+    /expandafter/@firstoftwo/else/expandafter/@secondoftwo/fi}
+/def/apa@rowpenalty#1{/skip@/lastskip/unskip/penalty#1/vskip/skip@}
+/def/apa@nopagebreak{%
+  /apa@atrowstart{/noalign{/apa@rowpenalty/@M}}{/apa@nopagebreak@}}
+/def/apa@pagebreak{%
+  /apa@atrowstart{/noalign{/ifnum0=`}/fi
+    /@ifnextchar[/apa@pagebreak@row{/apa@pagebreak@row[]}}{/apa@pagebreak@}}
+/def/apa@pagebreak@row[#1]{/apa@rowpenalty/z@/ifnum0=`{/fi}}
+/def/apa@cline{/noalign{/nobreak}/apa@cline@}
+/def/apa@hhline{/noalign{/nobreak}/apa@hhline@}
+/def/apa@cmidrule{/noalign{/nobreak}/apa@cmidrule@}
+/def/apa@bottomrule{/noalign{/nobreak}/apa@bottomrule@}
+/def/apa@multirow{/@ifnextchar[/apa@multirow@at{/apa@multirow@at[c]}}
+/def/apa@multirow@at[#1]#2{%
+  /ifdim/dimexpr#2/ht/@arstrutbox+#2/dp/@arstrutbox/relax
+      >/dimexpr/textheight-4/baselineskip/relax
+    /def/apa@next{/apa@multirow@[t]{#2}}%
+  /else
+    /ifnum#2>/apa@spanrows
+      /global/apa@spanrows/numexpr#2-1/relax
+    /fi
+    /def/apa@next{/apa@multirow@[#1]{#2}}%
+  /fi
+  /apa@next}
 /newcommand{/apajoucontinued}[1]{/def/apa@jou@continued{#1}}
 % The ends of the lines around a table are spaces in its box, and set it in a
-% little. One its author asked to span both columns has never been set in.
-/def/apa@jou@trim{/unskip/unskip/unskip}
+% little. One its author asked to span both columns has never been set in, nor
+% one a package writes.
+/def/apa@jou@trim{/loop/ifdim/lastskip>/z@/unskip/repeat}
 /newcommand{/apajoufitbegin}[3]{%
   /def/apa@jou@env{table}/def/apa@jou@place{#1}/def/apa@jou@span{#2}%
   /apa@jou@need=/dimexpr#3/relax
@@ -790,6 +850,9 @@
     /apa@jou@linetrue
     /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
     /apa@jou@line=/textwidth
+  /fi
+  /ifnum#2=4
+    /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
   /fi
   /ifdim/apa@jou@need>/columnwidth
     /apa@jou@linetrue
@@ -802,20 +865,25 @@
     /fi
   /fi
   /global/setbox/apa@rows/box/voidb@x
+  /global/let/apa@jou@hashead/relax
+  /global/apa@spanrows/z@
   /setbox/apa@jou@table/hbox/bgroup
     /def/apa@lt@position{t}%
     /def/apa@lt@begin{%
-      /ifnum/apa@jou@span=2 /apa@jou@trim/fi
+      /ifnum/apa@jou@span>1 /apa@jou@trim/fi
       /let/vtop/apa@grabrows}%
-    /def/apa@lt@headend{/penalty-10000 }%
+    /def/apa@lt@headend{/global/let/apa@jou@hashead/@empty/penalty-10000 }%
+    /ifnum#2=4 /hsize/textwidth/columnwidth/hsize/linewidth/hsize/fi
     /ifapa@jou@line/linewidth/apa@jou@line/fi}
 /newcommand{/apajoufitend}{%
-  /ifnum/apa@jou@span=2 /apa@jou@trim/fi
+  /ifnum/apa@jou@span>1 /apa@jou@trim/fi
   /egroup
   /apa@jou@width=/columnwidth
   /edef/apa@jou@full{/the/wd/apa@jou@table}%
   /def/apa@jou@scaled{0}%
   /ifnum/apa@jou@span=2 /apa@jou@width=/textwidth /fi
+  /ifnum/apa@jou@span=4 /apa@jou@width=/textwidth /fi
+  /ifnum/apa@jou@span>2 /else
   /ifdim/wd/apa@jou@table>/dimexpr/columnwidth+1pt/relax
     /ifnum/apa@jou@span>0
       /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
@@ -830,17 +898,15 @@
         than its column and has been scaled down to fit it}%
       /def/apa@jou@scaled{1}%
     /fi
-  /fi
+  /fi/fi
   /ifnum/apa@jou@scaled=1
     /sbox/apa@jou@table{/resizebox{/apa@jou@width}{!}{/usebox/apa@jou@table}}%
   /fi
   % Half a page and more: with its title and note it may be too tall
   /apa@jou@tallfalse
-  /ifapa@jou@cuttable/ifvoid/apa@rows/else
+  /ifvoid/apa@rows/else
     /ifdim/apa@total/apa@jou@table>.5/textheight /apa@jou@talltrue/fi
-  /fi/fi
-  /apa@jou@cuttabletrue}
-/apa@jou@cuttabletrue
+  /fi}
 /def/apa@total#1{/dimexpr/ht#1+/dp#1/relax}
 % The title or note, in a box as wide as the float it goes in
 /def/apa@jou@setpart#1{%
@@ -891,7 +957,11 @@
     /splittopskip/z@skip /splitmaxdepth/z@
     /vbadness/@M /vfuzz/maxdimen
     /edef/apa@jou@inset{/the/dimexpr/apa@jou@full-/wd/apa@rows/relax}%
-    /setbox/apa@rowhead/vsplit/apa@rows to/maxdimen
+    % A package's table may have no head that repeats
+    /setbox/apa@rowhead/box/voidb@x
+    /ifx/apa@jou@hashead/@empty
+      /setbox/apa@rowhead/vsplit/apa@rows to/maxdimen
+    /fi
     /setbox/apa@rowhead/vbox{/unvbox/apa@rowhead}%
     /global/setbox/apa@rows/vbox{/unvbox/apa@rows}%
     % How much taller the rows are than they are set, 1 unless scaled down
@@ -951,8 +1021,8 @@
 /makeatother
 
 % A table too tall for the page is cut between its rows (/apajoufitbegin), but
-% not one a package writes, one with a cell over several rows, or a row taller
-% than the page. A float is one box, and what of it is taller than the page is
+% not one a package writes as anything but a longtable, or a row taller than
+% the page. A float is one box, and what of it is taller than the page is
 % set past the foot and lost. Latex says "Float too large for page", but only in its log,
 % which quarto deletes, and under batchmode not on the terminal. So a table's
 % float too tall for the page is named on the terminal, which quarto shows:

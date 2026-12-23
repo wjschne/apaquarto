@@ -1,0 +1,60 @@
+---
+title: Tables a Package Writes
+shorttitle: Package Tables
+author:
+  - name: A B
+    corresponding: true
+    affiliations:
+      - name: X
+abstract: A package's table taller than the page is cut between its rows.
+documentmode: jou
+---
+
+A flextable is a longtable in .pdf, set in a journal's float as one box, and
+one taller than the page lost its last rows, its foot and its note. It is cut
+as a table pandoc writes is. In typst only one that spans both columns lost
+them (@tbl-span, @tbl-foot); @tbl-column breaks there by itself. @tbl-fits
+fits, and stays whole.
+
+```{r}
+#| include: false
+library(flextable)
+rows <- function(name, n) {
+  flextable(data.frame(Item = paste0(name, seq_len(n)), Value = seq_len(n)))
+}
+```
+
+```{r}
+#| echo: false
+#| label: tbl-fits
+#| tbl-cap: "Fits"
+#| apa-note: "Fitnote."
+rows("Fit", 5)
+```
+
+```{r}
+#| echo: false
+#| label: tbl-span
+#| tbl-cap: "Asked to Span"
+#| apa-twocolumn: true
+#| apa-note: "Spannote."
+rows("Span", 60)
+```
+
+```{r}
+#| echo: false
+#| label: tbl-column
+#| tbl-cap: "In a Column"
+#| apa-note: "Colnote."
+rows("Col", 60)
+```
+
+```{r}
+#| echo: false
+#| label: tbl-foot
+#| tbl-cap: "With a Foot"
+#| apa-twocolumn: true
+add_footer_lines(rows("Foot", 60), "Footline.")
+```
+
+Lastword.

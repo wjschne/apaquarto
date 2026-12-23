@@ -423,8 +423,7 @@
   (if appendix > 0 { numbering("A", appendix) } else { "" }) + str(number)
 }
 
-// What cannot be cut, a row taller than the page or a cell that spans rows,
-// still loses its end, and the render names it. Typst has no command for a
+// What cannot be cut, a row taller than the page, still loses its end, and the render names it. Typst has no command for a
 // warning, and its own reach the terminal, so the message is given as the
 // name of a font: "unknown font family: ...". It is measured, not set, and
 // leaves nothing in the document.
@@ -456,37 +455,69 @@
   let columns = given.at("columns", default: 1)
   let columns = if type(columns) == int { columns } else {
     calc.max(1, columns.len()) }
-  // The head with the rule under it, and the rows after it
-  let (head, rows, row, filled) = ((), (), (), 0)
-  let headrows = 0
+  // Where typst puts each cell that does not say: in the next column that no
+  // cell from a row above reaches down into. Gives the cells with their rows
+  // and columns, and what follows each row, its rules.
+  let laid(children) = {
+    let (cells, after, busy) = ((), ((),), (0,) * columns)
+    let (row, col) = (0, 0)
+    for child in children {
+      if child.func() == table.hline or child.func() == table.vline {
+        if child.at("y", default: auto) not in (auto, none) { return none }
+        let above = if col == 0 and row > 0 { row - 1 } else { row }
+        after.at(above).push(child)
+        continue
+      }
+      let own = if child.func() == table.cell { child.fields() } else { (:) }
+      if (own.at("x", default: auto) != auto
+          or own.at("y", default: auto) != auto) { return none }
+      let (wide, tall) = (own.at("colspan", default: 1),
+        own.at("rowspan", default: 1))
+      while busy.at(col) > row {
+        col += 1
+        if col == columns { (row, col) = (row + 1, 0); after.push(()) }
+      }
+      if col + wide > columns { return none }
+      cells.push((row: row, col: col, tall: tall, own: own, cell: child))
+      for c in range(col, col + wide) { busy.at(c) = row + tall }
+      col += wide
+      while col < columns and busy.at(col) > row { col += 1 }
+      if col == columns { (row, col) = (row + 1, 0); after.push(()) }
+    }
+    let count = calc.max(0, ..busy)
+    if busy.any(end => end != count) { return none }
+    while after.len() < count { after.push(()) }
+    (cells: cells, after: after, count: count)
+  }
+  // The head with the rule under it, the rows after it, and a foot of the
+  // table's own, which goes under the last of them
+  let (head, body-children, foot, headrows) = ((), (), (), 0)
   for child in children {
     let kind = child.func()
     if kind == table.header {
+      let inside = laid(child.children)
+      if inside == none { return none }
       head.push(child)
-      let cells = child.children.filter(c => c.func() != table.hline)
-      if cells.any(c => c.at("rowspan", default: 1) > 1) { return none }
-      headrows += calc.ceil(cells.map(c => c.at("colspan", default: 1))
-        .sum(default: 0) / columns)
-    } else if kind == table.footer {
-      return none
-    } else if kind == table.hline or kind == table.vline {
+      headrows += inside.count
+    } else if kind == table.footer or foot.len() > 0 {
+      foot.push(child)
+    } else if kind == table.hline and body-children.len() == 0 {
       if child.at("y", default: auto) not in (auto, none) { return none }
-      if rows.len() == 0 and row.len() == 0 { head.push(child) }
-      else { row.push(child) }
+      head.push(child)
     } else {
-      if (child.at("rowspan", default: 1) > 1
-          or child.at("y", default: auto) != auto) { return none }
-      row.push(child)
-      filled += child.at("colspan", default: 1)
-      if filled >= columns { rows.push(row); (row, filled) = ((), 0) }
+      body-children.push(child)
     }
   }
-  if rows.len() == 0 or filled > 0 { return none }
-  rows.last() += row
+  let rows = laid(body-children)
+  if rows == none or rows.count == 0 { return none }
+  let last = rows.count
+  // Whether a cell reaches over the line above row b
+  let joined(b) = rows.cells.any(c => c.row < b and c.row + c.tall > b)
 
   // The rows from a up to b. What the table gives by the row, its padding and
   // rules, is asked for by the row's place in the whole table, save that the
-  // first row has the space over it that the first row under the head has.
+  // first row has the space over it that the first row under the head has. A
+  // cell over more rows than these is cut with them, its text in the first.
   let cut(a, b) = {
     let shift(own) = if type(own) != function { own } else {
       (x, y) => if y < headrows { own(x, y) } else {
@@ -503,11 +534,35 @@
     for key in ("inset", "stroke", "fill", "align") {
       if key in own { own.insert(key, shift(own.at(key))) }
     }
-    table(..own, ..head, ..rows.slice(a, b).flatten())
+    let set-rows = for row in range(a, b) {
+      let here = rows.cells.filter(c => (c.row == row
+        or row == a and c.row < a and c.row + c.tall > a))
+      for c in here.sorted(key: c => c.col) {
+        let tall = calc.min(c.row + c.tall, b) - row
+        if tall == c.tall { (c.cell,) } else {
+          let own = c.own
+          let text = own.remove("body")
+          let _ = own.remove("label", default: none)
+          // The rule under the table, if this is the cell's last part
+          let stroke = given.at("stroke", default: none)
+          if type(stroke) == function and "stroke" not in own {
+            let line = stroke(c.col, headrows + c.row)
+            if type(line) == dictionary {
+              if c.row + c.tall > b { line.insert("bottom", none) }
+              if c.row != row { line.insert("top", none) }
+              own.insert("stroke", line)
+            }
+          }
+          (table.cell(..own, rowspan: tall, if c.row == row { text }),)
+        }
+      }
+      rows.after.at(row)
+    }
+    table(..own, ..head, ..set-rows, ..if b == last { foot })
   }
   let name = [#fig.supplement #apatablename(fig) #continued]
   let piece(a, b) = fit({
-    let end = if b == rows.len() { note }
+    let end = if b == last { note }
     if a == 0 {
       [#figure({ before; block(cut(a, b)); end }, caption: fig.caption,
         kind: fig.kind, supplement: fig.supplement)#fig.at("label",
@@ -525,15 +580,19 @@
   }
   // As many rows to each float as fit, found by halving
   let (floats, a) = ((), 0)
-  while a < rows.len() {
-    let (low, high) = (a, rows.len())
+  while a < last {
+    let (low, high) = (a, last)
     while low < high {
       let middle = calc.ceil((low + high) / 2)
       if fits(a, middle) { low = middle } else { high = middle - 1 }
     }
     if low == a { return none }
-    floats.push(piece(a, low))
-    a = low
+    // Not through a cell over several rows, unless it is taller than the page
+    let b = low
+    while b > a and b < last and joined(b) { b -= 1 }
+    if b == a { b = low }
+    floats.push(piece(a, b))
+    a = b
   }
   floats
 }
@@ -603,7 +662,9 @@
     shrunk(column-width, body)
   }
 }
-#let apatablecells(spacing, rows, head) = {
+// ends holds the column and row of each cell over several rows that reaches the
+// table's foot: typst asks for its rule by the row it starts in.
+#let apatablecells(spacing, rows, head, ends: ()) = {
   let leading = apatableleadings.at(spacing, default: apatableleadings.double)
   let above = 0.7 * leading - 0.198em
   let below = 0.3 * leading + 0.198em
@@ -619,7 +680,8 @@
       top: if y == 0 { apatableheavyrule }
         else if head > 0 and y == head { apatablelightrule }
         else { none },
-      bottom: if y == rows - 1 { apatableheavyrule } else { none },
+      bottom: if y == rows - 1 or (x, y) in ends { apatableheavyrule }
+        else { none },
     ),
   )
 }

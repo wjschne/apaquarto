@@ -1,0 +1,3190 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+/PassOptionsToPackage{unicode}{hyperref}
+/PassOptionsToPackage{hyphens}{url}
+/PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+/documentclass[
+  letterpaper,
+  10pt,
+  twoside]{article}
+/usepackage{xcolor}
+/usepackage[left=0.75in,right=0.75in,top=0.75in,bottom=1in,includehead,headheight=13pt,headsep=4pt,footskip=18pt]{geometry}
+/usepackage{amsmath,amssymb}
+/setcounter{secnumdepth}{-/maxdimen} % remove section numbering
+/usepackage{iftex}
+/ifPDFTeX
+  /usepackage[T1]{fontenc}
+  /usepackage[utf8]{inputenc}
+  /usepackage{textcomp} % provide euro and other symbols
+/else % if luatex or xetex
+  /usepackage{unicode-math} % this also loads fontspec
+  /defaultfontfeatures{Scale=MatchLowercase}
+  /defaultfontfeatures[/rmfamily]{Ligatures=TeX,Scale=1}
+/fi
+/usepackage{lmodern}
+/ifPDFTeX/else
+  % xetex/luatex font selection
+  /ifLuaTeX
+    /usepackage{luaotfload}
+    /directlua{luaotfload.add_fallback("mainfontfallback",{
+      "LatinModernMath-Regular:mode=base;","DejaVuSans:mode=node;"
+    })}
+  /fi
+  /setmainfont[,RawFeature={fallback=mainfontfallback}]{TeX Gyre Termes}
+/fi
+% Use upquote if available, for straight quotes in verbatim environments
+/IfFileExists{upquote.sty}{/usepackage{upquote}}{}
+/IfFileExists{microtype.sty}{% use microtype if available
+  /usepackage[]{microtype}
+  /UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+% Make /paragraph and /subparagraph free-standing
+/makeatletter
+/ifx/paragraph/undefined/else
+  /let/oldparagraph/paragraph
+  /renewcommand{/paragraph}{
+    /@ifstar
+      /xxxParagraphStar
+      /xxxParagraphNoStar
+  }
+  /newcommand{/xxxParagraphStar}[1]{/oldparagraph*{#1}/mbox{}}
+  /newcommand{/xxxParagraphNoStar}[1]{/oldparagraph{#1}/mbox{}}
+/fi
+/ifx/subparagraph/undefined/else
+  /let/oldsubparagraph/subparagraph
+  /renewcommand{/subparagraph}{
+    /@ifstar
+      /xxxSubParagraphStar
+      /xxxSubParagraphNoStar
+  }
+  /newcommand{/xxxSubParagraphStar}[1]{/oldsubparagraph*{#1}/mbox{}}
+  /newcommand{/xxxSubParagraphNoStar}[1]{/oldsubparagraph{#1}/mbox{}}
+/fi
+/makeatother
+
+
+/usepackage{longtable,booktabs,array}
+/newcounter{none} % for unnumbered tables
+/usepackage{calc} % for calculating minipage widths
+% Correct order of tables after /paragraph or /subparagraph
+/usepackage{etoolbox}
+/makeatletter
+/patchcmd/longtable{/par}{/if@noskipsec/mbox{}/fi/par}{}{}
+/makeatother
+% Allow footnotes in longtable head/foot
+/IfFileExists{footnotehyper.sty}{/usepackage{footnotehyper}}{/usepackage{footnote}}
+/makesavenoteenv{longtable}
+/usepackage{graphicx}
+/makeatletter
+/newsavebox/pandoc@box
+/newcommand*/pandocbounded[1]{% scales image to fit in text height/width
+  /sbox/pandoc@box{#1}%
+  /Gscale@div/@tempa{/textheight}{/dimexpr/ht/pandoc@box+/dp/pandoc@box/relax}%
+  /Gscale@div/@tempb{/linewidth}{/wd/pandoc@box}%
+  /ifdim/@tempb/p@</@tempa/p@/let/@tempa/@tempb/fi% select the smaller of both
+  /ifdim/@tempa/p@</p@/scalebox{/@tempa}{/usebox/pandoc@box}%
+  /else/usebox{/pandoc@box}%
+  /fi%
+}
+% Set default figure placement to htbp
+/def/fps@figure{htbp}
+/makeatother
+
+
+
+
+
+/setlength{/emergencystretch}{3em} % prevent overfull lines
+
+/providecommand{/tightlist}{%
+  /setlength{/itemsep}{0pt}/setlength{/parskip}{0pt}}
+
+
+
+
+
+
+% APA Seventh Edition styling, in plain LaTeX.
+%
+% Everything here is ordinary article-class styling. There is no apa7: the
+% title page, the abstract, the author note and the notes below floats all
+% arrive as ordinary blocks from apaquarto's filters, and this file only says
+% how they are set. Each command below is used by formatlatex.lua.
+
+% The colour typst gives a link, which is its own named blue. The .pdf
+% asks for it by name in _extension.yml; the name has to exist before
+% pandoc's own hypersetup names it, and this file is read first.
+/definecolor{apalink}{HTML}{0074D9}
+% A link inside one of the lists takes the colour of the text around it,
+% which is what typst's outlines do with theirs. toccolor overrides it:
+% pandoc's latex template writes no toccolor of its own, so the lists
+% being apaquarto's own means honouring it here. formatlatex.lua
+% renews this when a document names one.
+/definecolor{apatext}{HTML}{000000}
+/newcommand{/apatoccolor}{apatext}
+
+% How many levels of heading the contents lists, which is quarto's
+% toc-depth. The article class counts three of its own accord;
+% formatlatex.lua renews this where a document asks for another number.
+/newcommand{/apatocdepth}{3}
+
+/usepackage{setspace}
+/usepackage{fancyhdr}
+/usepackage{titlesec}
+/usepackage{ragged2e}
+/usepackage{etoolbox}
+% The orcid mark in the author note, drawn in tex and linked to the orcid.
+% frontmatter.lua writes /orcidlink{...} for this format instead of placing
+% the svg apaquarto ships, which quarto would have to put through
+% rsvg-convert -- absent on linux, where the render then stops.
+% apa7 does the same thing with its own addORCIDlink.
+/usepackage{orcidlink}
+
+% [H] placement, which floatsintext asks for
+/usepackage{float}
+
+% --- Page and paragraph -----------------------------------------------------
+% APA: double spaced throughout, first line of every paragraph indented half an
+% inch, no extra space between paragraphs, text flush left with a ragged right
+% edge rather than justified.
+% /RaggedRight sets /parindent to /RaggedRightParindent, so the indent has to
+% be told to it before it is switched on. Setting /parindent afterwards instead
+% leaves every paragraph flush left.
+%
+% ragged2e's /RaggedRight lets a line fall short of the measure by at most
+% 2em, so where the next word does not fit TeX breaks it at a hyphen instead.
+% APA asks for no hyphenation at the ends of lines. An infinite stretch, which
+% is what LaTeX's own /raggedright has, leaves a short line rather than a
+% broken word. The length is read when /RaggedRight is switched on, so it is
+% set before.
+/setlength{/parindent}{0.5in}
+/setlength{/parskip}{0pt}
+/setlength{/RaggedRightParindent}{0.5in}
+/setlength{/RaggedRightRightskip}{0pt plus 1fil}
+/RaggedRight
+
+% setspace's own double spacing, which is what apa7 uses and which comes to
+% about twice the font size. Asking for linestretch: 2 instead multiplies the
+% normal baseline skip, which is already larger than the font size, and set the
+% lines about a fifth further apart than apaquarto-pdf sets them.
+/doublespacing
+
+% --- Running head -----------------------------------------------------------
+% APA seventh edition: the short title in capitals at the left of every page
+% and the page number at the right. No rule under it.
+/pagestyle{fancy}
+/fancyhf{}
+/renewcommand{/headrulewidth}{0pt}
+/fancyhead[L]{/apashorttitle}
+/fancyhead[R]{/thepage}
+/newcommand{/apashorttitle}{}
+/newcommand{/setapashorttitle}[1]{/renewcommand{/apashorttitle}{/MakeUppercase{#1}}}
+/newcommand{/apaauthorline}{}
+/newcommand{/setapaauthorline}[1]{/renewcommand{/apaauthorline}{/MakeUppercase{#1}}}
+
+% The head a published article carries, which is the one apaquarto's typst
+% format sets: the short title centred on a recto page and the authors'
+% surnames centred on a verso one, both in capitals, with the page number in
+% the outer corner. The head is smaller than the body and the page number is
+% not, which is how the journals set it.
+%
+% Recto and verso only differ once the document is twoside, which
+% formatlatex.lua asks for along with this.
+/newcommand{/apaheadsize}{/fontsize{8}{10}/selectfont}
+/newcommand{/apajournalhead}{%
+  /fancyhf{}%
+  /fancyhead[LE]{/thepage}%
+  /fancyhead[RO]{/thepage}%
+  /fancyhead[CE]{{/apaheadsize/apaauthorline}}%
+  /fancyhead[CO]{{/apaheadsize/apashorttitle}}}
+
+% The head a student paper carries: the page number and nothing else. APA
+% seventh edition drops the running head from student work, which is what
+% apaquarto's typst format does and what the apa7 class did for the .pdf
+% before 6.0.0 stopped using it. Issue #166.
+/newcommand{/apastudenthead}{%
+  /fancyhf{}%
+  /fancyhead[R]{/thepage}}
+
+% The head a dissertation carries, which is none. The Temple University
+% Graduate School's handbook asks for the page number and nothing else, and
+% the dissertations it publishes set it at the centre of the foot. The title
+% page is counted but not numbered, which /thispagestyle{empty} does where the
+% page is built.
+/newcommand{/apathesishead}{%
+  /fancyhf{}%
+  /fancyfoot[C]{/thepage}}
+
+% The leader dots of a table of contents, set closer together than /dotfill
+% sets them. /dotfill leaves 0.44em between dots, which reads as a dotted
+% line rather than as a leader; a contents wants them tighter, and tighter is
+% what the Graduate School's own template shows.
+/makeatletter
+/newcommand{/apadotfill}{%
+  /leavevmode/cleaders/hb@xt@ .3em{/hss./hss}/hfill/kern/z@}
+/makeatother
+
+% Float placement in a published article.
+%
+% A float spanning both columns can only go at the top of a page, at the foot
+% of one where stfloats allows it, or on a page of its own. Latex's own
+% fractions are cautious enough that the two spanning floats in example.qmd
+% went to a page of their own with no text on it at all, where apa7 and the
+% typst format both set them at the head of a page of text. A spanning float
+% may now take nine tenths of the top of a page, and a float page has to be
+% nine tenths full before latex will make one.
+/newcommand{/apajoufloats}{%
+  /renewcommand{/dbltopfraction}{0.9}%
+  /renewcommand{/dblfloatpagefraction}{0.9}%
+  /renewcommand{/topfraction}{0.9}%
+  /renewcommand{/bottomfraction}{0.5}%
+  /renewcommand{/textfraction}{0.07}%
+  /renewcommand{/floatpagefraction}{0.85}%
+  /setcounter{dbltopnumber}{2}%
+  /setcounter{topnumber}{3}%
+  /setcounter{totalnumber}{5}}
+
+% The gutter between the columns, which typst leaves at a twenty-fifth of the
+% text width and latex at ten points.
+/newcommand{/apajoucolumnsep}{/setlength{/columnsep}{0.04/textwidth}}
+
+% The first page of a journal or document paper carries the masthead instead of
+% a running head, so it is left plain.
+/fancypagestyle{apafirstpage}{%
+  /fancyhf{}%
+  /renewcommand{/headrulewidth}{0pt}}
+
+% The opening page of a published article also carries its number at the centre
+% of the bottom margin, where the running head has not started yet. Every
+% journal APA prints does this; the Journal of Educational Psychology, which
+% this mode is measured against, sets it at the running head's own size rather
+% than the larger size it gives the number in the head.
+%
+% The opening page only. From the second page on the number is in the head, in
+% the outer corner, and a second one at the foot would be one too many.
+/fancypagestyle{apajoufirstpage}{%
+  /fancyhf{}%
+  /renewcommand{/headrulewidth}{0pt}%
+  /fancyfoot[C]{{/apaheadsize/thepage}}}
+
+% Two columns, which is what a published article is set in. /twocolumn starts a
+% page, so it is asked for at the start of the document rather than in the
+% preamble, where it would be too early to take effect.
+/newcommand{/apatwocolumn}{/AtBeginDocument{/twocolumn}}
+
+% --- Journal front matter ---------------------------------------------------
+% In a published article the title, the byline, the abstract and the lines
+% under them span the page beneath the masthead rather than standing in the
+% first column, and the author note goes to the foot of that column. The sizes
+% are the ones apa7 gives its journal mode, which is where apaquarto's typst
+% format takes them from as well: at a 10pt base the title is /LARGE and
+% unemphasised, the byline /large, the affiliations the body size, and the
+% abstract and everything with it /small.
+/newcommand{/apajoutitle}[1]{%
+  {/centering/fontsize{17.28}{20.74}/selectfont #1/par}}
+
+% The byline, with the affiliations under it at the body size. formatlatex.lua
+% switches to the smaller size after the first paragraph, which is the byline.
+% The gaps between the parts of the front matter are measured against the
+% typst masthead, which is what this page is meant to look like.
+/newenvironment{apajoubyline}
+  {/par/vspace{9pt}/centering/fontsize{12}{14}/selectfont}
+  {/par}
+/newcommand{/apajouaffiliationsize}{/fontsize{10}{12}/selectfont}
+
+% The abstract, the impact statement and the lines under them: smaller, and in
+% a block narrower than the masthead, centred under the byline. apa7 sets its
+% journal abstract in a 4.6875in parbox, which is where the width comes from.
+% The text inside is justified, like the body of the article below it.
+/newlength{/apajounarrowwidth}
+/setlength{/apajounarrowwidth}{4.6875in}
+% parskip as well as leading: typst leaves a line and a bit between the
+% keywords and the supplemental materials under them, where latex on its own
+% would leave only the line.
+/newenvironment{apajounarrow}
+  {/par/vspace{7pt}/centering
+   /begin{minipage}{/apajounarrowwidth}%
+   /fontsize{9}{11}/selectfont
+   /setlength{/parskip}{6pt}%
+   /setlength{/JustifyingParindent}{0pt}/justifying/setlength{/parindent}{0pt}}
+  {/end{minipage}/par/vspace{10pt}}
+
+% The impact statement, ruled off from the abstract above it and the keywords
+% below it. The same box the typst masthead draws: a half-point rule 6pt clear
+% of the text on every side, with 9pt above and below.
+/newsavebox{/apajouimpactbox}
+/newenvironment{apajouimpact}
+  {/par/vspace{3pt}%
+   /setlength{/fboxrule}{0.5pt}/setlength{/fboxsep}{6pt}%
+   /begin{lrbox}{/apajouimpactbox}%
+   /begin{minipage}{/dimexpr/linewidth-2/fboxsep-2/fboxrule/relax}}
+  {/end{minipage}/end{lrbox}%
+   /noindent/fbox{/usebox{/apajouimpactbox}}/par/vspace{3pt}}
+
+% The orcid lines of the author note. Each is one short name-and-link
+% paragraph, so justifying it stretches the gaps across the measure and
+% indenting it leaves the names out of line with each other. They are set
+% flush left and unindented, while the prose paragraphs of the note keep the
+% indent they are given, which is what the typst masthead does with them.
+/newenvironment{apajouorcid}
+  {/par/setlength{/parindent}{0pt}%
+   /setlength{/RaggedRightParindent}{0pt}/RaggedRight}
+  {/par}
+
+% The author note, at the foot of the first page under a rule.
+%
+% A journal sets a short note at the foot of the first column and a long one
+% across the foot of the page. apaquarto's typst format measures the note and
+% does both, and so does this: the note is set once into a box the width of a
+% column, and if it fits in a third of the text height it stays in that box at
+% the foot of the column. A longer one is set again across the page, since a
+% note that fills a column leaves the article nowhere to start.
+%
+% A third of the text height is the share typst measures against, and it is
+% also about what latex will hold at the foot of a column: bottomfraction is
+% half a page in journal mode, so a note under a third always fits and never
+% drifts to a later page.
+%
+% The environment collects its body so that it can be set twice, which is what
+% environ is for. A footnote would be the natural way to put something at the
+% foot of a column, but latex sets a footnote only if it fits the column it was
+% raised in and breaks it across pages otherwise, and on a page of floats that
+% sent the output routine round in circles.
+%
+% stfloats is what allows a float spanning both columns to be set at the foot
+% of a page. Latex on its own will only put one at the top, and silently drops
+% a starred float asked for anywhere else.
+/usepackage{stfloats}
+/usepackage{environ}
+/newlength{/apajounoteindent}
+/setlength{/apajounoteindent}{1.1em}
+/newsavebox{/apajounotebox}
+
+% Justified, like the body of the article above it. The orcid lines inside
+% the note are not: apajouorcid sets them flush left again, since justifying
+% one short name-and-link paragraph stretches its gaps across the measure.
+/newcommand{/apajounotetext}{%
+  /fontsize{9}{11}/selectfont
+  /setlength{/JustifyingParindent}{/apajounoteindent}%
+  /justifying
+  /setlength{/parindent}{/apajounoteindent}}
+
+/newcommand{/apajounoterule}{%
+  /noindent/rule{/linewidth}{0.5pt}%
+  /par/vspace{/dimexpr0.4em+3pt/relax}}
+
+/NewEnviron{apajounote}{%
+  /sbox{/apajounotebox}{%
+    /begin{minipage}{/columnwidth}%
+      /apajounotetext/BODY
+    /end{minipage}}%
+  /ifdim/dimexpr/ht/apajounotebox+/dp/apajounotebox/relax>/dimexpr/textheight/3/relax
+    /begin{figure*}[b]%
+      /apajounoterule
+      /apajounotetext/BODY
+    /end{figure*}%
+  /else
+    /begin{figure}[b]%
+      /apajounoterule
+      /usebox{/apajounotebox}%
+    /end{figure}%
+  /fi}
+
+% --- Lists of figures and tables ---------------------------------------------
+% APA sets these as a plain list: the float's name and its title on one line,
+% then a leader out to the page number. Nothing is indented and nothing is
+% numbered again -- floatlatex.lua has already written each line as "Figure 1.
+% The Figure Caption", the line the .docx and typst lists give, so latex has
+% only to place it.
+%
+% /l@figure and /l@table are what /listoffigures and /listoftables use
+% for each line, and /@dottedtocline is the class's own: it sets the text,
+% fills out to the page number with dots, and hangs the turn-over lines. Its
+% two lengths are the indent before the text and the room kept for a number
+% in front of it. Both are zero, since the number is part of the text here
+% and the class would otherwise indent the line and leave a gap for it.
+/makeatletter
+/renewcommand*/l@figure{/@dottedtocline{1}{0em}{0em}}
+/let /l@table /l@figure
+/makeatother
+
+% The table of contents. Its lines are set like the lists of figures and
+% tables above -- the heading, a leader, the page -- but indented a level at
+% a time, which is what tells a subsection from a section.
+/makeatletter
+/renewcommand*/l@section{/@dottedtocline{1}{0em}{0em}}
+/renewcommand*/l@subsection{/@dottedtocline{2}{1.5em}{0em}}
+/renewcommand*/l@subsubsection{/@dottedtocline{3}{3em}{0em}}
+/makeatother
+
+% The headings of the three lists, which formatlatex.lua sets from the
+% document's language.
+/newcommand{/apacontentsname}{Table of Contents}
+/newcommand{/apalistfigurename}{List of Figures}
+/newcommand{/apalisttablename}{List of Tables}
+
+/newcommand{/apatableofcontents}{%
+  /begingroup
+  /hypersetup{linkcolor=/apatoccolor,citecolor=/apatoccolor,urlcolor=/apatoccolor}%
+  /renewcommand{/contentsname}{/apacontentsname}%
+  /setcounter{tocdepth}{/apatocdepth}%
+  /tableofcontents
+  /endgroup}
+
+% Whether a list starts a page of its own is formatlatex.lua's to say: it
+% does in every mode but jou, where a published article runs the lists on
+% in the columns as typst's journal mode does.
+% The heading each list carries, set like any other section heading. The
+% article class writes the heading itself from /listfigurename, so the name
+% is set first and the list follows.
+/newcommand{/apalistoffigures}{%
+  /begingroup
+  /hypersetup{linkcolor=/apatoccolor,citecolor=/apatoccolor,urlcolor=/apatoccolor}%
+  /renewcommand{/listfigurename}{/apalistfigurename}%
+  /listoffigures
+  /endgroup}
+/newcommand{/apalistoftables}{%
+  /begingroup
+  /hypersetup{linkcolor=/apatoccolor,citecolor=/apatoccolor,urlcolor=/apatoccolor}%
+  /renewcommand{/listtablename}{/apalisttablename}%
+  /listoftables
+  /endgroup}
+
+% --- Journal masthead -------------------------------------------------------
+% The band a published article carries at the head of its first page: the
+% journal's logo at the left with its name opposite, a rule under both, and the
+% copyright on the left beneath it with the issue and the doi on the right.
+% apaquarto's typst format sets the same band, measured off the Journal of
+% Educational Psychology, and the sizes here are the ones named there: a 12pt
+% name over 8pt metadata, a half-point rule, and a half-inch band the logo is
+% fitted to whatever its proportions. The space around the rule and the
+% leading of the metadata are not the values typst names -- see the two
+% commands below, which say why.
+%
+% frontmatter.lua builds the masthead out of the four commands below and
+% formatlatex.lua hands it to /twocolumn, which is the only thing that sets
+% material across both columns of a two-column page.
+/newlength{/apamastheadrulewidth}
+/setlength{/apamastheadrulewidth}{0.5pt}
+/newlength{/apalogoheight}
+/setlength{/apalogoheight}{0.5in}
+/newsavebox{/apamastheadbox}
+
+% A journal sets its masthead above where the text of the page begins, so it is
+% lifted into the top margin by half of that margin, which is what the typst
+% format does. Written as half the distance from the top of the paper to the
+% top of the text block, so that a document setting its own margin is followed
+% rather than overruled.
+%
+% Half the margin above the running head would be the closer reading of what
+% typst lifts by, and it puts the band within a point of typst's. It also
+% makes the box that much taller, which pushes the title, the abstract and the
+% first line of the body down by the same amount and puts all four of those
+% out by eight points. The band is the part that can afford to be out: this
+% sets it about five points higher than typst sets it, and everything under it
+% level to the point.
+/newcommand{/apamastheadlift}{%
+  /vspace*{-/dimexpr(1in+/voffset+/topmargin+/headheight+/headsep)/2/relax}}
+
+% Declarations rather than commands taking an argument: the metadata below is
+% two lines with a break between them, which reads more plainly set into a
+% paragraph than passed through a pair of braces.
+/newcommand{/apamastheadname}{/fontsize{12}{14}/selectfont}
+% 8pt on 10.75, which is the leading the typst masthead sets its two lines of
+% metadata at. The 9.6 an 8pt size would take by the usual ratio set them a
+% point and a quarter closer together than that.
+/newcommand{/apamastheadsmall}{/fontsize{8}{10.75}/selectfont}
+
+/newcommand{/apamastheadlogo}[1]{/includegraphics[height=/apalogoheight]{#1}}
+
+% The logo and the journal's name, sitting on one baseline at either edge.
+/newcommand{/apamastheadhead}[2]{%
+  /noindent #1/hfill{/apamastheadname #2}/par}
+
+% nointerlineskip on either side of the rule, and the space written out in
+% full. A rule set as its own paragraph takes a whole line's leading above it
+% and the metadata under it takes another, which put the rule a line lower
+% than typst sets it and opened the band out by a line at each turn.
+%
+% The two lengths are not the 3pt the typst masthead names, because typst adds
+% that to the space a grid row carries of its own and nointerlineskip here
+% leaves none to add it to. They are measured instead: they put the rule and
+% the first line of the metadata within a point of where the typst masthead
+% puts them, which is what this band is meant to look like.
+/newcommand{/apamastheadline}{%
+  /par/nointerlineskip/vspace{5.5pt}%
+  /noindent/rule{/linewidth}{/apamastheadrulewidth}%
+  /par/nointerlineskip/vspace{6.5pt}}
+
+% The copyright and the issn on the left, the issue and the doi on the right,
+% each pair set as two lines. Half the measure each, less half the gutter the
+% typst masthead leaves between them.
+/newcommand{/apamastheadfoot}[2]{%
+  /noindent
+  /begin{minipage}[t]{/dimexpr0.5/linewidth-0.5em/relax}%
+    /apamastheadsmall/raggedright #1%
+  /end{minipage}/hfill
+  /begin{minipage}[t]{/dimexpr0.5/linewidth-0.5em/relax}%
+    /apamastheadsmall/raggedleft #2%
+  /end{minipage}/par/vspace{1em}}
+
+% The first-line indent of a published article, which is a good deal smaller
+% than the half inch a manuscript takes: apa7 sets it at about 1.1 times the
+% body size. Written in em so that it follows the type size, whatever the
+% writer has asked for.
+%
+% The body of a published article is justified, where a manuscript is set
+% flush left with a ragged right edge. The preamble asks for RaggedRight,
+% which is right for the other three modes, so journal mode turns it back off
+% with ragged2e's own /justifying.
+%
+% /justifying reads /JustifyingParindent the way /RaggedRight reads
+% /RaggedRightParindent, so the length is set before it is switched on.
+% /parindent is set as well, since the two are only kept in step by whichever
+% of the pair was asked for last.
+%
+% Written into the body rather than the preamble. The half inch a manuscript
+% takes is set further down the preamble than an in-header include reaches, so
+% a preamble setting of this would simply be undone.
+/newlength{/apajouparindent}
+/setlength{/apajouparindent}{1.1em}
+/newcommand{/apajournalindent}{%
+  /setlength{/JustifyingParindent}{/apajouparindent}%
+  /justifying
+  /setlength{/parindent}{/apajouparindent}}
+
+% booktabs' rules take an optional trim argument, written /midrule(rl), which
+% they look for by peeking at the single character that follows the rule.
+% Inside a longtable that peek is /@BLTrule's, and a table whose first cell
+% opens with a literal ( -- the term name (Intercept), which every model
+% summary produces -- is read as the start of a trim spec. booktabs then tries
+% to parse the letters of Intercept as trim sides, leaves /cmrsideswitch
+% undefined and takes the whole build down with "Undefined control sequence".
+%
+% Pandoc's own tables are out of reach of this, since it writes /noalign{}
+% after every rule, but a table written as latex puts the row hard against the
+% rule. Giving /@BLTrule an empty trim spec of its own stops it peeking; the
+% trim argument is then unavailable inside longtables, which is no loss, since
+% apaquarto never writes one.
+%
+% apa7 patches this in its header.tex partial, which this format has no part
+% of, so it goes here. See tests/booktabs-paren-cell.qmd, and issue #164.
+/makeatletter
+/def/@BLTrule{/@@BLTrule()}
+/makeatother
+
+% A longtable refuses to be set in two columns, and quarto writes every
+% markdown table as a longtable while flextable builds its tables out of one.
+% A longtable earns its keep by breaking over pages, which a table inside a
+% column cannot do anyway, so in two columns each one is set as an ordinary
+% tabular instead: the row and rule syntax is the same.
+%
+% What the conversion has to get right is the four commands that mark a
+% longtable's repeating head and foot. They do not merely say where the head
+% and the foot end; they say which rows repeat on every page and which are set
+% once, and in the source the foot stands above the body. Made to do nothing,
+% as they were, every row was set where it stood: a table with a repeating
+% head printed the head twice, a pandoc table printed its /bottomrule under
+% the /midrule and had no rule at the foot, and a flextable printed its note
+% row between the head and the body.
+%
+% So the head that repeats is thrown away, the first head being the one that
+% is wanted, and the foot is collected and set at the end of the table where
+% it belongs. Both grabs are /long, since the rows of a flextable have blank
+% lines between them, and the one that saves the foot is wrapped in /noalign:
+% an assignment between two rows would otherwise open a cell, and the row
+% after it lost its first column.
+/makeatletter
+/newtoks/apa@lt@foot
+/long/def/apa@lt@firsthead#1/endhead{/apa@lt@head}
+/def/apa@lt@head{/apa@lt@grab}
+/long/def/apa@lt@grab#1/endlastfoot{%
+  /noalign{/apa@lt@headend/global/apa@lt@foot{#1}}}
+% What a journal's table changes so that it can be cut between its rows: the
+% break after its head, what is done before the tabular, and the tabular's
+% position (/apajoufitbegin). The rule at the foot stays with the last row.
+/let/apa@lt@headend/relax
+/let/apa@lt@begin/relax
+/def/apa@lt@position{c}
+/newcommand{/apalongtableastabular}{%
+  /renewenvironment{longtable}[2][]{%
+    /global/apa@lt@foot{}%
+    /let/endfirsthead/apa@lt@firsthead
+    /let/endhead/apa@lt@head
+    % Nothing at all, not /relax: collected with the foot, as in kableExtra's
+    % table with a head that repeats, it stands between two rows, where
+    % /relax opened a cell and the rule after it stopped the .pdf.
+    /let/endfoot/@empty
+    /let/endlastfoot/@empty
+    /apa@lt@begin/begin{tabular}[/apa@lt@position]{##2}%
+  }{%
+    /noalign{/nobreak}/the/apa@lt@foot
+    /end{tabular}%
+    % The space after /end{longtable} ignored, as after a list or a
+    % quotation. It sat on the tabular's line, and when the table ran the
+    % full width of the page, as one with a column of text does, it went on
+    % to a second, empty line, which set the note a point lower than under a
+    % narrower table (tests/layout-table-rules.qmd).
+    /global/@ignoretrue
+  }}
+/makeatother
+
+% A table of few rows, kept whole unless its cells make it too tall to share
+% a page with its title and the start of its note (floatlatex.lua).
+%
+%   /apameasuretable  <the table>  /apameasuretableend{lines}   before the
+%     title: sets the table in a box, to measure it
+%   /apashorttablehead   after the title: a tall table's title is kept with
+%     its first row alone, as a long table's is
+%   <the table>, in one box or, when tall, as a longtable
+%   /apashorttableend{room}   after it: the end of the box a table kept whole
+%     shares with its title
+%
+% lines is the room the title and note are given, in lines. Held in one box, a
+% taller table left its title on a page of its own, and one taller than a page
+% ran off the foot of it and took its note along
+% (tests/layout-table-tall.qmd).
+%
+% What is set to be measured is thrown away, so the footnotes it numbered are
+% numbered again, and an accessible .pdf is not told of it. The table is
+% written twice in the .tex for this. Kept in a macro and set from there, one
+% with code in a cell, `r$z`, stopped the .pdf: /Verb has to read its text
+% from the file.
+/makeatletter
+/newif/ifapa@tall
+/newcounter{apa@short@footnote}
+/newsavebox{/apa@short@box}
+/newcommand{/apameasuretable}{%
+  /setcounter{apa@short@footnote}{/value{footnote}}%
+  /ifdefined/SuspendTagging/SuspendTagging{apashorttable}/fi
+  /setbox/apa@short@box/vbox/bgroup
+    /apalongtableastabular/setlength{/parindent}{0pt}/hsize/linewidth}
+/newcommand{/apameasuretableend}[1]{%
+  /par/egroup
+  /ifdefined/ResumeTagging/ResumeTagging{apashorttable}/fi
+  /setcounter{footnote}{/value{apa@short@footnote}}%
+  /ifdim/dimexpr/ht/apa@short@box+/dp/apa@short@box
+      +#1/baselineskip/relax>/@colht
+    /apa@talltrue
+  /else
+    /apa@tallfalse
+    /apalongtableastabular/setlength{/parindent}{0pt}%
+  /fi
+  /setbox/apa@short@box/box/voidb@x}
+/newcommand{/apashorttablehead}{%
+  /ifapa@tall/apatablekeepend/fi
+  /par/ifdim/prevdepth>0pt/vskip-/prevdepth/prevdepth=0pt/fi
+  % /LTpre, which a tabular does not leave above itself. Less /lineskip, the
+  % point TeX puts between a line and a box as tall as a tabular, which a
+  % longtable's first row, a rule, is not given.
+  /ifapa@tall/else/par/vspace{/dimexpr/LTpre-/lineskip/relax}/fi}
+/newcommand{/apashorttableend}[1]{%
+  % A tabular is one box on a line of its own, hanging below that line by most
+  % of its height, and the line under it is spaced from that depth: the note
+  % came within a point or two of the rule. Measured from the rule instead, as
+  % it is under a longtable, the note is the next line under the table.
+  /ifapa@tall/else/par/prevdepth=0pt #1/fi}
+/makeatother
+
+% The title of a table on each page it runs on to, "Table 1 (continued)"
+% (floatlatex.lua): /apacontinuedtitle{Table 1 (continued)} before the
+% longtable, in the group it is set in. longtable sets the head that repeats
+% in a box, /LT@head, and one for the first page, /LT@firsthead, only when it
+% is given one. So before the table starts, the first page is given the head
+% as it stands, and the title goes on top of the one that repeats, as far
+% over the rule as the caption is on the first page (/LTpre in floatlatex.lua).
+/makeatletter
+/newcommand{/apacontinuedtitle}[1]{/def/apa@continued{#1}}
+/let/apa@LT@start/LT@start
+/def/LT@start{%
+  /ifx/apa@continued/@undefined/else
+    /ifvoid/LT@firsthead/global/setbox/LT@firsthead/copy/LT@head/fi
+    /global/setbox/LT@head/vbox{%
+      /setbox/z@/hbox{/normalfont/bfseries/apa@continued}%
+      /dp/z@/z@/box/z@/kern16pt
+      /unvbox/LT@head}%
+  /fi
+  /apa@LT@start}
+/makeatother
+
+% A journal article's table, fitted to the page (floatlatex.lua). In two
+% columns a table pandoc writes went wrong two ways. One whose columns have
+% their natural width (a table of short lines in the source) ran on into the
+% next column or off the paper. One whose columns pandoc sizes as shares of
+% the line (a table with a line longer than 72 characters, which most wide
+% tables have) never overflowed but wrapped, and in a column a third of a
+% page wide it broke its words ("Anx-i-ety"). So the float is chosen for the
+% table: one that fits its column floats in it, as before; one too wide for
+% it spans both columns (table*, which latex places only at the top of a
+% page or on a page of its own); and one wider than the page is scaled down
+% to the page's width, with a warning, since it is set smaller than the
+% text. A table whose author wrote apa-twocolumn: false stays in its column,
+% scaled down to it if it has to be.
+%
+%   /apajoufitbegin{placement}{span}{need}  <the table>  /apajoufitend
+%   /apajoucontinued{title}
+%   /apajoufloatbegin  title, caption  /apajoufittable  note  /apajoufloatend
+%
+% placement is the float's should it stay in its column (H or htbp); span is
+% 1 when the table may span both columns, 0 when it may not and 2 when its
+% author asked for it to, and 3 (in its column) or 4 (across both) for a
+% longtable a package writes, which is set at its own width; need is the line a table of shares needs for each
+% column to hold its longest word (floatlatex.lua works it out, in ems and
+% /tabcolsep), and 0pt for a table of natural widths. A table of shares is
+% judged by its need before it is set, since spanning means setting its shares
+% of the page's width rather than the column's; a table of natural widths is
+% set first and judged by its width, with a point to spare.
+%
+% A table of shares that needs more than the room it is given (the page's
+% width, or its column's when it may not span) is set against a line of just
+% the width it needs, so that every column holds its longest word, and is
+% then scaled down to that room as a table of natural widths is: at its
+% shares of the room it broke its words.
+%
+% A float cannot break, so a table taller than the page lost its last rows. It
+% is cut between its rows into floats no taller than the page, so that the
+% article's text goes on around them: the first has the table's title, the
+% others /apajoucontinued's, "Table 1 (continued)", and the table's head
+% again, and the last the note. For that the rows are kept in a box of their
+% own, /apa@rows, as the tabular sets them (/apa@grabrows), with a forced
+% break after the head, and /vsplit takes a page's worth at a time. The title
+% and the note of a table that may need it are set in boxes too, to be
+% measured with it. typst-template.typ's apacuttable does the same
+% (tests/jou-table-tall.qmd).
+/makeatletter
+/newsavebox{/apa@jou@table}
+/newif/ifapa@jou@line
+/newdimen/apa@jou@need
+/newdimen/apa@jou@line
+/newif/ifapa@jou@tall
+/newbox/apa@rows
+/newbox/apa@rowhead
+/newbox/apa@piece
+/newbox/apa@jou@title
+/newbox/apa@jou@note
+/newdimen/apa@jou@width
+/newdimen/apa@jou@room
+/newdimen/apa@jou@titledepth
+% The first /vtop of a tabular set with [t] is the box of its rows. It is
+% kept, and set in place, as [c] would have set it, by the /@arrayright that
+% follows. A /vtop inside a cell, a column of text's, is let alone, and so is
+% a tabular inside one, which is some groups further in. Latex set a tabular
+% in math until 2026, and sets it in text now.
+/let/apa@vtop/vtop
+/protected/def/apa@grabrows{%
+  /let/vtop/apa@vtop
+  /let/halign/apa@countrows
+  /let/multirow/apa@multirow
+  /let/nopagebreak/apa@nopagebreak
+  /let/pagebreak/apa@pagebreak
+  /let/cline/apa@cline
+  /let/hhline/apa@hhline
+  /let/cmidrule/apa@cmidrule
+  /let/bottomrule/apa@bottomrule
+  /chardef/apa@rowslevel/currentgrouplevel
+  /let/@arrayright/apa@putrows
+  /global/setbox/apa@rows/vbox}
+/def/apa@putrows{/ifnum/currentgrouplevel=/apa@rowslevel
+  /ifmmode/vcenter{/copy/apa@rows}/else/vcenter@text{/copy/apa@rows}/fi/fi}
+% No cut goes through a cell over several rows. /multirow says how many it
+% covers, and the end of each row but its last forbids the cut there. One that
+% would fill a page by itself may be cut, and has its text at its top.
+/newcount/apa@spanrows
+/let/apa@halign/halign
+/def/apa@countrows{%
+  /let/halign/apa@halign
+  /everycr/expandafter{/the/everycr/noalign{/apa@rowend}}%
+  /halign}
+/def/apa@rowend{/ifnum/apa@spanrows>/z@
+  /nobreak/global/advance/apa@spanrows/m@ne/fi}
+% A rule stays with the row over it. flextable's are rows of their own.
+/AtBeginDocument{%
+  /let/apa@multirow@/multirow
+  /let/apa@nopagebreak@/nopagebreak
+  /let/apa@pagebreak@/pagebreak
+  /let/apa@cline@/cline
+  /let/apa@hhline@/hhline
+  /let/apa@cmidrule@/cmidrule
+  /let/apa@bottomrule@/bottomrule}
+% kableExtra writes /nopagebreak before each row of a group but the first, and
+% /pagebreak[0] before that. At the start of a row (in no cell yet, which
+% /ifvmode tells) each is a penalty there, over the space under a rule; it
+% went into the row's first cell, and came out after the row.
+/def/apa@atrowstart{%
+  /ifnum/ifvmode/currentgrouptype/else/z@/fi=6
+    /expandafter/@firstoftwo/else/expandafter/@secondoftwo/fi}
+/def/apa@rowpenalty#1{/skip@/lastskip/unskip/penalty#1/vskip/skip@}
+/def/apa@nopagebreak{%
+  /apa@atrowstart{/noalign{/apa@rowpenalty/@M}}{/apa@nopagebreak@}}
+/def/apa@pagebreak{%
+  /apa@atrowstart{/noalign{/ifnum0=`}/fi
+    /@ifnextchar[/apa@pagebreak@row{/apa@pagebreak@row[]}}{/apa@pagebreak@}}
+/def/apa@pagebreak@row[#1]{/apa@rowpenalty/z@/ifnum0=`{/fi}}
+/def/apa@cline{/noalign{/nobreak}/apa@cline@}
+/def/apa@hhline{/noalign{/nobreak}/apa@hhline@}
+/def/apa@cmidrule{/noalign{/nobreak}/apa@cmidrule@}
+/def/apa@bottomrule{/noalign{/nobreak}/apa@bottomrule@}
+/def/apa@multirow{/@ifnextchar[/apa@multirow@at{/apa@multirow@at[c]}}
+/def/apa@multirow@at[#1]#2{%
+  /ifdim/dimexpr#2/ht/@arstrutbox+#2/dp/@arstrutbox/relax
+      >/dimexpr/textheight-4/baselineskip/relax
+    /def/apa@next{/apa@multirow@[t]{#2}}%
+  /else
+    /ifnum#2>/apa@spanrows
+      /global/apa@spanrows/numexpr#2-1/relax
+    /fi
+    /def/apa@next{/apa@multirow@[#1]{#2}}%
+  /fi
+  /apa@next}
+/newcommand{/apajoucontinued}[1]{/def/apa@jou@continued{#1}}
+% The ends of the lines around a table are spaces in its box, and set it in a
+% little. One its author asked to span both columns has never been set in, nor
+% one a package writes.
+/def/apa@jou@trim{/loop/ifdim/lastskip>/z@/unskip/repeat}
+/newcommand{/apajoufitbegin}[3]{%
+  /def/apa@jou@env{table}/def/apa@jou@place{#1}/def/apa@jou@span{#2}%
+  /apa@jou@need=/dimexpr#3/relax
+  /apa@jou@linefalse
+  /ifnum#2=2
+    /apa@jou@linetrue
+    /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
+    /apa@jou@line=/textwidth
+  /fi
+  /ifnum#2=4
+    /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
+  /fi
+  /ifdim/apa@jou@need>/columnwidth
+    /apa@jou@linetrue
+    /ifnum#2>0
+      /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
+      /apa@jou@line=/textwidth
+      /ifdim/apa@jou@need>/textwidth /apa@jou@line=/apa@jou@need /fi
+    /else
+      /apa@jou@line=/apa@jou@need
+    /fi
+  /fi
+  /global/setbox/apa@rows/box/voidb@x
+  /global/let/apa@jou@hashead/relax
+  /global/apa@spanrows/z@
+  /setbox/apa@jou@table/hbox/bgroup
+    /def/apa@lt@position{t}%
+    /def/apa@lt@begin{%
+      /ifnum/apa@jou@span>1 /apa@jou@trim/fi
+      /let/vtop/apa@grabrows}%
+    /def/apa@lt@headend{/global/let/apa@jou@hashead/@empty/penalty-10000 }%
+    /ifnum#2=4 /hsize/textwidth/columnwidth/hsize/linewidth/hsize/fi
+    /ifapa@jou@line/linewidth/apa@jou@line/fi}
+/newcommand{/apajoufitend}{%
+  /ifnum/apa@jou@span>1 /apa@jou@trim/fi
+  /egroup
+  /apa@jou@width=/columnwidth
+  /edef/apa@jou@full{/the/wd/apa@jou@table}%
+  /def/apa@jou@scaled{0}%
+  /ifnum/apa@jou@span=2 /apa@jou@width=/textwidth /fi
+  /ifnum/apa@jou@span=4 /apa@jou@width=/textwidth /fi
+  /ifnum/apa@jou@span>2 /else
+  /ifdim/wd/apa@jou@table>/dimexpr/columnwidth+1pt/relax
+    /ifnum/apa@jou@span>0
+      /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
+      /apa@jou@width=/textwidth
+      /ifdim/wd/apa@jou@table>/dimexpr/textwidth+1pt/relax
+        /PackageWarning{apaquarto}{A table is wider than the page and has
+          been scaled down to fit it}%
+        /def/apa@jou@scaled{1}%
+      /fi
+    /else
+      /PackageWarning{apaquarto}{A table with apa-twocolumn: false is wider
+        than its column and has been scaled down to fit it}%
+      /def/apa@jou@scaled{1}%
+    /fi
+  /fi/fi
+  /ifnum/apa@jou@scaled=1
+    /sbox/apa@jou@table{/resizebox{/apa@jou@width}{!}{/usebox/apa@jou@table}}%
+  /fi
+  % Half a page and more: with its title and note it may be too tall
+  /apa@jou@tallfalse
+  /ifvoid/apa@rows/else
+    /ifdim/apa@total/apa@jou@table>.5/textheight /apa@jou@talltrue/fi
+  /fi}
+/def/apa@total#1{/dimexpr/ht#1+/dp#1/relax}
+% The title or note, in a box as wide as the float it goes in
+/def/apa@jou@setpart#1{%
+  /setbox#1/vbox/bgroup
+    /hsize/apa@jou@width /columnwidth/hsize /@parboxrestore
+    /reset@font/normalsize}
+/newcommand{/apajoufloatbegin}{%
+  /ifapa@jou@tall
+    /apa@jou@setpart/apa@jou@title/@setminipage
+  /else
+    /edef/apa@jou@begin{/noexpand/begin{/apa@jou@env}[/apa@jou@place]}%
+    /apa@jou@begin
+  /fi}
+% The space under the title comes of its depth, and that over the note of the
+% table's, which is more than a line: both go into the box they are used from.
+/newcommand{/apa@jou@titleend}{%
+  /par/global/apa@jou@titledepth/prevdepth/egroup}
+/newcommand{/apajoufittable}{%
+  /ifapa@jou@tall
+    /apa@jou@titleend
+    /apa@jou@setpart/apa@jou@note/prevdepth/textheight
+  /else
+    /par/noindent/usebox{/apa@jou@table}/par
+  /fi}
+% Expanded, as /apajoufloatbegin's is: /end checks its name against the one
+% /begin recorded, which is table or table*, not the macro holding it.
+/newcommand{/apajoufloatend}{%
+  /ifapa@jou@tall
+    /par/egroup
+    /apa@jou@cut
+  /else
+    /edef/apa@jou@end{/noexpand/end{/apa@jou@env}}%
+    /apa@jou@end
+  /fi}
+% A float of the title in its box, a table and what follows
+/def/apa@jou@float#1#2#3{%
+  /edef/apa@jou@begin{/noexpand/begin{/apa@jou@env}[#1]}%
+  /apa@jou@begin
+  /unvbox/apa@jou@title/prevdepth/apa@jou@titledepth
+  /noindent/box#2/par#3%
+  /edef/apa@jou@end{/noexpand/end{/apa@jou@env}}%
+  /apa@jou@end}
+/def/apa@jou@cut{%
+  /ifdim/dimexpr/apa@total/apa@jou@title+/apa@total/apa@jou@table
+      +/apa@total/apa@jou@note+/lineskip/relax>/textheight
+    /begingroup
+    % No depth for free: a row of several lines is nearly all depth
+    /splittopskip/z@skip /splitmaxdepth/z@
+    /vbadness/@M /vfuzz/maxdimen
+    /edef/apa@jou@inset{/the/dimexpr/apa@jou@full-/wd/apa@rows/relax}%
+    % A package's table may have no head that repeats
+    /setbox/apa@rowhead/box/voidb@x
+    /ifx/apa@jou@hashead/@empty
+      /setbox/apa@rowhead/vsplit/apa@rows to/maxdimen
+    /fi
+    /setbox/apa@rowhead/vbox{/unvbox/apa@rowhead}%
+    /global/setbox/apa@rows/vbox{/unvbox/apa@rows}%
+    % How much taller the rows are than they are set, 1 unless scaled down
+    /def/apa@jou@ratio{1}%
+    /ifnum/apa@jou@scaled=1
+      /edef/apa@jou@ratio{/strip@pt/dimexpr
+        1pt*/dimexpr/apa@jou@full/relax//apa@jou@width/relax}%
+    /fi
+    /apa@jou@pieces
+    /endgroup
+  /else
+    /apa@jou@float/apa@jou@place/apa@jou@table{/unvbox/apa@jou@note}%
+  /fi}
+% The room for rows under the title, less #1, and in the size of the rows
+/def/apa@jou@measure#1{%
+  /apa@jou@room=/dimexpr/textheight-/apa@total/apa@jou@title-/lineskip-1pt-#1/relax
+  /apa@jou@room=/apa@jou@ratio/apa@jou@room
+  /advance/apa@jou@room-/apa@total/apa@rowhead}
+/def/apa@jou@pieces{%
+  /apa@jou@measure{/apa@total/apa@jou@note}%
+  /ifdim/apa@total/apa@rows>/apa@jou@room
+    /apa@jou@measure/z@
+    % Rows that would fit without the note leave their last one to go with it
+    /ifdim/apa@total/apa@rows>/apa@jou@room/else
+      /apa@jou@room=/dimexpr/apa@total/apa@rows-1pt/relax
+    /fi
+    /setbox/apa@piece/vsplit/apa@rows to/apa@jou@room
+    /ifvoid/apa@rows % one row left, and too tall: warned of (/apatoolall)
+      /global/setbox/apa@rows/vbox{/unvbox/apa@piece}%
+      /let/apa@jou@next/apa@jou@lastpiece
+    /else
+      /apa@jou@setpiece
+      /apa@jou@float{tbp}/apa@piece{}%
+      /global/setbox/apa@rows/vbox{/unvbox/apa@rows}%
+      /apa@jou@setpart/apa@jou@title/@setminipage
+        /let/apakeepnumber/relax
+        /apafloattitle{/apa@jou@continued}%
+      /apa@jou@titleend
+      /let/apa@jou@next/apa@jou@pieces
+    /fi
+  /else
+    /let/apa@jou@next/apa@jou@lastpiece
+  /fi
+  /apa@jou@next}
+/def/apa@jou@lastpiece{%
+  /setbox/apa@piece/box/apa@rows
+  /apa@jou@setpiece
+  /apa@jou@float{tbp}/apa@piece{/unvbox/apa@jou@note}}
+% The table's head over some of its rows, as far in as the whole table is
+% set, and scaled down if the table was
+/def/apa@jou@setpiece{%
+  /setbox/apa@piece/hbox{/kern/apa@jou@inset
+    /vbox{/unvcopy/apa@rowhead/unvbox/apa@piece}}%
+  /ifnum/apa@jou@scaled=1
+    /setbox/apa@piece/hbox{/resizebox{/apa@jou@width}{!}{/box/apa@piece}}%
+  /fi}
+/makeatother
+
+% A table too tall for the page is cut between its rows (/apajoufitbegin), but
+% not one a package writes as anything but a longtable, or a row taller than
+% the page. A float is one box, and what of it is taller than the page is
+% set past the foot and lost. Latex says "Float too large for page", but only in its log,
+% which quarto deletes, and under batchmode not on the terminal. So a table's
+% float too tall for the page is named on the terminal, which quarto shows:
+% /scrollmode lets the message out, and the mode it was in comes back after.
+% Every table float comes through /@endfloatbox, float's [H] and table* among
+% them. Only journal mode sets tables in floats (floatlatex.lua). It is said
+% on each run of latex, and in lines short enough for the terminal not to cut.
+% typst-template.typ's apatoolall says the same (tests/jou-table-tall.qmd).
+/makeatletter
+/newcommand{/apaterminal}[1]{%
+  /edef/apa@interaction{/the/interactionmode}%
+  /scrollmode/typeout{#1}/interactionmode=/apa@interaction/relax}
+/newcommand{/apatoolall}{%
+  /def/apa@float{table}%
+  /ifx/@captype/apa@float
+    /ifdim/dimexpr/ht/@currbox+/dp/@currbox/relax>/dimexpr/textheight+1pt/relax
+      /apaterminal{WARNING (apaquarto): Table /apa@floatnumber/space is taller than a
+        page, and its end is missing.^^J%
+        It could not be broken between its rows. Split it into two tables,^^J%
+        or use another documentmode.}%
+    /fi
+  /fi}
+/AtBeginDocument{/g@addto@macro/@endfloatbox{/apatoolall}}
+/makeatother
+
+% --- Displayed equations -----------------------------------------------------
+% A displayed equation is set a line under the text above it and a line over
+% the text below, numbered or not, in every mode, as typst sets one
+% (tests/layout-equation.qmd, tests/layout-equation-document.qmd). The .pdf
+% had set it two lines down and a line and a half above the next.
+%
+% Two things put it there. The article class's display skips, 12pt and more
+% on either side at 12pt, are space beyond the line the equation stands on,
+% which a double-spaced paper has no use for; /normalsize sets them afresh
+% every time it is called, so they are taken off there. And pandoc writes
+% every display as a paragraph of its own, numbered ones in amsmath's
+% equation and unnumbered ones between /[ and /], which amsmath makes
+% equation*. Started between paragraphs, a display first opens a paragraph,
+% and the empty line that paragraph starts with is a whole line above the
+% equation. /apadisplaystart takes that line back before the display opens
+% it. Not inside a box or a table cell (/ifinner), and not where a list
+% item's label or a run-in heading is waiting to start the paragraph, which
+% would be pulled up over the line above.
+%
+% With the skips gone, a display taller than a line --- a fraction over a
+% sum --- was kept clear of the text only as TeX keeps any two lines clear,
+% by /lineskip, 1pt, where typst keeps it as clear as a short one, about
+% 13pt of white in a manuscript. Raising /lineskip everywhere moved headings
+% and figures too, so it is raised around a display alone, to what keeps a
+% display as clear as a line of text keeps the next (/apadisplayclear: the
+% line spacing less a capital's height and a descender's depth), and the
+% display stays on the line wherever that is room enough
+% (tests/layout-equation.qmd). Above, inside the display's own group: a
+% display that opens a paragraph follows the empty line /apadisplaystart
+% takes back, whose depth is none, so a descender's depth is added there.
+% Below, the next line's distance is settled when that line is set, after
+% the group: /apadisplayafter ends the paragraph the display leaves open
+% (empty, or the text that runs on after it, which goes on unindented, as it
+% would have) and sets /prevdepth so that the next line stands that far
+% below the display and no nearer.
+/makeatletter
+/expandafter/g@addto@macro/csname normalsize /endcsname{%
+  /setlength{/abovedisplayskip}{0pt}%
+  /setlength{/belowdisplayskip}{0pt}%
+  /setlength{/abovedisplayshortskip}{0pt}%
+  /setlength{/belowdisplayshortskip}{0pt}}
+/newcommand{/apadisplayclear}{%
+  /dimexpr/baselineskip-/fontcharht/font`H-/fontchardp/font`g/relax}
+/newcommand{/apadisplaystart}{%
+  /ifvmode
+    /ifinner/else/if@inlabel/else/if@noskipsec/else
+      /vskip-/baselineskip
+    /fi/fi/fi
+    /lineskip=/dimexpr/apadisplayclear+/fontchardp/font`g/relax
+  /else
+    /lineskip=/apadisplayclear
+  /fi
+  /lineskiplimit=/lineskip}
+/newcommand{/apadisplayafter}{%
+  /ifhmode
+    /par
+    /ifdim/prevdepth>-1000pt
+      /ifdim/dimexpr/baselineskip-/prevdepth-/fontcharht/font`H/relax
+          </apadisplayclear
+        /prevdepth=/dimexpr/baselineskip-/fontcharht/font`H-/apadisplayclear/relax
+      /fi
+    /fi
+    /noindent
+  /fi}
+% amsmath's displays, each started with /apadisplaystart. At the start of
+% the document, after every package that redefines them has done so.
+/AtBeginDocument{%
+  /@for/apa@display:=equation,equation*,align,align*,gather,gather*,%
+      multline,multline*,flalign,flalign*/do{%
+    /@ifundefined{/apa@display}{}{%
+      /expandafter/let/csname apa@plain@/apa@display/expandafter/endcsname
+        /csname/apa@display/endcsname
+      /expandafter/edef/csname/apa@display/endcsname{%
+        /noexpand/apadisplaystart
+        /expandafter/noexpand/csname apa@plain@/apa@display/endcsname}%
+      /AddToHook{env//apa@display/after}{/apadisplayafter}}}}
+/makeatother
+
+% --- Headings ---------------------------------------------------------------
+% titlespacing rather than titlespacing*: the starred form takes the indent off
+% the paragraph that follows a heading, which is latex's habit and not APA's.
+% APA indents the first line of every paragraph, the one under a heading along
+% with the rest.
+% The five APA levels. One to three are their own paragraphs; four and five run
+% into the text that follows them, which is why they are set as runin.
+% Numbering is off: APA headings are never numbered.
+%
+% No space is added above or below a heading: APA sets one on a line of its
+% own in the line spacing of the text around it, as typst does. The space
+% above was /baselineskip, which titlesec adds on top of the line spacing,
+% so every heading stood a blank line below the text before it, 49pt from it
+% in a manuscript where the lines are 24pt apart (tests/layout-manuscript.qmd).
+/setcounter{secnumdepth}{-1}
+
+/titleformat{/section}[block]
+  {/normalfont/bfseries/centering}{}{0pt}{}
+/titlespacing{/section}{0pt}{0pt}{0pt}
+
+/titleformat{/subsection}[block]
+  {/normalfont/bfseries/raggedright}{}{0pt}{}
+/titlespacing{/subsection}{0pt}{0pt}{0pt}
+
+/titleformat{/subsubsection}[block]
+  {/normalfont/bfseries/itshape/raggedright}{}{0pt}{}
+/titlespacing{/subsubsection}{0pt}{0pt}{0pt}
+
+% No [.] suffix: apaheader.lua has already put a full stop at the end of a
+% level four or five heading, and only when the heading did not end in one
+% already. A stop added here as well doubled every one of them, and turned a
+% heading ending in a question mark into "...?.".
+/titleformat{/paragraph}[runin]
+  {/normalfont/bfseries}{}{0pt}{}
+/titlespacing{/paragraph}{/parindent}{0pt}{0.5em}
+
+/titleformat{/subparagraph}[runin]
+  {/normalfont/bfseries/itshape}{}{0pt}{}
+/titlespacing{/subparagraph}{/parindent}{0pt}{0.5em}
+
+% Journal mode sets levels one to three the way the Journal of Educational
+% Psychology does (measured from its pages; JEP.pdf at the repository root):
+% a point larger than the body and on a line a point deeper, so 11pt on 13pt
+% over the 10pt on 12pt body, with 26pt from the baseline above to the
+% heading's and 18pt from the heading's to the first line under it.
+% titlespacing adds to the heading's own 13pt line above and the body's 12pt
+% line below, so those are 13pt and 6pt here. typst-template.typ sets the
+% same in its jou layout.
+% Both values are expanded before /fontsize sees them: /fontsize keeps its own
+% workings in /@tempdimb, and handed /the/@tempdimb it read back the new size
+% as the line, setting the heading solid.
+/makeatletter
+/newcommand{/apajouheadingfont}{%
+  /@tempdima=/f@size pt/advance/@tempdima by 1pt
+  /@tempdimb=/f@baselineskip/advance/@tempdimb by 1pt
+  /edef/apa@headingfont{/noexpand/fontsize{/the/@tempdima}{/the/@tempdimb}}%
+  /apa@headingfont/selectfont}
+/makeatother
+/newcommand{/apajouheadings}{%
+  /titleformat{/section}[block]
+    {/normalfont/apajouheadingfont/bfseries/centering}{}{0pt}{}%
+  /titlespacing{/section}{0pt}{13pt}{6pt}%
+  /titleformat{/subsection}[block]
+    {/normalfont/apajouheadingfont/bfseries/raggedright}{}{0pt}{}%
+  /titlespacing{/subsection}{0pt}{13pt}{6pt}%
+  /titleformat{/subsubsection}[block]
+    {/normalfont/apajouheadingfont/bfseries/itshape/raggedright}{}{0pt}{}%
+  /titlespacing{/subsubsection}{0pt}{13pt}{6pt}}
+
+% --- Title page -------------------------------------------------------------
+% The title itself, bold and centred, set a third of the way down the page in
+% manuscript mode and at the top of the body otherwise.
+/newcommand{/apatitle}[1]{%
+  {/centering/bfseries #1/par}}
+
+% The authors and their affiliations, centred under the title.
+/newenvironment{apaauthor}
+  {/par/centering}
+  {/par}
+
+% A title-page heading: Author Note, Abstract, Impact Statement. Centred and
+% bold, like a level-one heading, but not part of the document's outline.
+/newcommand{/apatitlepageheading}[1]{%
+  {/centering/bfseries #1/par}}
+
+% The first paragraph of the abstract and of the impact statement, which APA
+% sets flush left rather than indented.
+/newenvironment{apanoindent}
+  {/par/setlength{/parindent}{0pt}}
+  {/par}
+
+% --- Figures and tables -----------------------------------------------------
+% APA puts the number above the title, the title above the figure, and the note
+% below it, all flush left. The blocks arrive already in that order, so these
+% only set them.
+%
+% A table outside journal mode is set in the text flow, where no float keeps
+% its number and title with it, so neither may be parted from what follows,
+% nor a title of two lines split between pages.
+% The number a float is given, "A1" in an appendix, is kept for /apatoolall,
+% which names the float after its group has ended.
+/makeatletter
+/newcommand{/apakeepnumber}{/xdef/apa@floatnumber{/@currentlabel}}
+/makeatother
+/newcommand{/apafloattitle}[1]{%
+  /apakeepnumber
+  {/par/noindent/bfseries #1/par/nopagebreak}}
+/newcommand{/apafloatcaption}[1]{%
+  {/par/noindent/itshape/interlinepenalty10000 #1/par/nopagebreak}}
+
+% /nopagebreak cannot keep such a table with its title, because longtable
+% breaks the page itself: before it starts it asks whether its head and first
+% row fit on what is left of the page, and if not it ends the page there,
+% leaving the title and caption alone at its foot. So floatlatex.lua sets the
+% title and caption (with the label and the list-of-tables line, whose anchors
+% belong with them) in a box between /apatablekeep and /apatablekeepend, and
+% the page is ended ahead of them unless there is room for them and three lines
+% more, the space a table's head and first row take.
+%
+% The room is measured rather than guessed in lines. Fourteen lines, a guess
+% that would allow for most tables whole, is half a double-spaced page, and in
+% tests/layout-table-keep.qmd it sent most tables to the next page.
+%
+% The box begins from the depth of the line above it, so that the title is set
+% the same distance under that line as it would have been without the box, and
+% the line after the box is spaced from the caption's last line the same way.
+%
+% A figure set in the text flow, as a manuscript's is, is kept together the
+% same way: its title, caption and picture are boxed and measured, and the
+% page is ended ahead of them unless there is room for them and the first two
+% lines of the note, which follows the picture with no break allowed between.
+% The rest of the note may run on to the next page. In an [H] float the note
+% could not: a figure and note taller than the page had the end of the note
+% set past the foot of the page and cut off (wjschne/apaquarto#171,
+% tests/layout-figure-note-break.qmd).
+%
+% /apakeepend takes the room to ask for beyond the box: three lines for a
+% table, two for a figure with a note, none for a figure without one.
+/newsavebox{/apatablekeepbox}
+/newlength{/apatablekeepdepth}
+/newcommand{/apatablekeep}{%
+  /par/setlength{/apatablekeepdepth}{/prevdepth}%
+  /setbox/apatablekeepbox/vbox/bgroup/prevdepth/apatablekeepdepth}
+/newcommand{/apakeepend}[1]{%
+  /par/global/apatablekeepdepth/prevdepth/egroup
+  % A penalty no page may break at, which hands what is waiting to the page
+  % so that /pagetotal counts it.
+  /penalty10000
+  % What was handed over may already overfill the page, with the page's break
+  % still to come at an earlier line. A forced break here would then fire
+  % twice: once at that earlier line, and again on a page holding only what
+  % followed it (an anchor, say), which came out blank. A break allowed here
+  % instead lets the overfull page go first, and the box starts the next page.
+  % Nothing is measured after that break: the output routine that ends the
+  % page has not run by then, and /pagetotal still holds the overfull page.
+  /ifdim/pagetotal>/pagegoal
+    /penalty0
+  /else/ifdim/dimexpr/ht/apatablekeepbox+/dp/apatablekeepbox+#1/relax
+      >/dimexpr/pagegoal-/pagetotal/relax
+    /vfil/penalty-10000
+  /fi/fi
+  /unvbox/apatablekeepbox
+  /prevdepth/apatablekeepdepth}
+/newcommand{/apatablekeepend}{/apakeepend{3/baselineskip}}
+% A figure's: the note's first two lines, held to the picture.
+/newcommand{/apafigurekeepend}{/apakeepend{2/baselineskip}/nopagebreak}
+
+% The blank line APA leaves between a figure's title and the figure itself.
+%
+% 1.2em, which is one line of text at the ordinary leading ratio and comes to
+% the 14 points apa7 leaves there. Not normalbaselineskip: in a double-spaced
+% document that is the stretched leading, twice as much, and it opened a gap
+% ten points wider than apaquarto-pdf's.
+%
+% Figures only. A table follows its title immediately, and apa7 in fact leaves
+% a little less room there than this format already does.
+%
+% Measured from the caption's baseline: TeX puts the picture under the depth
+% of the line above it, so a caption whose last line had a p or a g in it
+% stood 2pt further off its picture than one that had none. 20pt from the
+% baseline to the picture, as in typst (tests/layout-figure-space.qmd).
+/newcommand{/apafigureskip}{%
+  /par/ifdim/prevdepth>0pt/vskip-/prevdepth/prevdepth=0pt/fi
+  /vspace{1.2em}}
+/newenvironment{apafloatnote}
+  {/par/setlength{/parindent}{0pt}/noindent}
+  {/par}
+
+% The air between the rule at the foot of a table and the note under it.
+%
+% Half an em, which is what apa7 leaves there. Without it the note's first line
+% comes within a point of the rule and reads as one more row of the table.
+% This was a journal-mode setting while a longtable inside a float was silently
+% dropping the rule that closes it in every other mode; with that rule back,
+% every mode needs the air under it.
+%
+% The gap is written by floatlatex.lua, which knows a table from a figure. A
+% figure's note follows the picture, which needs no rule cleared.
+% The line spacing of a table's rows, double by default, the body's, which APA
+% allows beside one-and-a-half and single. table-spacing, or a journal or doc
+% mode, asks for one of the others, which formatlatex.lua writes here as
+% setspace's stretch for it: 1 or 1.25. floatlatex.lua sets a table pandoc writes in a group that takes this
+% spacing, and the title, caption and note around it keep the body's. A table
+% a package writes in latex of its own keeps its own spacing.
+/newcommand{/apatablestretch}{1.667}
+/newcommand{/apatablespacing}{/setstretch{/apatablestretch}/selectfont}
+
+/newlength{/apatablenotegap}
+/setlength{/apatablenotegap}{0.5em}
+/newcommand{/apatablenoteskip}{/par/vspace{/apatablenotegap}}
+
+% A panel of a multipanel figure: its label above it, and its own note centred
+% underneath, both set inside the panel's own column rather than across the
+% figure the way the figure's note is.
+%
+% A minipage starts a fresh vertical list and works out its baseline skip from
+% the font as it stands, which is the unstretched one: the label and the note
+% came out single spaced inside a document set double. /selectfont asks for the
+% skip to be worked out again, and /baselinestretch is still whatever the
+% document set, so the panel is spaced like the rest of the text.
+/newenvironment{apapanel}[1]
+  {/begin{minipage}[t]{#1/linewidth}/selectfont/centering}
+  {/end{minipage}}
+/newcommand{/apapanellabel}[1]{%
+  {/par/noindent #1/par/smallskip}}
+/newenvironment{apapanelnote}
+  {/par/smallskip/setlength{/parindent}{0pt}/centering}
+  {/par}
+
+% --- References -------------------------------------------------------------
+% A hanging indent of half an inch, which is what the reference list wants and
+% what quarto's csl div is given here.
+/newenvironment{apareferences}
+  {/par/setlength{/parindent}{0pt}%
+   /everypar{/hangindent=0.5in/hangafter=1}}
+  {/par}
+
+% Quarto sets the reference list as its own CSLReferences list, which hangs its
+% entries by cslhangindent and not by the environment above. That length is
+% 1.5em out of the box, about two fifths of what APA asks for, so it is given
+% the half inch apa7 uses. Guarded: a document with no bibliography never
+% defines it.
+/makeatletter
+/@ifundefined{cslhangindent}{}{/setlength{/cslhangindent}{0.5in}}
+/makeatother
+
+% --- A dissertation's line spacing ------------------------------------------
+% The Graduate School sets the body of a dissertation double spaced, but a
+% block quotation and the entries of the reference list single spaced, with a
+% double space between one entry and the next. Set for thesis mode by
+% formatlatex.lua.
+
+% Single spacing, and with it the space that has to stand between two entries
+% for them to read as double spaced: the skip the document is set with, less
+% the skip a single-spaced entry takes. /selectfont is what asks for the skip
+% to be worked out again --- setspace folds the stretch into the size command,
+% so /setstretch on its own leaves /baselineskip as it was.
+%
+% /setstretch rather than /singlespacing, which is /setstretch and a bare
+% /vskip/baselineskip after it, its "correction for coming into singlespace".
+% That skip is a line of space wherever this is used, and every one of them is
+% somewhere a line of space does not belong: under the heading of a reference
+% list, over a block quotation, and between the page column of a table of
+% contents and its first entry.
+/newlength{/apathesisentrysep}
+/newcommand{/apathesissingle}{%
+  /setlength{/apathesisentrysep}{/baselineskip}%
+  /setstretch{1}/selectfont
+  /addtolength{/apathesisentrysep}{-/baselineskip}}
+
+% Block quotations. Every mode but a dissertation indents one on the left
+% only and runs it to the margin on the right, as the .docx, the .html and
+% typst do. LaTeX's own
+% quote takes the 2.5em of /leftmargini on both sides. /parsep is the space a
+% list puts between its paragraphs, a few points more than the line spacing,
+% which set the paragraphs of a quotation, and the attribution under it,
+% further apart than the lines of the text around it.
+%
+% A manuscript, a student paper and a document indent half an inch, and set
+% no space above or below a quotation beyond the lines it is on, which is how
+% typst sets one (tests/layout-manuscript.qmd, tests/layout-document.qmd).
+% LaTeX's list puts its /topsep and /partopsep above and below, which stood a
+% quotation 37pt from the text on either side, against a line of 24.
+/newcommand{/apaquote}{%
+  /renewenvironment{quote}
+    {/list{}{/leftmargin=0.5in/rightmargin=0pt/parsep=0pt
+       /topsep=0pt/partopsep=0pt}/item/relax}
+    {/endlist}}
+
+% Bulleted and numbered lists, in every mode, stand a line from the text
+% around them and set their items a line apart, as typst does
+% (tests/layout-manuscript.qmd, tests/layout-document.qmd,
+% tests/layout-journal.qmd, tests/layout-thesis.qmd). LaTeX's /topsep and
+% /partopsep stood a list 37pt from the text on either side in a manuscript,
+% against a line of 24 (35 in a dissertation, 22 against 12 in a journal),
+% and /itemsep and /parsep set the items of a loose list (one with blank
+% lines between its items) 34pt apart. enumitem
+% sets these for itemize, enumerate and description alone; zeroing them in
+% /@listi would reach every environment built on a trivlist (center,
+% verbatim, theorems) too.
+/newcommand{/apalists}{%
+  /RequirePackage{enumitem}%
+  /setlist{topsep=0pt,partopsep=0pt,itemsep=0pt,parsep=0pt}}
+
+% In every mode, bulleted and numbered lists are indented as a word
+% processor's list function indents them, which is what APA asks for: the
+% bullet or number a quarter inch in, flush left, and the text, and any line
+% it runs on to, at half an inch, each level nested half an inch further, as
+% in the .docx and typst (tests/layout-manuscript.qmd). LaTeX's own set the
+% label flush right against text 2.5em in. Description lists keep their own.
+/newcommand{/apalistindent}{%
+  /RequirePackage{enumitem}%
+  /setlist[itemize]{leftmargin=0.5in,labelwidth=0.25in,labelsep=0pt,
+    itemindent=0pt,align=left}%
+  /setlist[enumerate]{leftmargin=0.5in,labelwidth=0.25in,labelsep=0pt,
+    itemindent=0pt,align=left}}
+
+% A journal indents 16pt (measured from quote.pdf, a Group Dynamics article),
+% which is how the APA journals set one. typst-template.typ's jou layout does
+% the same.
+/newcommand{/apajouquote}{%
+  /renewenvironment{quote}
+    {/list{}{/leftmargin=16pt/rightmargin=0pt/parsep=0pt}/item/relax}
+    {/endlist}}
+
+% The dash attribution a block quotation can end with (apaquote.lua): set
+% against the right edge of the quotation, with no first-line indent. The
+% indent is taken off with /parindent rather than /noindent: pandoc writes a
+% blank line after /begin, and a paragraph /noindent had already opened ended
+% there empty, which set a blank line between the quotation and its
+% attribution.
+/newenvironment{apaquoteattribution}
+  {/par/raggedleft/setlength{/parindent}{0pt}}
+  {/par}
+
+% A dissertation indents half an inch on both sides, which the Graduate
+% School asks for though APA does not, and single spaces, and stands a double
+% space (24pt, baseline to baseline) between the quotation and the body on
+% either side, as typst does. The list's /topsep stood on top of that: above,
+% it was added to the quotation's single spacing, and below to the body's
+% double spacing, which set the quotation 28pt under the line above and the
+% next line 37pt under it (tests/layout-thesis.qmd). Single spacing is set
+% before the list adds its space, so /topsep is the difference between double
+% and single (/apathesisentrysep), and nothing is added below, where the
+% body's own spacing is a double space already.
+/makeatletter
+/newcommand{/apathesisquote}{%
+  /renewenvironment{quote}
+    {/list{}{/leftmargin=0.5in/rightmargin=0.5in/parsep=0pt/partopsep=0pt
+       /apathesissingle/topsep=/apathesisentrysep}%
+     /item/relax}
+    {/@topsepadd=/z@/endlist}}
+/makeatother
+
+% Quarto writes the reference list as pandoc's CSLReferences list, whose
+% entries are the items of a LaTeX list. The spacing is appended to what that
+% environment does rather than run ahead of it, because the list sets
+% /itemsep itself, from the entry spacing quarto passes, which is zero.
+% /@outerparskip is set there too. A list that opens directly under a heading
+% is given no top separation at all --- LaTeX leaves the space to the heading
+% --- and takes /@outerparskip less /parskip instead, so that is where the
+% space for the entry opening the list goes: it stands as far below the
+% heading as the entries stand from one another, which is what the other three
+% formats do. Guarded: a document with no bibliography never defines the
+% environment.
+/makeatletter
+/newcommand{/apathesisreferences}{%
+  /@ifundefined{CSLReferences}{}{%
+    /apptocmd{/CSLReferences}%
+      {/apathesissingle
+       /setlength{/itemsep}{/apathesisentrysep}%
+       /advance/@outerparskip/apathesisentrysep}{}{}}}
+/makeatother
+
+% A numbered note: single spaced, which setspace already sets a footnote, with
+% its first line indented half an inch and a double space between one note and
+% the next. /footnotesep is the height of the strut each note opens with, and
+% a note stands that far below the depth of the note before it, so two of the
+% note's own lines less that depth is what leaves a double space between them.
+% Worked out at /footnotesize with the stretch taken off, which is the size a
+% note is set at and the spacing setspace gives it.
+/makeatletter
+/newcommand{/apathesisnotes}{%
+  /renewcommand/@makefntext[1]{%
+    /setlength{/parindent}{0.5in}%
+    /indent/@makefnmark/,##1}%
+  {/apathesissingle/footnotesize
+   /global/footnotesep=/dimexpr 2/baselineskip - /dp/strutbox/relax}}
+/makeatother
+
+% Widows and orphans are to be avoided, so a page breaks neither after the
+% first line of a paragraph nor before its last.
+/newcommand{/apathesispenalties}{%
+  /widowpenalty=10000
+  /clubpenalty=10000
+  /displaywidowpenalty=10000}
+
+% A published article hangs its references by the same amount it indents the
+% first line of a paragraph by, which is a good deal less than the half inch a
+% manuscript takes: half an inch of a column this narrow leaves the turned
+% lines of an entry with little room to run in. apaquarto's typst format sets
+% the hanging indent to joufirstlineindent in journal mode for the same
+% reason, and the two lengths come to within a fifth of a point of each other.
+% Set for jou by formatlatex.lua.
+/makeatletter
+/newcommand{/apajouhangindent}{%
+  /@ifundefined{cslhangindent}{}{/setlength{/cslhangindent}{/apajouparindent}}}
+/makeatother
+
+% --- Document mode ------------------------------------------------------------
+% documentmode: doc, a plain continuous document set the way apaquarto's typst
+% format sets one (typst-template.typ, the doc preset and the apadoc helpers):
+% no title page and no running head, the page number at the foot of every
+% page, the body justified and a little more open than single spaced, the
+% title large and unemphasised, the abstract inset, and the author note at the
+% foot of the first page. formatlatex.lua lays the front matter out for it.
+
+% The first-line indent, a quarter of an inch, which typst's docfirstlineindent
+% is. References hang by the same amount.
+/newlength{/apadocparindent}
+/setlength{/apadocparindent}{0.25in}
+
+% The page and the lines. 22pt from one baseline to the next at 12pt, which is
+% what typst's 14pt leading comes to (tests/layout-document.qmd): 1.517 times
+% the 14.5pt the article class sets a 12pt line on. A stretch rather than a
+% length, so that a document set at another size keeps the proportion.
+%
+% The page number at the centre of the foot and nothing in the head, on every
+% page. The rule over the author note, and over any other note, a third of
+% the measure, which is what typst draws.
+%
+% Displayed equations are set a line from the text in every mode (see
+% Displayed equations, above).
+/makeatletter
+/newcommand{/apadocument}{%
+  /setstretch{1.517}%
+  /fancyhf{}%
+  /fancyfoot[C]{/thepage}%
+  /renewcommand{/footnoterule}{%
+    /kern-3/p@/hrule/@width.33/columnwidth/@height.5/p@/kern2.6/p@}%
+  /@ifundefined{cslhangindent}{}{/setlength{/cslhangindent}{/apadocparindent}}}
+/makeatother
+
+% Justified, with the quarter-inch indent. Written into the body, as the
+% journal's indent is (/apajournalindent): the preamble's half inch would
+% undo a preamble setting.
+/newcommand{/apadocindent}{%
+  /setlength{/JustifyingParindent}{/apadocparindent}%
+  /justifying
+  /setlength{/parindent}{/apadocparindent}}
+
+% The title. There is no title page for a bold title to head, and a bold title
+% over the first paragraph of a continuous document reads as one more heading,
+% so it is marked out by its size: 17.28pt, 1.44 times the body, centred and
+% regular, as typst's doctitlesize.
+/newlength{/apadoctitlesize}
+/setlength{/apadoctitlesize}{1.44em}
+/newcommand{/apadoctitle}[1]{%
+  {/centering/fontsize{/apadoctitlesize}{1.2/apadoctitlesize}/selectfont
+   #1/par}%
+  /vspace{15pt}}
+
+% The abstract and the impact statement, inset from both margins to 77 per
+% cent of the measure so that they do not read as more of the body, and two
+% lines' worth of space after each, as typst's apadocabstract and
+% apadocabstractgap. Their first lines are not indented.
+/newenvironment{apadocabstract}
+  {/list{}{/leftmargin=0.115/linewidth/rightmargin=/leftmargin
+     /topsep=0pt/partopsep=0pt/parsep=0pt/itemsep=0pt
+     /itemindent=0pt/listparindent=/apadocparindent}%
+   /item/relax}
+  {/endlist/vspace{0.62/baselineskip}}
+
+% The author note, at the foot of the first page as a footnote with no mark
+% and no number, since APA's author note carries none. A footnote rather than
+% a float because a footnote stays on the page it is raised on, which is the
+% first. Set at 8.47pt on 10pt, the size typst gives it, with the body's
+% first-line indent and a line of space between its paragraphs. The ORCID
+% lines, the paragraphs on changes and disclosures, the CRediT statement and
+% the correspondence paragraph are its paragraphs; its heading is dropped.
+/makeatletter
+/newcommand{/apadocauthornote}[1]{%
+  /begingroup
+  /renewcommand{/thefootnote}{}%
+  /renewcommand{/@makefntext}[1]{%
+    /fontsize{8.47}{10}/selectfont
+    /setlength{/parindent}{/apadocparindent}%
+    /setlength{/parskip}{10pt}%
+    ##1}%
+  /footnotetext{#1}%
+  /endgroup}
+/makeatother
+/usepackage{fontspec}
+/usepackage{multirow}
+/usepackage{multicol}
+/usepackage{colortbl}
+/usepackage[normalem]{ulem}
+/usepackage{hhline}
+/newlength/Oldarrayrulewidth
+/newlength/Oldtabcolsep
+/usepackage{longtable}
+/usepackage{array}
+/usepackage{hyperref}
+/usepackage{float}
+/usepackage{wrapfig}
+/makeatletter
+/@ifpackageloaded{float}{}{/usepackage{float}}
+/floatstyle{plain}
+/@ifundefined{c@chapter}{/newfloat{illustration}{h}{loill}}{/newfloat{illustration}{h}{loill}[chapter]}
+/floatname{illustration}{Illustration}
+/newcommand*/listofillustrations{/listof{illustration}{List of Illustrations}}
+/makeatother
+/makeatletter
+/@ifpackageloaded{caption}{}{/usepackage{caption}}
+/AtBeginDocument{%
+/ifdefined/contentsname
+  /renewcommand*/contentsname{Table of contents}
+/else
+  /newcommand/contentsname{Table of contents}
+/fi
+/ifdefined/listfigurename
+  /renewcommand*/listfigurename{List of Figures}
+/else
+  /newcommand/listfigurename{List of Figures}
+/fi
+/ifdefined/listtablename
+  /renewcommand*/listtablename{List of Tables}
+/else
+  /newcommand/listtablename{List of Tables}
+/fi
+/ifdefined/figurename
+  /renewcommand*/figurename{Figure}
+/else
+  /newcommand/figurename{Figure}
+/fi
+/ifdefined/tablename
+  /renewcommand*/tablename{Table}
+/else
+  /newcommand/tablename{Table}
+/fi
+}
+/@ifpackageloaded{float}{}{/usepackage{float}}
+/floatstyle{ruled}
+/@ifundefined{c@chapter}{/newfloat{codelisting}{h}{lop}}{/newfloat{codelisting}{h}{lop}[chapter]}
+/floatname{codelisting}{Listing}
+/newcommand*/listoflistings{/listof{codelisting}{List of Listings}}
+/makeatother
+/makeatletter
+/makeatother
+/makeatletter
+/@ifpackageloaded{caption}{}{/usepackage{caption}}
+/@ifpackageloaded{subcaption}{}{/usepackage{subcaption}}
+/makeatother
+/renewcommand{/apacontentsname}{Table of Contents}
+/renewcommand{/apalistfigurename}{List of Figures}
+/renewcommand{/apalisttablename}{List of Tables}
+/setapashorttitle{PACKAGE TABLES}
+/AtBeginDocument{/apalongtableastabular}
+/renewcommand{/apatablestretch}{1}
+/apalists
+/apalistindent
+/singlespacing
+/apatwocolumn
+/apajournalhead
+/apajoucolumnsep
+/apajoufloats
+/apajouhangindent
+/apajouheadings
+/apajouquote
+/setapaauthorline{B}
+/usepackage{bookmark}
+/IfFileExists{xurl.sty}{/usepackage{xurl}}{} % add URL line breaks if available
+/urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+/makeatletter
+/@ifundefined{xmpquote}{/newcommand{/xmpquote}[1]{#1}}{}
+/makeatother
+/hypersetup{
+  pdftitle={Tables a Package Writes},
+  pdfauthor={A B},
+  colorlinks=true,
+  linkcolor={apalink},
+  filecolor={apalink},
+  citecolor={apalink},
+  urlcolor={apalink},
+  pdfcreator={LaTeX via pandoc}}
+
+
+/author{A B}
+/date{}
+/begin{document}
+
+
+/begin{lrbox}{/apamastheadbox}%
+
+/begin{minipage}{/textwidth}
+
+/apajoutitle{
+
+Tables a Package Writes
+
+}
+
+/begin{apajoubyline}
+
+A B
+
+/apajouaffiliationsize
+
+X
+
+/end{apajoubyline}
+
+/begin{apajounarrow}
+
+/begin{apanoindent}
+
+A package's table taller than the page is cut between its rows.
+
+/end{apanoindent}
+
+/end{apajounarrow}
+
+/end{minipage}/end{lrbox}
+
+/twocolumn[/apamastheadlift/usebox{/apamastheadbox}]
+
+/thispagestyle{apajoufirstpage}
+
+/apajournalindent
+
+/begin{apajounote}
+
+Correspondence concerning this article should be addressed to A B, X
+
+/end{apajounote}
+
+A flextable is a longtable in .pdf, set in a journal's float as one box,
+and one taller than the page lost its last rows, its foot and its note.
+It is cut as a table pandoc writes is. In typst only one that spans both
+columns lost them (/hyperref[tbl-span]{Table~/ref*{tbl-span}},
+/hyperref[tbl-foot]{Table~/ref*{tbl-foot}});
+/hyperref[tbl-column]{Table~/ref*{tbl-column}} breaks there by itself.
+/hyperref[tbl-fits]{Table~/ref*{tbl-fits}} fits, and stays whole.
+
+/apajoufitbegin{H}{3}{0pt}
+
+/global/setlength{/Oldarrayrulewidth}{/arrayrulewidth}
+
+/global/setlength{/Oldtabcolsep}{/tabcolsep}
+
+/setlength{/tabcolsep}{2pt}
+
+/renewcommand*{/arraystretch}{1.5}
+
+
+
+/providecommand{/ascline}[3]{/noalign{/global/arrayrulewidth #1}/arrayrulecolor[HTML]{#2}/cline{#3}}
+
+/begin{longtable*}[c]{|p{0.75in}|p{0.75in}}
+
+
+
+/ascline{1.5pt}{666666}{1-2}
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Item}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Value}}}} //
+
+/ascline{1.5pt}{666666}{1-2}/endfirsthead
+
+/ascline{1.5pt}{666666}{1-2}
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Item}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Value}}}} //
+
+/ascline{1.5pt}{666666}{1-2}/endhead
+/endlastfoot
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Fit1}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 1}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Fit2}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 2}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Fit3}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 3}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Fit4}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 4}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Fit5}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 5}}}} //
+
+/ascline{1.5pt}{666666}{1-2}
+
+
+
+/end{longtable*}
+
+
+
+/arrayrulecolor[HTML]{000000}
+
+/global/setlength{/arrayrulewidth}{/Oldarrayrulewidth}
+
+/global/setlength{/tabcolsep}{/Oldtabcolsep}
+
+/renewcommand*{/arraystretch}{1}
+
+/apajoufitend
+
+/apajoucontinued{Table 1 (continued)}
+
+/apajoufloatbegin
+
+/setcounter{table}{0}
+
+/def/theHtable{/arabic{table}}%
+/refstepcounter{table}%
+/makeatletter/def/@currentlabel{1}/makeatother%
+/label{tbl-fits}
+
+/apafloattitle{Table 1}
+
+/apafloatcaption{Fits}
+
+/addcontentsline{lot}{table}{Table 1. Fits}
+
+/apajoufittable
+
+/apatablenoteskip
+
+/begin{apafloatnote}
+
+/emph{Note}. Fitnote.
+
+/end{apafloatnote}
+
+/apajoufloatend
+
+/apajoufitbegin{tbp}{4}{0pt}
+
+/global/setlength{/Oldarrayrulewidth}{/arrayrulewidth}
+
+/global/setlength{/Oldtabcolsep}{/tabcolsep}
+
+/setlength{/tabcolsep}{2pt}
+
+/renewcommand*{/arraystretch}{1.5}
+
+
+
+/providecommand{/ascline}[3]{/noalign{/global/arrayrulewidth #1}/arrayrulecolor[HTML]{#2}/cline{#3}}
+
+/begin{longtable*}[c]{|p{0.75in}|p{0.75in}}
+
+
+
+/ascline{1.5pt}{666666}{1-2}
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Item}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Value}}}} //
+
+/ascline{1.5pt}{666666}{1-2}/endfirsthead
+
+/ascline{1.5pt}{666666}{1-2}
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Item}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Value}}}} //
+
+/ascline{1.5pt}{666666}{1-2}/endhead
+/endlastfoot
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span1}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 1}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span2}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 2}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span3}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 3}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span4}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 4}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span5}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 5}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span6}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 6}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span7}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 7}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span8}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 8}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span9}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 9}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span10}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 10}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span11}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 11}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span12}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 12}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span13}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 13}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span14}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 14}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span15}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 15}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span16}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 16}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span17}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 17}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span18}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 18}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span19}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 19}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span20}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 20}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span21}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 21}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span22}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 22}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span23}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 23}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span24}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 24}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span25}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 25}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span26}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 26}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span27}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 27}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span28}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 28}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span29}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 29}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span30}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 30}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span31}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 31}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span32}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 32}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span33}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 33}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span34}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 34}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span35}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 35}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span36}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 36}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span37}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 37}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span38}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 38}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span39}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 39}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span40}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 40}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span41}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 41}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span42}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 42}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span43}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 43}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span44}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 44}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span45}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 45}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span46}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 46}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span47}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 47}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span48}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 48}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span49}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 49}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span50}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 50}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span51}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 51}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span52}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 52}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span53}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 53}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span54}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 54}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span55}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 55}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span56}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 56}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span57}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 57}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span58}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 58}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span59}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 59}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Span60}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 60}}}} //
+
+/ascline{1.5pt}{666666}{1-2}
+
+
+
+/end{longtable*}
+
+
+
+/arrayrulecolor[HTML]{000000}
+
+/global/setlength{/arrayrulewidth}{/Oldarrayrulewidth}
+
+/global/setlength{/tabcolsep}{/Oldtabcolsep}
+
+/renewcommand*{/arraystretch}{1}
+
+/apajoufitend
+
+/apajoucontinued{Table 2 (continued)}
+
+/apajoufloatbegin
+
+/setcounter{table}{1}
+
+/def/theHtable{/arabic{table}}%
+/refstepcounter{table}%
+/makeatletter/def/@currentlabel{2}/makeatother%
+/label{tbl-span}
+
+/apafloattitle{Table 2}
+
+/apafloatcaption{Asked to Span}
+
+/addcontentsline{lot}{table}{Table 2. Asked to Span}
+
+/apajoufittable
+
+/apatablenoteskip
+
+/begin{apafloatnote}
+
+/emph{Note}. Spannote.
+
+/end{apafloatnote}
+
+/apajoufloatend
+
+/apajoufitbegin{H}{3}{0pt}
+
+/global/setlength{/Oldarrayrulewidth}{/arrayrulewidth}
+
+/global/setlength{/Oldtabcolsep}{/tabcolsep}
+
+/setlength{/tabcolsep}{2pt}
+
+/renewcommand*{/arraystretch}{1.5}
+
+
+
+/providecommand{/ascline}[3]{/noalign{/global/arrayrulewidth #1}/arrayrulecolor[HTML]{#2}/cline{#3}}
+
+/begin{longtable*}[c]{|p{0.75in}|p{0.75in}}
+
+
+
+/ascline{1.5pt}{666666}{1-2}
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Item}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Value}}}} //
+
+/ascline{1.5pt}{666666}{1-2}/endfirsthead
+
+/ascline{1.5pt}{666666}{1-2}
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Item}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Value}}}} //
+
+/ascline{1.5pt}{666666}{1-2}/endhead
+/endlastfoot
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col1}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 1}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col2}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 2}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col3}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 3}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col4}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 4}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col5}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 5}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col6}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 6}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col7}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 7}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col8}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 8}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col9}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 9}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col10}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 10}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col11}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 11}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col12}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 12}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col13}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 13}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col14}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 14}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col15}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 15}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col16}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 16}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col17}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 17}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col18}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 18}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col19}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 19}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col20}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 20}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col21}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 21}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col22}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 22}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col23}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 23}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col24}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 24}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col25}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 25}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col26}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 26}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col27}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 27}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col28}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 28}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col29}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 29}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col30}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 30}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col31}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 31}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col32}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 32}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col33}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 33}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col34}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 34}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col35}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 35}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col36}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 36}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col37}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 37}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col38}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 38}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col39}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 39}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col40}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 40}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col41}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 41}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col42}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 42}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col43}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 43}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col44}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 44}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col45}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 45}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col46}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 46}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col47}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 47}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col48}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 48}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col49}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 49}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col50}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 50}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col51}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 51}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col52}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 52}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col53}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 53}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col54}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 54}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col55}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 55}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col56}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 56}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col57}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 57}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col58}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 58}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col59}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 59}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Col60}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 60}}}} //
+
+/ascline{1.5pt}{666666}{1-2}
+
+
+
+/end{longtable*}
+
+
+
+/arrayrulecolor[HTML]{000000}
+
+/global/setlength{/arrayrulewidth}{/Oldarrayrulewidth}
+
+/global/setlength{/tabcolsep}{/Oldtabcolsep}
+
+/renewcommand*{/arraystretch}{1}
+
+/apajoufitend
+
+/apajoucontinued{Table 3 (continued)}
+
+/apajoufloatbegin
+
+/setcounter{table}{2}
+
+/def/theHtable{/arabic{table}}%
+/refstepcounter{table}%
+/makeatletter/def/@currentlabel{3}/makeatother%
+/label{tbl-column}
+
+/apafloattitle{Table 3}
+
+/apafloatcaption{In a Column}
+
+/addcontentsline{lot}{table}{Table 3. In a Column}
+
+/apajoufittable
+
+/apatablenoteskip
+
+/begin{apafloatnote}
+
+/emph{Note}. Colnote.
+
+/end{apafloatnote}
+
+/apajoufloatend
+
+/apajoufitbegin{tbp}{4}{0pt}
+
+/global/setlength{/Oldarrayrulewidth}{/arrayrulewidth}
+
+/global/setlength{/Oldtabcolsep}{/tabcolsep}
+
+/setlength{/tabcolsep}{2pt}
+
+/renewcommand*{/arraystretch}{1.5}
+
+
+
+/providecommand{/ascline}[3]{/noalign{/global/arrayrulewidth #1}/arrayrulecolor[HTML]{#2}/cline{#3}}
+
+/begin{longtable*}[c]{|p{0.75in}|p{0.75in}}
+
+
+
+/ascline{1.5pt}{666666}{1-2}
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Item}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Value}}}} //
+
+/ascline{1.5pt}{666666}{1-2}/endfirsthead
+
+/ascline{1.5pt}{666666}{1-2}
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Item}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Value}}}} //
+
+/ascline{1.5pt}{666666}{1-2}/endhead
+
+
+
+/multicolumn{2}{>{/raggedright}m{/dimexpr 1.5in+2/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Footline.}}}} //
+
+/endlastfoot
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot1}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 1}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot2}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 2}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot3}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 3}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot4}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 4}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot5}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 5}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot6}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 6}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot7}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 7}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot8}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 8}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot9}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 9}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot10}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 10}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot11}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 11}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot12}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 12}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot13}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 13}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot14}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 14}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot15}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 15}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot16}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 16}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot17}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 17}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot18}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 18}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot19}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 19}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot20}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 20}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot21}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 21}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot22}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 22}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot23}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 23}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot24}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 24}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot25}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 25}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot26}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 26}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot27}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 27}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot28}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 28}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot29}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 29}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot30}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 30}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot31}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 31}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot32}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 32}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot33}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 33}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot34}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 34}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot35}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 35}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot36}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 36}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot37}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 37}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot38}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 38}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot39}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 39}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot40}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 40}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot41}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 41}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot42}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 42}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot43}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 43}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot44}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 44}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot45}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 45}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot46}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 46}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot47}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 47}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot48}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 48}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot49}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 49}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot50}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 50}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot51}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 51}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot52}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 52}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot53}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 53}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot54}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 54}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot55}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 55}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot56}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 56}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot57}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 57}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot58}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 58}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot59}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 59}}}} //
+
+
+
+
+
+/multicolumn{1}{>{/raggedright}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} Foot60}}}} & /multicolumn{1}{>{/raggedleft}m{/dimexpr 0.75in+0/tabcolsep}}{/advance/leftskip by 5.0pt/relax /advance/rightskip by 5.0pt/relax /setlength{/baselineskip}{12.65bp}/textcolor[HTML]{000000}{/fontsize{11}{12.65}/selectfont{{/fontspec{Arial} 60}}}} //
+
+/ascline{1.5pt}{666666}{1-2}
+
+
+
+/end{longtable*}
+
+
+
+/arrayrulecolor[HTML]{000000}
+
+/global/setlength{/arrayrulewidth}{/Oldarrayrulewidth}
+
+/global/setlength{/tabcolsep}{/Oldtabcolsep}
+
+/renewcommand*{/arraystretch}{1}
+
+/apajoufitend
+
+/apajoucontinued{Table 4 (continued)}
+
+/apajoufloatbegin
+
+/setcounter{table}{3}
+
+/def/theHtable{/arabic{table}}%
+/refstepcounter{table}%
+/makeatletter/def/@currentlabel{4}/makeatother%
+/label{tbl-foot}
+
+/apafloattitle{Table 4}
+
+/apafloatcaption{With a Foot}
+
+/addcontentsline{lot}{table}{Table 4. With a Foot}
+
+/apajoufittable
+
+/apajoufloatend
+
+Lastword.
+
+
+
+
+/end{document}

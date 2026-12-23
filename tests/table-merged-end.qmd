@@ -1,0 +1,30 @@
+---
+title: A Merged Cell at the Foot
+shorttitle: Merged Foot
+author:
+  - name: A B
+    corresponding: true
+    affiliations:
+      - name: X
+abstract: The rule at the foot of a table runs under a merged cell.
+documentmode: man
+---
+
+In typst the rule at the foot of @tbl-end stopped short of its last cell in the
+first column, which is over two rows: typst asked for the cell's rule by the
+row it starts in.
+
+::: {#tbl-end}
+
++--------+--------+
+| A      | B      |
++========+========+
+| x      | y      |
++--------+--------+
+| Group  | one    |
+|        +--------+
+|        | two    |
++--------+--------+
+
+A Merged Cell at the Foot
+:::

@@ -24,7 +24,9 @@ Last reviewed: 2026-12-22
 
 ## Bugs
 
-- [ ] Journal mode: what still loses its end, and is named: a table with a cell over several rows, one a package writes in .pdf (flextable), and a row taller than the page
+- [x] Journal mode: tables with a cell over several rows, and longtables a package writes in .pdf (flextable, kableExtra), cut over pages too (`tests/jou-table-uncut.qmd`, `tests/jou-table-package.qmd`, `tests/latex-jou-table-groups.qmd`, 2026-12-22)
+- [x] typst: the rule at a table's foot runs under a merged cell (`tests/table-merged-end.qmd`, 2026-12-22)
+- [ ] Journal mode: what still loses its end, and is named: a row taller than the page, and in .pdf a tall table a package writes as anything but a longtable (gt, tinytable, kableExtra without `longtable = TRUE`)
 
 ## Tutorial: from .docx or Google Docs to apaquarto
 

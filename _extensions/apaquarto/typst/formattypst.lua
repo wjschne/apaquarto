@@ -216,6 +216,33 @@ local function bottom_align_head(tbl)
   end
 end
 
+-- The cells over several rows that reach the foot of a table, each as typst's
+-- (column, row), counted from 0. The rule at the foot is asked for by the row
+-- a cell starts in, and such a cell went without
+-- (tests/table-merged-end.qmd).
+local function cells_to_foot(tbl)
+  local rows = {}
+  for _, row in ipairs(tbl.head.rows) do rows[#rows + 1] = row end
+  for _, body in ipairs(tbl.bodies) do
+    for _, row in ipairs(body.head) do rows[#rows + 1] = row end
+    for _, row in ipairs(body.body) do rows[#rows + 1] = row end
+  end
+  for _, row in ipairs(tbl.foot.rows) do rows[#rows + 1] = row end
+  local found, busy = {}, {}
+  for y, row in ipairs(rows) do
+    local x = 1
+    for _, cell in ipairs(row.cells) do
+      while (busy[x] or 0) >= y do x = x + 1 end
+      if cell.row_span > 1 and y + cell.row_span - 1 == #rows then
+        found[#found + 1] = string.format("(%d, %d)", x - 1, y - 1)
+      end
+      for c = x, x + cell.col_span - 1 do busy[c] = y + cell.row_span - 1 end
+      x = x + cell.col_span
+    end
+  end
+  return found
+end
+
 -- A table pandoc writes, given its padding and rules (apatablecells in the
 -- template) by its count of rows and of head rows: typst tells a cell only
 -- its own column and row, and the rules go under the head, wherever that
@@ -235,8 +262,10 @@ local function rule_table(tbl)
   end
   local own = utilsapa.table_own_spacing(tbl)
   tbl.attr.attributes["table-spacing"] = nil
-  local cells = string.format('apatablecells("%s", %d, %d)',
-    own or tablespacing, rows, head)
+  local ends = cells_to_foot(tbl)
+  local cells = string.format('apatablecells("%s", %d, %d%s)',
+    own or tablespacing, rows, head,
+    #ends > 0 and ", ends: (" .. table.concat(ends, ", ") .. ",)" or "")
   local attributes = tbl.attr.attributes
   if attributes["typst:inset"] == nil then
     attributes["typst:inset"] = cells .. ".inset"

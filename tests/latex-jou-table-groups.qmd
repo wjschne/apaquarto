@@ -1,0 +1,203 @@
+---
+title: A Longtable in the Way kableExtra Writes One
+shorttitle: kableExtra
+author:
+  - name: A B
+    corresponding: true
+    affiliations:
+      - name: X
+abstract: A longtable with groups of rows and a foot marked by endfoot.
+documentmode: jou
+header-includes: "\\usepackage{multirow}"
+---
+
+kableExtra puts an `\endfoot` over the rule at the foot of a longtable with a
+head that repeats. Set in a journal's float it stood between two rows, and the
+rule after it stopped the .pdf ("Misplaced `\noalign`"). It asks for groups of
+rows to be kept together by `\nopagebreak` at the start of a row, and a cut goes
+between two groups. Written out here, since kableExtra needs latex packages the
+tests do not.
+
+::: {#tbl-raw apa-twocolumn="true" apa-note="Rawnote."}
+
+```{=latex}
+\begin{longtable}[l]{ll}
+\toprule
+Group & Item \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\textit{(again)}}\\
+\toprule
+Group & Item \\
+\midrule
+\endhead
+
+\endfoot
+\bottomrule
+\endlastfoot
+ & Raw1 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw2 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw3 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw4 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp1} & Raw5 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw6 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw7 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw8 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw9 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp2} & Raw10 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw11 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw12 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw13 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw14 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp3} & Raw15 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw16 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw17 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw18 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw19 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp4} & Raw20 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw21 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw22 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw23 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw24 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp5} & Raw25 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw26 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw27 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw28 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw29 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp6} & Raw30 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw31 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw32 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw33 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw34 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp7} & Raw35 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw36 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw37 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw38 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw39 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp8} & Raw40 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw41 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw42 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw43 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw44 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp9} & Raw45 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw46 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw47 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw48 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw49 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp10} & Raw50 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw51 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw52 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw53 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw54 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp11} & Raw55 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw56 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw57 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw58 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw59 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp12} & Raw60 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw61 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw62 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw63 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw64 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp13} & Raw65 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw66 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw67 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw68 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw69 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp14} & Raw70 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw71 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw72 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw73 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw74 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp15} & Raw75 \\
+\cmidrule{1-2}\pagebreak[0]
+ & Raw76 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw77 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw78 \\
+\cmidrule{2-2}\nopagebreak
+ & Raw79 \\
+\cmidrule{2-2}\nopagebreak
+\multirow{-5}{*}{Grp16} & Raw80 \\*
+\end{longtable}
+```
+
+Groups of Rows
+:::
+
+Lastword.

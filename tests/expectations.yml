@@ -3798,33 +3798,85 @@
         'Table 5 (continued)', 'Table A1 (continued)']
       absent: ['Table 1 (continued)', 'Table 2 (continued)']
 
-# What cannot be cut is named in a warning. Typst's message is the name of a
-# font, which it prints in lower case.
+# Cells over several rows, one of them taller than the page, a table scaled down
+# and one with no head are cut too. A row taller than the page cannot be, and is
+# named in a warning. Typst's message is the name of a font, which it prints in
+# lower case.
 - fixture: jou-table-uncut.qmd
   to: apaquarto-pdf
   expect:
     log:
       contains:
-        - 'WARNING (apaquarto): Table 1 is taller than a page'
         - 'WARNING (apaquarto): Table 2 is taller than a page'
         - 'or use another documentmode.'
-      absent: ['Table 3 is taller', 'Table 4 is taller']
+      absent: ['Table 1 is taller', 'Table 3 is taller', 'Table 4 is taller',
+        'Table 5 is taller']
     pdf:
-      contains: ['Sca1', 'Sca70', 'Noh70', 'Table 3 (cont.)',
-        'Table 4 (cont.)', 'Lastword']
+      contains: ['Mer1', 'Mer70', 'Sca1', 'Sca70', 'Noh70', 'Who1', 'Who70',
+        'Table 1 (cont.)', 'Table 3 (cont.)', 'Table 4 (cont.)',
+        'Table 5 (cont.)', 'Lastword']
 
 - fixture: jou-table-uncut.qmd
   to: apaquarto-typst
   expect:
     log:
       contains:
-        - 'a warning from apaquarto) table 1 is taller than a page'
         - 'a warning from apaquarto) table 2 is taller than a page'
-      absent: ['table 3 is taller', 'table 4 is taller']
+      absent: ['table 1 is taller', 'table 3 is taller', 'table 4 is taller',
+        'table 5 is taller']
     pdf:
-      contains: ['Sca1', 'Sca70', 'Noh70', 'Table 3 (cont.)',
-        'Table 4 (cont.)', 'Lastword']
+      contains: ['Mer1', 'Mer70', 'Sca1', 'Sca70', 'Noh70', 'Who1', 'Who70',
+        'Table 1 (cont.)', 'Table 3 (cont.)', 'Table 4 (cont.)',
+        'Table 5 (cont.)', 'Lastword']
       absent: ['a warning from apaquarto']
+
+# A flextable taller than the page, its foot and its note with its last rows.
+- fixture: jou-table-package.qmd
+  to: apaquarto-pdf
+  expect:
+    log:
+      absent: ['is taller than a page', 'compilation failed']
+    pdf:
+      contains: ['Fit5', 'Fitnote', 'Span60', 'Spannote', 'Col60', 'Colnote',
+        'Foot60', 'Footline', 'Table 2 (continued)', 'Table 3 (continued)',
+        'Table 4 (continued)', 'Lastword']
+      absent: ['Table 1 (continued)']
+
+- fixture: jou-table-package.qmd
+  to: apaquarto-typst
+  expect:
+    log:
+      absent: ['is taller than a page']
+    pdf:
+      contains: ['Fit5', 'Fitnote', 'Span60', 'Spannote', 'Col60', 'Colnote',
+        'Foot60', 'Footline', 'Table 2 (continued)', 'Table 4 (continued)',
+        'Lastword']
+      absent: ['Table 1 (continued)']
+
+# kableExtra's longtable, which stopped the .pdf.
+- fixture: latex-jou-table-groups.qmd
+  to: apaquarto-pdf
+  expect:
+    log:
+      absent: ['is taller than a page', 'compilation failed']
+    pdf:
+      contains: ['Raw1', 'Raw80', 'Rawnote', 'Table 1 (continued)', 'Lastword']
+      absent: ['(again)']
+
+# A float straight after a spanning one is not taken into its wrapper.
+- fixture: typst-jou-adjacent-floats.qmd
+  to: apaquarto-typst
+  expect:
+    pdf:
+      contains: ['One70', 'Figure Two', 'Twonote', 'Threenote', 'Four4',
+        'Fournote', 'Lastword']
+
+# The rule at the foot under a cell over the last two rows (column 0, row 2).
+- fixture: table-merged-end.qmd
+  to: apaquarto-typst
+  expect:
+    typ:
+      contains: ['ends: ((0, 2),)']
 
 - fixture: layout-table-keep.qmd
   to: apaquarto-pdf

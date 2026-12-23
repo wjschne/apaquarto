@@ -423,8 +423,7 @@
   (if appendix > 0 { numbering("A", appendix) } else { "" }) + str(number)
 }
 
-// What cannot be cut, a row taller than the page or a cell that spans rows,
-// still loses its end, and the render names it. Typst has no command for a
+// What cannot be cut, a row taller than the page, still loses its end, and the render names it. Typst has no command for a
 // warning, and its own reach the terminal, so the message is given as the
 // name of a font: "unknown font family: ...". It is measured, not set, and
 // leaves nothing in the document.
@@ -456,37 +455,69 @@
   let columns = given.at("columns", default: 1)
   let columns = if type(columns) == int { columns } else {
     calc.max(1, columns.len()) }
-  // The head with the rule under it, and the rows after it
-  let (head, rows, row, filled) = ((), (), (), 0)
-  let headrows = 0
+  // Where typst puts each cell that does not say: in the next column that no
+  // cell from a row above reaches down into. Gives the cells with their rows
+  // and columns, and what follows each row, its rules.
+  let laid(children) = {
+    let (cells, after, busy) = ((), ((),), (0,) * columns)
+    let (row, col) = (0, 0)
+    for child in children {
+      if child.func() == table.hline or child.func() == table.vline {
+        if child.at("y", default: auto) not in (auto, none) { return none }
+        let above = if col == 0 and row > 0 { row - 1 } else { row }
+        after.at(above).push(child)
+        continue
+      }
+      let own = if child.func() == table.cell { child.fields() } else { (:) }
+      if (own.at("x", default: auto) != auto
+          or own.at("y", default: auto) != auto) { return none }
+      let (wide, tall) = (own.at("colspan", default: 1),
+        own.at("rowspan", default: 1))
+      while busy.at(col) > row {
+        col += 1
+        if col == columns { (row, col) = (row + 1, 0); after.push(()) }
+      }
+      if col + wide > columns { return none }
+      cells.push((row: row, col: col, tall: tall, own: own, cell: child))
+      for c in range(col, col + wide) { busy.at(c) = row + tall }
+      col += wide
+      while col < columns and busy.at(col) > row { col += 1 }
+      if col == columns { (row, col) = (row + 1, 0); after.push(()) }
+    }
+    let count = calc.max(0, ..busy)
+    if busy.any(end => end != count) { return none }
+    while after.len() < count { after.push(()) }
+    (cells: cells, after: after, count: count)
+  }
+  // The head with the rule under it, the rows after it, and a foot of the
+  // table's own, which goes under the last of them
+  let (head, body-children, foot, headrows) = ((), (), (), 0)
   for child in children {
     let kind = child.func()
     if kind == table.header {
+      let inside = laid(child.children)
+      if inside == none { return none }
       head.push(child)
-      let cells = child.children.filter(c => c.func() != table.hline)
-      if cells.any(c => c.at("rowspan", default: 1) > 1) { return none }
-      headrows += calc.ceil(cells.map(c => c.at("colspan", default: 1))
-        .sum(default: 0) / columns)
-    } else if kind == table.footer {
-      return none
-    } else if kind == table.hline or kind == table.vline {
+      headrows += inside.count
+    } else if kind == table.footer or foot.len() > 0 {
+      foot.push(child)
+    } else if kind == table.hline and body-children.len() == 0 {
       if child.at("y", default: auto) not in (auto, none) { return none }
-      if rows.len() == 0 and row.len() == 0 { head.push(child) }
-      else { row.push(child) }
+      head.push(child)
     } else {
-      if (child.at("rowspan", default: 1) > 1
-          or child.at("y", default: auto) != auto) { return none }
-      row.push(child)
-      filled += child.at("colspan", default: 1)
-      if filled >= columns { rows.push(row); (row, filled) = ((), 0) }
+      body-children.push(child)
     }
   }
-  if rows.len() == 0 or filled > 0 { return none }
-  rows.last() += row
+  let rows = laid(body-children)
+  if rows == none or rows.count == 0 { return none }
+  let last = rows.count
+  // Whether a cell reaches over the line above row b
+  let joined(b) = rows.cells.any(c => c.row < b and c.row + c.tall > b)
 
   // The rows from a up to b. What the table gives by the row, its padding and
   // rules, is asked for by the row's place in the whole table, save that the
-  // first row has the space over it that the first row under the head has.
+  // first row has the space over it that the first row under the head has. A
+  // cell over more rows than these is cut with them, its text in the first.
   let cut(a, b) = {
     let shift(own) = if type(own) != function { own } else {
       (x, y) => if y < headrows { own(x, y) } else {
@@ -503,11 +534,35 @@
     for key in ("inset", "stroke", "fill", "align") {
       if key in own { own.insert(key, shift(own.at(key))) }
     }
-    table(..own, ..head, ..rows.slice(a, b).flatten())
+    let set-rows = for row in range(a, b) {
+      let here = rows.cells.filter(c => (c.row == row
+        or row == a and c.row < a and c.row + c.tall > a))
+      for c in here.sorted(key: c => c.col) {
+        let tall = calc.min(c.row + c.tall, b) - row
+        if tall == c.tall { (c.cell,) } else {
+          let own = c.own
+          let text = own.remove("body")
+          let _ = own.remove("label", default: none)
+          // The rule under the table, if this is the cell's last part
+          let stroke = given.at("stroke", default: none)
+          if type(stroke) == function and "stroke" not in own {
+            let line = stroke(c.col, headrows + c.row)
+            if type(line) == dictionary {
+              if c.row + c.tall > b { line.insert("bottom", none) }
+              if c.row != row { line.insert("top", none) }
+              own.insert("stroke", line)
+            }
+          }
+          (table.cell(..own, rowspan: tall, if c.row == row { text }),)
+        }
+      }
+      rows.after.at(row)
+    }
+    table(..own, ..head, ..set-rows, ..if b == last { foot })
   }
   let name = [#fig.supplement #apatablename(fig) #continued]
   let piece(a, b) = fit({
-    let end = if b == rows.len() { note }
+    let end = if b == last { note }
     if a == 0 {
       [#figure({ before; block(cut(a, b)); end }, caption: fig.caption,
         kind: fig.kind, supplement: fig.supplement)#fig.at("label",
@@ -525,15 +580,19 @@
   }
   // As many rows to each float as fit, found by halving
   let (floats, a) = ((), 0)
-  while a < rows.len() {
-    let (low, high) = (a, rows.len())
+  while a < last {
+    let (low, high) = (a, last)
     while low < high {
       let middle = calc.ceil((low + high) / 2)
       if fits(a, middle) { low = middle } else { high = middle - 1 }
     }
     if low == a { return none }
-    floats.push(piece(a, low))
-    a = low
+    // Not through a cell over several rows, unless it is taller than the page
+    let b = low
+    while b > a and b < last and joined(b) { b -= 1 }
+    if b == a { b = low }
+    floats.push(piece(a, b))
+    a = b
   }
   floats
 }
@@ -603,7 +662,9 @@
     shrunk(column-width, body)
   }
 }
-#let apatablecells(spacing, rows, head) = {
+// ends holds the column and row of each cell over several rows that reaches the
+// table's foot: typst asks for its rule by the row it starts in.
+#let apatablecells(spacing, rows, head, ends: ()) = {
   let leading = apatableleadings.at(spacing, default: apatableleadings.double)
   let above = 0.7 * leading - 0.198em
   let below = 0.3 * leading + 0.198em
@@ -619,7 +680,8 @@
       top: if y == 0 { apatableheavyrule }
         else if head > 0 and y == head { apatablelightrule }
         else { none },
-      bottom: if y == rows - 1 { apatableheavyrule } else { none },
+      bottom: if y == rows - 1 or (x, y) in ends { apatableheavyrule }
+        else { none },
     ),
   )
 }
@@ -1557,7 +1619,7 @@ X
 #set par(leading: jouabstractleading, first-line-indent: 0pt)
 #show heading.where(level: 1): set text(size: jouabstractsize)
 #block[
-What cannot be cut between its rows is named in a warning.
+Tables that are hard to cut between their rows, and one that cannot be.
 
 ]
 ]
@@ -1567,99 +1629,97 @@ What cannot be cut between its rows is named in a warning.
 Correspondence concerning this article should be addressed to A B, X
 
 ]
-A table too tall for a journal's page is cut between its rows, but not one with a cell over several rows (#link(<tbl-merged>)[Table~1]) or a row taller than the page (#link(<tbl-row>)[Table~2]): their ends are lost, and the render names them. #link(<tbl-scaled>)[Table~3] is wider than the page too, and is cut and scaled down; #link(<tbl-nohead>)[Table~4] has no headings to repeat.
+A table too tall for a journal's page is cut between its rows, but not one with a row taller than the page (#link(<tbl-row>)[Table~2]): its end is lost, and the render names it. #link(<tbl-merged>)[Table~1] has cells over seven rows, which no cut goes through, and in #link(<tbl-whole>)[Table~5] one cell is over more rows than a page holds. #link(<tbl-scaled>)[Table~3] is wider than the page too, and is cut and scaled down; #link(<tbl-nohead>)[Table~4] has no headings to repeat.
 
 #apawidefloat(continued: "(cont.)")[
 #figure([
 #block(breakable: true)[
 #table(
-  columns: (11.11%, 11.11%),
+  columns: (12.5%, 12.5%),
   align: (auto,auto,),
-  inset: apatablecells("single", 73, 1).inset , stroke: apatablecells("single", 73, 1).stroke,
+  inset: apatablecells("single", 71, 1, ends: ((0, 64),)).inset , stroke: apatablecells("single", 71, 1, ends: ((0, 64),)).stroke,
   table.header([#align(bottom + start)[
     A
     ]], [#align(bottom + start)[
     B
     ]],),
   table.hline(),
-  table.cell(rowspan: 2)[Mer0], [two],
-  [rows],
-  [Mer1], [x],
-  [Mer2], [x],
-  [Mer3], [x],
-  [Mer4], [x],
-  [Mer5], [x],
-  [Mer6], [x],
-  [Mer7], [x],
-  [Mer8], [x],
-  [Mer9], [x],
-  [Mer10], [x],
-  [Mer11], [x],
-  [Mer12], [x],
-  [Mer13], [x],
-  [Mer14], [x],
-  [Mer15], [x],
-  [Mer16], [x],
-  [Mer17], [x],
-  [Mer18], [x],
-  [Mer19], [x],
-  [Mer20], [x],
-  [Mer21], [x],
-  [Mer22], [x],
-  [Mer23], [x],
-  [Mer24], [x],
-  [Mer25], [x],
-  [Mer26], [x],
-  [Mer27], [x],
-  [Mer28], [x],
-  [Mer29], [x],
-  [Mer30], [x],
-  [Mer31], [x],
-  [Mer32], [x],
-  [Mer33], [x],
-  [Mer34], [x],
-  [Mer35], [x],
-  [Mer36], [x],
-  [Mer37], [x],
-  [Mer38], [x],
-  [Mer39], [x],
-  [Mer40], [x],
-  [Mer41], [x],
-  [Mer42], [x],
-  [Mer43], [x],
-  [Mer44], [x],
-  [Mer45], [x],
-  [Mer46], [x],
-  [Mer47], [x],
-  [Mer48], [x],
-  [Mer49], [x],
-  [Mer50], [x],
-  [Mer51], [x],
-  [Mer52], [x],
-  [Mer53], [x],
-  [Mer54], [x],
-  [Mer55], [x],
-  [Mer56], [x],
-  [Mer57], [x],
-  [Mer58], [x],
-  [Mer59], [x],
-  [Mer60], [x],
-  [Mer61], [x],
-  [Mer62], [x],
-  [Mer63], [x],
-  [Mer64], [x],
-  [Mer65], [x],
-  [Mer66], [x],
-  [Mer67], [x],
-  [Mer68], [x],
-  [Mer69], [x],
-  [Mer70], [x],
+  table.cell(rowspan: 7)[Grp1], [Mer1],
+  [Mer2],
+  [Mer3],
+  [Mer4],
+  [Mer5],
+  [Mer6],
+  [Mer7],
+  table.cell(rowspan: 7)[Grp2], [Mer8],
+  [Mer9],
+  [Mer10],
+  [Mer11],
+  [Mer12],
+  [Mer13],
+  [Mer14],
+  table.cell(rowspan: 7)[Grp3], [Mer15],
+  [Mer16],
+  [Mer17],
+  [Mer18],
+  [Mer19],
+  [Mer20],
+  [Mer21],
+  table.cell(rowspan: 7)[Grp4], [Mer22],
+  [Mer23],
+  [Mer24],
+  [Mer25],
+  [Mer26],
+  [Mer27],
+  [Mer28],
+  table.cell(rowspan: 7)[Grp5], [Mer29],
+  [Mer30],
+  [Mer31],
+  [Mer32],
+  [Mer33],
+  [Mer34],
+  [Mer35],
+  table.cell(rowspan: 7)[Grp6], [Mer36],
+  [Mer37],
+  [Mer38],
+  [Mer39],
+  [Mer40],
+  [Mer41],
+  [Mer42],
+  table.cell(rowspan: 7)[Grp7], [Mer43],
+  [Mer44],
+  [Mer45],
+  [Mer46],
+  [Mer47],
+  [Mer48],
+  [Mer49],
+  table.cell(rowspan: 7)[Grp8], [Mer50],
+  [Mer51],
+  [Mer52],
+  [Mer53],
+  [Mer54],
+  [Mer55],
+  [Mer56],
+  table.cell(rowspan: 7)[Grp9], [Mer57],
+  [Mer58],
+  [Mer59],
+  [Mer60],
+  [Mer61],
+  [Mer62],
+  [Mer63],
+  table.cell(rowspan: 7)[Grp10], [Mer64],
+  [Mer65],
+  [Mer66],
+  [Mer67],
+  [Mer68],
+  [Mer69],
+  [Mer70],
 )
 ]
 ], caption: figure.caption(
 position: top,
 [
-A Merged Cell
+Merged Cells
 ]),
 kind: "quarto-float-tbl",
 supplement: "Table",
@@ -1881,6 +1941,103 @@ kind: "quarto-float-tbl",
 supplement: "Table",
 )
 <tbl-nohead>
+
+
+]
+#apawidefloat(continued: "(cont.)")[
+#figure([
+#block(breakable: true)[
+#table(
+  columns: (12.5%, 12.5%),
+  align: (auto,auto,),
+  inset: apatablecells("single", 71, 1, ends: ((0, 1),)).inset , stroke: apatablecells("single", 71, 1, ends: ((0, 1),)).stroke,
+  table.header([#align(bottom + start)[
+    A
+    ]], [#align(bottom + start)[
+    B
+    ]],),
+  table.hline(),
+  table.cell(rowspan: 70)[Whole], [Who1],
+  [Who2],
+  [Who3],
+  [Who4],
+  [Who5],
+  [Who6],
+  [Who7],
+  [Who8],
+  [Who9],
+  [Who10],
+  [Who11],
+  [Who12],
+  [Who13],
+  [Who14],
+  [Who15],
+  [Who16],
+  [Who17],
+  [Who18],
+  [Who19],
+  [Who20],
+  [Who21],
+  [Who22],
+  [Who23],
+  [Who24],
+  [Who25],
+  [Who26],
+  [Who27],
+  [Who28],
+  [Who29],
+  [Who30],
+  [Who31],
+  [Who32],
+  [Who33],
+  [Who34],
+  [Who35],
+  [Who36],
+  [Who37],
+  [Who38],
+  [Who39],
+  [Who40],
+  [Who41],
+  [Who42],
+  [Who43],
+  [Who44],
+  [Who45],
+  [Who46],
+  [Who47],
+  [Who48],
+  [Who49],
+  [Who50],
+  [Who51],
+  [Who52],
+  [Who53],
+  [Who54],
+  [Who55],
+  [Who56],
+  [Who57],
+  [Who58],
+  [Who59],
+  [Who60],
+  [Who61],
+  [Who62],
+  [Who63],
+  [Who64],
+  [Who65],
+  [Who66],
+  [Who67],
+  [Who68],
+  [Who69],
+  [Who70],
+)
+]
+], caption: figure.caption(
+position: top,
+[
+One Cell Over Every Row
+]),
+kind: "quarto-float-tbl",
+supplement: "Table",
+)
+<tbl-whole>
 
 
 ]
