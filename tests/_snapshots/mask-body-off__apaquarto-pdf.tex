@@ -1066,6 +1066,7 @@
   /global/setbox/apa@rows/box/voidb@x
   /global/let/apa@jou@hashead/relax
   /global/let/apa@jou@align/@empty
+  /global/setbox/apa@jou@tablenotes/box/voidb@x
   /global/apa@spanrows/z@
   /apa@jou@setpart/apa@jou@title/@setminipage}
 /newcommand{/apajoupacktable}{%
@@ -1097,6 +1098,22 @@
 /newcommand{/apajoukeeprule}[1]{/noalign{%
   /nobreak/vskip/aboverulesep/hrule/@height/lightrulewidth
   /nobreak/vskip#1/relax/nobreak}}
+% A threeparttable has its notes in one box with the table, as wide as it is.
+% They are kept as well, to go under the last of its pieces, and are scaled
+% down there if #1 is 1, as the package has scaled all of the box.
+/newbox/apa@jou@tablenotes
+/newcommand{/apajounotesbegin}[1]{%
+  /par/gdef/apa@jou@notescaled{#1}/setbox/apa@piece/vbox/bgroup}
+/newcommand{/apajounotesend}{%
+  /par/egroup
+  /global/setbox/apa@jou@tablenotes/copy/apa@piece
+  /unvbox/apa@piece}
+/def/apa@jou@putnotes{/ifvoid/apa@jou@tablenotes/else
+  /ifnum/apa@jou@scaled=1 /ifnum/apa@jou@notescaled=1
+    /sbox/apa@jou@tablenotes{%
+      /resizebox{/apa@jou@width}{!}{/box/apa@jou@tablenotes}}%
+  /fi/fi
+  {/hsize/apa@jou@width/apa@jou@align/noindent/box/apa@jou@tablenotes/par}/fi}
 % What is under the table is told from it by a break no float makes
 /newcommand{/apajoupackmark}{%
   /par
@@ -1120,10 +1137,10 @@
     /splittopskip/z@skip /splitmaxdepth/maxdimen
     /savingvdiscards/@ne /vbadness/@M /vfuzz/maxdimen
     /setbox/apa@piece/vsplit/apa@jou@table to/maxdimen
-    /setbox/apa@jou@note/vbox{%
-      /splitdiscards/unvbox/apa@jou@table/unvbox/apa@jou@note}%
     /edef/apa@jou@full{/the/wd/apa@rows}/def/apa@jou@inset{0pt}%
     /ifdim/wd/apa@rows>/apa@jou@width/else/def/apa@jou@scaled{0}/fi
+    /setbox/apa@jou@note/vbox{/apa@jou@putnotes
+      /splitdiscards/unvbox/apa@jou@table/unvbox/apa@jou@note}%
     /apa@jou@cutrows
     /endgroup
   /else

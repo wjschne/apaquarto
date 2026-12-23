@@ -3909,6 +3909,41 @@
         'Tinyhead': 2
         'Longhead': 2
 
+# kableExtra's footnote(threeparttable = TRUE): a tall one lost its last rows
+# and its notes, and a longtable's stopped the .pdf.
+- fixture: latex-jou-table-parts.qmd
+  to: apaquarto-pdf
+  expect:
+    log:
+      absent: ['is taller than a page', 'compilation failed']
+    pdf:
+      contains:
+        - 'Table 2 (continued)'
+        - 'Table 3 (continued)'
+        - 'Table 4 (continued)'
+        - 'Table 5 (continued)'
+        - 'Fitnote'
+        - 'Plain60'
+        - 'Scaled90'
+        - 'Inner90'
+        - 'Long60'
+        - 'Lastword'
+      absent: ['Table 1 (continued)', 'Table 6', 'kablecontinued']
+      count:
+        # The package's notes once each, under the last piece
+        'Fithead': 1
+        'Fitfoot': 1
+        'Plainhead': 2
+        'Plainfoot': 1
+        'Plainnote': 1
+        'Scaledfoot': 1
+        'Scalednote': 1
+        'Innerfoot': 1
+        'Innernote': 1
+        'Longhead': 2
+        'Longfoot': 1
+        'Longnote': 1
+
 # kableExtra's longtable, which stopped the .pdf.
 - fixture: latex-jou-table-groups.qmd
   to: apaquarto-pdf

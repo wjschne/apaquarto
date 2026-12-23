@@ -1,0 +1,91 @@
+---
+title: Tables with Notes of Their Own Width
+shorttitle: Threeparttable
+author:
+  - name: A B
+    corresponding: true
+    affiliations:
+      - name: X
+abstract: A threeparttable taller than the page is cut between its rows.
+documentmode: jou
+header-includes: |
+  \usepackage{threeparttable}
+---
+
+kableExtra's footnote(threeparttable = TRUE) puts a table and its notes in one
+threeparttable, which lost its last rows and both its notes when it was taller
+than the page. With longtable = TRUE it is a ThreePartTable, which stopped the
+render at any length. Each is cut between its rows, with the package's notes
+under the last. They are written out here as kableExtra writes them, so that
+the tests do not need it. @tbl-fits fits, and is left whole.
+
+```{r}
+#| include: false
+rows <- function(name, n) paste0(name, seq_len(n), " & ", seq_len(n), "\\\\")
+head <- function(name) c("\\toprule", paste0("Item & ", name, "\\\\"), "\\midrule")
+notes <- function(name) {
+  c("\\begin{tablenotes}", "\\item \\textit{Note: } ", paste0("\\item ", name),
+    "\\end{tablenotes}", "\\end{threeparttable}")
+}
+latex <- function(...) {
+  knitr::asis_output(paste(c("```{=latex}", ..., "```"), collapse = "\n"))
+}
+scale <- "\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{"
+```
+
+```{r}
+#| echo: false
+#| label: tbl-fits
+#| tbl-cap: "Fits"
+#| apa-note: "Fitnote."
+latex("\\centering", "\\begin{threeparttable}", "\\begin{tabular}[t]{lr}",
+  head("Fithead"), rows("Fit", 5), "\\bottomrule", "\\end{tabular}",
+  notes("Fitfoot."))
+```
+
+```{r}
+#| echo: false
+#| label: tbl-plain
+#| tbl-cap: "Notes Under the Last Piece"
+#| apa-note: "Plainnote."
+latex("\\centering", "\\begin{threeparttable}", "\\begin{tabular}[t]{lr}",
+  head("Plainhead"), rows("Plain", 60), "\\bottomrule", "\\end{tabular}",
+  notes("Plainfoot."))
+```
+
+```{r}
+#| echo: false
+#| label: tbl-scaled
+#| tbl-cap: "Scaled Down with Its Notes"
+#| apa-note: "Scalednote."
+latex("\\centering\\begingroup\\fontsize{9}{11}\\selectfont", "", scale,
+  "\\begin{threeparttable}", "\\begin{tabular}[t]{ll}",
+  head(strrep("Wide ", 14)), rows("Scaled", 90), "\\bottomrule",
+  "\\end{tabular}", notes("Scaledfoot."), "}", "\\endgroup{}")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-inner
+#| tbl-cap: "Scaled Down inside Its Notes"
+#| apa-note: "Innernote."
+latex("\\begin{threeparttable}", scale, "\\begin{tabular}[t]{ll}",
+  head(strrep("Wide ", 14)), rows("Inner", 90), "\\bottomrule",
+  "\\end{tabular}}", notes("Innerfoot."))
+```
+
+```{r}
+#| echo: false
+#| label: tbl-long
+#| tbl-cap: "A longtable's Notes"
+#| apa-note: "Longnote."
+latex("\\begin{ThreePartTable}", "\\begin{TableNotes}",
+  "\\item \\textit{Note: } ", "\\item Longfoot.", "\\end{TableNotes}",
+  "\\begin{longtable}[t]{lr}", head("Longhead"), "\\endfirsthead",
+  "\\multicolumn{2}{@{}l}{\\textit{(kablecontinued)}}\\\\", head("Longhead"),
+  "\\endhead", "", "\\endfoot", "\\bottomrule", "\\insertTableNotes",
+  "\\endlastfoot", rows("Long", 60), "\\end{longtable}",
+  "\\end{ThreePartTable}")
+```
+
+Lastword.

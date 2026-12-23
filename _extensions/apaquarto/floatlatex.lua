@@ -582,6 +582,45 @@ local function tblr_head_rows(spec)
   return 0
 end
 
+-- kableExtra's longtable with footnote(threeparttable = TRUE), as the
+-- threeparttable it writes without longtable = TRUE: a journal's float can
+-- hold no longtable, and \insertTableNotes stops latex outside a real one.
+local short_names = {
+  longtable = "tabular", ["longtable*"] = "tabular", xltabular = "tabularx",
+}
+local function as_threeparttable(source)
+  local before, notes, name, rest = source:match("^(.-)\\begin{ThreePartTable}%s*"
+    .. "\\begin{TableNotes}(.-)\\end{TableNotes}%s*\\begin{([%a*]+)}(.*)$")
+  local short = name and short_names[name]
+  if not short or source:find("\\caption") then return source end
+  local inside, after = rest:match("^(.*)\\end{" .. name:gsub("%*", "%%*")
+    .. "}%s*\\end{ThreePartTable}(.*)$")
+  if not inside then return source end
+  -- What comes before a mark of longtable's, and what after
+  local function cut(text, mark)
+    local at, to = text:find(mark .. "%f[%A]")
+    if at then return text:sub(1, at - 1), text:sub(to + 1) end
+  end
+  inside = inside:gsub("\\insertTableNotes%f[%A]", "")
+  local head, body = cut(inside, "\\endfirsthead")
+  if head then
+    body = select(2, cut(body, "\\endhead")) or body
+  else
+    head, body = cut(inside, "\\endhead")
+  end
+  if not head then head, body = "", inside end
+  local foot, others = cut(body, "\\endfoot")
+  if foot then
+    body = others
+    local last, rows = cut(body, "\\endlastfoot")
+    if last then foot, body = last, rows end
+  end
+  inside = (head .. body .. "\n" .. (foot or "")):gsub("\n%s*\n", "\n")
+  return before .. "\\begin{threeparttable}\n\\begin{" .. short .. "}"
+    .. inside .. "\n\\end{" .. short .. "}\n\\begin{tablenotes}" .. notes
+    .. "\\end{tablenotes}\n\\end{threeparttable}" .. after
+end
+
 -- The float's one table, marked to be cut: its latex, whether the package
 -- scales it to the line, and the rows of a tabularray head. Nil for any other.
 local function package_tabular(content)
@@ -598,9 +637,14 @@ local function package_tabular(content)
     CodeBlock = function() other = true end,
   }
   if other or #sources == 0 then return nil end
-  local source = table.concat(sources, "\n\n")
+  local source = as_threeparttable(table.concat(sources, "\n\n"))
 
   local first, _, name = source:find("\\begin%s*{(.-)}")
+  -- kableExtra's footnote(threeparttable = TRUE)
+  local parts = name == "threeparttable" and first
+  if parts then
+    first, _, name = source:find("\\begin%s*{(.-)}", parts + 1)
+  end
   if not name then return nil end
   local tabularray = name == "tblr" or name == "talltblr" or name == "longtblr"
   if not tabularray and name ~= "tabular" and name ~= "tabular*"
@@ -626,6 +670,21 @@ local function package_tabular(content)
   local after = source:sub(last + 1)
   local ending = ""
   local scaled = false
+  -- The threeparttable around the table, with its notes. The table may be
+  -- scaled down inside it, and all of it may be, below.
+  local opened, noted, closed = "", nil, nil
+  local inner_scale = false
+  if parts then
+    opened, before = before:sub(parts), before:sub(1, parts - 1)
+    local between = opened:gsub("^\\begin{threeparttable}%s*", ""):gsub("%s+$", "")
+    inner_scale = between == scale_down
+    if between ~= "" and not inner_scale then return nil end
+    local gap, rest
+    gap, noted, closed, rest = after:match("^(%s*" .. (inner_scale and "}%s*" or "")
+      .. ")(\\begin{tablenotes}.*\\end{tablenotes})(%s*\\end{threeparttable})(.*)$")
+    if not noted then return nil end
+    body, after = body .. gap, rest
+  end
   local wrapper = before:find(scale_down, 1, true)
   if wrapper and before:sub(wrapper + #scale_down):find("^%s*$") then
     if not after:find("^%s*}") then return nil end
@@ -661,9 +720,13 @@ local function package_tabular(content)
   else
     body = mark_tabular(body)
   end
+  if parts then
+    body = opened .. body .. "\\apajounotesbegin{" .. (scaled and "1" or "0")
+      .. "}\n" .. noted .. "\n\\apajounotesend" .. closed
+  end
   return {
     latex = before .. body .. ending .. "\n\\apajoupackmark\n" .. after,
-    scaled = scaled,
+    scaled = scaled or inner_scale,
     headrows = headrows,
   }
 end

@@ -24,7 +24,7 @@ Last reviewed: 2026-12-23
 
 ## Bugs
 
-- [ ] Journal mode: what still loses its end, and is named: a row taller than the page, and in .pdf a tall table in an environment of its own, such as kableExtra's notes with `threeparttable = TRUE`
+- [ ] Journal mode: what still loses its end, and is named: a row taller than the page, and in .pdf a tall table inside an environment other than threeparttable
 
 ## Tutorial: from .docx or Google Docs to apaquarto
 

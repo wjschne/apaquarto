@@ -101,6 +101,7 @@ jobs:
           "$tlmgr" update --self
           for file in orcidlink.sty nameref.sty luatexbase.sty selnolig.sty \
                       tabularray.sty ninecolors.sty colortbl.sty multirow.sty \
+                      threeparttable.sty \
                       ngerman.ldf hyph-de-1996.tex lua-ul.sty luacolor.sty; do
             package=$("$tlmgr" search --global --file "$file" | awk -v f="/$file" '
               /^[^\t].*:$/ { p = substr($0, 1, length($0) - 1); next }
