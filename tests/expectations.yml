@@ -3862,6 +3862,53 @@
         'Lastword']
       absent: ['Table 1 (continued)']
 
+# A package's tabular, tabular*, tabularx or tabularray table taller than the
+# page: it lost its last rows and its note.
+- fixture: latex-jou-table-tabular.qmd
+  to: apaquarto-pdf
+  expect:
+    log:
+      absent: ['is taller than a page', 'compilation failed']
+    pdf:
+      contains:
+        - 'Table 3 (continued)'
+        - 'Table 4 (continued)'
+        - 'Table 5 (continued)'
+        - 'Table 6 (continued)'
+        - 'Table 7 (continued)'
+        - 'AlphaRow40'
+        - 'BetaRow1'
+        - 'BetaRow40'
+        - 'Gtsource'
+        - 'Gtnote'
+        - 'Kable1'
+        - 'Grp16'
+        - 'Kable80'
+        - 'Kablefoot'
+        - 'Kablenote'
+        - 'Line70'
+        - 'Linenote'
+        - 'Tiny30'
+        - 'Tail30'
+        - 'Tinyfoot'
+        - 'Tinynote'
+        - 'Long50'
+        - 'Longnote'
+        - 'Lastword'
+      # The text goes on under the title, and the table that does not fit
+      # there is on the next page
+      order: ['Lastword', 'First49', 'Firstnote']
+      absent:
+        - 'Table 1 (continued)'
+        - 'Table 2 (continued)'
+        # The number longtblr gave itself, over the float's
+        - 'Table 8'
+      count:
+        # The head over each piece, and once over a table that fits
+        'Fithead': 1
+        'Tinyhead': 2
+        'Longhead': 2
+
 # kableExtra's longtable, which stopped the .pdf.
 - fixture: latex-jou-table-groups.qmd
   to: apaquarto-pdf

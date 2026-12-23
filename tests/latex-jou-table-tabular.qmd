@@ -1,0 +1,134 @@
+---
+title: Tables a Package Writes as One Box
+shorttitle: Package Tabulars
+author:
+  - name: A B
+    corresponding: true
+    affiliations:
+      - name: X
+abstract: A package's tabular taller than the page is cut between its rows.
+documentmode: jou
+header-includes: |
+  \usepackage{multirow}
+  \usepackage{colortbl}
+  \usepackage{tabularx}
+  \usepackage{tabularray}
+---
+
+gt writes a tabular\* in .pdf, kableExtra a tabular or tabularx, and tinytable a
+table of tabularray's. One taller than the page was set in a journal's float as
+one box, and lost its last rows and its note. Each is cut between its rows, with
+its head again over each piece and the package's own notes under the last. They
+are written out here as the packages write them, so that the tests need none of
+the packages. @tbl-fits fits, and is left as it was, with its note at the left. @tbl-first
+fits a page but not the shorter columns under this title, where it ran over the
+foot of the page, and goes to the next.
+
+```{r}
+#| include: false
+rows <- function(name, n, end = " \\\\") {
+  paste0(name, seq_len(n), " & ", seq_len(n), end)
+}
+latex <- function(...) {
+  knitr::asis_output(paste(c("```{=latex}", ..., "```"), collapse = "\n"))
+}
+```
+
+```{r}
+#| echo: false
+#| label: tbl-fits
+#| tbl-cap: "Fits"
+#| apa-note: "Fitnote."
+latex("\\centering", "\\begin{tabular}[t]{lr}", "\\toprule",
+  "Item & Fithead\\\\", "\\midrule", rows("Fit", 5), "\\bottomrule",
+  "\\end{tabular}")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-first
+#| tbl-cap: "Fits a Page"
+#| apa-note: "Firstnote."
+latex("\\begin{tabular}{lr}", rows("First", 49), "\\end{tabular}")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-gt
+#| tbl-cap: "In the Way of gt"
+#| apa-note: "Gtnote."
+group <- function(name, first) {
+  c(paste0("\\multicolumn{2}{l}{", name, "} \\\\[2.5pt] "),
+    "\\midrule\\addlinespace[2.5pt]", rows(paste0(name, "Row"), 40))
+}
+latex("\\fontsize{12.0pt}{14.0pt}\\selectfont",
+  "\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lr}", "\\toprule",
+  "\\multicolumn{2}{c}{{Span}} \\\\ ", "\\cmidrule(lr){1-2}",
+  "Item & Gthead \\\\ ", "\\midrule\\addlinespace[2.5pt]",
+  group("Alpha"), "\\midrule\\addlinespace[2.5pt]", group("Beta"),
+  "\\bottomrule", "\\end{tabular*}", "\\begin{minipage}{\\linewidth}",
+  "\\vspace{.05em}", "Gtsource.\\\\", "\\end{minipage}")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-kable
+#| tbl-cap: "In the Way of kableExtra"
+#| apa-note: "Kablenote."
+fives <- function(i) {
+  c(paste0(" & Kable", 5 * i - 4:1, "\\\\\n"),
+    paste0("\\multirow{-5}{*}{Grp", i, "} & Kable", 5 * i, "\\\\"),
+    if (i < 16) "\\cmidrule{1-2}")
+}
+latex("\\centering\\begingroup\\fontsize{9}{11}\\selectfont", "",
+  "\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{",
+  "\\begin{tabular}[t]{ll}", "\\toprule",
+  paste0("Kablehead & ", strrep("Wide ", 9), "\\\\"), "\\midrule",
+  unlist(lapply(1:16, fives)), "\\bottomrule",
+  "\\multicolumn{2}{l}{\\rule{0pt}{1em}Kablefoot.}\\\\", "\\end{tabular}}",
+  "\\endgroup{}")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-lines
+#| tbl-cap: "With Lines and No Space around Them"
+#| apa-note: "Linenote."
+#| apa-twocolumn: true
+latex("\\begin{tabularx}{\\linewidth}{>{\\raggedright\\arraybackslash}X>{\\raggedleft\\arraybackslash}X}",
+  "\\hline", "Item & Linehead\\\\", "\\hline",
+  rows("Line", 70, "\\\\\n\\hline"), "\\end{tabularx}")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-tiny
+#| tbl-cap: "In the Way of tinytable"
+#| apa-note: "Tinynote."
+latex("\\centering", "\\begin{talltblr}[         %% tabularray outer open",
+  "entry=none,label=none,", "note{}={Tinyfoot.},",
+  "]                     %% tabularray outer close",
+  "{                     %% tabularray inner open", "colspec={Q[]Q[]},",
+  "hline{2}={1-2}{solid, black, 0.05em},",
+  "hline{1}={1-2}{solid, black, 0.08em},",
+  "hline{63}={1-2}{solid, black, 0.08em},", "cell{32}{1}={c=2}{},",
+  "cell{2}{1}={r=4}{},",
+  "}                     %% tabularray inner close", "Item & Tinyhead \\\\",
+  rows("Tiny", 30), "Tinygroup & \\\\",
+  sub("Tiny", "Tail", rows("Tiny", 30)), "\\end{talltblr}")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-long
+#| tbl-cap: "tabularray's Own Long Table"
+#| apa-note: "Longnote."
+latex("\\begin{longtblr}[         %% tabularray outer open",
+  "]                     %% tabularray outer close",
+  "{                     %% tabularray inner open", "colspec={Q[]Q[]},",
+  "hline{2}={1-2}{solid, black, 0.05em},",
+  "}                     %% tabularray inner close", "Item & Longhead \\\\",
+  rows("Long", 50), "\\end{longtblr}")
+```
+
+Lastword.

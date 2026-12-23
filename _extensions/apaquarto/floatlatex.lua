@@ -460,6 +460,213 @@ local function package_longtable(content)
     and not outside:find("\\centering") and not outside:find("\\caption")
 end
 
+-- ---------------------------------------------------------------------------
+-- A table a package writes in a journal article as anything but a longtable
+--
+-- gt and kableExtra write a tabular, tabular* or tabularx, and tinytable a
+-- table of tabularray's. One taller than the page is cut between its rows, as
+-- a longtable is (\apajoupackbegin in apalatex.tex), and for that is marked
+-- here: where its head ends, which it says nowhere, and where it must not be
+-- cut. One that fits the page is set as it was (tests/latex-jou-table-tabular.qmd).
+
+-- What may stand before the table, and after it. A package sets the size and
+-- the place on the line before; gt sets its notes in minipages after.
+local function plain_before(text)
+  if text:find("\\begin%s*{") or text:find("\\caption") then return false end
+  local _, opened = text:gsub("{", "")
+  local _, closed = text:gsub("}", "")
+  return opened == closed
+end
+
+local function plain_after(text)
+  for name in text:gmatch("\\begin%s*{(.-)}") do
+    if name ~= "minipage" then return false end
+  end
+  return plain_before((text:gsub("\\begin%s*{minipage}", "")))
+end
+
+-- kableExtra's latex_options = "scale_down"
+local scale_down =
+  "\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{"
+
+-- A head of more rows than this is taken for a table with none, whose first
+-- rule is further down
+local most_head_rows = 6
+
+-- The rows of a tabular, one to a line as gt and kableExtra write them, with
+-- the marks \apajoupackbegin cuts by.
+local function mark_tabular(body)
+  local lines = {}
+  for line in (body .. "\n"):gmatch("(.-)\n") do lines[#lines + 1] = line end
+  local function ends_row(line)
+    return line:find("\\\\%s*$") or line:find("\\\\%[[^%]]*%]%s*$")
+  end
+  local function is_rule(line) return line:find("^%s*\\c?midrule")
+    or line:find("^%s*\\hline%s*$") end
+  local after = {}
+  local function mark(i, text) after[i] = (after[i] or "") .. text end
+
+  -- The head ends with the first rule under a row
+  local headend, headrows = nil, 0
+  for i, line in ipairs(lines) do
+    if ends_row(line) then
+      headrows = headrows + 1
+    elseif headrows > 0 and (line:find("^%s*\\midrule")
+        or line:find("^%s*\\hline%s*$")) then
+      if headrows <= most_head_rows then headend = i end
+      break
+    end
+  end
+
+  local bottom = false
+  for i, line in ipairs(lines) do
+    if line:find("^%s*\\bottomrule") then
+      bottom = true
+      mark(i, "\\nopagebreak")
+    elseif bottom then
+      -- kableExtra's notes are rows under the last rule
+      if ends_row(line) then mark(i, "\\nopagebreak") end
+    elseif headend and i > headend and ends_row(line)
+        and line:find("^%s*\\multicolumn") and not line:find("[^\\]&") then
+      -- The name of a group, and gt's rule under it
+      mark(i, "\\nopagebreak")
+      local space = (lines[i + 1] or "")
+        :match("^%s*\\midrule\\addlinespace%[([%d%.]+pt)%]%s*$")
+      if space then
+        lines[i + 1] = "\\apajoukeeprule{" .. space .. "}"
+      end
+    end
+    -- Rules with no space around them leave no place to cut but here
+    if line:find("^%s*\\hline%s*$") and i ~= headend and headrows > 0
+      and i < #lines then
+      mark(i, "\\pagebreak[0]")
+    end
+    -- A cell over several rows is written in the last of them, when their
+    -- ends have gone by
+    local most = 0
+    for n in line:gmatch("\\multirow{%-(%d+)}") do
+      most = math.max(most, tonumber(n))
+    end
+    local left, j = most - 1, i - 1
+    while left > 0 and j > (headend or 0) do
+      if ends_row(lines[j]) then left = left - 1 end
+      if ends_row(lines[j]) or is_rule(lines[j]) then
+        mark(j, "\\apajoukeep{" .. most .. "}")
+      end
+      j = j - 1
+    end
+  end
+  -- \addlinespace is read by the rule before it, which then leaves no space
+  if headend and (lines[headend + 1] or ""):find("^%s*\\addlinespace") then
+    headend = headend + 1
+  end
+  if headend then after[headend] = "\\apajouheadend" .. (after[headend] or "") end
+  for i, text in pairs(after) do lines[i] = lines[i] .. text end
+  return table.concat(lines, "\n")
+end
+
+-- The rows of a tabularray table's head, by the line tinytable draws under it
+local function tblr_head_rows(spec)
+  local rows = spec:match("rowhead%s*=%s*{?(%d+)")
+  if rows then return tonumber(rows) end
+  local least = nil
+  for line in spec:gmatch("hline(%b{}=%b{}%b{})") do
+    local at = tonumber(line:match("^{(%d+)}"))
+    if at and at > 1 and line:find("0%.05em")
+      and (not least or at < least) then
+      least = at
+    end
+  end
+  if least and least - 1 <= most_head_rows then return least - 1 end
+  return 0
+end
+
+-- The float's one table, marked to be cut: its latex, whether the package
+-- scales it to the line, and the rows of a tabularray head. Nil for any other.
+local function package_tabular(content)
+  local sources, other = {}, false
+  pandoc.Blocks(floatrecord.as_blocks(content)):walk {
+    RawBlock = function(block)
+      if block.format:match("tex") then
+        sources[#sources + 1] = block.text
+      end
+    end,
+    Table = function() other = true end,
+    Para = function() other = true end,
+    Plain = function() other = true end,
+    CodeBlock = function() other = true end,
+  }
+  if other or #sources == 0 then return nil end
+  local source = table.concat(sources, "\n\n")
+
+  local first, _, name = source:find("\\begin%s*{(.-)}")
+  if not name then return nil end
+  local tabularray = name == "tblr" or name == "talltblr" or name == "longtblr"
+  if not tabularray and name ~= "tabular" and name ~= "tabular*"
+    and name ~= "tabularx" then
+    return nil
+  end
+  -- To the \end of its own, past those of any inside it
+  local opening, closing = "\\begin{" .. name .. "}", "\\end{" .. name .. "}"
+  local depth, at, last = 0, first, nil
+  while not last do
+    local b = source:find(opening, at, true)
+    local e = source:find(closing, at, true)
+    if not e then return nil end
+    if b and b < e then
+      depth, at = depth + 1, b + #opening
+    else
+      depth, at = depth - 1, e + #closing
+      if depth <= 0 then last = at - 1 end
+    end
+  end
+
+  local before, body = source:sub(1, first - 1), source:sub(first, last)
+  local after = source:sub(last + 1)
+  local ending = ""
+  local scaled = false
+  local wrapper = before:find(scale_down, 1, true)
+  if wrapper and before:sub(wrapper + #scale_down):find("^%s*$") then
+    if not after:find("^%s*}") then return nil end
+    scaled = true
+    ending = after:match("^%s*}")
+    after = after:sub(#ending + 1)
+  end
+  -- The group kableExtra sets a font size in ends on the table's line
+  local group = after:match("^%s*\\endgroup{}")
+  if group then
+    ending = ending .. group
+    after = after:sub(#group + 1)
+  end
+  if not plain_before(scaled and before:sub(1, wrapper - 1) or before)
+    or not plain_after(after) then
+    return nil
+  end
+
+  local headrows = 0
+  if tabularray then
+    headrows = tblr_head_rows(body:match("^(.-}%s*%%+ tabularray inner close)")
+      or body:sub(1, 2000))
+    -- In a float a longtblr cannot break, and is set as a talltblr, which can be cut
+    -- here. It also gave itself a number and a title over the float's.
+    if name == "longtblr" then
+      local inside = body:sub(#opening + 1, -#closing - 1)
+      if inside:find("^%s*%[") and not inside:find("label%s*=")
+        and not inside:find("caption%s*=") then
+        inside = inside:gsub("^%s*%[", "[entry=none,label=none,", 1)
+      end
+      body = "\\begin{talltblr}" .. inside .. "\\end{talltblr}"
+    end
+  else
+    body = mark_tabular(body)
+  end
+  return {
+    latex = before .. body .. ending .. "\n\\apajoupackmark\n" .. after,
+    scaled = scaled,
+    headrows = headrows,
+  }
+end
+
 -- The line a journal's table of shares needs, for \apajoufitbegin: each of
 -- its n columns is (\linewidth - 2(n-1)\tabcolsep) times its share, as
 -- pandoc writes it, so a column holds its longest word w when the line is
@@ -533,13 +740,18 @@ local function processfloat(float)
   -- before its float begins, the float chosen from the box's width, and the
   -- box cut between its rows if it is taller than the page (\apajoufitbegin
   -- in apalatex.tex). A longtable a package writes is cut too, but keeps the
-  -- width it asks for and the float it would have had. Not a panel grid, and
-  -- not what else a package writes, which brings environments of its own
-  -- (tests/latex-jou-table-fit.qmd).
+  -- width it asks for and the float it would have had. What else a package
+  -- writes is set as it was, unless it is taller than the page
+  -- (package_tabular). Not a panel grid, and not what brings environments of
+  -- its own (tests/latex-jou-table-fit.qmd).
   local package = mode == "jou" and istable and not record.columns
     and package_longtable(record.content)
   local fit = package or mode == "jou" and istable
     and not record.columns and native_table(record.content)
+  local packed = nil
+  if mode == "jou" and istable and not record.columns and not fit then
+    packed = package_tabular(record.content)
+  end
   -- floatsintext asks for the float to stay where it was written, which is
   -- what the H placement means; otherwise latex is left to place it.
   --
@@ -592,6 +804,13 @@ local function processfloat(float)
     spacing = "\\begingroup\\apatablespacing"
   end
 
+  -- The title of the floats a table is cut into, after the first
+  local function continued_title()
+    local title = label_inlines(float)
+    title:insert(pandoc.Str(" " .. continuedword))
+    return command("apajoucontinued", title)
+  end
+
   local blocks = pandoc.List({})
   if fit then
     -- The table first, in the box it is measured in, then the float the
@@ -607,10 +826,14 @@ local function processfloat(float)
     blocks:extend(strip_table_identifier(record.content))
     if spacing then blocks:insert(raw("\\par\\endgroup")) end
     blocks:insert(raw("\\apajoufitend"))
-    local title = label_inlines(float)
-    title:insert(pandoc.Str(" " .. continuedword))
-    blocks:insert(command("apajoucontinued", title))
+    blocks:insert(continued_title())
     blocks:insert(raw("\\apajoufloatbegin"))
+  elseif packed then
+    blocks:insert(continued_title())
+    blocks:insert(raw("\\apajoupackbegin{" .. placement:gsub("[%[%]]", "")
+      .. "}{" .. (asked_span and "1" or "0")
+      .. "}{" .. (packed.scaled and "1" or "0")
+      .. "}{" .. packed.headrows .. "}"))
   elseif floated then
     blocks:insert(raw("\\begin{" .. environment .. "}" .. placement))
   else
@@ -729,6 +952,10 @@ local function processfloat(float)
   elseif fit then
     -- The table, set and measured before the float began
     blocks:insert(raw("\\apajoufittable"))
+  elseif packed then
+    blocks:insert(raw("\\apajoupacktable"))
+    blocks:insert(raw(packed.latex))
+    blocks:insert(raw("\\apajoupackend"))
   else
     -- Its rows at the table spacing, double unless table-spacing asks for
     -- less, in a group of their own so that the note under the table keeps
@@ -775,6 +1002,8 @@ local function processfloat(float)
 
   if fit then
     blocks:insert(raw("\\apajoufloatend"))
+  elseif packed then
+    blocks:insert(raw("\\apajoupackfloatend"))
   elseif floated then
     blocks:insert(raw("\\end{" .. environment .. "}"))
   else

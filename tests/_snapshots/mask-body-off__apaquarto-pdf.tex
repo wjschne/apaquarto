@@ -835,12 +835,15 @@
   /ifdim/dimexpr#2/ht/@arstrutbox+#2/dp/@arstrutbox/relax
       >/dimexpr/textheight-4/baselineskip/relax
     /def/apa@next{/apa@multirow@[t]{#2}}%
+  /else/ifdim/dimexpr#2/ht/@arstrutbox+#2/dp/@arstrutbox/relax<-/textheight
+    % Counted up from its last row, as kableExtra's are: at its foot
+    /def/apa@next{/apa@multirow@[b]{#2}}%
   /else
     /ifnum#2>/apa@spanrows
       /global/apa@spanrows/numexpr#2-1/relax
     /fi
     /def/apa@next{/apa@multirow@[#1]{#2}}%
-  /fi
+  /fi/fi
   /apa@next}
 /newcommand{/apajoucontinued}[1]{/def/apa@jou@continued{#1}}
 % The ends of the lines around a table are spaces in its box, and set it in a
@@ -946,12 +949,14 @@
     /edef/apa@jou@end{/noexpand/end{/apa@jou@env}}%
     /apa@jou@end
   /fi}
-% A float of the title in its box, a table and what follows
+% A float of the title in its box, a table, set where a package would have it
+% on the line, and what follows
+/let/apa@jou@align/@empty
 /def/apa@jou@float#1#2#3{%
   /edef/apa@jou@begin{/noexpand/begin{/apa@jou@env}[#1]}%
   /apa@jou@begin
   /unvbox/apa@jou@title/prevdepth/apa@jou@titledepth
-  /noindent/box#2/par#3%
+  {/apa@jou@align/noindent/box#2/par}#3%
   /edef/apa@jou@end{/noexpand/end{/apa@jou@env}}%
   /apa@jou@end}
 /def/apa@jou@cut{%
@@ -962,6 +967,23 @@
     /splittopskip/z@skip /splitmaxdepth/z@
     /vbadness/@M /vfuzz/maxdimen
     /edef/apa@jou@inset{/the/dimexpr/apa@jou@full-/wd/apa@rows/relax}%
+    /apa@jou@cutrows
+    /endgroup
+  /else
+    /apa@jou@fitcolumn
+    /apa@jou@float/apa@jou@place/apa@jou@table{/unvbox/apa@jou@note}%
+  /fi}
+% The article's title makes the columns of its first page shorter. A table
+% that fits a page but not those was set there all the same, over the foot of
+% the page, and floats to the next instead.
+/def/apa@jou@fitcolumn{%
+  /ifdim/dimexpr/apa@total/apa@jou@title+/apa@total/apa@jou@table
+      +/apa@total/apa@jou@note+/lineskip/relax>/@colht
+    /def/apa@jou@place{tbp}%
+  /fi}
+% The table's rows, /apa@jou@inset further in than the line, in floats
+/def/apa@jou@cutrows{%
+    /splitmaxdepth/z@
     % A package's table may have no head that repeats
     /setbox/apa@rowhead/box/voidb@x
     /ifx/apa@jou@hashead/@empty
@@ -975,11 +997,7 @@
       /edef/apa@jou@ratio{/strip@pt/dimexpr
         1pt*/dimexpr/apa@jou@full/relax//apa@jou@width/relax}%
     /fi
-    /apa@jou@pieces
-    /endgroup
-  /else
-    /apa@jou@float/apa@jou@place/apa@jou@table{/unvbox/apa@jou@note}%
-  /fi}
+    /apa@jou@pieces}
 % The room for rows under the title, less #1, and in the size of the rows
 /def/apa@jou@measure#1{%
   /apa@jou@room=/dimexpr/textheight-/apa@total/apa@jou@title-/lineskip-1pt-#1/relax
@@ -1023,11 +1041,214 @@
   /ifnum/apa@jou@scaled=1
     /setbox/apa@piece/hbox{/resizebox{/apa@jou@width}{!}{/box/apa@piece}}%
   /fi}
+%
+% A table a package writes as a tabular, tabular* or tabularx (gt,
+% kableExtra) or in tabularray (tinytable). It is set as it would have been in
+% its float, with what comes before and after it, and a float of it that fits
+% the page is just that float. Only one too tall is cut, as above.
+%
+%   /apajoupackbegin{placement}{span}{scaled}{rows of head}  title, caption
+%   /apajoupacktable  <the table> /apajoupackmark  what follows it
+%   /apajoupackend  note  /apajoupackfloatend
+%
+% span is 1 for a float across both columns; scaled is 1 when the package
+% scales the table down to the line. The rows of the head are for tabularray:
+% in a tabular /apajouheadend ends it (floatlatex.lua). A cut is forbidden
+% after a row by /nopagebreak, or by /apajoukeep{n} inside n rows with a cell
+% in common, unless they would fill a page (tests/latex-jou-table-tabular.qmd).
+/newcommand{/apajoupackbegin}[4]{%
+  /ifnum#2=1
+    /def/apa@jou@env{table*}/def/apa@jou@place{tbp}/apa@jou@width=/textwidth
+  /else
+    /def/apa@jou@env{table}/def/apa@jou@place{#1}/apa@jou@width=/columnwidth
+  /fi
+  /def/apa@jou@scaled{#3}/def/apa@jou@headrows{#4}%
+  /global/setbox/apa@rows/box/voidb@x
+  /global/let/apa@jou@hashead/relax
+  /global/let/apa@jou@align/@empty
+  /global/apa@spanrows/z@
+  /apa@jou@setpart/apa@jou@title/@setminipage}
+/newcommand{/apajoupacktable}{%
+  /apa@jou@titleend
+  /apa@jou@setpart/apa@jou@table/prevdepth/apa@jou@titledepth
+    /let/apa@tabarray@/@tabarray
+    /def/@tabarray{/@ifnextchar[/apa@tabarray{/apa@tabarray[c]}}%
+    /apa@tblr@start}
+% The rows are taken from a tabular at the top, and set where it asked
+/def/apa@tabarray[#1]{%
+  /let/@tabarray/apa@tabarray@
+  /def/apa@rowsat{#1}%
+  /let/apa@putrows/apa@putrowsat
+  /let/vtop/apa@grabrows
+  % Not /@array, before which colortbl has work of its own
+  /@tabarray[t]}
+/def/apa@putrowsat{/ifnum/currentgrouplevel=/apa@rowslevel
+  /if/apa@rowsat t/apa@vtop{/unvcopy/apa@rows}/else
+  /if/apa@rowsat b/vbox{/unvcopy/apa@rows}/else
+  /ifmmode/vcenter{/unvcopy/apa@rows}/else/vcenter@text{/unvcopy/apa@rows}/fi
+  /fi/fi/fi}
+/newcommand{/apajouheadend}{%
+  /noalign{/global/let/apa@jou@hashead/@empty/penalty-10000 }}
+/newcommand{/apajoukeep}[1]{%
+  /ifdim/dimexpr#1/ht/@arstrutbox+#1/dp/@arstrutbox/relax>/textheight
+  /else/expandafter/nopagebreak/fi}
+% gt's rule under the name of a group, which stays with the row under it. #1
+% is the /addlinespace after the rule, before which /midrule leaves no space
+/newcommand{/apajoukeeprule}[1]{/noalign{%
+  /nobreak/vskip/aboverulesep/hrule/@height/lightrulewidth
+  /nobreak/vskip#1/relax/nobreak}}
+% What is under the table is told from it by a break no float makes
+/newcommand{/apajoupackmark}{%
+  /par
+  /xdef/apa@jou@align{/leftskip/the/leftskip/rightskip/the/rightskip
+    /parfillskip/the/parfillskip/relax}%
+  /penalty-10000 }
+/newcommand{/apajoupackend}{%
+  /par/global/apa@jou@titledepth/prevdepth/egroup
+  /apa@jou@setpart/apa@jou@note/prevdepth/apa@jou@titledepth}
+/newcommand{/apajoupackfloatend}{%
+  /par/egroup
+  /apa@jou@tallfalse
+  /ifvoid/apa@rows/else
+    /ifdim/dimexpr/apa@total/apa@jou@title+/apa@total/apa@jou@table
+        +/apa@total/apa@jou@note/relax>/textheight
+      /apa@jou@talltrue
+    /fi
+  /fi
+  /ifapa@jou@tall
+    /begingroup
+    /splittopskip/z@skip /splitmaxdepth/maxdimen
+    /savingvdiscards/@ne /vbadness/@M /vfuzz/maxdimen
+    /setbox/apa@piece/vsplit/apa@jou@table to/maxdimen
+    /setbox/apa@jou@note/vbox{%
+      /splitdiscards/unvbox/apa@jou@table/unvbox/apa@jou@note}%
+    /edef/apa@jou@full{/the/wd/apa@rows}/def/apa@jou@inset{0pt}%
+    /ifdim/wd/apa@rows>/apa@jou@width/else/def/apa@jou@scaled{0}/fi
+    /apa@jou@cutrows
+    /endgroup
+  /else
+    /apa@jou@fitcolumn
+    /edef/apa@jou@begin{/noexpand/begin{/apa@jou@env}[/apa@jou@place]}%
+    /apa@jou@begin
+    /unvbox/apa@jou@title/unvbox/apa@jou@table/unvbox/apa@jou@note
+    /edef/apa@jou@end{/noexpand/end{/apa@jou@env}}%
+    /apa@jou@end
+  /fi
+  /global/let/apa@jou@align/@empty}
+% tabularray sets a table one row at a time, and is asked here for the rows of
+% a tall one by themselves, each with the line under it, and the head and the
+% notes with theirs. It has no command of its own for that, so a tabularray
+% that does not have the ones used here is left as it is, and warned of.
+/let/apa@tblr@start/relax
+/ExplSyntaxOn
+/AtBeginDocument{
+  /bool_lazy_all:nT
+    {
+      { /cs_if_exist_p:N /__tblr_build_whole: }
+      { /cs_if_exist_p:N /__tblr_build_one_table:nnNN }
+      { /cs_if_exist_p:N /__tblr_build_one_hline:n }
+      { /cs_if_exist_p:N /__tblr_build_tall_table_head_foot: }
+      { /cs_if_exist_p:N /__tblr_box_height:N }
+      { /cs_if_exist_p:N /__tblr_data_item:nen }
+      { /cs_if_exist_p:N /__tblr_data_item:neen }
+      { /cs_if_exist_p:N /__tblr_spec_item:ne }
+      { /cs_if_exist_p:N /__tblr_spec_item:nn }
+      { /cs_if_exist_p:N /l__tblr_table_box }
+      { /cs_if_exist_p:N /l__tblr_table_firsthead_box }
+      { /cs_if_exist_p:N /l__tblr_table_lastfoot_box }
+    }
+    {
+      /cs_set_eq:NN /apa_tblr_whole: /__tblr_build_whole:
+      /cs_set_protected:Npn /apa@tblr@start
+        { /cs_set_eq:NN /__tblr_build_whole: /apa_tblr_rows: }
+    }
+}
+/dim_new:N /l__apa_tblr_dim
+/cs_new_protected:Npn /apa_tblr_rows:
+  {
+    /cs_set_eq:NN /__tblr_build_whole: /apa_tblr_whole:
+    /dim_zero:N /l__apa_tblr_dim
+    /int_step_inline:nn { /c@rowcount }
+      {
+        /dim_add:Nn /l__apa_tblr_dim
+          {
+            /__tblr_data_item:nen { row } {##1} { abovesep }
+            + /__tblr_data_item:nen { row } {##1} { @row-height }
+            + /__tblr_data_item:nen { row } {##1} { belowsep }
+          }
+      }
+    /dim_compare:nNnT { /l__apa_tblr_dim } > { .4 /textheight }
+      {
+        /group_begin:
+        /box_clear:N /l__tblr_table_firsthead_box
+        /box_clear:N /l__tblr_table_lastfoot_box
+        /str_if_eq:eeT { /__tblr_spec_item:nn { outer } { portrait } } { tall }
+          { /__tblr_build_tall_table_head_foot: }
+        % A title of tabularray's own goes with the first piece alone, which
+        % this does not do
+        /dim_compare:nNnF
+          { /__tblr_box_height:N /l__tblr_table_firsthead_box } > { 0pt }
+          { /apa_tblr_stack: }
+        /group_end:
+      }
+    /apa_tblr_whole:
+  }
+/cs_new_protected:Npn /apa_tblr_put:
+  { /nointerlineskip /box_use:N /l__tblr_table_box }
+/cs_new_protected:Npn /apa_tblr_stack:
+  {
+    /global /setbox /apa@rows /vbox
+      {
+        /int_compare:nNnTF { /apa@jou@headrows } > { 0 }
+          {
+            /__tblr_build_one_table:nnNN
+              {1} { /apa@jou@headrows } /c_true_bool /c_true_bool
+            /apa_tblr_put:
+            /global /let /apa@jou@hashead /@empty
+            /penalty -10000 /scan_stop:
+          }
+          { /__tblr_build_one_hline:n {1} /apa_tblr_put: /nobreak }
+        /int_step_inline:nnn { /apa@jou@headrows + 1 } { /c@rowcount }
+          {
+            /__tblr_build_one_table:nnNN
+              {##1} {##1} /c_false_bool /c_true_bool
+            /apa_tblr_put:
+            % Not inside a cell over several rows, nor under a row that is
+            % one cell, the name of a group
+            /bool_lazy_or:nnTF
+              {
+                /int_compare_p:nNn
+                  {
+                    /__tblr_spec_item:ne { hline }
+                      { [ /int_eval:n { ##1 + 1 } ] / @pagebreak } + 0
+                  } < { 0 }
+              }
+              {
+                /bool_lazy_and_p:nn
+                  { /int_compare_p:nNn { /c@colcount } > { 1 } }
+                  {
+                    /int_compare_p:nNn
+                      { /__tblr_data_item:neen { cell } {##1} {1} { colspan } + 0 }
+                      = { /c@colcount }
+                  }
+              }
+              { /nobreak }
+              { /penalty 0 /scan_stop: }
+          }
+        /dim_compare:nNnT
+          { /__tblr_box_height:N /l__tblr_table_lastfoot_box } > { 0pt }
+          {
+            /nobreak /nointerlineskip
+            /box_use:N /l__tblr_table_lastfoot_box
+          }
+      }
+  }
+/ExplSyntaxOff
 /makeatother
 
-% A table too tall for the page is cut between its rows (/apajoufitbegin), but
-% not one a package writes as anything but a longtable, or a row taller than
-% the page. A float is one box, and what of it is taller than the page is
+% A table too tall for the page is cut between its rows (/apajoufitbegin,
+% /apajoupackbegin), but not a row taller than the page, or a table a package
+% puts inside an environment of its own, as threeparttable. A float is one box, and what of it is taller than the page is
 % set past the foot and lost. Latex says "Float too large for page", but only in its log,
 % which quarto deletes, and under batchmode not on the terminal. So a table's
 % float too tall for the page is named on the terminal, which quarto shows:
