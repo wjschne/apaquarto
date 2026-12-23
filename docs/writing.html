@@ -742,7 +742,7 @@ Tip
 <li><em>Probability Note.</em> This note explains the meanings of probability markers (e.g., * <em>p</em> &lt; .05; ** <em>p</em> &lt; .001; *** <em>p</em> &lt; .001).</li>
 </ul>
 <p>You can add a general note below a figure or table with the chunk option <code>apa-note</code>. The note can have markdown formatting (e.g, bolding and italics).</p>
-<div class="cell FigureWithNote" data-apa-note="This is the note below the figure." data-apa-note-written="88476097" data-custom-style="FigureWithNote">
+<div class="cell FigureWithNote" data-apa-note="This is the note below the figure." data-apa-note-written="9e4eab81" data-custom-style="FigureWithNote">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-myplot2</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: This Is the Figure Caption.</span></span>
@@ -844,7 +844,7 @@ Tip
 <section id="omit-note-prefix-in-apa-note" class="level3">
 <h3 data-anchor-id="omit-note-prefix-in-apa-note">Omit “Note” Prefix in apa-note</h3>
 <p>By default, the first paragraph of the <code>apa-note</code> has a prefix added (<em>Note. </em>). If you wish to omit this prefix (i.e., for a specific note or a probability note), start the note with “NoNote” like so:</p>
-<div class="cell FigureWithNote" data-apa-note="NoNote \* *p* < .05; \*\* *p* < .01" data-apa-note-written="88476097" data-custom-style="FigureWithNote">
+<div class="cell FigureWithNote" data-apa-note="NoNote \* *p* < .05; \*\* *p* < .01" data-apa-note-written="9e4eab81" data-custom-style="FigureWithNote">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-myplot4</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: This Is the Figure Caption.</span></span>
@@ -907,7 +907,7 @@ Tip
 <span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>           <span class="at">border.top =</span> flextable<span class="sc">::</span><span class="fu">fp_border_default</span>()) <span class="sc">%&gt;%</span> </span>
 <span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_header_labels</span>(<span class="at">variable =</span> <span class="st">"Variable"</span>, <span class="at">stat =</span> <span class="st">"Descriptive"</span>)</span>
 <span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-penguins" class="cell quarto-float quarto-figure quarto-figure-center" prefix="" data-apa-note="[&quot;First paragraph.&quot;,&quot;Second paragraph.&quot;]" data-tblnum="1" data-apa-note-written="88476097">
+<div id="tbl-penguins" class="cell quarto-float quarto-figure quarto-figure-center" data-apa-note="[&quot;First paragraph.&quot;,&quot;Second paragraph.&quot;]" prefix="" data-tblnum="1" data-apa-note-written="9e4eab81">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-penguins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="FigureTitle" data-custom-style="FigureTitle">
@@ -955,7 +955,7 @@ Second paragraph.
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  fig-alt="A mediation model in which A causes B, and B causes C." </span>
 <span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  apa-note="Variable A indirectly causes Variable C."</span>
 <span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="fig-myimportedimage" class="quarto-float quarto-figure quarto-figure-center FigureWithNote" alt="A path diagram in which A causes B, and B causes C." data-apa-note="Variable A indirectly causes Variable C." prefix="" data-fignum="6" data-apa-note-written="88476097" data-custom-style="FigureWithNote">
+<div id="fig-myimportedimage" class="quarto-float quarto-figure quarto-figure-center FigureWithNote" data-fignum="6" data-apa-note="Variable A indirectly causes Variable C." alt="A path diagram in which A causes B, and B causes C." prefix="" data-apa-note-written="9e4eab81" data-custom-style="FigureWithNote">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-myimportedimage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="FigureTitle" data-custom-style="FigureTitle">
@@ -1001,7 +1001,7 @@ Second paragraph.
 <span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flextable</span>() <span class="sc">%&gt;%</span> </span>
 <span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_apa</span>() </span>
 <span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-mytable" class="cell quarto-float quarto-figure quarto-figure-center" prefix="" data-apa-note="A note below table" data-tblnum="2" data-ft.align="left" data-apa-note-written="88476097">
+<div id="tbl-mytable" class="cell quarto-float quarto-figure quarto-figure-center" data-ft.align="left" data-apa-note="A note below table" prefix="" data-tblnum="2" data-apa-note-written="9e4eab81">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mytable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="FigureTitle" data-custom-style="FigureTitle">
@@ -1036,7 +1036,7 @@ Second paragraph.
 <span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> C       <span class="pp">|</span> 3       <span class="pp">|</span></span>
 <span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>: My Caption {#tbl-mytable2 apa-note="Note below table" data-quarto-disable-processing="true"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-mytable2" class="quarto-float quarto-figure quarto-figure-center FigureWithNote" data-apa-note="Note below table" data-apa-note-written="88476097" data-custom-style="FigureWithNote">
+<div id="tbl-mytable2" class="quarto-float quarto-figure quarto-figure-center FigureWithNote" data-apa-note="Note below table" data-apa-note-written="9e4eab81" data-custom-style="FigureWithNote">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mytable2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="FigureTitle" data-custom-style="FigureTitle">
@@ -1081,7 +1081,7 @@ Second paragraph.
 <section id="tables-and-figures-spanning-two-columns-in-journal-mode-.pdf-and-typst" class="level2">
 <h2 data-anchor-id="tables-and-figures-spanning-two-columns-in-journal-mode-.pdf-and-typst">Tables and Figures Spanning Two Columns in Journal Mode (.pdf and Typst)</h2>
 <p>When creating tables and figures in journal mode, care must be taken not to make figures and tables wider than the columns, otherwise sometimes makes them disappear (and sometimes takes large swaths of text with it). Typst output handles wide floats more gracefully, but the same option applies.</p>
-<p>In journal mode, a table taller than a page is divided between its rows, with the column headings repeated and the title <em>Table 1 (continued)</em> on each page after the first. (In Typst, a table that fits in one column continues in the next one without a title.) A cell that spans several rows is not divided unless it is taller than a page. Some tables cannot be divided, and their last rows are lost: a table with a single row taller than a page, and, in .pdf, some tables made by packages other than flextable. The render prints a warning that names the table. Split it into two tables, or use another <code>documentmode</code>.</p>
+<p>In journal mode, a table taller than a page is divided between its rows, with the column headings repeated and the title <em>Table 1 (continued)</em> on each page after the first. (In Typst, a table that fits in one column continues in the next one without a title.) A cell that spans several rows is not divided unless it is taller than a page. Some tables cannot be divided, and their last rows are lost: a table with a single row taller than a page, and, in .pdf, some tables made by packages (e.g., kableExtra with <code>footnote(threeparttable = TRUE)</code>). The render prints a warning that names the table. Split it into two tables, or use another <code>documentmode</code>.</p>
 <p>You can make figures and tables span the two columns by setting the <code>apa-twocolumn</code> chunk option to <code>true</code>. This affects .pdf and Typst documents when in journal mode (i.e., <code>documentmode: jou</code>).</p>
 <div class="cell FigureWithoutNote" data-apa-twocolumn="true" data-custom-style="FigureWithoutNote">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
@@ -1137,7 +1137,7 @@ Second paragraph.
 <span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flextable</span>() <span class="sc">%&gt;%</span> </span>
 <span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_apa</span>() </span>
 <span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-disabledprocessing2" class="cell quarto-float quarto-figure quarto-figure-center" prefix="" data-tblnum="3" data-disable-apaquarto-processing="true" data-ft.align="left">
+<div id="tbl-disabledprocessing2" class="cell quarto-float quarto-figure quarto-figure-center" data-ft.align="left" data-tblnum="3" prefix="" data-disable-apaquarto-processing="true">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-disabledprocessing2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="FigureTitle" data-custom-style="FigureTitle">

@@ -6,20 +6,20 @@ Last reviewed: 2026-12-23
 
 ## Before the next release
 
-7.3.0 is dated 2026-12-23. The next is 7.3.1 unless a change calls for 7.4.0 (CHG-5); start its changelog section with the first user-visible change.
+7.3.1 is dated 2026-12-23. The next is 7.3.2 unless a change calls for 7.4.0 (CHG-5); start its changelog section with the first user-visible change.
 
-- [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
-- [ ] Add a changelog entry for every user-visible change since 7.3.0: check `git log v7.3.0..main`
-- [ ] `make test` passes locally, with no new known failures
-- [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
-- [ ] apa7maker is in step with this release: `Rscript dev/check-options.R --apaquarto=<this checkout>` passes in `Dropbox\projects\apa7maker`, or each option it reports has been brought into the app and recorded with `--reviewed` (OPT-5)
+- [x] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
+- [x] Add a changelog entry for every user-visible change since 7.3.0: check `git log v7.3.0..main`
+- [x] `make test` passes locally, with no new known failures
+- [x] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
+- [x] apa7maker is in step with this release: `Rscript dev/check-options.R --apaquarto=<this checkout>` passes in `Dropbox\projects\apa7maker`, or each option it reports has been brought into the app and recorded with `--reviewed` (OPT-5)
 - [ ] All three workflows pass: `test.yml`, `cross-platform.yml` (Windows, macOS, Linux), and `quarto-versions.yml` (oldest supported, release, pre-release).
-- [ ] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
-- [ ] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers). Rendering `example.qmd` to .docx at the repository root leaves it patched; put it back with `git restore` afterwards.
-- [ ] Render `example.qmd` in every format and mode (`make all`) and look at the pages, beside the same renders from the last release's tag (a `git worktree` of it). For 7.0.5 this found a link lost from the title page that no fixture caught.
-- [ ] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
-- [ ] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`. If Dropbox holds `docs/`, `quarto render` empties it and stops: `git restore docs`, render in a copy of the repository elsewhere, and copy the changed files back.
-- [ ] Bump `version` in `_extension.yml` and set the changelog heading and date
+- [x] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
+- [x] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers). Rendering `example.qmd` to .docx at the repository root leaves it patched; put it back with `git restore` afterwards.
+- [x] Render `example.qmd` in every format and mode (`make all`) and look at the pages, beside the same renders from the last release's tag (a `git worktree` of it). For 7.0.5 this found a link lost from the title page that no fixture caught.
+- [x] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
+- [x] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`. If Dropbox holds `docs/`, `quarto render` empties it and stops: `git restore docs`, render in a copy of the repository elsewhere, and copy the changed files back.
+- [x] Bump `version` in `_extension.yml` and set the changelog heading and date
 - [ ] Publish before pushing any change to `.github/workflows/`. If one is pushed first, `gh release create --target` stops with "workflow scope may be required": push the tag with git, then create the release with `--verify-tag`
 
 ## Bugs
@@ -49,8 +49,8 @@ From [Known structural debt](../ARCHITECTURE.md#known-structural-debt) in `ARCHI
 
 ## Infrastructure
 
-- [ ] `quarto-versions.yml` failed once on the Quarto pre-release (2026-12-07): `appendix-illustration.qmd` did not render to .pdf, and passed on the next run (2026-12-08). If it fails again, read the run's `failure-quarto-pre-release` artifact for the LaTeX error.
-- [ ] `cross-platform.yml` failed once on Windows (2026-12-22): lualatex could not read its format file ("Could not undump") on the second run of `table-note-markdown.qmd`, and passed when rerun. If it fails again, see whether another worker was installing a LaTeX package at the time. The macOS job is sometimes cancelled before it starts, when GitHub has no Mac free: rerun it.
+- [x] "Could not undump": lualatex could not read its format file in `quarto-versions.yml` on the Quarto pre-release (`appendix-illustration.qmd`, 2026-12-23, and likely 2026-12-07) and in `cross-platform.yml` on Windows (`table-note-markdown.qmd`, 2026-12-22). On 2026-12-23 `translated-note.qmd` was installing hyphen-german at that moment, which rebuilds the format files; both workflows now install it before the fixtures render, as `test.yml` does.
+- [ ] The macOS job of `cross-platform.yml` is sometimes cancelled before it starts, when GitHub has no Mac free: rerun it.
 
 ## Backlog
 
@@ -74,3 +74,4 @@ Move finished items here at each release, and copy them to `changelog.qmd`.
 - [x] Tables of few rows too tall for a page broken over pages in .pdf and typst, with none of their rows lost (`tests/layout-table-tall.qmd`; 7.2.1, 2026-12-22)
 - [x] A journal's table taller than a page continued on the next, in .pdf and typst, and one that cannot be cut named in a warning (`tests/jou-table-tall.qmd`, `tests/jou-table-uncut.qmd`), a typst journal's spanning float in a landscape section, and the tutorial on converting a Word or Google Docs paper (`convert.qmd`) (7.2.2, 2026-12-22)
 - [x] Continued titles on a table a package writes in typst (flextable, tinytable), a journal's tall tables with merged cells and packages' longtables cut over pages, a float straight after a typst journal's spanning one kept, the foot rule under a merged cell in typst, and flextable's font left out of the test snapshots. "Table 1 (continued)" is the wording Temple's Graduate School asked for; its handbook says nothing of it, so the documentation calls it no rule (`tests/continued-titles-package.qmd`, `tests/jou-table-package.qmd`, `tests/latex-jou-table-groups.qmd`, `tests/typst-jou-adjacent-floats.qmd`, `tests/table-merged-end.qmd`; 7.3.0, 2026-12-23)
+- [x] A journal's tall table from gt, tinytable or kableExtra cut over pages in .pdf, one that fits a page but not the columns under the article's title sent to the next, and the note under a centered one at the left (`tests/latex-jou-table-tabular.qmd`; 7.3.1, 2026-12-23)

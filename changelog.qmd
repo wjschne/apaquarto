@@ -8,6 +8,7 @@ engine: knitr
 # Future Version Wishlist
 
 # Version 7.3.1
+- 2026-12-23
 - In journal mode, a .pdf table taller than a page made with gt, tinytable or kableExtra continues on the next page with its headings repeated; it had lost its last rows.
 - In journal mode, a .pdf table that fits a page but not the shorter columns under the article's title goes to the next page; it had run over the foot of the first.
 - In journal mode, the `apa-note` under a .pdf table made with tinytable or kableExtra is at the left; it had been centered.
