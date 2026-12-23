@@ -320,7 +320,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">Citations typed by hand</td>
-<td style="text-align: left;">Stay as plain text (<a href="#step-7">Step 7</a>)</td>
+<td style="text-align: left;">Stay as plain text, unless you give apa7maker a <code>.bib</code> file (<a href="#step-7">Step 7</a>)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Tables</td>
@@ -618,11 +618,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="if-you-typed-your-citations-1" class="level2">
 <h2 class="anchored" data-anchor-id="if-you-typed-your-citations-1">If you typed your citations</h2>
-<p>Typed citations such as <code>(Austen, 1990)</code> have to be replaced one at a time. There is no way around it, but it only has to be done once, and it tends to turn up mistakes.</p>
+<p>Typed citations such as <code>(Austen, 1990)</code> have to be replaced with citation keys. <a href="https://wjschne.github.io/apa7maker/">apa7maker</a> can do most of them for you, once your sources are in a <code>.bib</code> file.</p>
 <ol type="1">
 <li><strong>Put your sources in Zotero.</strong> Copy the DOIs from your reference list, click the magic wand (<em>Add Item(s) by Identifier</em>), and paste them in, one to a line. Zotero looks them all up. Add the ones without a DOI yourself. <a href="./thesis-tutorial.html#step-11">Step 11 of the thesis tutorial</a> explains how, and how to export them to your project folder.</li>
 <li><strong>Check what Zotero found.</strong> Look for titles in odd capitals, bits of code such as <code>&amp;amp;</code> or <code>&lt;em&gt;</code>, and missing authors.</li>
-<li><strong>Replace each citation</strong> with its key:</li>
+<li><strong>Let apa7maker replace the citations.</strong> Under <strong>Start from a Word Paper</strong>, choose your Word file and your <code>.bib</code> file. A citation is replaced when its authors and year agree with exactly one source. The others stay as you typed them, and you get a list of them with what seems to be wrong, such as a year that differs. Often the mistake is in the paper. Correct the paper or the <code>.bib</code> file, and choose it again.</li>
+<li><strong>Replace the rest by hand</strong>, or all of them if you are not using apa7maker:</li>
 </ol>
 <table class="caption-top table">
 <caption>Typed citations and what to replace them with</caption>
@@ -655,8 +656,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<ol start="4" type="1">
-<li><strong>Delete your typed reference list</strong>, and put this in its place:</li>
+<ol start="5" type="1">
+<li><strong>Delete your typed reference list</strong>, and put this in its place. If apa7maker replaced your citations, it has already done this, or has put it above your old list so that you can compare the two:</li>
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># References</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
