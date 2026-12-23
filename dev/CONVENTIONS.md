@@ -324,6 +324,9 @@ Reviewed for 7.1.1 on 2026-12-22, against the code changed since 7.1.0.
 Fixed: FILT-2, `apamaskmetadata.lua` tests `FORMAT == "html"`; CODE-4,
 `example-html.html` added to `.quartoignore`. Row 7 is still open.
 
+Reviewed for 7.3.0 on 2026-12-22, against the code changed since 7.2.2:
+nothing to fix. Row 7 is still open.
+
 Reviewed for 7.2.2 on 2026-12-22, against the code changed since 7.2.1.
 Fixed: FILT-1, the header comment of `floatlatex.lua` says that it gives a
 journal's table the title of the floats it is cut into.

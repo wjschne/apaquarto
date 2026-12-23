@@ -188,6 +188,7 @@ window.Quarto = {
    
   <ul>
   <li><a href="#future-version-wishlist" id="toc-future-version-wishlist" class="nav-link active" data-scroll-target="#future-version-wishlist">Future Version Wishlist</a></li>
+  <li><a href="#version-7.3.0" id="toc-version-7.3.0" class="nav-link" data-scroll-target="#version-7.3.0">Version 7.3.0</a></li>
   <li><a href="#version-7.2.2" id="toc-version-7.2.2" class="nav-link" data-scroll-target="#version-7.2.2">Version 7.2.2</a></li>
   <li><a href="#version-7.2.1" id="toc-version-7.2.1" class="nav-link" data-scroll-target="#version-7.2.1">Version 7.2.1</a></li>
   <li><a href="#version-7.2.0" id="toc-version-7.2.0" class="nav-link" data-scroll-target="#version-7.2.0">Version 7.2.0</a></li>
@@ -310,6 +311,17 @@ window.Quarto = {
 
 <section id="future-version-wishlist" class="level1">
 <h1>Future Version Wishlist</h1>
+</section>
+<section id="version-7.3.0" class="level1">
+<h1>Version 7.3.0</h1>
+<ul>
+<li>2026-12-23</li>
+<li>In typst <code>continued-titles</code> works for tables made with flextable and tinytable, so in a dissertation their later pages are titled <em>Table 1 (continued)</em> too.</li>
+<li>In journal mode, a .pdf or typst table taller than a page with a cell spanning several rows continues on the next page, as does a flextable in .pdf; each had lost its last rows.</li>
+<li>In a typst journal article a figure or flextable from a code chunk with an <code>apa-note</code> keeps its place straight after a figure or table that spans both columns; it had been set across both columns too, or lost.</li>
+<li>In typst the rule at the foot of a table runs under a merged cell in its last rows; it had stopped short of it.</li>
+<li>In journal mode, a .pdf with a kableExtra <code>longtable</code> whose header repeats renders; it had stopped with an error.</li>
+</ul>
 </section>
 <section id="version-7.2.2" class="level1">
 <h1>Version 7.2.2</h1>

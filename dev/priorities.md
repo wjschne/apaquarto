@@ -6,20 +6,20 @@ Last reviewed: 2026-12-22
 
 ## Before the next release
 
-7.2.2 is dated 2026-12-22. The next is 7.2.3 unless a change calls for 7.3.0 (CHG-5); start its changelog section with the first user-visible change.
+7.3.0 is dated 2026-12-23. The next is 7.3.1 unless a change calls for 7.4.0 (CHG-5); start its changelog section with the first user-visible change.
 
-- [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
-- [ ] Add a changelog entry for every user-visible change since 7.2.2: check `git log v7.2.2..main`
-- [ ] `make test` passes locally, with no new known failures
-- [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
-- [ ] apa7maker is in step with this release: `Rscript dev/check-options.R --apaquarto=<this checkout>` passes in `Dropbox\projects\apa7maker`, or each option it reports has been brought into the app and recorded with `--reviewed` (OPT-5)
+- [x] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
+- [x] Add a changelog entry for every user-visible change since 7.2.2: check `git log v7.2.2..main`
+- [x] `make test` passes locally, with no new known failures
+- [x] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
+- [x] apa7maker is in step with this release: `Rscript dev/check-options.R --apaquarto=<this checkout>` passes in `Dropbox\projects\apa7maker`, or each option it reports has been brought into the app and recorded with `--reviewed` (OPT-5)
 - [ ] All three workflows pass: `test.yml`, `cross-platform.yml` (Windows, macOS, Linux), and `quarto-versions.yml` (oldest supported, release, pre-release).
-- [ ] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
-- [ ] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers). Rendering `example.qmd` to .docx at the repository root leaves it patched; put it back with `git restore` afterwards.
-- [ ] Render `example.qmd` in every format and mode (`make all`) and look at the pages, beside the same renders from the last release's tag (a `git worktree` of it). For 7.0.5 this found a link lost from the title page that no fixture caught.
-- [ ] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
-- [ ] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`. If Dropbox holds `docs/`, `quarto render` empties it and stops: `git restore docs`, render in a copy of the repository elsewhere, and copy the changed files back.
-- [ ] Bump `version` in `_extension.yml` and set the changelog heading and date
+- [x] `quarto-required` in `_extension.yml` still matches the oldest Quarto in `quarto-versions.yml`
+- [x] `_extensions/apaquarto/apaquarto.docx` is not mid-patch (no `apaquarto-original-*` markers). Rendering `example.qmd` to .docx at the repository root leaves it patched; put it back with `git restore` afterwards.
+- [x] Render `example.qmd` in every format and mode (`make all`) and look at the pages, beside the same renders from the last release's tag (a `git worktree` of it). For 7.0.5 this found a link lost from the title page that no fixture caught.
+- [x] Check that `quarto use template wjschne/apaquarto` gives a new project only what `.quartoignore` intends
+- [x] Rebuild `README.md` from `README.qmd`, and the website (`options.qmd`, `changelog.qmd`) into `docs/`. If Dropbox holds `docs/`, `quarto render` empties it and stops: `git restore docs`, render in a copy of the repository elsewhere, and copy the changed files back.
+- [x] Bump `version` in `_extension.yml` and set the changelog heading and date
 - [ ] Publish before pushing any change to `.github/workflows/`. If one is pushed first, `gh release create --target` stops with "workflow scope may be required": push the tag with git, then create the release with `--verify-tag`
 
 ## Bugs

@@ -1,6 +1,6 @@
 title: My Document in APA Style, Seventh Edition
 author: W. Joel Schneider
-version: 7.2.2
+version: 7.3.0
 quarto-required: ">=1.9.0"
 contributes:
   formats:
