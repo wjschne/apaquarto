@@ -2,14 +2,14 @@
 
 Working checklist for apaquarto development. Check items off (`- [x]`) as they are finished, and add new items under the right section. Keep finished items in place until the next release, then move them to the **Done** section (and to `changelog.qmd`).
 
-Last reviewed: 2026-12-23
+Last reviewed: 2026-12-25
 
 ## Before the next release
 
-7.3.2 is dated 2026-12-23. The next is 7.3.3 unless a change calls for 7.4.0 (CHG-5); start its changelog section with the first user-visible change.
+7.3.3 is dated 2026-12-25. The next is 7.3.4 unless a change calls for 7.4.0 (CHG-5); start its changelog section with the first user-visible change.
 
 - [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
-- [ ] Add a changelog entry for every user-visible change since 7.3.2: check `git log v7.3.2..main`
+- [ ] Add a changelog entry for every user-visible change since 7.3.3: check `git log v7.3.3..main`
 - [ ] `make test` passes locally, with no new known failures
 - [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
 - [ ] apa7maker is in step with this release: `Rscript dev/check-options.R --apaquarto=<this checkout>` passes in `Dropbox\projects\apa7maker`, or each option it reports has been brought into the app and recorded with `--reviewed` (OPT-5)
@@ -49,6 +49,7 @@ From [Known structural debt](../ARCHITECTURE.md#known-structural-debt) in `ARCHI
 
 ## Infrastructure
 
+- [ ] `run-tests.R` writes a snapshot that is missing and passes, in CI too, so a renamed fixture lost its comparison without a word (`citation-suffixes.qmd`, 7.3.3). Fail on a missing snapshot unless `--update-snapshots` is given, for the fixtures that should have one
 - [x] "Could not undump": lualatex could not read its format file in `quarto-versions.yml` on the Quarto pre-release (`appendix-illustration.qmd`, 2026-12-23, and likely 2026-12-07) and in `cross-platform.yml` on Windows (`table-note-markdown.qmd`, 2026-12-22). On 2026-12-23 `translated-note.qmd` was installing hyphen-german at that moment, which rebuilds the format files; both workflows now install it before the fixtures render, as `test.yml` does.
 - [ ] The macOS job of `cross-platform.yml` is sometimes cancelled before it starts, when GitHub has no Mac free: rerun it.
 
@@ -76,3 +77,4 @@ Move finished items here at each release, and copy them to `changelog.qmd`.
 - [x] Continued titles on a table a package writes in typst (flextable, tinytable), a journal's tall tables with merged cells and packages' longtables cut over pages, a float straight after a typst journal's spanning one kept, the foot rule under a merged cell in typst, and flextable's font left out of the test snapshots. "Table 1 (continued)" is the wording Temple's Graduate School asked for; its handbook says nothing of it, so the documentation calls it no rule (`tests/continued-titles-package.qmd`, `tests/jou-table-package.qmd`, `tests/latex-jou-table-groups.qmd`, `tests/typst-jou-adjacent-floats.qmd`, `tests/table-merged-end.qmd`; 7.3.0, 2026-12-23)
 - [x] A journal's tall table from gt, tinytable or kableExtra cut over pages in .pdf, one that fits a page but not the columns under the article's title sent to the next, and the note under a centered one at the left (`tests/latex-jou-table-tabular.qmd`; 7.3.1, 2026-12-23)
 - [x] A tall table from gt, tinytable or kableExtra cut over pages in the text of a .pdf in every other mode (`tests/latex-man-table-package.qmd`), one there that cannot be cut named in a warning (`tests/latex-man-table-uncut.qmd`), and one with kableExtra's threeparttable notes in journal mode (`tests/latex-jou-table-parts.qmd`; 7.3.2, 2026-12-23)
+- [x] Captions in .html and .docx split at a mark rather than a colon, so any `crossref: title-delim` works (`tests/caption-delim.qmd`), a citation's `'s` and `&` suffixes carried in a Span rather than pandoc's `hash` field (`tests/citation-suffixes.qmd`), and a tall table in a center environment continued on the next page in .pdf (`tests/latex-man-table-center.qmd`; 7.3.3, 2026-12-25)

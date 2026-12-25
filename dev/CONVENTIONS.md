@@ -324,6 +324,10 @@ Reviewed for 7.1.1 on 2026-12-22, against the code changed since 7.1.0.
 Fixed: FILT-2, `apamaskmetadata.lua` tests `FORMAT == "html"`; CODE-4,
 `example-html.html` added to `.quartoignore`. Row 7 is still open.
 
+Reviewed for 7.3.3 on 2026-12-25, against the code changed since 7.3.2.
+Fixed: TEST-3, the snapshots of the renamed `citation-suffixes.qmd` renamed
+with it. Row 7 is still open.
+
 Reviewed for 7.3.2 on 2026-12-23, against the code changed since 7.3.1.
 Fixed: TEST-2, `run-tests.R` reads a count written as `text` and `times`,
 which it had passed over. Row 7 is still open.

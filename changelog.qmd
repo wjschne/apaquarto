@@ -8,6 +8,7 @@ engine: knitr
 # Future Version Wishlist
 
 # Version 7.3.3
+- 2026-12-25
 - In .html and .docx, a figure or table's number stands on its own line above its caption, in APA style, when `crossref: title-delim` is not a colon; the two had been left together on one line, and an appendix figure had lost its letter.
 - A .pdf table taller than a page inside a LaTeX `center`, `flushleft` or `flushright` environment continues on the next page with its headings repeated; it had lost its last rows.
 
