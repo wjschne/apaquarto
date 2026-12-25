@@ -21,17 +21,23 @@ local M = {}
 M.kFrontMatterClass = "apa-frontmatter"
 
 -- Whether a block is spacing the manuscript title page uses: its blank lines
--- and its page breaks, which a continuous layout drops.
+-- and, in typst, its page breaks, which a continuous layout drops.
 --
 -- The blank lines are line breaks written straight into the list of blocks.
 -- Read before frontmatter.lua has returned they are the line breaks
--- themselves; read after, pandoc has put each into a Plain of its own, and
--- that is what they are here.
+-- themselves; read after, pandoc has put each into a Plain of its own, or a
+-- Para. A paragraph with nothing in it but breaks and spaces, or nothing at
+-- all, is spacing too. Taken for a paragraph, it came first in a journal's
+-- byline and took the change to the affiliations' size with it, so the names
+-- were set small (formatlatex.lua).
 function M.is_spacing(block)
   if block.t == "LineBreak" or block.t == "SoftBreak" then return true end
-  if block.t == "Plain" and #block.content > 0 then
+  if block.t == "Para" or block.t == "Plain" then
     for _, inline in ipairs(block.content) do
-      if inline.t ~= "LineBreak" and inline.t ~= "SoftBreak" then return false end
+      if inline.t ~= "LineBreak" and inline.t ~= "SoftBreak"
+          and inline.t ~= "Space" then
+        return false
+      end
     end
     return true
   end

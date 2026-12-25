@@ -17,6 +17,7 @@ if FORMAT ~= "latex" then
   return
 end
 local utilsapa = require("utilsapa")
+local layout = require("frontmatterlayout")
 
 local mode = "man"
 
@@ -512,24 +513,6 @@ local function front_div(block, name)
   return block.t == "Div" and block.classes:includes(name)
 end
 
--- Whether a block is one of the line breaks the manuscript front matter
--- spaces itself out with. They arrive as a bare LineBreak among the blocks,
--- or wrapped in a paragraph of their own; either way a journal byline follows
--- its title directly and wants none of them. Counting a wrapped one as a
--- paragraph is what dropped the byline to the affiliation size, since it came
--- first and took the size switch with it.
-local function is_spacing(block)
-  if block.t == "LineBreak" then return true end
-  if block.t ~= "Para" and block.t ~= "Plain" then return false end
-  for _, inline in ipairs(block.content) do
-    if inline.t ~= "LineBreak" and inline.t ~= "SoftBreak"
-        and inline.t ~= "Space" then
-      return false
-    end
-  end
-  return true
-end
-
 -- The byline, with the affiliations under it one size smaller. Quarto puts
 -- both inside one div; apa7 sets the byline larger, so the size is switched
 -- after the first paragraph, which is the byline.
@@ -537,7 +520,7 @@ local function jou_byline(div)
   local out = pandoc.List({ raw("\\begin{apajoubyline}") })
   local switched = false
   for _, block in ipairs(div.content) do
-    if not is_spacing(block) then
+    if not layout.is_spacing(block) then
       out:insert(block)
       if not switched and (block.t == "Para" or block.t == "Plain") then
         switched = true
@@ -597,7 +580,6 @@ end
 -- ---------------------------------------------------------------------------
 -- The front matter
 
-local layout = require("frontmatterlayout")
 local List = require 'pandoc.List'
 local stringify = utilsapa.stringify
 
@@ -767,12 +749,12 @@ local function document(front)
     -- Everything from the author note's heading to the next heading is the
     -- note.
     if in_note and not header then
-      if not is_spacing(block) then note:insert(block) end
+      if not layout.is_spacing(block) then note:insert(block) end
       goto continue
     end
     in_note = false
 
-    if is_spacing(block) then
+    if layout.is_spacing(block) then
       -- A continuous document: no title-page spacing.
     elseif header and block.identifier == "firstheader" then
       if listed then out:insert(block) end
@@ -783,7 +765,7 @@ local function document(front)
     elseif has_class(block, "Author") then
       local kept = List:new {}
       for _, inner in ipairs(block.content) do
-        if not is_spacing(inner) then kept:insert(inner) end
+        if not layout.is_spacing(inner) then kept:insert(inner) end
       end
       out:insert(pandoc.Div(kept, block.attr))
       note_at = #out + 1

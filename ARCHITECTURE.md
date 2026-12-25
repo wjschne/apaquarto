@@ -55,7 +55,7 @@ anything else here:
 | `_extensions/apaquarto/thesistitle.lua`, `thesiscontents.lua` | Modules for the title lines and the contents entries, loaded by `thesispages` and `thesisfrontmatter`; not filters |
 | `_extensions/apaquarto/referencedoc.lua` | Module that reads and writes the Word reference doc, and builds the link-colour styles, for `docxreferencedoc`, `docxlinkcolor`, `docxcontents` and `thesisdocx`; not a filter |
 | `_extensions/apaquarto/floatrecord.lua` | Module that reads a float once (caption, content, note, columns, panels) for `floatlatex` and `formattypst`; not a filter |
-| `_extensions/apaquarto/frontmatterlayout.lua` | Module that reads the front matter's shape for a journal or document layout (the journal split, spacing, list markers, ORCID lines, impact box), for `frontmatter` (latex jou) and `typstfrontmatter`; not a filter |
+| `_extensions/apaquarto/frontmatterlayout.lua` | Module that reads the front matter's shape for a journal or document layout (the journal split, spacing, list markers, ORCID lines, impact box), for `frontmatter`, `formatlatex` and `typstfrontmatter`; not a filter |
 | `_extensions/apaquarto/typst/typstfrontmatter.lua` | Module `formattypst` runs first: lays the typst front matter out by mode, writes the list outlines and the link-colour rule; not a filter |
 | `_extensions/apaquarto/typst/` | `formattypst.lua`, plus the `typst-show.typ` and `typst-template.typ` partials |
 | `_extensions/apaquarto/apalatex.tex` | The LaTeX definitions `formatlatex.lua` writes against; Quarto's own pdf template is used unmodified |
