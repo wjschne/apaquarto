@@ -1,0 +1,41 @@
+---
+title: "Possessive and Ampersand Citations"
+shorttitle: "Citation Suffixes"
+author:
+  - name: Test Author
+    corresponding: true
+    email: test@example.com
+    affiliations:
+      - name: Test University
+bibliography: references.bib
+format:
+  apaquarto-docx: default
+  apaquarto-html: default
+  apaquarto-pdf: default
+  apaquarto-typst: default
+---
+
+<!--
+A narrative citation takes two suffixes: ['s] makes it possessive and [&]
+keeps the ampersand that would otherwise be written "and". Both work in a
+footnote and beside a page number.
+
+citeprocr.lua takes the suffixes off and wraps the citation in a Span whose
+classes say which it had; apaandcite.lua reads them once citeproc has filled
+the citation in, and takes the Span away. They used to travel in the
+citation's hash field, which pandoc does not document. If the Span were lost
+nothing would fail: every citation below would come out plain, "Austen
+(1814/1990)" and "Schneider and McGrew (2018)".
+-->
+
+Possessive: @austenMansfieldPark1990 ['s] novel.
+
+Plain narrative, two authors: @schneiderCattellHornCarrollTheoryCognitive2018 said so.
+
+Ampersand kept: @schneiderCattellHornCarrollTheoryCognitive2018 [&] said so.
+
+Both: @schneiderCattellHornCarrollTheoryCognitive2018 ['s, &] account.
+
+With a page: @schneiderCattellHornCarrollTheoryCognitive2018 [&, p. 12] and @austenMansfieldPark1990 ['s, p. 3] line.
+
+Noted.^[Alphanote @schneiderCattellHornCarrollTheoryCognitive2018 ['s, &] theory.]

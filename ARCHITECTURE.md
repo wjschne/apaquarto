@@ -85,6 +85,7 @@ writing another copy:
 | `page_break(weak)` | A raw page break for docx, latex or typst; nil for html |
 | `appendix_class`, `opens_appendix(block)` | The class `crossrefprefix` marks an appendix's heading with, and whether a block is that heading |
 | `float_prefixes(meta)`, `is_float(id, prefixes)` | Every float kind, `fig`, `tbl` and the document's own such as `ill` |
+| `possessive_mark`, `ampersand_mark` | The classes that carry a citation's `'s` and `&` suffixes from `citeprocr` to `apaandcite` |
 | `caption_mark` | The class that marks a caption's words between `apacaptionmark` and `apacaption` |
 | `table_notes(meta)` | The markdown notes of markdown tables, by identifier |
 | `note_written`, `note_mark()`, `note_is_written(el)` | The `apa-note-written` attribute, the value that marks a note written for this document (a digest of its path), and whether a float carries that mark |
@@ -232,7 +233,7 @@ filter across a stage boundary, breaks a consumer that may be far away.
 | Span class `utilsapa.caption_mark` (`apa-caption-text`) round a caption's words | `apacaptionmark` | `apacaption`, which removes it |
 | `FigureTitle`, `Caption` | `apacaption` | `docxlayout`, `docxcontents`, css, reference doc |
 | `FigureWithNote`, `FigureWithoutNote` | `apafloat` | `apaafternote`, `docxlayout` |
-| `citations[1].hash` = 1 (possessive), 2 (`&`), 3 (both) | `citeprocr` | `apaandcite` |
+| Span classes `utilsapa.possessive_mark` (`apa-cite-possessive`) and `utilsapa.ampersand_mark` (`apa-cite-ampersand`) round a narrative citation | `citeprocr` | `apaandcite`, which puts the citation in the Span's place |
 | `meta["apathesis-floats"]` | `thesisfloats` | `thesisfrontmatter` |
 
 The class vocabulary each writer understands:
@@ -326,18 +327,18 @@ rendered output back apart (`apacaption`, `apaextractfigure`).
    can create new `Cite` elements. This is why citeproc has to run late.
    `apamasked` runs again just before `citeprocr` to mask those.
 4. `citeprocr` (post-render) removes the `'s` and `&` suffix tokens, records
-   them in `citations[1].hash`, adds the references, and calls
+   them as the classes of a Span round the citation, adds the references, and calls
    `pandoc.utils.citeproc`. In typst it also sets `citeproc = true` and drops
    `csl`.
-5. `apaandcite` reads `hash` to write "and" and possessives, strips the
+5. `apaandcite` reads that Span to write "and" and possessives, strips the
    meta-analysis asterisk, and in typst unwraps the `Cite`.
 
 ## Dependencies on Quarto internals
 
 These break silently when Quarto changes. Look here first after a Quarto
-upgrade. The two that would otherwise go unnoticed have guard fixtures,
-`tests/caption-shape.qmd` and `tests/citation-hash.qmd`, which fail when the
-shape changes.
+upgrade. The one that would otherwise go unnoticed, the shape of a caption,
+has guard fixtures, `tests/caption-shape.qmd` and `tests/caption-delim.qmd`,
+which fail when the shape changes.
 
 - `quarto._quarto.ast.custom_node_data` and `__quarto_custom_id`:
   `floatrecord.float_behind`, the one place that reads them.
@@ -348,8 +349,6 @@ shape changes.
   the caption's words, in html and docx, and leaving a Span round those words
   in place: `apacaption` (guarded by `caption-shape.qmd` and
   `caption-delim.qmd`).
-- The citation `hash` field surviving `pandoc.utils.citeproc`: `citeprocr`
-  sets it, `apaandcite` reads it (guarded by `citation-hash.qmd`).
 - The docx one-cell wrapper table and per-panel tables: `apaextractfigure`,
   `docxlayout`.
 - LaTeX `Word~\ref{...}`: `crossreflink`.
@@ -421,8 +420,6 @@ Recorded so a change does not make it worse. Roughly in order of payoff.
    writers on purpose: their markup (page geometry, leader-dot contents
    lines, Word sections) is used by nothing else, so it lives in the four
    `thesis*` renderers rather than in `formatlatex` or `formattypst`.
-4. **The citation `hash` side channel** uses an undocumented Pandoc field;
-   `tests/citation-hash.qmd` fails if it stops surviving citeproc.
 
 ## Page layout across formats
 

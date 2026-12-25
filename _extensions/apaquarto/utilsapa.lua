@@ -397,6 +397,12 @@ function M.is_float(identifier, prefixes)
   return prefix ~= nil and prefixes[prefix] == true
 end
 
+-- The classes of the Span citeprocr.lua puts round a narrative citation that
+-- was given the suffix 's (make it possessive) or & (keep its ampersand), for
+-- apaandcite.lua to read once citeproc has filled the citation in.
+M.possessive_mark = "apa-cite-possessive"
+M.ampersand_mark = "apa-cite-ampersand"
+
 -- The class of the Span apacaptionmark.lua puts round a caption's words, and
 -- apacaption.lua finds them by.
 M.caption_mark = "apa-caption-text"

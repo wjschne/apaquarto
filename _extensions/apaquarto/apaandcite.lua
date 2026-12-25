@@ -51,7 +51,9 @@ local function replace_and(ct)
   return ct
 end
 
-local function process_citation(ct)
+-- possessive and keep_ampersand are what the writer asked of a narrative
+-- citation with the suffixes 's and &.
+local function process_citation(ct, possessive, keep_ampersand)
   -- Remove initial asterisk
   ct.content = ct.content:walk {
     Str = remove_asterisk,
@@ -64,25 +66,13 @@ local function process_citation(ct)
   }
 
 
-  local replace_possessive = false
-  local remove_ampersand_suffix = false
-
   -- Replace & with and if no_ampersand_parenthetical or narrative citation
-  if no_ampersand_parenthetical or ct.citations[1].mode == "AuthorInText" then
-    -- Do not replace ampsersand if suffix == "&"
-    if ct.citations[1].hash == 1 or ct.citations[1].hash == 3 then
-      replace_possessive = true
-    end
-    if ct.citations[1].hash == 2 or ct.citations[1].hash == 3 then
-      remove_ampersand_suffix = true
-    end
-
-    if not remove_ampersand_suffix then
-      ct = replace_and(ct)
-    end
+  if (no_ampersand_parenthetical or ct.citations[1].mode == "AuthorInText")
+      and not keep_ampersand then
+    ct = replace_and(ct)
   end
   -- Make possessive citation
-  if replace_possessive then
+  if possessive then
     if ct.content then
       local intLeftParen = 0
       for i, j in pairs(ct.content) do
@@ -94,7 +84,7 @@ local function process_citation(ct)
         end
       end
       
-      if intLeftParen > 2 and replace_possessive then
+      if intLeftParen > 2 then
         ct.content[intLeftParen - 2].text = ct.content[intLeftParen - 2].text .. "\u{2019}s"
       end
     end
@@ -107,7 +97,26 @@ local function process_citation(ct)
   end
 end
 
+-- A citation in the Span citeprocr.lua put round it to say which suffixes it
+-- had. The citation takes the Span's place.
+local function marked_citation(span)
+  local possessive = span.classes:includes(utilsapa.possessive_mark)
+  local keep_ampersand = span.classes:includes(utilsapa.ampersand_mark)
+  if not possessive and not keep_ampersand then return nil end
+  local content = span.content:walk {
+    Cite = function(ct)
+      return process_citation(ct, possessive, keep_ampersand)
+    end
+  }
+  -- false: the citation in it is done, and is not to be read again below
+  return content, false
+end
+
 return {
   { Meta = get_and },
-  { Cite = process_citation }
+  {
+    traverse = "topdown",
+    Span = marked_citation,
+    Cite = function(ct) return process_citation(ct, false, false) end
+  }
 }

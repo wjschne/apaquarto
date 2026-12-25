@@ -86,7 +86,7 @@ see. The reference doc is written only by `docxreferencedoc`, through
 filter that depends on an undocumented Quarto or Pandoc shape adds it to
 [Dependencies on Quarto internals](../ARCHITECTURE.md#dependencies-on-quarto-internals)
 and, when the break would otherwise go unnoticed, a guard fixture that fails
-when the shape changes (as `caption-shape.qmd` and `citation-hash.qmd` do).
+when the shape changes (as `caption-shape.qmd` and `caption-delim.qmd` do).
 
 **FILT-7: Stop the render only for a document that cannot be set; warn
 otherwise.** Use `error()` with a message that names the field and how to fix

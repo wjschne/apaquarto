@@ -105,48 +105,40 @@ return {
     Cite = function(ct)
       -- count citations
       n_citations = n_citations + 1
-      -- replaces possive and ampersand suffixes
-      local replace_possessive = false
-      local remove_ampersand_suffix = false
+      -- Takes the possessive ('s) and ampersand (&) suffixes off a narrative
+      -- citation, and wraps the citation in a Span whose classes say which
+      -- were there. citeproc fills the citation in and leaves the Span round
+      -- it alone; apaandcite.lua reads the classes and takes the Span away.
+      local first = ct.citations[1]
+      if first.mode ~= "AuthorInText" or #first.suffix == 0 then return nil end
 
-      
-      if ct.citations and ct.citations[1].mode == "AuthorInText" then
-    if ct.citations[1].suffix and #ct.citations[1].suffix > 0 then
-      
-      for i = #ct.citations[1].suffix, 1, -1 do
-        if ct.citations[1].suffix[i].tag == "Str" then
-          if string.find(ct.citations[1].suffix[i].text, "’s") then
-            replace_possessive = true
-            if ct.citations[1].suffix[i + 1] and ct.citations[1].suffix[i + 1].tag == "Space" then
-              table.remove(ct.citations[1].suffix, i + 1)
-            end
-            table.remove(ct.citations[1].suffix, i)
-          else
-            if ct.citations[1].suffix[i] and string.find(ct.citations[1].suffix[i].text, "%&") then
-              remove_ampersand_suffix = true
-            if ct.citations[1].suffix[i + 1] and ct.citations[1].suffix[i + 1].tag == "Space" then
-              table.remove(ct.citations[1].suffix, i + 1)
-            end
-              table.remove(ct.citations[1].suffix, i)
-            end
+      local marks = {}
+      local suffix = first.suffix
+      local function take_out(i)
+        if suffix[i + 1] and suffix[i + 1].tag == "Space" then
+          suffix:remove(i + 1)
+        end
+        suffix:remove(i)
+      end
+      for i = #suffix, 1, -1 do
+        if suffix[i].tag == "Str" then
+          if suffix[i].text:find("’s", 1, true) then
+            marks[utilsapa.possessive_mark] = true
+            take_out(i)
+          elseif suffix[i].text:find("&", 1, true) then
+            marks[utilsapa.ampersand_mark] = true
+            take_out(i)
           end
         end
       end
-      if replace_possessive and remove_ampersand_suffix then
-        ct.citations[1].hash = 3
-      else
-        if replace_possessive then
-          ct.citations[1].hash = 1
-        end
-        if remove_ampersand_suffix then
-          ct.citations[1].hash = 2
-        end
-      end
+      if next(marks) == nil then return nil end
+      first.suffix = suffix
 
-      return ct
-    end
+      local classes = pandoc.List({})
+      for _, mark in ipairs({ utilsapa.possessive_mark, utilsapa.ampersand_mark }) do
+        if marks[mark] then classes:insert(mark) end
       end
-
+      return pandoc.Span({ ct }, pandoc.Attr("", classes))
     end
   },
   {

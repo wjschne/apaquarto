@@ -2830,10 +2830,10 @@
         - '. Gammaall'
         - '. Epsilonone'
 
-# The 's and & suffixes travel from citeprocr.lua to apaandcite.lua in the
-# citation's hash field, which pandoc does not document. If it stops
-# surviving citeproc, every one of these comes out as a plain citation.
-- fixture: citation-hash.qmd
+# The 's and & suffixes travel from citeprocr.lua to apaandcite.lua as the
+# classes of a Span round the citation. If it is lost, every one of these comes
+# out as a plain citation; if it is not taken away, the class is in the output.
+- fixture: citation-suffixes.qmd
   to: apaquarto-html
   expect:
     html:
@@ -2842,8 +2842,10 @@
         - 'Schneider and McGrew ('
         - 'Schneider &amp; McGrew ('
         - 'Schneider &amp; McGrew’s ('
+      absent:
+        - 'apa-cite-'
 
-- fixture: citation-hash.qmd
+- fixture: citation-suffixes.qmd
   to: apaquarto-docx
   expect:
     docx:
@@ -2852,8 +2854,10 @@
         - 'Plain narrative, two authors: Schneider and McGrew (2018) said so.'
         - 'Ampersand kept: Schneider &amp; McGrew (2018) said so.'
         - 'Both: Schneider &amp; McGrew’s (2018) account.'
+        - 'With a page: Schneider &amp; McGrew (2018, p.'
+        - 'and Austen’s (1814/1990, p.'
 
-- fixture: citation-hash.qmd
+- fixture: citation-suffixes.qmd
   to: apaquarto-typst
   expect:
     typ:
@@ -2862,8 +2866,10 @@
         - 'Plain narrative, two authors: Schneider and McGrew ('
         - 'Ampersand kept: Schneider & McGrew ('
         - 'Both: Schneider & McGrew''s ('
+        - 'With a page: Schneider & McGrew ('
+        - 'Alphanote Schneider & McGrew''s ('
 
-- fixture: citation-hash.qmd
+- fixture: citation-suffixes.qmd
   to: apaquarto-pdf
   expect:
     tex:
@@ -2872,6 +2878,8 @@
         - 'Plain narrative, two authors: Schneider and McGrew'
         - 'Ampersand kept: Schneider \& McGrew'
         - 'Both: Schneider \& McGrew''s'
+        - 'With a page: Schneider \& McGrew'
+        - 'Alphanote Schneider \& McGrew''s'
 
 # ----------------------------------------------------------------- margins --
 #
