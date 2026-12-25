@@ -13,14 +13,14 @@ ordinary Quarto output, reshaped by filters.
 
 ```
 .qmd ─► knitr/jupyter ─► Pandoc parse
-         ─► [pre-ast]      11 filters   raw markdown AST; floats are plain Div/Table/Figure
+         ─► [pre-ast]      12 filters   raw markdown AST; floats are plain Div/Table/Figure
          ─► Quarto normalize            floats become FloatRefTarget custom nodes
          ─► [post-ast]      1 filter
          ─► [pre-quarto]    6 filters   title page is built here (frontmatter.lua)
          ─► Quarto crossref, layout     numbering, subfigure layout
-         ─► [post-quarto]   9 filters   typst writer and docx styler run HERE
+         ─► [post-quarto]  10 filters   typst writer and docx styler run HERE
          ─► Quarto renders floats       FloatRefTarget → html Divs / docx table / typst #figure
-         ─► [post-render]  21 filters   notes, captions, citeproc, then the LaTeX writer
+         ─► [post-render]  28 filters   notes, captions, citeproc, then the LaTeX writer
          ─► Pandoc writer + template     typst-*.typ, apalatex.tex, apaquarto.docx, apa.scss
 ```
 
@@ -78,6 +78,7 @@ writing another copy:
 | `lang(meta, key, fallback)` | A word from `meta.language`; always pass the English fallback, since the `apanote` extension runs without `apalanguage.lua` |
 | `lang_inlines(meta, key, fallback)` | The same as Inlines, keeping a link or emphasis the document wrote into it, for a sentence set into a paragraph (the CRediT introduction, the correspondence note) |
 | `mode(meta)` | `documentmode` as its short code, `man` when unset |
+| `meta_inlines(value)` | A metadata field as Inlines, nil when absent or empty; a field written as a block (`|` in the yaml) runs its paragraphs on with their markup kept |
 | `continued_titles(meta)`, `continued_marker(place)` | Whether tables are titled again on each page they run on to, and the zero-width marker of a .docx document's table in a given place |
 | `flag(meta, key, default)` | A yes/no field: `default` (off if not given) when absent, off when `false` as a boolean or a quoted string, on otherwise |
 | `attr_true(el, name)` | Whether an element's attribute says true, however it was written |
@@ -85,16 +86,20 @@ writing another copy:
 | `appendix_class`, `opens_appendix(block)` | The class `crossrefprefix` marks an appendix's heading with, and whether a block is that heading |
 | `float_prefixes(meta)`, `is_float(id, prefixes)` | Every float kind, `fig`, `tbl` and the document's own such as `ill` |
 | `table_notes(meta)` | The markdown notes of markdown tables, by identifier |
+| `note_written`, `note_mark()`, `note_is_written(el)` | The `apa-note-written` attribute, the value that marks a note written for this document (a digest of its path), and whether a float carries that mark |
+| `table_spacing(meta)`, `own_table_spacing(value)`, `table_own_spacing(tbl)`, `table_stretch` | The document's `table-spacing` (single in `jou` and `doc`, double otherwise); one table's, checked; one table's as `tablespacing` left it on the table; setspace's stretch for each |
 | `make_note(text, prefix)`, `note_inlines(text)` | A note's blocks and inlines from its markdown |
 | `link_fields`, `link_field(target)` | The four link colour fields, and which one a link asks for |
 | `contents_headings(blocks, depth)` | The headings a table of contents lists |
 | `colour_hex(value)`, `toc_depth(meta, fallback)` | A colour as six hex digits; the contents depth |
 | `xml_escape`, `trim`, `upper`, `stringify` | Small string and inline helpers |
+| `extension_file_typst(name)`, `extension_file_relative(name)` | A file shipped with the extension as raw typst reads it (from the root, forward slashes), and as a path from the document (the ORCID icon), which climbs out of a subfolder |
+| `journal_title(meta)`, `journal_field(meta, name)`, `journal_issue_line(meta)`, `journal_copyright(meta)`, `has_journal_masthead(meta)` | A journal masthead's parts, under `journal:` or at the top level where older documents put them, and whether there is a masthead at all, for `formatlatex` and `typstfrontmatter` |
 | `docx_runs(inlines, bold, italic, colour)`, `docx_bookmark_name(id)` | Inlines as Word runs for raw openxml; the bookmark name pandoc gives a heading, learned once a render by writing a small .docx and reading the names back, since pandoc releases name them differently |
 | `word_ems(word)`, `longest_words(tbl)` | How wide a word is in Times, in ems; each column's longest word, for `docxcolumnwidths` and a journal's tables in `floatlatex` |
 | `length_in_inches(value)`, `margin_sides(value, warn)` | A length (`in`, `cm`, `mm`, `pt`) as inches; the `margin` field, read the way typst reads it (one length, or `x`, `y`, `rest` and the sides), as inches per side |
 | `geometry_sides(value)`, `asked_margins(meta, warn)` | The sides LaTeX geometry options name; the margins a document asks for in the format being written (`margin`, and in the .pdf `geometry` over it) |
-| `thesis_margins`, `thesis_body_margins(meta)`, `thesis_page_one_margins(meta)`, `thesis_measure(margins)` | A dissertation's margins: the handbook's, the handbook's with the document's laid over them (every page but the title page), the title page's (`thesis: title-margin`), and the measure a set of margins leaves |
+| `thesis_margins`, `thesis_title_margins`, `thesis_body_margins(meta)`, `thesis_page_one_margins(meta)`, `thesis_measure(margins)`, `thesis_title_measure(margins)` | A dissertation's margins: the handbook's for the body and for the title page, the handbook's with the document's laid over them (every page but the title page), the title page's (`thesis: title-margin`), and the measure a set of margins leaves, the title page's by default for `thesis_title_measure` |
 
 ## Filters in run order
 
@@ -139,6 +144,7 @@ and still return early; the formats column says where it does real work.
 
 | Filter | Formats | Job |
 |---|---|---|
+| `tablespacing.lua` | all | Carries one table's own `table-spacing`, from its chunk's cell or its markdown caption's float, down onto the tables pandoc writes inside it, checked and in one spelling, for each format to read with `utilsapa.table_own_spacing` |
 | `floatwithsubfigure.lua` | html, docx, latex | Laid-out figures: "Panel A" labels, whole-figure note inside the float, explicit layout matrix |
 | `floatnote.lua` | html, docx | Every other float's note inside the float, from `floatrecord`; each panel's note inside the panel as `SubPanelNote`; copies a code cell's note down to its one float |
 | `thesisfloats.lua` | thesis | Records every float in `meta["apathesis-floats"]` for the thesis lists |
@@ -170,11 +176,13 @@ and still return early; the formats column says where it does real work.
 | `thesisfrontmatter.lua` | thesis | Dissertation front matter for every format; last so nothing downstream rewrites it |
 | `htmlcontents.lua` | html | Fills the `list-of-contents` marker |
 | `htmllinkcolor.lua` | html | Link colours as scoped CSS |
+| `htmltablespacing.lua` | html | A single or one-and-a-half `table-spacing` as a stylesheet in the head (1.2 or 1.5 lines); `apa.css` sets double |
 | `docxformatlatexsymbol.lua` | docx | `\LaTeX` and `\TeX` math as plain text |
 | `docxtightlist.lua` | docx | Makes the items of a list without blank lines between them `Para` rather than `Plain`, so pandoc gives them the text's double-spaced style rather than `Compact`; passes over lists in tables and footnotes |
 | `docxequation.lua` | docx | A numbered equation that is a paragraph to itself becomes a borderless three-column table (`ApaEquation`): the equation centred, alone in its paragraph so Word keeps it a display, and its number flush right, taken out of Quarto's `\qquad(1)`; sets `meta["apa-equation-numbers"]` |
 | `docxcontinued.lua` | docx | With `continued-titles` (`utilsapa.continued_titles`), puts zero-width markers in the `ApaTableMarker` style before each table's number and in its last row, which a `STYLEREF` field in the page header reads to say "Table 1 (continued)" on the pages the table runs on to; sets `meta["apa-continued-titles"]` |
 | `docxreferencedoc.lua` | docx | The one writer of the reference doc, once a render: fonts, paper size, margins (thesis, then the document's `margin`), line numbers, running head, the fields that title a continued table, link-colour styles; gives Quarto's landscape section breaks the document's own section properties, and an unsized image on a turned page a height that fits it |
+| `docxcolumnwidths.lua` | docx | Widens a column of a fixed-width table too narrow for its longest word, which Word would break, taking the room from the others (see Page layout across formats) |
 | `docxcontents.lua` | docx | Table of contents and lists of figures/tables as openxml fields, and the run-in level-4/5 headings (`apa-runin`) with their formatting and bookmarks; after `docxreferencedoc`, whose page size it measures |
 | `docxlinkcolor.lua` | docx | Gives each link the character style for its kind (the styles are written by `docxreferencedoc`) |
 
@@ -450,10 +458,12 @@ change to these files, and after a Quarto, Typst or LaTeX upgrade.
 `make test` renders every fixture in `tests/` against a fresh copy of the
 extension and checks the output against `tests/expectations.yml` and the
 `.tex`/`.typ` snapshots. It needs `Rscript` on the PATH. It renders up to
-four fixtures at a time (`--jobs 1` for one at a time), which takes a full
-run of about 165 jobs about 6 minutes. Docx renders take turns, since each
-rewrites the shared `apaquarto.docx` in place. Run it before and after any change to
-a filter. See `tests/README.md` for adding a fixture.
+four fixtures at a time (`--jobs 1` for one at a time); a run prints how
+many jobs it has, and for 7.0.5 the 225 took about 17 minutes on Windows.
+Docx renders run alongside the rest: each takes its turn with the shared
+`apaquarto.docx` inside the render (`referencedoc.take_turn()`, structural
+debt 2), so `run-tests.R` no longer has to. Run it before and after any change
+to a filter. See `tests/README.md` for adding a fixture.
 
 A snapshot catches a change to the source a format writes; it cannot tell
 whether the page still looks the same. `layout` checks measure the rendered
