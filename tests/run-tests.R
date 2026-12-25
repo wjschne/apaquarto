@@ -15,7 +15,7 @@
 #
 #     Rscript tests/run-tests.R                  every job
 #     Rscript tests/run-tests.R --filter typst   jobs whose id matches
-#     Rscript tests/run-tests.R --update-snapshots
+#     Rscript tests/run-tests.R --update-snapshots   accept what is written now
 #     Rscript tests/run-tests.R --no-snapshots   content checks only
 #     Rscript tests/run-tests.R --jobs 1         one render at a time
 #
@@ -915,9 +915,21 @@ run_job <- function(job) {
       path <- produced[[ext]]
       snapshot <- file.path(snapshot_dir, paste0(id, ".", ext))
       current <- normalize(text_of(path, ext))
-      if (opt_update || !file.exists(snapshot)) {
+      # A snapshot is written only when asked for. One that was not there used
+      # to be written and passed over, on CI as well, so a fixture renamed
+      # without its snapshots was compared with nothing and still passed.
+      if (opt_update) {
         writeLines(current, snapshot)
         say("  snapshot written: ", basename(snapshot))
+      } else if (!file.exists(snapshot)) {
+        diff_file <- file.path(results_dir, paste0(id, ".", ext, ".actual"))
+        writeLines(current, diff_file)
+        note_failure(id, paste0("has no snapshot ", basename(snapshot),
+                                "; if the fixture was renamed, rename its ",
+                                "snapshot too, and if it is new, read ",
+                                basename(diff_file),
+                                " and run with --update-snapshots --filter ",
+                                id))
       } else {
         saved <- paste(readLines(snapshot, warn = FALSE, encoding = "UTF-8"),
                        collapse = "\n")

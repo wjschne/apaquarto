@@ -49,7 +49,7 @@ From [Known structural debt](../ARCHITECTURE.md#known-structural-debt) in `ARCHI
 
 ## Infrastructure
 
-- [ ] `run-tests.R` writes a snapshot that is missing and passes, in CI too, so a renamed fixture lost its comparison without a word (`citation-suffixes.qmd`, 7.3.3). Fail on a missing snapshot unless `--update-snapshots` is given, for the fixtures that should have one
+- [x] `run-tests.R` wrote a snapshot that was missing and passed, in CI too, so a renamed fixture lost its comparison without a word (`citation-suffixes.qmd`, 7.3.3). A missing snapshot now fails unless `--update-snapshots` or `--no-snapshots` is given (2026-12-25)
 - [x] "Could not undump": lualatex could not read its format file in `quarto-versions.yml` on the Quarto pre-release (`appendix-illustration.qmd`, 2026-12-23, and likely 2026-12-07) and in `cross-platform.yml` on Windows (`table-note-markdown.qmd`, 2026-12-22). On 2026-12-23 `translated-note.qmd` was installing hyphen-german at that moment, which rebuilds the format files; both workflows now install it before the fixtures render, as `test.yml` does.
 - [ ] The macOS job of `cross-platform.yml` is sometimes cancelled before it starts, when GitHub has no Mac free: rerun it.
 

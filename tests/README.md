@@ -126,6 +126,11 @@ figure inside a figure, a grid that lost a column --- which no single string
 check would have noticed. They are compared on Linux only: the same document
 gives a slightly different file on another platform, and that is not a fault.
 
+A .pdf or typst job with no snapshot fails. For a new fixture, read the
+`.actual` file the run leaves in `_results/`, then write the snapshot with
+`Rscript tests/run-tests.R --update-snapshots --filter <fixture>` and commit it
+with the fixture. A fixture that is renamed takes its snapshots with it.
+
 A `.pdf` is never compared byte for byte. It carries the date it was built and
 the fonts of the machine that built it, so it differs on every run.
 
