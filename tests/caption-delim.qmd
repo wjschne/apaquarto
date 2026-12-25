@@ -1,0 +1,65 @@
+---
+title: "Captions With Another Delimiter"
+shorttitle: "Caption Delimiter"
+author:
+  - name: Test Author
+    corresponding: true
+    email: test@example.com
+    affiliations:
+      - name: Test University
+crossref:
+  title-delim: "."
+  fig-title: Zqword Figure
+format:
+  apaquarto-docx: default
+  apaquarto-html: default
+---
+
+<!--
+Every float's number stands on a line of its own in bold, with its caption
+under it, whatever the document's crossref.title-delim is and however many
+words its floats are called by. Panel captions keep their "Panel A" labels,
+and a figure with no caption keeps its number.
+
+apacaption.lua used to know a caption by its shape, "Figure 1:" with a colon,
+so with any other delimiter the number, the delimiter and the caption were
+left run together on one line, without APA's styles. It now splits a caption
+at the mark apacaptionmark.lua puts on its words before quarto numbers it.
+-->
+
+::: {#fig-one}
+Content one.
+
+Alphaone: *Alphatwo* caption
+:::
+
+::: {#tbl-one}
+| A | B |
+|---|---|
+| 1 | 2 |
+
+Betaone caption
+:::
+
+::: {#fig-panels layout-ncol=2}
+
+![Gammaone](sampleimage.png){#fig-pa}
+
+![Gammatwo](sampleimage.png){#fig-pb}
+
+Gammaall caption
+:::
+
+::: {#fig-bare}
+Deltaone content.
+:::
+
+See @fig-one, @tbl-one, @fig-panels and @fig-bare.
+
+# Appendix Title {#apx-a}
+
+::: {#fig-apx}
+Content two.
+
+Epsilonone caption
+:::

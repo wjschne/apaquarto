@@ -2785,6 +2785,51 @@
         - ': The table caption'
         - ': The illustration caption'
 
+# A caption is split into its number and its words at the mark
+# apacaptionmark.lua puts on the words, not at a colon, so any
+# crossref.title-delim and any float name will do. No mark is left behind.
+- fixture: caption-delim.qmd
+  to: apaquarto-html
+  expect:
+    html:
+      contains:
+        - '<p>Zqword Figure 1</p>'
+        - '<p>Table 1</p>'
+        - '<p>Zqword Figure 2</p>'
+        - '<p>Zqword Figure A1</p>'
+        - '<p>Alphaone: <em>Alphatwo</em> caption</p>'
+        - '<p>Betaone caption</p>'
+        - '<p>Gammaall caption</p>'
+        - '<p>Epsilonone caption</p>'
+        - 'Gammaone'
+        - 'Gammatwo'
+        - 'Zqword Figure 3'
+      absent:
+        - '. Alphaone'
+        - '. Betaone'
+        - '. Gammaall'
+        - '. Epsilonone'
+        - 'apa-caption-text'
+
+- fixture: caption-delim.qmd
+  to: apaquarto-docx
+  expect:
+    docx-xml:
+      contains:
+        - '<w:pStyle w:val="Caption" /></w:pPr><w:r><w:t xml:space="preserve">Alphaone:'
+        - '<w:pStyle w:val="TableCaption" /></w:pPr><w:r><w:t xml:space="preserve">Betaone caption</w:t>'
+        - '<w:pStyle w:val="Caption" /></w:pPr><w:r><w:t xml:space="preserve">Gammaall caption</w:t>'
+        - '<w:pStyle w:val="Caption" /></w:pPr><w:r><w:t xml:space="preserve">Epsilonone caption</w:t>'
+    docx:
+      contains:
+        - 'Gammaone'
+        - 'Gammatwo'
+      absent:
+        - '. Alphaone'
+        - '. Betaone'
+        - '. Gammaall'
+        - '. Epsilonone'
+
 # The 's and & suffixes travel from citeprocr.lua to apaandcite.lua in the
 # citation's hash field, which pandoc does not document. If it stops
 # surviving citeproc, every one of these comes out as a plain citation.

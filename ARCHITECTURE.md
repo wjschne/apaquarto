@@ -18,7 +18,7 @@ ordinary Quarto output, reshaped by filters.
          ─► [post-ast]      1 filter
          ─► [pre-quarto]    6 filters   title page is built here (frontmatter.lua)
          ─► Quarto crossref, layout     numbering, subfigure layout
-         ─► [post-quarto]  10 filters   typst writer and docx styler run HERE
+         ─► [post-quarto]  11 filters   typst writer and docx styler run HERE
          ─► Quarto renders floats       FloatRefTarget → html Divs / docx table / typst #figure
          ─► [post-render]  28 filters   notes, captions, citeproc, then the LaTeX writer
          ─► Pandoc writer + template     typst-*.typ, apalatex.tex, apaquarto.docx, apa.scss
@@ -85,6 +85,7 @@ writing another copy:
 | `page_break(weak)` | A raw page break for docx, latex or typst; nil for html |
 | `appendix_class`, `opens_appendix(block)` | The class `crossrefprefix` marks an appendix's heading with, and whether a block is that heading |
 | `float_prefixes(meta)`, `is_float(id, prefixes)` | Every float kind, `fig`, `tbl` and the document's own such as `ill` |
+| `caption_mark` | The class that marks a caption's words between `apacaptionmark` and `apacaption` |
 | `table_notes(meta)` | The markdown notes of markdown tables, by identifier |
 | `note_written`, `note_mark()`, `note_is_written(el)` | The `apa-note-written` attribute, the value that marks a note written for this document (a digest of its path), and whether a float carries that mark |
 | `table_spacing(meta)`, `own_table_spacing(value)`, `table_own_spacing(tbl)`, `table_stretch` | The document's `table-spacing` (single in `jou` and `doc`, double otherwise); one table's, checked; one table's as `tablespacing` left it on the table; setspace's stretch for each |
@@ -148,6 +149,7 @@ and still return early; the formats column says where it does real work.
 | `floatwithsubfigure.lua` | html, docx, latex | Laid-out figures: "Panel A" labels, whole-figure note inside the float, explicit layout matrix |
 | `floatnote.lua` | html, docx | Every other float's note inside the float, from `floatrecord`; each panel's note inside the panel as `SubPanelNote`; copies a code cell's note down to its one float |
 | `thesisfloats.lua` | thesis | Records every float in `meta["apathesis-floats"]` for the thesis lists |
+| `apacaptionmark.lua` | html, docx | Marks the words of each float's caption, before Quarto numbers it, for `apacaption` to split at; after `thesisfloats`, which copies captions unmarked |
 | `floatlatex.lua` | latex | Each figure and table as a complete APA float in raw LaTeX |
 | `apaoneauthoraffiliation.lua` | all | Stops the render when there are no authors, an author has no affiliation, or no author is corresponding |
 | `apatinytablehtml.lua` | html | Aligns tinytable tables by `tbl-align` |
@@ -163,7 +165,7 @@ and still return early; the formats column says where it does real work.
 | `embednote.lua` | html, docx, typst | Recovers the `apa-note` of an `{{< embed >}}` float from its notebook |
 | `apanote.lua` | all | Writes the notes no earlier filter could: a figure embedded from a notebook (its note recovered by `embednote`), a div that is not a float, a cell holding several floats. Skips anything carrying this document's `apa-note-written` mark |
 | `apafloat.lua` | all | `FigureWithNote` / `FigureWithoutNote` on top-level floats |
-| `apacaption.lua` | html, docx | Splits Quarto's `Figure 1: caption` into `FigureTitle` and `Caption` |
+| `apacaption.lua` | html, docx | Splits Quarto's `Figure 1: caption` into `FigureTitle` and `Caption` at the mark `apacaptionmark` left, and takes every mark away |
 | `apaafternote.lua` | all | `AfterWithoutNote` on the paragraph after a float with no note |
 | `docxlayout.lua` | docx | Rebuilds multipanel figures as one table, panel captions above; only a layout grid (one holding images or tables) takes `FigureLayout`, and data tables keep the reference doc's `Table` rules |
 | `apatwocolumntypst.lua` | typst jou | Wraps the block after a wide-float marker in `#place(top, scope: "parent")`, and the block after a fit marker in `#apajoufit(need:, span:)` (typst-template.typ); sets Quarto's landscape pages in one column |
@@ -227,6 +229,7 @@ filter across a stage boundary, breaks a consumer that may be far away.
 | Table custom-style `ApaEquation`, `meta["apa-equation-numbers"]` | `docxequation` | `docxreferencedoc` (writes the `ApaEquation` table style, through `referencedoc.patch_equation_style`, only when the field is set), `docxcolumnwidths` (passes such a table over) |
 | Character style `ApaTableMarker`, `meta["apa-continued-titles"]` | `docxcontinued` | `docxreferencedoc` (writes the header's fields, whose codes come from the same `utilsapa.continued_marker`, and the style, through `referencedoc.patch_marker_style`; removes the field) |
 | `quote-attribution` div (custom-style `QuoteAttribution`), `meta["apa-quote-attribution"]` | `apaquote` | `formatlatex` (`apaquoteattribution` environment), `formattypst` (right-aligned), `apa.css`, `docxreferencedoc` (writes the `QuoteAttribution` style, through `referencedoc.patch_attribution_style`, only when the field is set) |
+| Span class `utilsapa.caption_mark` (`apa-caption-text`) round a caption's words | `apacaptionmark` | `apacaption`, which removes it |
 | `FigureTitle`, `Caption` | `apacaption` | `docxlayout`, `docxcontents`, css, reference doc |
 | `FigureWithNote`, `FigureWithoutNote` | `apafloat` | `apaafternote`, `docxlayout` |
 | `citations[1].hash` = 1 (possessive), 2 (`&`), 3 (both) | `citeprocr` | `apaandcite` |
@@ -258,7 +261,7 @@ at pre-quarto.
 
 - **html**: `floatwithsubfigure` (laid-out figures) → `floatnote` writes
   the note inside the float → Quarto renders → `apafloat` → `apacaption`
-  re-parses the rendered caption → `apaafternote` → css.
+  splits the rendered caption → `apaafternote` → css.
 - **docx**: `floatwithsubfigure` → `floatnote` → `docxstyler` → Quarto
   renders a one-cell table → `apaextractfigure` unwraps it → `apafloat` →
   `apacaption` → `apaafternote` → `docxlayout` → `docxcontents` lists it.
@@ -341,8 +344,10 @@ shape changes.
 - Quarto rebuilding a markdown table's attributes from its caption, which
   is why `markdowntable` keeps the note in the metadata.
 - The `QUARTO_FILTER_PARAMS` environment variable: `apalanguage`.
-- The rendered html and docx caption shape `Figure`, nbsp, number, `:` : `apacaption`
-  (guarded by `caption-shape.qmd`).
+- Quarto writing a float's name, a non-breaking space and the number before
+  the caption's words, in html and docx, and leaving a Span round those words
+  in place: `apacaption` (guarded by `caption-shape.qmd` and
+  `caption-delim.qmd`).
 - The citation `hash` field surviving `pandoc.utils.citeproc`: `citeprocr`
   sets it, `apaandcite` reads it (guarded by `citation-hash.qmd`).
 - The docx one-cell wrapper table and per-panel tables: `apaextractfigure`,
@@ -377,12 +382,15 @@ shape changes.
 
 Recorded so a change does not make it worse. Roughly in order of payoff.
 
-1. **Captions in html and docx.** `apacaption` re-parses the caption Quarto
-   has rendered, `Figure`, nbsp, number, `:`, into a title and a caption.
-   This cannot move to post-quarto: Quarto writes that caption after the last
-   filter point, and writes a "Figure 1" of its own even for a float whose
-   caption has been emptied. It breaks if Quarto changes how it renders a
-   caption; `tests/caption-shape.qmd` fails when it does.
+1. **Captions in html and docx.** `apacaption` splits the caption Quarto has
+   rendered into a title and a caption. This cannot move to post-quarto:
+   Quarto writes that caption after the last filter point, and writes a
+   "Figure 1" of its own even for a float whose caption has been emptied.
+   Where the words begin is no longer guessed from the float's name and a
+   colon: `apacaptionmark` marks them at post-quarto. What is left is that the
+   number is found after the non-breaking space Quarto puts before it;
+   `tests/caption-shape.qmd` and `tests/caption-delim.qmd` fail if that
+   changes.
 2. **The reference doc is patched in place.** This is deliberate:
    Pandoc reads `PANDOC_WRITER_OPTIONS.reference_doc` after the filters run,
    so there is nowhere else to put fonts, page size, line numbers and link

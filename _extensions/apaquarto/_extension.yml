@@ -136,6 +136,11 @@ contributes:
         # floatlatex.lua, which turns each one into latex.
         - at: post-quarto
           path: thesisfloats.lua
+        # Mark each caption's words for apacaption.lua, which splits them from
+        # the number quarto writes in front. After thesisfloats.lua, which
+        # copies captions as they are.
+        - at: post-quarto
+          path: apacaptionmark.lua
         # Set figures and tables the APA way in latex
         - at: post-quarto
           path: floatlatex.lua

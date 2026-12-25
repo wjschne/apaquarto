@@ -397,6 +397,10 @@ function M.is_float(identifier, prefixes)
   return prefix ~= nil and prefixes[prefix] == true
 end
 
+-- The class of the Span apacaptionmark.lua puts round a caption's words, and
+-- apacaption.lua finds them by.
+M.caption_mark = "apa-caption-text"
+
 -- The four fields that give a link its colour, one for each kind of link.
 -- toccolor, which colours the entries of a contents list, is the fifth of
 -- the colour fields but belongs to no kind of link.
