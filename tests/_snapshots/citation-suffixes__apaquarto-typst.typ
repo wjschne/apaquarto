@@ -1659,6 +1659,10 @@ Ampersand kept: Schneider & McGrew (#link(<ref-schneiderCattellHornCarrollTheory
 
 Both: Schneider & McGrew's (#link(<ref-schneiderCattellHornCarrollTheoryCognitive2018>)[2018]) account.
 
+With a page: Schneider & McGrew (#link(<ref-schneiderCattellHornCarrollTheoryCognitive2018>)[2018, p. 12]) and Austen's (#link(<ref-austenMansfieldPark1990>)[1814/1990, p. 3]) line.
+
+Noted.#footnote[Alphanote Schneider & McGrew's (#link(<ref-schneiderCattellHornCarrollTheoryCognitive2018>)[2018]) theory.]
+
 = References
 #set par(first-line-indent: 0in, hanging-indent: 0.5in)
 #block[
