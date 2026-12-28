@@ -182,9 +182,9 @@ abstract: "This is my abstract."
 keywords: [keyword1, keyword2]
 author-note:
   disclosures:
-    conflict of interest: The author has no conflict of interest to declare.
+    conflict-of-interest: The author has no conflict of interest to declare.
 bibliography: mybibfile.bib 
-documentmode: manscript
+documentmode: manuscript
 format:
   apaquarto-docx: default
   apaquarto-html: default

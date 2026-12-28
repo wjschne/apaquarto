@@ -13,6 +13,8 @@ format:
         path: _extensions/apaquarto/crossrefprefix.lua
       - at: pre-ast
         path: _extensions/apaquarto/apafigtblappendix.lua
+      - at: post-quarto
+        path: _extensions/apaquarto/apacaptionmark.lua
       - at: post-render
         path: _extensions/apaquarto/apacaption.lua
       - at: post-render
