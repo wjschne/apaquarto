@@ -159,6 +159,8 @@ It needs a file called `references.bib` in the same folder:
 }
 ```
 
+The other statements that go under `disclosures` are `study-registration`, `data-sharing`, `related-report`, `financial-support`, `gratitude`, and `authorship-agreements`. Each is a full sentence. They print in the author note, in the order that APA Style sets.
+
 # What to use
 
 | To do this | Use |
@@ -169,6 +171,7 @@ It needs a file called `references.bib` in the same folder:
 | Mention a table, figure, or appendix | `@tbl-id`, `@fig-id`, `@apx-id` |
 | Add a note below a table or figure | `apa-note`, as a chunk option or an attribute |
 | Write a note without the word *Note* | Begin the `apa-note` with `NoNote` |
+| Explain significance stars in a note | `^\*^*p* < .05. ^\*\*^*p* < .01.` |
 | Insert an image | `![Title](file.png){#fig-id fig-alt="Description" apa-note="Note"}` |
 | Title a Markdown table | `: Title {#tbl-id apa-note="Note"}` below the table |
 | Add an appendix | `# Descriptive Title {#apx-id}` after the references |
@@ -179,10 +182,38 @@ It needs a file called `references.bib` in the same folder:
 | Span both columns in journal mode | The chunk option `apa-twocolumn: true` |
 | Put tables and figures at the end | `floatsintext: false` |
 | Number the lines | `numbered-lines: true` |
-| Hide the authors for peer review | `mask: true`, `masked-citations`, and `[words]{.masked}` |
+| Hide the authors for peer review | `mask: true`, `masked-citations`, and `[words]{.masked}` ([more](#masked-review)) |
 | Mark studies in a meta-analysis | List them in `nocite` |
 
 Details are in [APA Markdown](writing.llms.md) and [Options](options.llms.md). To convert a Word document, see [Convert](convert.llms.md).
+
+## Masked review
+
+`[Example University]{.masked}` prints as “\[masked\]” when `mask` is `true`. That suits a name, but “\[masked\] earlier work” tells reviewers that the work is the authors’ own. Where the words around it would give the authors away, write both versions:
+
+``` markdown
+This study builds on [our earlier study]{.content-visible unless-meta="mask"}[an
+earlier study]{.content-visible when-meta="mask"} [@reyes2020].
+```
+
+After acceptance, set `mask: false`, and the same file prints everything.
+
+## Converting from papaja
+
+| papaja | apaquarto |
+|:---|:---|
+| `output: papaja::apa6_pdf` | `format:` with `apaquarto-docx`, `apaquarto-typst`, or `apaquarto-pdf` |
+| `classoption: "man"` | `documentmode: manuscript` |
+| `affiliation:` with `id` and `institution` | `affiliations:` under each author, with `id`, `name`, and `ref` |
+| `role:` | `roles:`, in the words of the [CRediT roles](options.llms.md#author-roles) |
+| `authornote:` | The fields of `author-note: disclosures:` |
+| `linenumbers: yes` | `numbered-lines: true` |
+| `floatsintext: no` | `floatsintext: false` |
+| `\@ref(fig:plot)`, `\@ref(tab:desc)` | `@fig-plot`, `@tbl-desc`, without typing “Figure” or “Table” |
+| `fig.cap = "Title. More text."` | `fig-cap: Title`, with the rest in `apa-note` |
+| `apa_table(d, caption, note)` | `apa7::apa_flextable(d)`, with `tbl-cap` and `apa-note` |
+| `apa_print()` | Inline code, or keep it, which means that papaja must stay installed |
+| `appendix: "appendix.Rmd"` | The text itself, after the references, under `# Title {#apx-id}` |
 
 # Mistakes that are easy to make
 
@@ -194,6 +225,7 @@ Details are in [APA Markdown](writing.llms.md) and [Options](options.llms.md). T
 | Typing “Table 1” or “(Cohen et al., 2003)” | Nothing updates, links, or reaches the reference list | `@tbl-id`, `[@key]` |
 | A label without its prefix (e.g., `label: growth`) | No number and no APA title | `label: fig-growth` or `label: tbl-growth` |
 | Typing “*Note.*” under a table | The note is not part of the table | `apa-note` |
+| Stars as `\**p* < .05` in the `apa-note` of a code chunk | The note prints as garbled bold text | `^\*^*p* < .05` |
 | Titling an appendix “Appendix A” | The word *Appendix* is there twice | A descriptive title with `{#apx-id}` |
 | Typing the reference list | It does not follow the citations | `bibliography` and the `refs` div |
 | Setting a `csl`, font, or margin to get APA Style | It is not needed | Leave them out |
@@ -208,13 +240,14 @@ More to keep in mind:
 - Code is hidden by default (`echo: false`).
 - Put quotation marks around a title or abstract that has a colon in it.
 - Not every table package works the same way in every format. apa7, flextable, and Markdown tables are a safe start.
+- `apa_flextable()` formats the names in a column called `Variable` for display, so “mpg” becomes “Mpg”. Write labels that readers will understand (e.g., “Miles per gallon”).
 - Do not edit the files in `_extensions`. An update replaces them.
 
 # What to leave to the author
 
 A paper is a scholarly record, so some things must not be filled in to make it look complete.
 
-- **Do not invent references.** Cite only sources that the person gave you or that you have looked up, and check each entry in the `.bib` file, including its DOI. Say so if you could not check one.
+- **Do not invent references.** Cite only sources that the person gave you or that you have looked up, and check each entry in the `.bib` file, including its DOI. Say so if you could not check one. If you remember a source but cannot look it up, do not cite it in the paper. Write **\[citation needed\]** there, and suggest the source in your reply for the person to check.
 - **Do not invent results.** Compute statistics in code, as the example does, rather than typing them. Do not make up data unless the person asks for simulated data, and then say in the paper that they are simulated.
 - **Do not invent facts about the authors or the study.** ORCIDs, author roles, funding, conflicts of interest, preregistration, and ethics approval must come from the person. Leave a field out and tell them about it rather than guessing.
 - **Remind the person to check the rules on AI use.** Journals, instructors, and graduate schools differ in what they allow and in how they want it disclosed.

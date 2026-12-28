@@ -229,7 +229,11 @@ window.Quarto = {
   <li><a href="#what-apaquarto-is" id="toc-what-apaquarto-is" class="nav-link active" data-scroll-target="#what-apaquarto-is">What apaquarto is</a></li>
   <li><a href="#how-to-work" id="toc-how-to-work" class="nav-link" data-scroll-target="#how-to-work">How to work</a></li>
   <li><a href="#a-complete-document" id="toc-a-complete-document" class="nav-link" data-scroll-target="#a-complete-document">A complete document</a></li>
-  <li><a href="#what-to-use" id="toc-what-to-use" class="nav-link" data-scroll-target="#what-to-use">What to use</a></li>
+  <li><a href="#what-to-use" id="toc-what-to-use" class="nav-link" data-scroll-target="#what-to-use">What to use</a>
+  <ul class="collapse">
+  <li><a href="#masked-review" id="toc-masked-review" class="nav-link" data-scroll-target="#masked-review">Masked review</a></li>
+  <li><a href="#converting-from-papaja" id="toc-converting-from-papaja" class="nav-link" data-scroll-target="#converting-from-papaja">Converting from papaja</a></li>
+  </ul></li>
   <li><a href="#mistakes-that-are-easy-to-make" id="toc-mistakes-that-are-easy-to-make" class="nav-link" data-scroll-target="#mistakes-that-are-easy-to-make">Mistakes that are easy to make</a></li>
   <li><a href="#what-to-leave-to-the-author" id="toc-what-to-leave-to-the-author" class="nav-link" data-scroll-target="#what-to-leave-to-the-author">What to leave to the author</a></li>
   <li><a href="#before-you-finish" id="toc-before-you-finish" class="nav-link" data-scroll-target="#before-you-finish">Before you finish</a></li>
@@ -434,6 +438,7 @@ window.Quarto = {
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">edition</span>   = {3rd},</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">publisher</span> = {Lawrence Erlbaum Associates}</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The other statements that go under <code>disclosures</code> are <code>study-registration</code>, <code>data-sharing</code>, <code>related-report</code>, <code>financial-support</code>, <code>gratitude</code>, and <code>authorship-agreements</code>. Each is a full sentence. They print in the author note, in the order that APA Style sets.</p>
 </section>
 <section id="what-to-use" class="level1">
 <h1>What to use</h1>
@@ -470,56 +475,128 @@ window.Quarto = {
 <td style="text-align: left;">Begin the <code>apa-note</code> with <code>NoNote</code></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">Explain significance stars in a note</td>
+<td style="text-align: left;"><code>^\*^*p* &lt; .05. ^\*\*^*p* &lt; .01.</code></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">Insert an image</td>
 <td style="text-align: left;"><code>![Title](file.png){#fig-id fig-alt="Description" apa-note="Note"}</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Title a Markdown table</td>
 <td style="text-align: left;"><code>: Title {#tbl-id apa-note="Note"}</code> below the table</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Add an appendix</td>
 <td style="text-align: left;"><code># Descriptive Title {#apx-id}</code> after the references</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Continue a paragraph after a block quotation</td>
 <td style="text-align: left;">A <code>::: {.NoIndent}</code> div</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Choose a layout in .pdf</td>
 <td style="text-align: left;"><code>documentmode</code>: <code>manuscript</code>, <code>journal</code>, <code>document</code>, or <code>student</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Write a student paper</td>
 <td style="text-align: left;"><code>documentmode: student</code> with <code>course</code>, <code>professor</code>, and <code>duedate</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Write a Temple University thesis or dissertation</td>
 <td style="text-align: left;"><code>documentmode: thesis</code> (see the <a href="./thesis-tutorial.html">tutorial</a>)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Span both columns in journal mode</td>
 <td style="text-align: left;">The chunk option <code>apa-twocolumn: true</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Put tables and figures at the end</td>
 <td style="text-align: left;"><code>floatsintext: false</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Number the lines</td>
 <td style="text-align: left;"><code>numbered-lines: true</code></td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">Hide the authors for peer review</td>
-<td style="text-align: left;"><code>mask: true</code>, <code>masked-citations</code>, and <code>[words]{.masked}</code></td>
-</tr>
 <tr class="even">
+<td style="text-align: left;">Hide the authors for peer review</td>
+<td style="text-align: left;"><code>mask: true</code>, <code>masked-citations</code>, and <code>[words]{.masked}</code> (<a href="#masked-review">more</a>)</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Mark studies in a meta-analysis</td>
 <td style="text-align: left;">List them in <code>nocite</code></td>
 </tr>
 </tbody>
 </table>
 <p>Details are in <a href="./writing.html">APA Markdown</a> and <a href="./options.html">Options</a>. To convert a Word document, see <a href="./convert.html">Convert</a>.</p>
+<section id="masked-review" class="level2">
+<h2 class="anchored" data-anchor-id="masked-review">Masked review</h2>
+<p><code>[Example University]{.masked}</code> prints as “[masked]” when <code>mask</code> is <code>true</code>. That suits a name, but “[masked] earlier work” tells reviewers that the work is the authors’ own. Where the words around it would give the authors away, write both versions:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>This study builds on <span class="co">[</span><span class="ot">our earlier study</span><span class="co">]</span>{.content-visible unless-meta="mask"}[an</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>earlier study]{.content-visible when-meta="mask"} <span class="co">[</span><span class="ot">@reyes2020</span><span class="co">]</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After acceptance, set <code>mask: false</code>, and the same file prints everything.</p>
+</section>
+<section id="converting-from-papaja" class="level2">
+<h2 class="anchored" data-anchor-id="converting-from-papaja">Converting from papaja</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">papaja</th>
+<th style="text-align: left;">apaquarto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>output: papaja::apa6_pdf</code></td>
+<td style="text-align: left;"><code>format:</code> with <code>apaquarto-docx</code>, <code>apaquarto-typst</code>, or <code>apaquarto-pdf</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>classoption: "man"</code></td>
+<td style="text-align: left;"><code>documentmode: manuscript</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>affiliation:</code> with <code>id</code> and <code>institution</code></td>
+<td style="text-align: left;"><code>affiliations:</code> under each author, with <code>id</code>, <code>name</code>, and <code>ref</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>role:</code></td>
+<td style="text-align: left;"><code>roles:</code>, in the words of the <a href="./options.html#author-roles">CRediT roles</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>authornote:</code></td>
+<td style="text-align: left;">The fields of <code>author-note: disclosures:</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>linenumbers: yes</code></td>
+<td style="text-align: left;"><code>numbered-lines: true</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>floatsintext: no</code></td>
+<td style="text-align: left;"><code>floatsintext: false</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>\@ref(fig:plot)</code>, <code>\@ref(tab:desc)</code></td>
+<td style="text-align: left;"><code>@fig-plot</code>, <code>@tbl-desc</code>, without typing “Figure” or “Table”</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>fig.cap = "Title. More text."</code></td>
+<td style="text-align: left;"><code>fig-cap: Title</code>, with the rest in <code>apa-note</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>apa_table(d, caption, note)</code></td>
+<td style="text-align: left;"><code>apa7::apa_flextable(d)</code>, with <code>tbl-cap</code> and <code>apa-note</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>apa_print()</code></td>
+<td style="text-align: left;">Inline code, or keep it, which means that papaja must stay installed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>appendix: "appendix.Rmd"</code></td>
+<td style="text-align: left;">The text itself, after the references, under <code># Title {#apx-id}</code></td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 <section id="mistakes-that-are-easy-to-make" class="level1">
 <h1>Mistakes that are easy to make</h1>
@@ -563,26 +640,31 @@ window.Quarto = {
 <td style="text-align: left;"><code>apa-note</code></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">Stars as <code>\**p* &lt; .05</code> in the <code>apa-note</code> of a code chunk</td>
+<td style="text-align: left;">The note prints as garbled bold text</td>
+<td style="text-align: left;"><code>^\*^*p* &lt; .05</code></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">Titling an appendix “Appendix A”</td>
 <td style="text-align: left;">The word <em>Appendix</em> is there twice</td>
 <td style="text-align: left;">A descriptive title with <code>{#apx-id}</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Typing the reference list</td>
 <td style="text-align: left;">It does not follow the citations</td>
 <td style="text-align: left;"><code>bibliography</code> and the <code>refs</code> div</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Setting a <code>csl</code>, font, or margin to get APA Style</td>
 <td style="text-align: left;">It is not needed</td>
 <td style="text-align: left;">Leave them out</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>apaquarto-pdf</code> and <code>apaquarto-typst</code> in one document</td>
 <td style="text-align: left;">Both write the same .pdf file, so one replaces the other</td>
 <td style="text-align: left;">Choose one, or give one an <code>output-file</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">A citation key that is not in the <code>.bib</code> file</td>
 <td style="text-align: left;">A warning in most formats, but an error in <code>apaquarto-typst</code></td>
 <td style="text-align: left;">Check every key</td>
@@ -597,6 +679,7 @@ window.Quarto = {
 <li>Code is hidden by default (<code>echo: false</code>).</li>
 <li>Put quotation marks around a title or abstract that has a colon in it.</li>
 <li>Not every table package works the same way in every format. apa7, flextable, and Markdown tables are a safe start.</li>
+<li><code>apa_flextable()</code> formats the names in a column called <code>Variable</code> for display, so “mpg” becomes “Mpg”. Write labels that readers will understand (e.g., “Miles per gallon”).</li>
 <li>Do not edit the files in <code>_extensions</code>. An update replaces them.</li>
 </ul>
 </section>
@@ -604,7 +687,7 @@ window.Quarto = {
 <h1>What to leave to the author</h1>
 <p>A paper is a scholarly record, so some things must not be filled in to make it look complete.</p>
 <ul>
-<li><strong>Do not invent references.</strong> Cite only sources that the person gave you or that you have looked up, and check each entry in the <code>.bib</code> file, including its DOI. Say so if you could not check one.</li>
+<li><strong>Do not invent references.</strong> Cite only sources that the person gave you or that you have looked up, and check each entry in the <code>.bib</code> file, including its DOI. Say so if you could not check one. If you remember a source but cannot look it up, do not cite it in the paper. Write <strong>[citation needed]</strong> there, and suggest the source in your reply for the person to check.</li>
 <li><strong>Do not invent results.</strong> Compute statistics in code, as the example does, rather than typing them. Do not make up data unless the person asks for simulated data, and then say in the paper that they are simulated.</li>
 <li><strong>Do not invent facts about the authors or the study.</strong> ORCIDs, author roles, funding, conflicts of interest, preregistration, and ethics approval must come from the person. Leave a field out and tell them about it rather than guessing.</li>
 <li><strong>Remind the person to check the rules on AI use.</strong> Journals, instructors, and graduate schools differ in what they allow and in how they want it disclosed.</li>
