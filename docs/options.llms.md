@@ -134,7 +134,7 @@ Specifies where floats (i.e., figures and tables) appear.
 
 - If `true`, figures and tables will be intermingled in text.
 - If `false`, figures and tables will appear at the end of the document.
-- If omitted, defaults to `false`.
+- If omitted, defaults to `true`.
 
 The `floatsintext` field does not apply when a .pdf output is in journal mode.
 
