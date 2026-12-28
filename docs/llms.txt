@@ -1,0 +1,14 @@
+# APAQUARTO: Writing Reproducible Documents in APA Style
+
+## Pages
+
+- [Changelog](changelog.llms.md)
+- [A Guide for AI Assistants](ai-guide.llms.md)
+- [Thesis and Dissertation Tutorial](thesis-tutorial.llms.md)
+- [Template Options](options.llms.md)
+- [Installation](installation.llms.md)
+- [Introduction to apaquarto](index.llms.md)
+- [Web App](apashiny.llms.md)
+- [APA Style via Markdown](writing.llms.md)
+- [Convert a Word or Google Docs Paper](convert.llms.md)
+- [Resources](resources.llms.md)
