@@ -717,7 +717,43 @@
       /dp/z@/z@/box/z@/kern16pt
       /unvbox/LT@head}%
   /fi
+  /apa@recordneed
   /apa@LT@start}
+
+% The room the start of a longtable takes, for /apatablekeepend, which ends
+% the page ahead of a table's title when there is less. It is what longtable
+% itself asks for in /LT@start: the space above the table, its head, the foot
+% each page repeats, and its first row, whose height is found the same way, by
+% splitting it off a copy of the rows in /box/z@. It is known only here, when
+% the title has been set, so it is written to the .aux file for the next run.
+% longtable has latex run again for the widths of a new table's columns, so
+% there always is one.
+/newcounter{apa@keep}
+% The number of the title still waiting for its table, or 0. Set inside the
+% float's group, so that a longtable outside any float finds 0.
+/newcommand{/apa@keepwaiting}{0}
+% The first longtable of a float is the one its title is over.
+/newcommand{/apa@tableneed}[2]{%
+  /ifcsname apa@need@#1/endcsname/else/global/@namedef{apa@need@#1}{#2}/fi}
+/newcommand{/apa@recordneed}{%
+  /ifnum/apa@keepwaiting>/z@
+    /begingroup
+      /dimen@/LTpre
+      /advance/dimen@/ht/ifvoid/LT@firsthead/LT@head/else/LT@firsthead/fi
+      /advance/dimen@/dp/ifvoid/LT@firsthead/LT@head/else/LT@firsthead/fi
+      /advance/dimen@/ht/LT@foot
+      /vfuzz/maxdimen/vbadness/@M
+      /setbox/tw@/copy/z@
+      /setbox/tw@/vsplit/tw@ to /ht/@arstrutbox
+      /setbox/tw@/vbox{/unvbox/tw@}%
+      /advance/dimen@/ht/ifdim/ht/@arstrutbox>/ht/tw@/@arstrutbox/else/tw@/fi
+      /advance/dimen@/dp/ifdim/dp/@arstrutbox>/dp/tw@/@arstrutbox/else/tw@/fi
+      % A little to spare, for what rounding takes
+      /advance/dimen@.1/p@
+      /immediate/write/@auxout{%
+        /string/apa@tableneed{/apa@keepwaiting}{/the/dimen@}}%
+    /endgroup
+  /fi}
 /makeatother
 
 % A journal article's table, fitted to the page (floatlatex.lua). In two
@@ -1625,7 +1661,9 @@
 % title and caption (with the label and the list-of-tables line, whose anchors
 % belong with them) in a box between /apatablekeep and /apatablekeepend, and
 % the page is ended ahead of them unless there is room for them and three lines
-% more, the space a table's head and first row take.
+% more, the space a table's head and first row take, or for the head and first
+% row themselves where they are taller, as a head of two rows is or one whose
+% words wrap: /apa@recordneed measures them (tests/layout-table-keep-head.qmd).
 %
 % The room is measured rather than guessed in lines. Fourteen lines, a guess
 % that would allow for most tables whole, is half a double-spaced page, and in
@@ -1644,8 +1682,8 @@
 % set past the foot of the page and cut off (wjschne/apaquarto#171,
 % tests/layout-figure-note-break.qmd).
 %
-% /apakeepend takes the room to ask for beyond the box: three lines for a
-% table, two for a figure with a note, none for a figure without one.
+% /apakeepend takes the room to ask for beyond the box: three lines or more for
+% a table, two for a figure with a note, none for a figure without one.
 /newsavebox{/apatablekeepbox}
 /newlength{/apatablekeepdepth}
 /newcommand{/apatablekeep}{%
@@ -1673,7 +1711,33 @@
   /else/ifdim/dimexpr#1/relax>/dimexpr/pagegoal-/pagetotal/relax
     /vfil/penalty-10000
   /fi/fi}
-/newcommand{/apatablekeepend}{/apakeepend{3/baselineskip}}
+/makeatletter
+/newcommand{/apatablekeepend}{%
+  /global/advance/c@apa@keep/@ne
+  /apakeepend{/apa@tableroom}%
+  % Once /apakeepend has ended the box, and with it the box's group
+  /edef/apa@keepwaiting{/the/c@apa@keep}}
+% Three lines, or what the table was found to need in the run before. Not when
+% that and the title are taller than a page: no page has the room. The depth of
+% the title's last line is asked for in /apakeepend but taken back above the
+% table (floatlatex.lua), so it is left out here.
+/newcommand{/apa@tableroom}{%
+  /ifcsname apa@need@/the/c@apa@keep/endcsname
+    /ifdim/csname apa@need@/the/c@apa@keep/endcsname
+        >/dimexpr3/baselineskip+/dp/apatablekeepbox/relax
+      /ifdim/dimexpr/ht/apatablekeepbox
+          +/csname apa@need@/the/c@apa@keep/endcsname/relax>/@colht
+        3/baselineskip
+      /else
+        /csname apa@need@/the/c@apa@keep/endcsname-/dp/apatablekeepbox
+      /fi
+    /else
+      3/baselineskip
+    /fi
+  /else
+    3/baselineskip
+  /fi}
+/makeatother
 % A figure's: the note's first two lines, held to the picture.
 /newcommand{/apafigurekeepend}{/apakeepend{2/baselineskip}/nopagebreak}
 

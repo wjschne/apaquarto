@@ -690,6 +690,35 @@ local function patch_header(header, runninghead)
   return stripped:sub(1, first - 1) .. marker .. wanted .. stripped:sub(last + 1)
 end
 
+--- The page number stands at a tab stop set at the right margin of an upright
+--- letter page, 6.5 inches in, and on a turned page, where the text is 9
+--- inches wide, it stayed there. A document with turned pages has a tab that
+--- goes to the right margin instead, however wide the page is, so that one
+--- header serves both. Any other keeps the plain tab, which every program that
+--- opens a .docx knows (tests/docx-landscape-header.qmd).
+local margin_tab =
+  '<w:ptab w:relativeTo="margin" w:alignment="right" w:leader="none"/>'
+
+local function restore_number_tab(header)
+  local original = get_marker(header, "numbertab")
+  if not original then return header end
+  local stripped = strip_marker(header, "numbertab")
+  local first, last = stripped:find(margin_tab, 1, true)
+  if not first then return stripped end
+  return stripped:sub(1, first - 1) .. original .. stripped:sub(last + 1)
+end
+
+--- The tab is the last before the page number's field.
+local function patch_number_tab(header)
+  local field = header:find("<w:instrText[^>]*>%s*PAGE%s")
+  if not field then return nil end
+  local first, last = header:sub(1, field - 1):match("^.*()<w:tab%s*/>()")
+  if not first then return nil end
+  return header:sub(1, first - 1)
+    .. make_marker("numbertab", header:sub(first, last - 1)) .. margin_tab
+    .. header:sub(last)
+end
+
 --- "Table 1 (continued)" at the foot of the page header, on the pages a table
 --- runs on to: a field for each table, which gives its title on a page whose
 --- marker is that table's and nothing on any other. docxcontinued.lua says how
@@ -781,17 +810,9 @@ end
 --- Each of those two section breaks is given the properties of the
 --- document's own section instead, the one pandoc ends the document with:
 --- its headers and footers, its page size and its margins, turned on their
---- side for the landscape pages. Which of Quarto's breaks a raw block is:
-local function landscape_break(block)
-  if block.format ~= "openxml" then return nil end
-  local sect = block.text:match("^%s*<w:p>%s*<w:pPr>%s*(<w:sectPr>.-</w:sectPr>)%s*</w:pPr>%s*</w:p>%s*$")
-  if not sect then return nil end
-  if sect:match("^<w:sectPr>%s*</w:sectPr>$") then return "portrait" end
-  if sect:match('^<w:sectPr>%s*<w:pgSz[^>]*w:orient="landscape"[^>]*/>%s*</w:sectPr>$') then
-    return "landscape"
-  end
-  return nil
-end
+--- side for the landscape pages. Which of Quarto's breaks a raw block is,
+--- utilsapa.landscape_break says.
+local landscape_break = utilsapa.landscape_break
 
 --- The document's own section properties from word/document.xml, without the
 --- xml comments this filter keeps its records in
@@ -1136,8 +1157,12 @@ function Pandoc(doc)
       --- Only the header holding the running-head control is changed; the
       --- others have no such control and patch_header leaves them alone.
       xml = entry:contents()
-      local restored = restore_continued_header(xml)
+      local restored = restore_number_tab(restore_continued_header(xml))
       patched = patch_header(restored, runninghead) or restored
+      --- A dissertation's page numbers are in its footer.
+      if landscape and not thesis then
+        patched = patch_number_tab(patched) or patched
+      end
       if entry.path == header_path then
         patched = patch_continued_header(patched, continued, thesis) or patched
       end

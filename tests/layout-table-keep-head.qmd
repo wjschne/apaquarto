@@ -1,0 +1,128 @@
+---
+title: "A Table With a Tall Head Kept With Its Title"
+shorttitle: "Tall Head"
+suppress-title-page: true
+format:
+  apaquarto-pdf: default
+---
+
+<!--
+Measured, not read: a table whose head is taller than a line or two begins on
+the page its title and caption are on.
+
+The title was sent over to the next page unless there was room for it and
+three lines more. longtable asks for the height of the head and the first row,
+which is more than three lines when the words of the head wrap, or when it has
+two rows, as a flextable with a spanning header does. Between the two the
+title was left alone at the foot of the page. Now the height longtable asks
+for is written to the .aux file, and the title asks for the same.
+
+The table after 15 lines was one of those stranded. The one after 14 lines has
+room, and must stay on the page of the line before it.
+-->
+
+{{< pagebreak >}}
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+Lastone line of filler.
+
+| Headwordone and a head long enough to be set over several lines in a narrow column | B | C |
+|---|---------|---------|
+| Rowone | 1 | 1 |
+| r2 | 2 | 2 |
+| r3 | 3 | 3 |
+| r4 | 4 | 4 |
+| r5 | 5 | 5 |
+| r6 | 6 | 6 |
+| r7 | 7 | 7 |
+| r8 | 8 | 8 |
+| r9 | 9 | 9 |
+| r10 | 10 | 10 |
+| r11 | 11 | 11 |
+| r12 | 12 | 12 |
+| r13 | 13 | 13 |
+| r14 | 14 | 14 |
+| r15 | 15 | 15 |
+| r16 | 16 | 16 |
+| r17 | 17 | 17 |
+| r18 | 18 | 18 |
+: Keepone a caption of one line {#tbl-one}
+
+{{< pagebreak >}}
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+A line of filler.
+
+Lasttwo line of filler.
+
+| Headwordtwo and a head long enough to be set over several lines in a narrow column | B | C |
+|---|---------|---------|
+| Rowtwo | 1 | 1 |
+| r2 | 2 | 2 |
+| r3 | 3 | 3 |
+| r4 | 4 | 4 |
+| r5 | 5 | 5 |
+| r6 | 6 | 6 |
+| r7 | 7 | 7 |
+| r8 | 8 | 8 |
+| r9 | 9 | 9 |
+| r10 | 10 | 10 |
+| r11 | 11 | 11 |
+| r12 | 12 | 12 |
+| r13 | 13 | 13 |
+| r14 | 14 | 14 |
+| r15 | 15 | 15 |
+| r16 | 16 | 16 |
+| r17 | 17 | 17 |
+| r18 | 18 | 18 |
+: Keeptwo a caption of one line {#tbl-two}

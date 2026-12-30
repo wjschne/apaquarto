@@ -1038,4 +1038,21 @@ function M.upper(inlines)
   }
 end
 
+--- Whether a raw block is one of the section breaks Quarto writes on either
+--- side of a div with the class landscape: "portrait" for the one before it,
+--- which ends the upright pages with no properties at all, and "landscape" for
+--- the one that ends the turned pages, with nothing but an A4 page on its
+--- side. nil for any other block. Not once docxreferencedoc.lua has given them
+--- the document's own section properties.
+function M.landscape_break(block)
+  if block.t ~= "RawBlock" or block.format ~= "openxml" then return nil end
+  local sect = block.text:match("^%s*<w:p>%s*<w:pPr>%s*(<w:sectPr>.-</w:sectPr>)%s*</w:pPr>%s*</w:p>%s*$")
+  if not sect then return nil end
+  if sect:match("^<w:sectPr>%s*</w:sectPr>$") then return "portrait" end
+  if sect:match('^<w:sectPr>%s*<w:pgSz[^>]*w:orient="landscape"[^>]*/>%s*</w:sectPr>$') then
+    return "landscape"
+  end
+  return nil
+end
+
 return M

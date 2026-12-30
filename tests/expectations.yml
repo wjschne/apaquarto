@@ -2544,6 +2544,22 @@
         - 'cy="4245428"'
         - 'cy="8321040"'
 
+- fixture: docx-landscape-header.qmd
+  to: apaquarto-docx
+  expect:
+    docx-header:
+      contains:
+        # The page number at the right margin of whichever page it is on
+        - '<w:ptab w:relativeTo="margin" w:alignment="right" w:leader="none"/>'
+    docx-xml:
+      count:
+        # The one paragraph after a table on an upright page, and not the one
+        # that begins the page after a turned table
+        '<w:pStyle w:val="AfterWithoutNote" />': 1
+      absent:
+        # The spacer, which would stand above the heading that begins a page
+        - '<w:spacing w:before="552" w:after="0" w:line="20" w:lineRule="exact"/>'
+
 - fixture: docx-runin-heading.qmd
   to: apaquarto-docx
   expect:
@@ -4100,6 +4116,18 @@
       - gap: [Lasttwo, Keeptwo]
         is: 73
       - gap: [Lastfour, Keepfour]
+        is: 73
+
+# A head taller than the three lines the title used to ask for
+- fixture: layout-table-keep-head.qmd
+  to: apaquarto-pdf
+  expect:
+    layout:
+      # The caption stranded before, now on the page of its table's first row
+      - gap: [Keepone, Rowone]
+        is: 226
+      # The table with just enough room, on the page of the line before it
+      - gap: [Lasttwo, Keeptwo]
         is: 73
 
 - fixture: layout-equation.qmd

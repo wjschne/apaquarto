@@ -1,0 +1,57 @@
+---
+# The pages of a landscape div, and the first page after one, in .docx.
+#
+# Should: set the page number at the right margin of the turned pages, by a
+# tab that goes to the margin however wide the page is; and begin the page
+# after them with its first paragraph, with no space above it. A paragraph
+# after a table on an upright page keeps the blank line above it.
+#
+# Used to: leave the page number 6.5 inches in, where the right margin of an
+# upright page is; and give the first paragraph after the turned pages the
+# space that keeps a paragraph off the table above it, a blank line at the
+# top of its page.
+title: "Page Numbers on Landscape Pages"
+shorttitle: "Landscape Header"
+author:
+  - name: Test Author
+format:
+  apaquarto-docx:
+    documentmode: man
+floatsintext: true
+---
+
+Probebefore text.
+
+::: {.landscape}
+
+| A | B |
+|---|---|
+| 1 | 2 |
+
+: A Turned Table {#tbl-turned apa-note="Turnednote."}
+
+:::
+
+Probeturned text after the turned page.
+
+| A | B |
+|---|---|
+| 1 | 2 |
+
+: An Upright Table {#tbl-upright apa-note="Uprightnote."}
+
+Probeupright text after the upright table.
+
+::: {.landscape}
+
+| A | B |
+|---|---|
+| 1 | 2 |
+
+: Another Turned Table {#tbl-again}
+
+:::
+
+## Probeheading
+
+Probelast text.

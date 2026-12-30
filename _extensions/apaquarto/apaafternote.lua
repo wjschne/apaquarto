@@ -7,6 +7,8 @@
 -- FigureWithoutNote classes are how a float is recognised here, and after
 -- apanote.lua, so that a float's note is already part of it.
 
+local utilsapa = require("utilsapa")
+
 -- Set custom style in paragraph by setting it in a custom div
 local function makeafternote(p)
   local div = pandoc.Div(p)
@@ -43,6 +45,18 @@ local function is_empty_para(block)
   return text == ""
 end
 
+-- Does a float end the pages Quarto turns for a landscape div? The break that
+-- ends them is inside the float when the float is the last thing on them.
+local function ends_turned_pages(block)
+  local found = false
+  pandoc.Blocks({ block }):walk({
+    RawBlock = function(raw)
+      if utilsapa.landscape_break(raw) == "landscape" then found = true end
+    end,
+  })
+  return found
+end
+
 function Pandoc(doc)
   -- In reverse, so that a block inserted after the one in hand moves nothing
   -- still to come.
@@ -67,8 +81,12 @@ function Pandoc(doc)
       -- title has the blank line above it already, stood two blank lines
       -- from it. So a paragraph after a float takes the space before
       -- (AfterWithoutNote), another float takes none, and anything else, a
-      -- heading or a list, is preceded by the spacer.
-      if is_float(block) then
+      -- heading or a list, is preceded by the spacer. What follows the last
+      -- float on turned pages begins a page, with no float above it to be
+      -- kept off, and Word keeps space before there, after a section break:
+      -- the page began with a blank line (tests/docx-landscape-header.qmd).
+      if is_float(block) and not ends_turned_pages(block)
+        and not utilsapa.landscape_break(after) then
         if after.t == "Para" then
           doc.blocks[i + 1] = makeafternote(after)
         elseif not is_float(after) then

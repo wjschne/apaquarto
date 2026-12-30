@@ -2,7 +2,7 @@
 
 Working checklist for apaquarto development. Check items off (`- [x]`) as they are finished, and add new items under the right section. Keep finished items in place until the next release, then move them to the **Done** section (and to `changelog.qmd`).
 
-Last reviewed: 2026-12-25
+Last reviewed: 2026-12-29
 
 ## Before the next release
 
@@ -25,9 +25,9 @@ Last reviewed: 2026-12-25
 ## Bugs
 
 - [ ] What still loses its end, and is named: a row taller than the page (journal mode, and in any mode of .pdf in a table a package writes), and in .pdf a tall table inside an environment other than threeparttable, center, flushleft and flushright
-- [ ] .pdf, man mode: a table's number and title can be left at the bottom of a page, with the table on the next. Found 2026-12-29 with 7.3.3 in a trial manuscript of apa7 tables (flextable, chunk with `tbl-cap` and `apa-note`): "Table 8" and its title ended page 9, though the whole table (four rows) fit on page 10. The .docx version kept them together
-- [ ] .docx, `{.landscape}`: the page number stays where the right margin of a portrait page is, about 6.5 inches from the left margin, rather than at the right margin of the landscape page. The header's tab stop is probably the portrait one. The same manuscript, on both of its landscape pages. The .pdf version is right
-- [ ] .docx, `{.landscape}`: the first page after a landscape section starts with a blank line above the text (same manuscript, on both pages that follow one)
+- [x] .pdf, man mode: a table's number and title can be left at the bottom of a page, with the table on the next. Found 2026-12-29 with 7.3.3 in a trial manuscript of apa7 tables (flextable, chunk with `tbl-cap` and `apa-note`): "Table 8" and its title ended page 9, though the whole table (four rows) fit on page 10. The .docx version kept them together. Fixed: the title asks for the height longtable measures for the head and first row, kept in the .aux file between runs (`tests/layout-table-keep-head.qmd`); reproduced with a flextable of two heading rows, not with the trial manuscript itself (2026-12-29)
+- [x] .docx, `{.landscape}`: the page number stays where the right margin of a portrait page is, about 6.5 inches from the left margin, rather than at the right margin of the landscape page. The header's tab stop is probably the portrait one. The same manuscript, on both of its landscape pages. The .pdf version is right. Fixed: in a document with landscape pages the header's tab goes to the right margin (`tests/docx-landscape-header.qmd`); checked in Word, not in LibreOffice or Google Docs (2026-12-29)
+- [x] .docx, `{.landscape}`: the first page after a landscape section starts with a blank line above the text (same manuscript, on both pages that follow one). Fixed: no space before what follows a float that ends the landscape pages (`tests/docx-landscape-header.qmd`) (2026-12-29)
 
 ## Tutorial: from .docx or Google Docs to apaquarto
 
