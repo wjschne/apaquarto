@@ -222,6 +222,9 @@ contributes:
           path: htmllinkcolor.lua
         - at: post-render
           path: htmltablespacing.lua
+        # Let a landscape div run on over the right margin
+        - at: post-render
+          path: htmllandscape.lua
       toc: true
       toc-location: left
       anchor-sections: false

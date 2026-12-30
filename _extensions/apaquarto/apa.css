@@ -89,6 +89,21 @@ blockquote p:nth-child(1) {text-indent: 0}
 /* The dash attribution under a block quotation (apaquote.lua) */
 .quote-attribution p {text-align: right; text-indent: 0}
 
+/* A table wider than the window leaves it, in a landscape div
+   (htmllandscape.lua), scrolls sideways. A shadow lies along a side that has
+   more to see: two covers of the page's colour move with the table and hide
+   the shadow under them once that side's end is reached. The shadows stand a
+   pixel in, or a hairline of them shows where a side falls within a pixel. */
+.landscape .cell-output-display {
+  --apa-page: var(--bs-body-bg, white);
+  overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--apa-page) 18px, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--apa-page) 18px, transparent) right / 40px 100% no-repeat local,
+    linear-gradient(to right, rgba(0, 0, 0, 0.3), transparent) left 1px top / 14px 100% no-repeat scroll,
+    linear-gradient(to left, rgba(0, 0, 0, 0.3), transparent) right 1px top / 14px 100% no-repeat scroll;
+}
+
 table {
     font-variant-numeric: tabular-nums;
 }

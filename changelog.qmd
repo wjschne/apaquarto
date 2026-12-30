@@ -12,6 +12,7 @@ engine: knitr
 - In .pdf outside journal mode, a table's number and title move to the next page with the table when its headings take several lines, as with two heading rows or headings that wrap; they had been left alone at the bottom of the page.
 - In .docx, the page number on a landscape page stands at the page's right margin; it had been 2.5 inches short of it.
 - In .docx, a landscape page that starts with a figure or table, and the page after one, start at the top; each had started with a blank line.
+- In .html, a landscape section runs on over the right margin, so a wide table is seen whole when the window has room for it, and a table that has to be scrolled is shaded on the side with more to see.
 
 # Version 7.3.3
 - 2026-12-25

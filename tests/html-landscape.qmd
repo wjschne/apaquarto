@@ -1,0 +1,42 @@
+---
+# A landscape div in .html, where there is no page to turn.
+#
+# Should: begin where the text begins and run on over the right margin, by
+# quarto's class column-page-right, so that a table made for a turned page is
+# seen whole when the window has room for it. A div that names a column of its
+# own keeps that one.
+#
+# Used to: be held to the width of the text, with the right side of a 9-inch
+# table out of sight until it was scrolled, and nothing to say so.
+title: "Landscape Tables on a Web Page"
+shorttitle: "Wide Tables"
+author:
+  - name: Test Author
+    corresponding: true
+    email: test@example.com
+    affiliations:
+      - name: Test University
+format:
+  apaquarto-html: default
+floatsintext: true
+---
+
+Probebefore text.
+
+::: {.landscape}
+
+| A | B |
+|---|---|
+| 1 | 2 |
+
+: A Landscape Table {#tbl-wide apa-note="Widenote."}
+
+:::
+
+Probemiddle text.
+
+::: {.landscape .column-screen}
+
+Probeown text in a column of its own.
+
+:::

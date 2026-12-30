@@ -2544,6 +2544,17 @@
         - 'cy="4245428"'
         - 'cy="8321040"'
 
+- fixture: html-landscape.qmd
+  to: apaquarto-html
+  expect:
+    html:
+      count:
+        # The first div is given the column, and the second keeps its own
+        'column-page-right': 1
+        'class="landscape column-screen"': 1
+      contains:
+        - 'class="landscape FigureWithNote column-page-right"'
+
 - fixture: docx-landscape-header.qmd
   to: apaquarto-docx
   expect:

@@ -2,7 +2,7 @@
 
 Working checklist for apaquarto development. Check items off (`- [x]`) as they are finished, and add new items under the right section. Keep finished items in place until the next release, then move them to the **Done** section (and to `changelog.qmd`).
 
-Last reviewed: 2026-12-29
+Last reviewed: 2026-12-30
 
 ## Before the next release
 
@@ -46,7 +46,7 @@ Requested 2026-12-22. A page of its own on the website, for someone with a paper
 
 From the changelog wishlist and `tests/README.md`. Each is a departure from FMT-1.
 
-- [ ] .html: a table made for a landscape page (`apa7-width: landscape`, 9 inches) is wider than the text, so its right side is out of sight until the reader scrolls it (`.cell-output-display` has `overflow-x: auto`), with nothing to say that there is more. Nothing is lost. Perhaps let a `{.landscape}` div be wider than the text in .html (found 2026-12-29, 7.3.3)
+- [x] .html: a table made for a landscape page (`apa7-width: landscape`, 9 inches) is wider than the text, so its right side is out of sight until the reader scrolls it (`.cell-output-display` has `overflow-x: auto`), with nothing to say that there is more. Nothing is lost. Perhaps let a `{.landscape}` div be wider than the text in .html (found 2026-12-29, 7.3.3). Done: `htmllandscape.lua` gives the div quarto's `column-page-right`, and `apa.css` shades the side of a table that has more to scroll to (`tests/html-landscape.qmd`; 2026-12-30)
 
 ## Structural debt
 

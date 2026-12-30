@@ -20,7 +20,7 @@ ordinary Quarto output, reshaped by filters.
          ─► Quarto crossref, layout     numbering, subfigure layout
          ─► [post-quarto]  11 filters   typst writer and docx styler run HERE
          ─► Quarto renders floats       FloatRefTarget → html Divs / docx table / typst #figure
-         ─► [post-render]  28 filters   notes, captions, citeproc, then the LaTeX writer
+         ─► [post-render]  29 filters   notes, captions, citeproc, then the LaTeX writer
          ─► Pandoc writer + template     typst-*.typ, apalatex.tex, apaquarto.docx, apa.scss
 ```
 
@@ -180,6 +180,7 @@ and still return early; the formats column says where it does real work.
 | `htmlcontents.lua` | html | Fills the `list-of-contents` marker |
 | `htmllinkcolor.lua` | html | Link colours as scoped CSS |
 | `htmltablespacing.lua` | html | A single or one-and-a-half `table-spacing` as a stylesheet in the head (1.2 or 1.5 lines); `apa.css` sets double |
+| `htmllandscape.lua` | html | Quarto's class `column-page-right` on a `.landscape` div that names no column of its own, so that it runs on over the right margin; `apa.css` shades the side of a table that has more to scroll to (`tests/html-landscape.qmd`) |
 | `docxformatlatexsymbol.lua` | docx | `\LaTeX` and `\TeX` math as plain text |
 | `docxtightlist.lua` | docx | Makes the items of a list without blank lines between them `Para` rather than `Plain`, so pandoc gives them the text's double-spaced style rather than `Compact`; passes over lists in tables and footnotes |
 | `docxequation.lua` | docx | A numbered equation that is a paragraph to itself becomes a borderless three-column table (`ApaEquation`): the equation centred, alone in its paragraph so Word keeps it a display, and its number flush right, taken out of Quarto's `\qquad(1)`; sets `meta["apa-equation-numbers"]` |
