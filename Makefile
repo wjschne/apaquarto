@@ -23,7 +23,7 @@ sync-tests:
 # fixtures in tests/ and check what comes out. run-tests.R does its own
 # sync-tests, so this needs nothing done first.
 .PHONY: test
-test: check-options
+test: check-options check-turns
 	Rscript tests/run-tests.R
 
 # Seconds, and renders nothing: does options.yml (what options.qmd documents)
@@ -31,6 +31,12 @@ test: check-options
 .PHONY: check-options
 check-options:
 	Rscript tests/check-options.R
+
+# Renders nothing either: do .docx renders at once take turns with the
+# reference document?
+.PHONY: check-turns
+check-turns:
+	quarto pandoc lua tests/check-turns.lua
 
 # Accept the current .tex and .typ as the snapshots to compare against from now
 # on. Read the diff before running this.

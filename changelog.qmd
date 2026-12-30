@@ -11,6 +11,7 @@ engine: knitr
 - Unreleased
 - In .pdf journal mode, a table made with flextable, gt, kableExtra or tinytable that is wider than its column spans both columns, without `apa-twocolumn: true`; it had been printed over the next column. One only a little too wide is scaled down to its column, and one wider than the page is scaled down to the page, where it had run past the right margin.
 - In .pdf and Typst journal mode, tables and figures still waiting for a page are placed before an appendix begins; an article with many tables and little text could have its appendix ahead of most of them.
+- On macOS and Linux, two or more .docx documents rendered at the same time no longer have a small chance of taking each other's fonts, page settings or running head.
 
 # Version 7.3.4
 - 2026-12-30

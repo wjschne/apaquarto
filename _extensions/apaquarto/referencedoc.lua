@@ -32,9 +32,16 @@ local M = {}
 --   the output, by which time the writer has read the reference document
 --   (checked with pandoc 3.10 on 2026-12-21). Deleting "owner" succeeds only
 --   once the holder is over.
--- * Elsewhere a file can be deleted while it is open, so "owner" holds the
---   holder's process id instead, and the holder is over when no pandoc runs
---   under that id.
+-- * Elsewhere a file can be deleted while it is open, so the file is named for
+--   the holder's process id instead, "owner-123", and the holder is over when
+--   no pandoc runs under that id. The id is in the name, not in the file, so
+--   that a render that deletes it deletes that holder's and no other's. Of two
+--   that found the same holder over, the slower one deleted the "owner" of the
+--   faster, which had taken the turn since, and both had a turn at once
+--   (tests/check-turns.lua).
+--
+-- The folder is only ever removed empty, so that a render that has just taken
+-- its turn cannot lose it to one that looked a moment before.
 --
 -- A render that waits for a holder still running waits a moment more after
 -- it is over, for the holder's writer to have read the file. A render that
@@ -94,24 +101,25 @@ local function pandoc_running(id)
   return ok and out:lower():find("pandoc", 1, true) ~= nil
 end
 
--- Is the holder of the turn whose owner file this is still running? "over"
--- also means this render deleted the owner file, so that no other render
--- takes the turn over at the same time; "unknown" when there is no owner
--- file (a holder that has just made the folder, or one that took it over and
--- has yet to make it again).
-local function holder(owner)
+-- Is the holder of the turn in this folder still running? "over" also means
+-- this render deleted the owner file, so that no other render takes the turn
+-- over at the same time; "unknown" when there is no owner file (a holder that
+-- has just made the folder, or one that is about to remove it).
+local function holder(folder)
   if windows then
+    local owner = folder .. "/owner"
     if os.remove(owner) then return "over" end
     return exists(owner) and "running" or "unknown"
   end
-  local f = io.open(owner, "rb")
-  if not f then return "unknown" end
-  local id = f:read("a"):match("%d+")
-  f:close()
-  -- Not written yet, or by a holder that found no shell to ask its id of.
-  if not id then return "unknown" end
-  if pandoc_running(id) then return "running" end
-  if os.remove(owner) then return "over" end
+  local ok, names = pcall(pandoc.system.list_directory, folder)
+  for _, name in ipairs(ok and names or {}) do
+    local id = name:match("^owner%-(%d+)$")
+    if id and pandoc_running(id) then return "running" end
+    -- "owner" alone was left by apaquarto 7.3.4 or earlier
+    if (id or name == "owner") and os.remove(folder .. "/" .. name) then
+      return "over"
+    end
+  end
   return "unknown"
 end
 
@@ -123,30 +131,30 @@ function M.take_turn()
   if not path then return end
   M.turn_taken = true
   local folder = turn_folder(path)
-  local owner = folder .. "/owner"
   local start = os.time()
   local waited = false
   local unknown_since = nil
-  local id = (not windows) and process_id() or ""
+  local id = (not windows) and process_id() or nil
+  local owner = folder .. "/owner" .. (id and "-" .. id or "")
   while true do
     if pcall(pandoc.system.make_directory, folder) then
-      local f = io.open(owner, "w")
+      -- With no shell to ask its id of, it holds the folder alone, which the
+      -- next render takes for one left behind.
+      local f = (windows or id) and io.open(owner, "w")
       if f then
-        f:write(id or "")
-        f:flush()
-        if windows then
-          -- Open until pandoc closes it; see above.
-          M.owner_handle = f
-        else
-          f:close()
-        end
+        -- On windows open until pandoc closes it; see above.
+        if windows then M.owner_handle = f else f:close() end
       end
-      if waited then sleep(kGraceSeconds) end
-      return
+      if f or not (windows or id) then
+        if waited then sleep(kGraceSeconds) end
+        return
+      end
+      -- The folder was taken for one left behind before the file was in it
+      pcall(pandoc.system.remove_directory, folder)
     end
-    local state = holder(owner)
+    local state = holder(folder)
     if state == "over" then
-      pcall(pandoc.system.remove_directory, folder, true)
+      pcall(pandoc.system.remove_directory, folder)
       unknown_since = nil
     elseif state == "running" then
       waited = true
@@ -156,7 +164,7 @@ function M.take_turn()
       -- A folder left with no owner file for this long was left by a render
       -- that stopped between making the one and the other.
       if os.time() - unknown_since > 5 then
-        pcall(pandoc.system.remove_directory, folder, true)
+        pcall(pandoc.system.remove_directory, folder)
         unknown_since = nil
       end
     end
