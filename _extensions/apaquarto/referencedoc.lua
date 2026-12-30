@@ -354,6 +354,32 @@ function M.patch_marker_style(xml, wanted)
     .. marker_close .. stripped:sub(first)
 end
 
+-- The title of a figure or table that begins the pages before or after a
+-- landscape section break: FigureTitle without the blank line above it, which
+-- Word keeps at the top of a page after a section break. Based on FigureTitle,
+-- so that a reference document's own changes to that style are kept. Written,
+-- between markers, only for a document that has such a title.
+
+local top_open = "<!-- apaquarto-top-title -->"
+local top_close = "<!-- /apaquarto-top-title -->"
+
+M.kTopTitleStyle = "FigureTitleTop"
+
+local kTopTitleStyleXml = table.concat({
+  '<w:style w:type="paragraph" w:customStyle="1" w:styleId="FigureTitleTop">',
+  '<w:name w:val="FigureTitleTop"/><w:basedOn w:val="FigureTitle"/>',
+  '<w:pPr><w:spacing w:before="0"/></w:pPr></w:style>',
+})
+
+function M.patch_top_title_style(xml, wanted)
+  local stripped = xml:gsub(
+    "<!%-%- apaquarto%-top%-title %-%->.-<!%-%- /apaquarto%-top%-title %-%->", "")
+  local first = wanted and stripped:find("</w:styles>", 1, true)
+  if not first then return stripped end
+  return stripped:sub(1, first - 1) .. top_open .. kTopTitleStyleXml
+    .. top_close .. stripped:sub(first)
+end
+
 -- The table a numbered equation is set in (docxequation.lua) ---------------
 --
 -- No borders and no cell margins, the cells' contents centred down the row,

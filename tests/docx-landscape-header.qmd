@@ -4,16 +4,22 @@
 # Should: set the page number at the right margin of the turned pages, by a
 # tab that goes to the margin however wide the page is; and begin the page
 # after them with its first paragraph, with no space above it. A paragraph
-# after a table on an upright page keeps the blank line above it.
+# after a table on an upright page keeps the blank line above it. The title
+# of a table that begins a page after either break has none above it either;
+# one further down the page keeps its own.
 #
 # Used to: leave the page number 6.5 inches in, where the right margin of an
 # upright page is; and give the first paragraph after the turned pages the
 # space that keeps a paragraph off the table above it, a blank line at the
-# top of its page.
+# top of its page. A table's title began the turned page with one too.
 title: "Page Numbers on Landscape Pages"
 shorttitle: "Landscape Header"
 author:
   - name: Test Author
+    corresponding: true
+    email: test@example.com
+    affiliations:
+      - name: Test University
 format:
   apaquarto-docx:
     documentmode: man
@@ -55,3 +61,23 @@ Probeupright text after the upright table.
 ## Probeheading
 
 Probelast text.
+
+::: {.landscape}
+
+Probewords before a table on a turned page.
+
+| A | B |
+|---|---|
+| 1 | 2 |
+
+: A Table Below Text {#tbl-below}
+
+:::
+
+| A | B |
+|---|---|
+| 1 | 2 |
+
+: A Table First After Turned Pages {#tbl-first}
+
+Probeend text.

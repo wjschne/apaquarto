@@ -617,7 +617,7 @@ check_reference_doc <- function() {
   parts <- c("word/document.xml", "word/styles.xml", headers)
   markers <- c("apaquarto-original-", "apaquarto-link-styles",
                "apaquarto-table-spacings", "apaquarto-quote-attribution",
-               "apaquarto-equation-style")
+               "apaquarto-equation-style", "apaquarto-top-title")
   for (part in parts) {
     xml <- tryCatch(
       readLines(unzip(refdoc, part, exdir = tmp), warn = FALSE),

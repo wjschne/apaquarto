@@ -2553,12 +2553,20 @@
         - '<w:ptab w:relativeTo="margin" w:alignment="right" w:leader="none"/>'
     docx-xml:
       count:
-        # The one paragraph after a table on an upright page, and not the one
+        # The two paragraphs after a table on an upright page, and not the one
         # that begins the page after a turned table
-        '<w:pStyle w:val="AfterWithoutNote" />': 1
+        '<w:pStyle w:val="AfterWithoutNote" />': 2
+        # The titles that begin a page after a break: two on turned pages and
+        # one on the upright page after them
+        '<w:pStyle w:val="FigureTitleTop" />': 3
+        # Those further down a page, one upright and one turned
+        '<w:pStyle w:val="FigureTitle" />': 2
       absent:
         # The spacer, which would stand above the heading that begins a page
         - '<w:spacing w:before="552" w:after="0" w:line="20" w:lineRule="exact"/>'
+    docx-styles:
+      contains:
+        - '<w:basedOn w:val="FigureTitle"/><w:pPr><w:spacing w:before="0"/></w:pPr>'
 
 - fixture: docx-runin-heading.qmd
   to: apaquarto-docx

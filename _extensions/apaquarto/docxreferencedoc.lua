@@ -990,6 +990,36 @@ local function fit_turned_images(doc, document)
   })
 end
 
+--- Take the blank line from above the title of a figure or table that comes
+--- first after one of Quarto's landscape breaks, and so at the top of a page,
+--- by giving it the style referencedoc.patch_top_title_style writes. Its class
+--- stays FigureTitle, by which other filters know it. Run after
+--- fit_turned_images, which looks for the style, and before
+--- fill_landscape_breaks. Returns doc and whether it has any such title
+--- (tests/docx-landscape-header.qmd).
+local function raise_top_titles(doc)
+  local at_top, found = false, false
+  doc = doc:walk({
+    traverse = "topdown",
+    RawBlock = function(block)
+      if landscape_break(block) then
+        at_top = true
+      elseif block.format == "openxml" and block.text:find("<w:[pt]b?l?[ >]") then
+        at_top = false
+      end
+    end,
+    Div = function(div)
+      if at_top and div.classes:includes("FigureTitle") then
+        at_top, found = false, true
+        div.attributes["custom-style"] = referencedoc.kTopTitleStyle
+        return div
+      end
+    end,
+    Block = function() at_top = false end,
+  })
+  return doc, found
+end
+
 --- Does doc turn any pages sideways?
 local function has_landscape(doc)
   local found = false
@@ -1008,6 +1038,7 @@ function Pandoc(doc)
   --- it in between (see referencedoc.lua).
   referencedoc.take_turn()
   local landscape = has_landscape(doc)
+  local _, top_titles = raise_top_titles(doc)
 
   local mainfont = clean_font(doc.meta.mainfont)
   local monofont = clean_font(doc.meta.monofont)
@@ -1143,6 +1174,7 @@ function Pandoc(doc)
         patched = referencedoc.patch_equation_style(patched,
           utilsapa.flag(doc.meta, "apa-equation-numbers"))
         patched = referencedoc.patch_marker_style(patched, continued ~= nil)
+        patched = referencedoc.patch_top_title_style(patched, top_titles)
         patched = patch_table_spacing(patched, tablespacing, ownspacings)
       end
     elseif entry.path == document_path then
@@ -1181,6 +1213,7 @@ function Pandoc(doc)
     for _, entry in ipairs(newentries) do
       if entry.path == document_path then
         doc = fit_turned_images(doc, entry:contents())
+        doc = raise_top_titles(doc)
         doc = fill_landscape_breaks(doc, entry:contents(), landscape_start)
       end
     end
