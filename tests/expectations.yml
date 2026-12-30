@@ -1704,6 +1704,22 @@
       contains:
         - '<w:br w:type="page"/>'
 
+# A journal's floats still waiting for a page come before its appendix, and one
+# appendix's before the next; the appendix began first, and they came after it.
+- fixture: jou-appendix-floats.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf:
+      contains: ['Notet3', 'Notet6', 'Notet7', 'Notet8', 'Notea1', 'Lastword']
+      order: ['Notet1', 'Notet5', 'Firstappendix', 'Notea2', 'Secondappendix']
+
+- fixture: jou-appendix-floats.qmd
+  to: apaquarto-typst
+  expect:
+    pdf:
+      contains: ['Notet3', 'Notet6', 'Notet7', 'Notea1', 'Lastword']
+      order: ['Notet1', 'Notet8', 'Firstappendix', 'Notea2', 'Secondappendix']
+
 - fixture: thesis-lists.qmd
   to: apaquarto-typst
   expect:

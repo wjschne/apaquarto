@@ -257,6 +257,25 @@
   /setcounter{topnumber}{3}%
   /setcounter{totalnumber}{5}}
 
+% Floats still waiting for a page, placed before an appendix begins
+% (apafloatstoend.lua). The page is turned until none waits, not cleared, which
+% would put them on pages of their own: the appendix begins under the last of
+% them. One that turning a page does not place is left to /clearpage.
+/makeatletter
+/newcommand{/apajouplacefloats}{%
+  /par
+  /ifx/@deferlist/@empty/else
+    /let/apa@waiting/@deferlist
+    /newpage
+    /if@twocolumn/if@firstcolumn/else/null/newpage/fi/fi
+    /ifx/@deferlist/apa@waiting
+      /clearpage
+    /else/ifx/@deferlist/@empty/else
+      /null
+    /fi/fi
+    /expandafter/apajouplacefloats
+  /fi}
+/makeatother
 % A float held where it was written, [H], in two columns.
 %
 % It is a box in the text, and latex does not make room for it as it does for

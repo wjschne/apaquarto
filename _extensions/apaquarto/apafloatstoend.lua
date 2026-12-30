@@ -122,7 +122,8 @@ Pandoc = function(doc)
   -- whatever came before it while docx and typst each began a page.
   -- Journal mode is a published article, which runs continuously: starting each
   -- appendix on a fresh page is a manuscript-submission convention, and in two
-  -- columns it would strand most of a page. So jou gets no appendix breaks.
+  -- columns it would strand most of a page. So jou gets no appendix breaks,
+  -- save for floats that are waiting (below).
   if (FORMAT == "docx" or FORMAT == "typst" or FORMAT == "latex")
       and documentmode ~= "jou" then
     for i = #doc.blocks, 1, -1 do
@@ -164,6 +165,19 @@ Pandoc = function(doc)
         for i = #tbl, 1, -1 do
           doc.blocks:insert(appendixblock, tbl[i])
         end
+      end
+    end
+  end
+
+  -- A journal's appendix has no page of its own (above), but the article's
+  -- floats still waiting for a page would come after it, among its own. They
+  -- are placed first (tests/jou-appendix-floats.qmd).
+  if documentmode == "jou" and (FORMAT == "latex" or FORMAT == "typst") then
+    for i = #doc.blocks, 1, -1 do
+      if opens_appendix(doc.blocks[i]) then
+        doc.blocks:insert(i, FORMAT == "latex"
+          and pandoc.RawBlock("latex", "\\apajouplacefloats")
+          or pandoc.RawBlock("typst", "#place.flush()"))
       end
     end
   end

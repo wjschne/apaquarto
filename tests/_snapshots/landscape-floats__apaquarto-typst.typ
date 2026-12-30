@@ -1742,6 +1742,7 @@ Portraitafter text comes after the landscape pages.
 
 #set par(first-line-indent: 0in, hanging-indent: joufirstlineindent)
 #set par(first-line-indent: apaparindent(joufirstlineindent, all: true), hanging-indent: 0in)
+#place.flush()
 = Appendix
 #counter(figure.where(kind: "quarto-float-fig")).update(0)
 #counter(figure.where(kind: "quarto-float-tbl")).update(0)
