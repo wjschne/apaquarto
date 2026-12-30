@@ -250,6 +250,95 @@
   /setcounter{topnumber}{3}%
   /setcounter{totalnumber}{5}}
 
+% A float held where it was written, [H], in two columns.
+%
+% It is a box in the text, and latex does not make room for it as it does for
+% a float. One that did not fit its column went to the head of the next, and
+% when that began a page, latex had already set the waiting floats that span
+% both columns at the page's top and foot. The column left between them could
+% be shorter than the box, which was then printed over the float at the foot.
+% So
+%   - while a held float goes into its column, its height is kept in
+%     /apa@heldht. If it does not fit, latex begins the next column or page
+%     there and then, and a waiting float goes in it only if it leaves the
+%     held one that much room; if not, it waits for the next.
+%   - one that goes to this page's other column, or begins this one, and is
+%     taller than the page's columns, is left to float (tbp).
+%   - when two pages running have had no spanning float for this reason, the
+%     next held float that would begin a page floats instead, or a run of them
+%     would keep every spanning float back to the end of the article.
+% (tests/latex-jou-held-float.qmd)
+/makeatletter
+/newif/ifapa@held
+/newcount/apa@passes
+/newbox/apa@heldbox
+/newdimen/apa@heldht
+/newdimen/apa@heldroom
+% What a waiting float would leave of #1, #2 between them; no limit unless a
+% held float is on its way
+/def/apa@heldleft#1#2{%
+  /ifdim/apa@heldht>/z@/dimexpr#1-/ht/@currbox-#2/relax/else/maxdimen/fi}
+/newcommand{/apa@heldtest}{%
+  /apa@heldroom=/ifdim/pagegoal=/maxdimen/z@/else
+    /dimexpr/pagegoal-/pagetotal/relax/fi
+  /ifdim/apa@heldht>/@colht
+    /ifdim/apa@heldht>/apa@heldroom
+      /ifdim/pagegoal=/maxdimen /apa@heldfalse/fi
+      /if@firstcolumn /apa@heldfalse/fi
+    /fi
+  /fi
+  /ifx/@deferlist/@empty /global/apa@passes/z@/fi
+  /ifnum/apa@passes>/@ne/if@firstcolumn/else/ifdim/pagegoal</maxdimen
+    /ifdim/apa@heldht>/apa@heldroom
+      /apa@heldfalse /global/apa@passes/z@
+    /fi
+  /fi/fi/fi}
+/newcommand{/apa@endheld}{%
+  /@endfloatbox
+  /if@flstyle/setbox/@currbox/float@makebox/columnwidth/fi
+  /apa@heldtrue
+  /global/apa@heldht/dimexpr/ht/@currbox+/dp/@currbox/relax
+  /if@twocolumn/ifvmode/ifinner/else/apa@heldtest/fi/fi/fi
+  /ifapa@held
+    /vskip/intextsep
+    /box/@currbox
+    % A place to break the page, as the space below was: tex tries the box's
+    % fit there, and turns the page if it does not, before the next line.
+    /penalty/z@
+    /global/apa@heldht/z@
+    /vskip/intextsep/relax
+  /else
+    /global/apa@heldht/z@
+    /setbox/apa@heldbox/box/@currbox
+    /let/apatoolall/relax % said already, if it is
+    /edef/apa@heldbegin{/noexpand/@xfloat{/@captype}[tbp]}%
+    /apa@heldbegin
+      /box/apa@heldbox
+    /end@float
+  /fi}
+/AtBeginDocument{%
+  /@ifundefined{float@endH}{}{/let/float@endH/apa@endheld}%
+  /let/apa@addtodblcol/@addtodblcol
+  /def/@addtodblcol{%
+    /ifdim/apa@heldleft{/@colht}{/dbltextfloatsep}</apa@heldht
+      % Counted once a page, by the first float waiting
+      /ifx/@deferlist/@empty/ifx/@dbltoplist/@empty
+        /global/advance/apa@passes/@ne
+      /fi/fi
+      /@cons/@deferlist/@currbox
+    /else
+      /apa@addtodblcol
+      /ifx/@dbltoplist/@empty/else/global/apa@passes/z@/fi
+    /fi}%
+  /let/apa@addtonextcol/@addtonextcol
+  /def/@addtonextcol{%
+    /ifdim/apa@heldleft{/@colroom}{/textfloatsep}</apa@heldht
+      /@cons/@deferlist/@currbox
+    /else
+      /apa@addtonextcol
+    /fi}}
+/makeatother
+
 % The gutter between the columns, which typst leaves at a twenty-fifth of the
 % text width and latex at ten points.
 /newcommand{/apajoucolumnsep}{/setlength{/columnsep}{0.04/textwidth}}

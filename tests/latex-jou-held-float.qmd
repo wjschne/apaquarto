@@ -1,0 +1,218 @@
+---
+# A table held in its column, with tables that span both waiting, in .pdf.
+#
+# Should: be seen whole. The held table does not fit what is left of page 1,
+# and begins page 2, where the three spanning tables would have been set, two
+# at the head and Widethree at the foot. The column between them is shorter
+# than the held table, so Widethree waits for page 3.
+#
+# Used to: set all three on page 2, with the end of the held table and its
+# note printed over Widethree.
+title: "Held Tables"
+shorttitle: "Held Tables"
+author:
+  - name: Test Author
+    corresponding: true
+    email: test@example.com
+    affiliations:
+      - name: Test University
+format:
+  apaquarto-pdf:
+    documentmode: jou
+floatsintext: true
+---
+
+# Method
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little.
+
+| Measure A | Measure B | Measure C | Measure D | Measure E | Measure F | Measure G |
+|---|---|---|---|---|---|---|
+| 1.0 [0.1, 0.9] | 1.1 [0.1, 0.9] | 1.2 [0.1, 0.9] | 1.3 [0.1, 0.9] | 1.4 [0.1, 0.9] | 1.5 [0.1, 0.9] | 1.6 [0.1, 0.9] |
+| 2.0 [0.1, 0.9] | 2.1 [0.1, 0.9] | 2.2 [0.1, 0.9] | 2.3 [0.1, 0.9] | 2.4 [0.1, 0.9] | 2.5 [0.1, 0.9] | 2.6 [0.1, 0.9] |
+| 3.0 [0.1, 0.9] | 3.1 [0.1, 0.9] | 3.2 [0.1, 0.9] | 3.3 [0.1, 0.9] | 3.4 [0.1, 0.9] | 3.5 [0.1, 0.9] | 3.6 [0.1, 0.9] |
+| 4.0 [0.1, 0.9] | 4.1 [0.1, 0.9] | 4.2 [0.1, 0.9] | 4.3 [0.1, 0.9] | 4.4 [0.1, 0.9] | 4.5 [0.1, 0.9] | 4.6 [0.1, 0.9] |
+
+: Wideone {#tbl-wone apa-twocolumn="true"}
+
+| Measure A | Measure B | Measure C | Measure D | Measure E | Measure F | Measure G |
+|---|---|---|---|---|---|---|
+| 1.0 [0.1, 0.9] | 1.1 [0.1, 0.9] | 1.2 [0.1, 0.9] | 1.3 [0.1, 0.9] | 1.4 [0.1, 0.9] | 1.5 [0.1, 0.9] | 1.6 [0.1, 0.9] |
+| 2.0 [0.1, 0.9] | 2.1 [0.1, 0.9] | 2.2 [0.1, 0.9] | 2.3 [0.1, 0.9] | 2.4 [0.1, 0.9] | 2.5 [0.1, 0.9] | 2.6 [0.1, 0.9] |
+| 3.0 [0.1, 0.9] | 3.1 [0.1, 0.9] | 3.2 [0.1, 0.9] | 3.3 [0.1, 0.9] | 3.4 [0.1, 0.9] | 3.5 [0.1, 0.9] | 3.6 [0.1, 0.9] |
+| 4.0 [0.1, 0.9] | 4.1 [0.1, 0.9] | 4.2 [0.1, 0.9] | 4.3 [0.1, 0.9] | 4.4 [0.1, 0.9] | 4.5 [0.1, 0.9] | 4.6 [0.1, 0.9] |
+
+: Widetwo {#tbl-wtwo apa-twocolumn="true"}
+
+| Measure A | Measure B | Measure C | Measure D | Measure E | Measure F | Measure G |
+|---|---|---|---|---|---|---|
+| 1.0 [0.1, 0.9] | 1.1 [0.1, 0.9] | 1.2 [0.1, 0.9] | 1.3 [0.1, 0.9] | 1.4 [0.1, 0.9] | 1.5 [0.1, 0.9] | 1.6 [0.1, 0.9] |
+| 2.0 [0.1, 0.9] | 2.1 [0.1, 0.9] | 2.2 [0.1, 0.9] | 2.3 [0.1, 0.9] | 2.4 [0.1, 0.9] | 2.5 [0.1, 0.9] | 2.6 [0.1, 0.9] |
+| 3.0 [0.1, 0.9] | 3.1 [0.1, 0.9] | 3.2 [0.1, 0.9] | 3.3 [0.1, 0.9] | 3.4 [0.1, 0.9] | 3.5 [0.1, 0.9] | 3.6 [0.1, 0.9] |
+| 4.0 [0.1, 0.9] | 4.1 [0.1, 0.9] | 4.2 [0.1, 0.9] | 4.3 [0.1, 0.9] | 4.4 [0.1, 0.9] | 4.5 [0.1, 0.9] | 4.6 [0.1, 0.9] |
+| 5.0 [0.1, 0.9] | 5.1 [0.1, 0.9] | 5.2 [0.1, 0.9] | 5.3 [0.1, 0.9] | 5.4 [0.1, 0.9] | 5.5 [0.1, 0.9] | 5.6 [0.1, 0.9] |
+| 6.0 [0.1, 0.9] | 6.1 [0.1, 0.9] | 6.2 [0.1, 0.9] | 6.3 [0.1, 0.9] | 6.4 [0.1, 0.9] | 6.5 [0.1, 0.9] | 6.6 [0.1, 0.9] |
+| 7.0 [0.1, 0.9] | 7.1 [0.1, 0.9] | 7.2 [0.1, 0.9] | 7.3 [0.1, 0.9] | 7.4 [0.1, 0.9] | 7.5 [0.1, 0.9] | 7.6 [0.1, 0.9] |
+| 8.0 [0.1, 0.9] | 8.1 [0.1, 0.9] | 8.2 [0.1, 0.9] | 8.3 [0.1, 0.9] | 8.4 [0.1, 0.9] | 8.5 [0.1, 0.9] | 8.6 [0.1, 0.9] |
+| 9.0 [0.1, 0.9] | 9.1 [0.1, 0.9] | 9.2 [0.1, 0.9] | 9.3 [0.1, 0.9] | 9.4 [0.1, 0.9] | 9.5 [0.1, 0.9] | 9.6 [0.1, 0.9] |
+
+: Widethree {#tbl-wthree apa-twocolumn="true"}
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+| A | B | C |
+|---|---|---|
+| Held1 | 1.1 | 1.2 |
+| Held2 | 2.1 | 2.2 |
+| Held3 | 3.1 | 3.2 |
+| Held4 | 4.1 | 4.2 |
+| Held5 | 5.1 | 5.2 |
+| Held6 | 6.1 | 6.2 |
+| Held7 | 7.1 | 7.2 |
+| Held8 | 8.1 | 8.2 |
+| Held9 | 9.1 | 9.2 |
+| Held10 | 10.1 | 10.2 |
+| Held11 | 11.1 | 11.2 |
+| Held12 | 12.1 | 12.2 |
+| Held13 | 13.1 | 13.2 |
+| Held14 | 14.1 | 14.2 |
+| Held15 | 15.1 | 15.2 |
+| Held16 | 16.1 | 16.2 |
+| Held17 | 17.1 | 17.2 |
+| Held18 | 18.1 | 18.2 |
+| Held19 | 19.1 | 19.2 |
+| Held20 | 20.1 | 20.2 |
+| Heldlast | 21.1 | 21.2 |
+
+: Held {#tbl-held apa-note="Heldnote, which stands under the table."}
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.
+
+The scores rose in both groups after the first session and stayed high until
+the last one, when they fell a little. The scores rose in both groups after
+the first session and stayed high until the last one, when they fell a little.

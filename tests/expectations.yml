@@ -4138,6 +4138,17 @@
         is: 73
 
 # A head taller than the three lines the title used to ask for
+- fixture: latex-jou-held-float.qmd
+  to: apaquarto-pdf
+  expect:
+    pdf:
+      # Down the page and on to the next: the held table's note, then the
+      # spanning table that waited for it. They had stood on one line.
+      order:
+        - 'Heldlast'
+        - 'Heldnote, which stands under the table.'
+        - 'Widethree'
+
 - fixture: layout-table-keep-head.qmd
   to: apaquarto-pdf
   expect:
