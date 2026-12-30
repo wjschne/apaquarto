@@ -5,6 +5,10 @@
 -- A float inside an appendix stays there: crossrefprefix.lua has given it the
 -- appendix letter as its prefix, and only a float with no prefix is in the
 -- body.
+--
+-- Also starts each appendix: on a page of its own in .docx, .pdf and typst, or
+-- in journal mode, which has no such break, after the floats still waiting for
+-- a page (.pdf and typst).
 
 local utilsapa = require("utilsapa")
 

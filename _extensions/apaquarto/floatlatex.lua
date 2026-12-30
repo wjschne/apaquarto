@@ -8,7 +8,8 @@
 -- that breaks over pages is given its title for each page it runs on to
 -- (continued-titles, \apacontinuedtitle), and a journal's table the title of
 -- the floats it is cut into when taller than a page (\apajoucontinued). One a
--- package writes as a tabular is marked for where it may be cut.
+-- package writes as a tabular is marked for where it may be cut, and set once
+-- before its float, to be measured (\apajoupackmeasure).
 --
 -- It runs at post-quarto, which is the last point at which a float is still a
 -- FloatRefTarget that can be read. By post-render the writer has already made

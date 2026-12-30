@@ -6,10 +6,10 @@ Last reviewed: 2026-12-30
 
 ## Before the next release
 
-7.3.4 is dated 2026-12-30. The next is 7.3.5 unless a change calls for 7.4.0 (CHG-5); start its changelog section with the first user-visible change.
+7.3.5 is dated 2026-12-30. The next is 7.3.6 unless a change calls for 7.4.0 (CHG-5); start its changelog section with the first user-visible change.
 
 - [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
-- [ ] Add a changelog entry for every user-visible change since 7.3.4: check `git log v7.3.4..main`
+- [ ] Add a changelog entry for every user-visible change since 7.3.5: check `git log v7.3.5..main`
 - [ ] `make test` passes locally, with no new known failures
 - [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
 - [ ] apa7maker is in step with this release: `Rscript dev/check-options.R --apaquarto=<this checkout>` passes in `Dropbox\projects\apa7maker`, or each option it reports has been brought into the app and recorded with `--reviewed` (OPT-5)
@@ -25,9 +25,6 @@ Last reviewed: 2026-12-30
 ## Bugs
 
 - [ ] What still loses its end, and is named: a row taller than the page (journal mode, and in any mode of .pdf in a table a package writes), and in .pdf a tall table inside an environment other than threeparttable, center, flushleft and flushright
-- [x] .pdf and typst, jou mode: the appendix can start before the paper's own tables have all been placed. In the fourth trial manuscript (13 tables, most of them wide, and little text) the appendix is on page 3 in .pdf and page 5 in typst, and most of the main tables follow it. Perhaps place all waiting floats before the appendix (2026-12-30). Fixed 2026-12-30: `\apajouplacefloats` and `#place.flush()` before each appendix (`apafloatstoend.lua`; `tests/jou-appendix-floats.qmd`)
-- [x] .pdf, jou mode: a wide table that a package writes (flextable, gt), without `apa-twocolumn: true`, stays in its column and prints over the next one, with no warning. A table pandoc writes is measured and spans both (`\apajoufitbegin`); measure a package's too, or at least warn. In the second trial manuscript Table 4, which spans both, runs past the right margin as well (2026-12-30). Fixed 2026-12-30: it is measured, and spans both columns if it is more than an eighth too wide for its own (`\apajoupackmeasure`, `\apa@jou@near`; `tests/latex-jou-table-wide.qmd`)
-- [x] .docx: on macOS and Linux two renders that wait for the reference document can both take their turn: in `referencedoc.lua`'s `holder`, one that read a finished holder's id can delete the owner file of the render that has since taken over. Suspected, not shown, in a failure of `docx-equation-number.qmd` on Quarto 1.12.4 that a rerun did not repeat (2026-12-30). Shown and fixed 2026-12-30: the owner file is named for its holder's process id, so only that holder's can be deleted (`tests/check-turns.lua`, a simulation: 34 of 3,000 runs had two turns at once before, none after)
 
 ## Tutorial: from .docx or Google Docs to apaquarto
 
@@ -67,6 +64,7 @@ Ideas, in no particular order. Move an item up when it has an owner and a date.
 
 Move finished items here at each release, and copy them to `changelog.qmd`.
 
+- [x] In .pdf journal mode, a package's wide table spans both columns by itself (`tests/latex-jou-table-wide.qmd`); in .pdf and typst journal mode, waiting floats come before an appendix (`tests/jou-appendix-floats.qmd`); two .docx renders cannot take the same turn with the reference document on macOS and Linux (`tests/check-turns.lua`, in `test.yml` too; 7.3.5, 2026-12-30)
 - [x] In .pdf, a table's title kept with a tall head (`tests/layout-table-keep-head.qmd`), and in journal mode tables kept off one another and on the page (`tests/latex-jou-held-float.qmd`); in .docx, the page number, and the top of the page, on and after landscape pages (`tests/docx-landscape-header.qmd`); in .html, a landscape div as wide as the window has room for (`tests/html-landscape.qmd`; 7.3.4, 2026-12-30)
 - [x] `documentmode: thesis` for Temple dissertations and theses, custom floats such as Illustration, and `margin` in every format (7.0.0)
 - [x] Figures and tables spaced the same in every format outside journal mode, and short .pdf tables kept whole (7.0.1)

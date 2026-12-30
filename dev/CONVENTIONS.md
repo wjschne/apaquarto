@@ -324,6 +324,11 @@ Reviewed for 7.1.1 on 2026-12-22, against the code changed since 7.1.0.
 Fixed: FILT-2, `apamaskmetadata.lua` tests `FORMAT == "html"`; CODE-4,
 `example-html.html` added to `.quartoignore`. Row 7 is still open.
 
+Reviewed for 7.3.5 on 2026-12-30, against the code changed since 7.3.4.
+Fixed: FILT-1, the header comments of `apafloatstoend.lua` and `floatlatex.lua`
+say what they do before an appendix and with a package's wide table. No row is
+open.
+
 Reviewed for 7.3.4 on 2026-12-30, against the code changed since 7.3.3.
 Fixed: FILT-1, the header comments of `docxreferencedoc.lua` and
 `apaafternote.lua` say what they do for landscape pages, and that of
