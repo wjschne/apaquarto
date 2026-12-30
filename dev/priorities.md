@@ -25,6 +25,9 @@ Last reviewed: 2026-12-25
 ## Bugs
 
 - [ ] What still loses its end, and is named: a row taller than the page (journal mode, and in any mode of .pdf in a table a package writes), and in .pdf a tall table inside an environment other than threeparttable, center, flushleft and flushright
+- [ ] .pdf, man mode: a table's number and title can be left at the bottom of a page, with the table on the next. Found 2026-12-29 with 7.3.3 in a trial manuscript of apa7 tables (flextable, chunk with `tbl-cap` and `apa-note`): "Table 8" and its title ended page 9, though the whole table (four rows) fit on page 10. The .docx version kept them together
+- [ ] .docx, `{.landscape}`: the page number stays where the right margin of a portrait page is, about 6.5 inches from the left margin, rather than at the right margin of the landscape page. The header's tab stop is probably the portrait one. The same manuscript, on both of its landscape pages. The .pdf version is right
+- [ ] .docx, `{.landscape}`: the first page after a landscape section starts with a blank line above the text (same manuscript, on both pages that follow one)
 
 ## Tutorial: from .docx or Google Docs to apaquarto
 
@@ -42,6 +45,8 @@ Requested 2026-12-22. A page of its own on the website, for someone with a paper
 ## Known gaps between formats
 
 From the changelog wishlist and `tests/README.md`. Each is a departure from FMT-1.
+
+- [ ] .html: a table made for a landscape page (`apa7-width: landscape`, 9 inches) is wider than the text, so its right side is out of sight until the reader scrolls it (`.cell-output-display` has `overflow-x: auto`), with nothing to say that there is more. Nothing is lost. Perhaps let a `{.landscape}` div be wider than the text in .html (found 2026-12-29, 7.3.3)
 
 ## Structural debt
 
