@@ -6,9 +6,9 @@
 -- A manuscript prints them one after another. A journal article sets the
 -- title, byline and abstract across both columns and the author note at the
 -- foot of the first, and a typst document runs them on as one flow. What that
--- takes is read here, for typst/formattypst.lua and for frontmatter.lua's
--- latex journal layout, so that the two read the front matter the same way
--- and differ only in the markup they wrap it in.
+-- takes is read here, for typst/typstfrontmatter.lua and formatlatex.lua, so
+-- that the two read the front matter the same way and differ only in the
+-- markup they wrap it in.
 --
 -- Loaded with require("frontmatterlayout"); a module, not a filter.
 
@@ -17,7 +17,7 @@ local List = require 'pandoc.List'
 local M = {}
 
 -- The class of the div frontmatter.lua hands the typst front matter over in,
--- for typst/formattypst.lua to lay out and take away.
+-- for typst/typstfrontmatter.lua to lay out and take away.
 M.kFrontMatterClass = "apa-frontmatter"
 
 -- Whether a block is spacing the manuscript title page uses: its blank lines

@@ -1,7 +1,8 @@
 -- The space after a figure or table, which is set by what follows it. Every
 -- format: the paragraph after a float without a note takes the
 -- AfterWithoutNote class (custom-style in .docx), and .docx also gets the
--- spacer below for a heading or list after a float.
+-- spacer below for a heading or list after a float, unless the float ends the
+-- pages turned for a landscape div.
 --
 -- At post-render, after apafloat.lua, whose FigureWithNote and
 -- FigureWithoutNote classes are how a float is recognised here, and after

@@ -324,6 +324,11 @@ Reviewed for 7.1.1 on 2026-12-22, against the code changed since 7.1.0.
 Fixed: FILT-2, `apamaskmetadata.lua` tests `FORMAT == "html"`; CODE-4,
 `example-html.html` added to `.quartoignore`. Row 7 is still open.
 
+Reviewed for 7.3.4 on 2026-12-30, against the code changed since 7.3.3.
+Fixed: FILT-1, the header comments of `docxreferencedoc.lua` and
+`apaafternote.lua` say what they do for landscape pages, and that of
+`frontmatterlayout.lua` names the filters that use it. No row is open.
+
 Row 7 fixed on 2026-12-25, after 7.3.3: FILT-3, one `is_spacing` in
 `frontmatterlayout.lua`, which `formatlatex` and `typstfrontmatter` both
 use. No row is open.

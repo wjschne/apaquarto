@@ -38,6 +38,11 @@
 --- With continued-titles the page header also holds the fields that title a
 --- table on the pages it runs on to; docxcontinued.lua says how they work.
 ---
+--- The pages Quarto turns for a landscape div are finished here: their section
+--- breaks are given the document's own headers, page size and margins, the
+--- page number is moved to the margin of the wider page, and a title that
+--- comes first on a page loses the blank line above it.
+---
 --- The link colours are written here too: a character style for each of
 --- linkcolor, urlcolor, citecolor and filecolor, which docxlinkcolor.lua
 --- hands to the links themselves.
