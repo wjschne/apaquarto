@@ -124,6 +124,13 @@ jobs:
       - name: Options documented
         run: Rscript tests/check-options.R
 
+      # Under a minute, and renders nothing: .docx renders at once, made up and
+      # with their steps mixed at random, take turns with the reference
+      # document. What goes wrong there on linux and a mac lasts a few
+      # milliseconds, which the fixtures seldom meet.
+      - name: Turns with the reference document
+        run: quarto pandoc lua tests/check-turns.lua
+
       - name: Fixtures
         run: Rscript tests/run-tests.R
 

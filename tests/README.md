@@ -172,5 +172,4 @@ anyone noticed.
 `check-turns.lua` runs `referencedoc.take_turn()` in several made-up renders at
 once, whose steps are mixed at random from a seed, and fails if two have a turn
 with the reference document together. It needs no macOS or Linux to find what
-goes wrong there. It takes under a minute; `make test` runs it, and CI does not
-yet.
+goes wrong there. It takes under a minute; `make test` runs it, and so does CI.
