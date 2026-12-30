@@ -2,6 +2,17 @@
 
 # Future Version Wishlist
 
+# Version 7.3.4
+
+- 2026-12-30
+- New page, [A Guide for AI Assistants](ai-guide.llms.md): a short page to give an AI assistant that is helping you write with apaquarto, with a complete document to start from, mistakes that are easy to make, and what to leave to the author. The website also has a plain-text index, [llms.txt](https://wjschne.github.io/apaquarto/llms.txt), and a Markdown copy of each page.
+- A document that is not in an apaquarto format and lists the caption filters itself needs `apacaptionmark.lua`, at `post-quarto`, as well as `apacaption.lua`. This has been so since 7.3.3; without it, a figure or table’s number and title are left together on one line in .html and .docx.
+- In .pdf outside journal mode, a table’s number and title move to the next page with the table when its headings take several lines, as with two heading rows or headings that wrap; they had been left alone at the bottom of the page.
+- In .docx, the page number on a landscape page stands at the page’s right margin; it had been 2.5 inches short of it.
+- In .docx, a landscape page that starts with a figure or table, and the page after one, start at the top; each had started with a blank line.
+- In .html, a landscape section runs on over the right margin, so a wide table is seen whole when the window has room for it, and a table that has to be scrolled is shaded on the side with more to see.
+- In .pdf journal mode, a table or figure in one column is no longer printed over a table that spans both columns, or past the foot of the page, when the two do not fit one page; one of them waits for a page with room.
+
 # Version 7.3.3
 
 - 2026-12-25

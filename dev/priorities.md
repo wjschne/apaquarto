@@ -6,10 +6,10 @@ Last reviewed: 2026-12-30
 
 ## Before the next release
 
-7.3.3 is dated 2026-12-25. The next is 7.3.4 unless a change calls for 7.4.0 (CHG-5); start its changelog section with the first user-visible change.
+7.3.4 is dated 2026-12-30. The next is 7.3.5 unless a change calls for 7.4.0 (CHG-5); start its changelog section with the first user-visible change.
 
 - [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release)
-- [ ] Add a changelog entry for every user-visible change since 7.3.3: check `git log v7.3.3..main`
+- [ ] Add a changelog entry for every user-visible change since 7.3.4: check `git log v7.3.4..main`
 - [ ] `make test` passes locally, with no new known failures
 - [ ] `make check-options` passes, and `known_gaps` and `known_language_gaps` in `tests/check-options.R` are empty
 - [ ] apa7maker is in step with this release: `Rscript dev/check-options.R --apaquarto=<this checkout>` passes in `Dropbox\projects\apa7maker`, or each option it reports has been brought into the app and recorded with `--reviewed` (OPT-5)
@@ -25,10 +25,6 @@ Last reviewed: 2026-12-30
 ## Bugs
 
 - [ ] What still loses its end, and is named: a row taller than the page (journal mode, and in any mode of .pdf in a table a package writes), and in .pdf a tall table inside an environment other than threeparttable, center, flushleft and flushright
-- [x] .pdf, man mode: a table's number and title can be left at the bottom of a page, with the table on the next. Found 2026-12-29 with 7.3.3 in a trial manuscript of apa7 tables (flextable, chunk with `tbl-cap` and `apa-note`): "Table 8" and its title ended page 9, though the whole table (four rows) fit on page 10. The .docx version kept them together. Fixed: the title asks for the height longtable measures for the head and first row, kept in the .aux file between runs (`tests/layout-table-keep-head.qmd`); reproduced with a flextable of two heading rows, not with the trial manuscript itself (2026-12-29)
-- [x] .docx, `{.landscape}`: the page number stays where the right margin of a portrait page is, about 6.5 inches from the left margin, rather than at the right margin of the landscape page. The header's tab stop is probably the portrait one. The same manuscript, on both of its landscape pages. The .pdf version is right. Fixed: in a document with landscape pages the header's tab goes to the right margin (`tests/docx-landscape-header.qmd`); checked in Word, not in LibreOffice or Google Docs (2026-12-29)
-- [x] .docx, `{.landscape}`: the first page after a landscape section starts with a blank line above the text (same manuscript, on both pages that follow one). Fixed: no space before what follows a float that ends the landscape pages (`tests/docx-landscape-header.qmd`) (2026-12-29), nor above a float's title that begins a page after a landscape break (2026-12-30)
-- [x] .pdf, jou mode: a table that spans both columns can print over a one-column table above it. Found 2026-12-30 (new checks with e6b0185 and later) in the second trial manuscript of apa7 tables, page 4: "Table 7", at the foot of the page across both columns, covers the note of "Table 8" in the left column. A bottom float across both columns (`stfloats`) is probably involved; the cause is not confirmed, and there is no small example yet. Typst is right. Fixed: the one-column table is held in place, and the spanning tables set at the head and foot of its page left it too little room; one now goes on the page only if it leaves enough (`\apa@endheld` in `apalatex.tex`, `tests/latex-jou-held-float.qmd`); checked on that manuscript (2026-12-30)
 - [ ] .pdf and typst, jou mode: the appendix can start before the paper's own tables have all been placed. In the fourth trial manuscript (13 tables, most of them wide, and little text) the appendix is on page 3 in .pdf and page 5 in typst, and most of the main tables follow it. Perhaps place all waiting floats before the appendix (2026-12-30)
 - [ ] .pdf, jou mode: a wide table that a package writes (flextable, gt), without `apa-twocolumn: true`, stays in its column and prints over the next one, with no warning. A table pandoc writes is measured and spans both (`\apajoufitbegin`); measure a package's too, or at least warn. In the second trial manuscript Table 4, which spans both, runs past the right margin as well (2026-12-30)
 - [ ] .docx: on macOS and Linux two renders that wait for the reference document can both take their turn: in `referencedoc.lua`'s `holder`, one that read a finished holder's id can delete the owner file of the render that has since taken over. Suspected, not shown, in a failure of `docx-equation-number.qmd` on Quarto 1.12.4 that a rerun did not repeat (2026-12-30)
@@ -50,7 +46,6 @@ Requested 2026-12-22. A page of its own on the website, for someone with a paper
 
 From the changelog wishlist and `tests/README.md`. Each is a departure from FMT-1.
 
-- [x] .html: a table made for a landscape page (`apa7-width: landscape`, 9 inches) is wider than the text, so its right side is out of sight until the reader scrolls it (`.cell-output-display` has `overflow-x: auto`), with nothing to say that there is more. Nothing is lost. Perhaps let a `{.landscape}` div be wider than the text in .html (found 2026-12-29, 7.3.3). Done: `htmllandscape.lua` gives the div quarto's `column-page-right`, and `apa.css` shades the side of a table that has more to scroll to (`tests/html-landscape.qmd`; 2026-12-30)
 
 ## Structural debt
 
@@ -72,6 +67,7 @@ Ideas, in no particular order. Move an item up when it has an owner and a date.
 
 Move finished items here at each release, and copy them to `changelog.qmd`.
 
+- [x] In .pdf, a table's title kept with a tall head (`tests/layout-table-keep-head.qmd`), and in journal mode tables kept off one another and on the page (`tests/latex-jou-held-float.qmd`); in .docx, the page number, and the top of the page, on and after landscape pages (`tests/docx-landscape-header.qmd`); in .html, a landscape div as wide as the window has room for (`tests/html-landscape.qmd`; 7.3.4, 2026-12-30)
 - [x] `documentmode: thesis` for Temple dissertations and theses, custom floats such as Illustration, and `margin` in every format (7.0.0)
 - [x] Figures and tables spaced the same in every format outside journal mode, and short .pdf tables kept whole (7.0.1)
 - [x] Tables matched across formats with `table-spacing`, accessible PDFs (#157), appendix links (#176), dissertation fixes, and Quarto 1.12 pre-release support (7.0.2, 2026-12-04)
