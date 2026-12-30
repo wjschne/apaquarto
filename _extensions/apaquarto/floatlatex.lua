@@ -748,6 +748,7 @@ local function package_tabular(content, inflow)
     return nil
   end
 
+  local floated = not inflow
   local headrows = 0
   if tabularray then
     headrows = tblr_head_rows(body:match("^(.-}%s*%%+ tabularray inner close)")
@@ -765,11 +766,25 @@ local function package_tabular(content, inflow)
   else
     body = mark_tabular(body)
   end
+  -- To be measured: gt's tabular* is as wide as the line whatever is in it,
+  -- and what does not fit runs past its end, so it is set as a tabular.
+  local alone = body
+  if name == "tabular*" then
+    local width, rest = body:match("^\\begin{tabular%*}%s*(%b{})(.*)\\end{tabular%*}$")
+    if width and width:find("\\%a+width") then
+      alone = "\\begin{tabular}" .. rest .. "\\end{tabular}"
+    end
+  end
   if parts then
     body = opened .. body .. "\\apajounotesbegin{" .. (scaled and "1" or "0")
       .. "}\n" .. noted .. "\n\\apajounotesend" .. closed
   end
+  if floated and not scaled and not inner_scale then
+    body = "\\apajoupackfit\n" .. body .. "\\apajoupackfitend"
+  end
   return {
+    -- Without what follows it, to be measured
+    alone = before .. alone .. ending,
     latex = before .. body .. ending .. "\n\\apajoupackmark\n" .. after,
     scaled = scaled or inner_scale,
     headrows = headrows,
@@ -849,9 +864,9 @@ local function processfloat(float)
   -- before its float begins, the float chosen from the box's width, and the
   -- box cut between its rows if it is taller than the page (\apajoufitbegin
   -- in apalatex.tex). A longtable a package writes is cut too, but keeps the
-  -- width it asks for and the float it would have had. What else a package
-  -- writes is set as it was, unless it is taller than the page
-  -- (package_tabular). Not a panel grid, and not what brings environments of
+  -- width it asks for unless that is wider than the page. What else a package
+  -- writes is measured first, to choose its float, and set as it was unless it
+  -- is too wide or too tall for the page (package_tabular). Not a panel grid, and not what brings environments of
   -- its own (tests/latex-jou-table-fit.qmd).
   local package = mode == "jou" and istable and not record.columns
     and package_longtable(record.content)
@@ -927,7 +942,7 @@ local function processfloat(float)
     -- placement is the float's should it stay in its column; spanning both,
     -- it is latex's only choice for that, tbp.
     blocks:insert(raw("\\apajoufitbegin{" .. placement:gsub("[%[%]]", "")
-      .. "}{" .. (package and (asked_span and "4" or "3")
+      .. "}{" .. (package and (asked_span and "4" or asked_span == false and "3" or "5")
         or asked_span and "2" or asked_span == false and "0" or "1")
       .. "}{"
       .. (package and "0pt" or fit_need(record.content)) .. "}"))
@@ -938,9 +953,15 @@ local function processfloat(float)
     blocks:insert(continued_title())
     blocks:insert(raw("\\apajoufloatbegin"))
   elseif packed and floated then
+    local span = asked_span and "1" or asked_span == false and "0" or "2"
+    if not packed.scaled then
+      blocks:insert(raw("\\apajoupackmeasure{" .. span .. "}"))
+      blocks:insert(raw(packed.alone))
+      blocks:insert(raw("\\apajoupackmeasured"))
+    end
     blocks:insert(continued_title())
     blocks:insert(raw("\\apajoupackbegin{" .. placement:gsub("[%[%]]", "")
-      .. "}{" .. (asked_span and "1" or "0")
+      .. "}{" .. span
       .. "}{" .. (packed.scaled and "1" or "0")
       .. "}{" .. packed.headrows .. "}"))
   elseif floated then

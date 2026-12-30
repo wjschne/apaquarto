@@ -7,6 +7,10 @@ engine: knitr
 
 # Future Version Wishlist
 
+# Version 7.3.5
+- Unreleased
+- In .pdf journal mode, a table made with flextable, gt, kableExtra or tinytable that is wider than its column spans both columns, without `apa-twocolumn: true`; it had been printed over the next column. One only a little too wide is scaled down to its column, and one wider than the page is scaled down to the page, where it had run past the right margin.
+
 # Version 7.3.4
 - 2026-12-30
 - New page, [A Guide for AI Assistants](ai-guide.qmd): a short page to give an AI assistant that is helping you write with apaquarto, with a complete document to start from, mistakes that are easy to make, and what to leave to the author. The website also has a plain-text index, [llms.txt](https://wjschne.github.io/apaquarto/llms.txt), and a Markdown copy of each page.

@@ -626,7 +626,7 @@ In journal mode, a table taller than a page is divided between its rows, with th
 
 In the other modes, a table taller than a page also continues on the next with its column headings repeated, including one made with gt, tinytable or kableExtra. The same tables cannot be divided in .pdf, and the render names them. The later pages have the title *Table 1 (continued)* if [`continued-titles`](options.qmd) is `true`, as it is by default in `documentmode: thesis`.
 
-You can make figures and tables span the two columns by setting the `apa-twocolumn` chunk option to `true`. This affects .pdf and Typst documents when in journal mode (i.e., `documentmode: jou`).
+You can make figures and tables span the two columns by setting the `apa-twocolumn` chunk option to `true`. This affects .pdf and Typst documents when in journal mode (i.e., `documentmode: jou`). A table that is too wide for its column spans both by itself, and one wider than the page is scaled down to fit it. To keep a table in its column, set `apa-twocolumn` to `false`, and it is scaled down to the column if it has to be.
 
 ```{r}
 #| echo: fenced

@@ -3958,6 +3958,21 @@
         'Lastword']
       absent: ['Table 1 (continued)']
 
+# A package's table wider than its column spans both, and floats past the text
+# after it; it was printed over the next column. One a little too wide stays.
+- fixture: latex-jou-table-wide.qmd
+  to: apaquarto-pdf
+  expect:
+    log:
+      absent: ['is taller than a page', 'compilation failed']
+    pdf:
+      contains: ['Flexkeptnote', 'Kablenarrownote', 'Kablekeptnote',
+        'Tinynarrownote', 'Partsnote', 'Gtend', 'Tall70', 'Kabletallnote',
+        'Table 14 (continued)', 'Lastword']
+      order: ['AfterFlexwide', 'Flexclosenote', 'AfterFlexclose', 'Flexwidenote',
+        'AfterGtwide', 'AfterKablewide', 'Gtwidenote', 'Kablewidenote',
+        'AfterTinywide', 'Tinywidenote']
+
 # A package's tabular, tabular*, tabularx or tabularray table taller than the
 # page: it lost its last rows and its note.
 - fixture: latex-jou-table-tabular.qmd

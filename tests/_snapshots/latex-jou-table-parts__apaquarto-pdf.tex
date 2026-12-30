@@ -853,8 +853,9 @@
 %
 % placement is the float's should it stay in its column (H or htbp); span is
 % 1 when the table may span both columns, 0 when it may not and 2 when its
-% author asked for it to, and 3 (in its column) or 4 (across both) for a
-% longtable a package writes, which is set at its own width; need is the line a table of shares needs for each
+% author asked for it to; for a longtable a package writes, which is set at
+% its own width, it is 3 (in its column), 4 (across both) or 5 (across both
+% if it is wider than its column by more than an eighth); need is the line a table of shares needs for each
 % column to hold its longest word (floatlatex.lua works it out, in ems and
 % /tabcolsep), and 0pt for a table of natural widths. A table of shares is
 % judged by its need before it is set, since spanning means setting its shares
@@ -1003,6 +1004,10 @@
     /def/apa@lt@headend{/global/let/apa@jou@hashead/@empty/penalty-10000 }%
     /ifnum#2=4 /hsize/textwidth/columnwidth/hsize/linewidth/hsize/fi
     /ifapa@jou@line/linewidth/apa@jou@line/fi}
+% A package's table that is a little wider than its column was made for it, its
+% cells' padding not counted, as flextable leaves out: it is scaled down to the
+% column, and only one wider than this spans both.
+/def/apa@jou@near{1.125/columnwidth}
 /newcommand{/apajoufitend}{%
   /ifnum/apa@jou@span>1 /apa@jou@trim/fi
   /egroup
@@ -1011,9 +1016,11 @@
   /def/apa@jou@scaled{0}%
   /ifnum/apa@jou@span=2 /apa@jou@width=/textwidth /fi
   /ifnum/apa@jou@span=4 /apa@jou@width=/textwidth /fi
-  /ifnum/apa@jou@span>2 /else
   /ifdim/wd/apa@jou@table>/dimexpr/columnwidth+1pt/relax
-    /ifnum/apa@jou@span>0
+    /ifnum/ifnum/apa@jou@span=5
+        /ifdim/wd/apa@jou@table>/apa@jou@near 0/else1/fi/else0/fi=1
+      /def/apa@jou@scaled{1}%
+    /else/ifnum/ifnum/apa@jou@span=3 0/else/apa@jou@span/fi>0
       /def/apa@jou@env{table*}/def/apa@jou@place{tbp}%
       /apa@jou@width=/textwidth
       /ifdim/wd/apa@jou@table>/dimexpr/textwidth+1pt/relax
@@ -1025,8 +1032,8 @@
       /PackageWarning{apaquarto}{A table with apa-twocolumn: false is wider
         than its column and has been scaled down to fit it}%
       /def/apa@jou@scaled{1}%
-    /fi
-  /fi/fi
+    /fi/fi
+  /fi
   /ifnum/apa@jou@scaled=1
     /sbox/apa@jou@table{/resizebox{/apa@jou@width}{!}{/usebox/apa@jou@table}}%
   /fi
@@ -1173,22 +1180,67 @@
 % its float, with what comes before and after it, and a float of it that fits
 % the page is just that float. Only one too tall is cut, as above.
 %
+%   /apajoupackmeasure{span}  <the table>  /apajoupackmeasured
 %   /apajoupackbegin{placement}{span}{scaled}{rows of head}  title, caption
 %   /apajoupacktable  <the table> /apajoupackmark  what follows it
 %   /apajoupackend  note  /apajoupackfloatend
 %
-% span is 1 for a float across both columns; scaled is 1 when the package
-% scales the table down to the line. The rows of the head are for tabularray:
+% span is 1 for a float across both columns, 0 for one in its column, and 2
+% for one across both if the table is wider than its column, by more than an
+% eighth (/apa@jou@near). For that the
+% table alone is set once before, on a line as long as its float's, since its
+% title is as wide as the float; a table the package fits to the line fits
+% (tests/latex-jou-table-wide.qmd). One wider still than its float is scaled
+% down to it, between /apajoupackfit and /apajoupackfitend. scaled is 1 when the package scales the
+% table down to the line, and it is not measured then. The rows of the head are for tabularray:
 % in a tabular /apajouheadend ends it (floatlatex.lua). A cut is forbidden
 % after a row by /nopagebreak, or by /apajoukeep{n} inside n rows with a cell
 % in common, unless they would fill a page (tests/latex-jou-table-tabular.qmd).
+/newdimen/apa@jou@packwidth
+/newbox/apa@jou@packbox
+/newcommand{/apajoupackmeasure}[1]{%
+  /apa@jou@packnew{0}{0}%
+  /setbox/apa@jou@packbox/hbox/bgroup
+    /hsize/ifnum#1=1 /textwidth/else/columnwidth/fi
+    /columnwidth/hsize/linewidth/hsize
+    % For what stands between the rows, a /nopagebreak before a rule
+    /apa@jou@packgrab}
+/newcommand{/apajoupackmeasured}{%
+  /apa@jou@trim/egroup
+  /global/apa@jou@packwidth/wd/apa@jou@packbox
+  /setbox/apa@jou@packbox/box/voidb@x}
+% Around the table itself: one too wide for its float is set on a line as long
+% as it needs, and scaled down to the float's
+/newcommand{/apajoupackfit}{%
+  /ifdim/apa@jou@packwidth>/z@
+    /setbox/apa@jou@packbox/hbox/bgroup/linewidth/apa@jou@packwidth
+  /fi}
+/newcommand{/apajoupackfitend}{%
+  /ifdim/apa@jou@packwidth>/z@
+    /apa@jou@trim/egroup
+    /gdef/apa@jou@notescaled{1}%
+    /leavevmode/resizebox{/apa@jou@width}{!}{/box/apa@jou@packbox}%
+    /global/apa@jou@packwidth/z@
+  /fi}
 /newcommand{/apajoupackbegin}[4]{%
-  /ifnum#2=1
+  /ifnum/ifnum#2=2 /ifdim/apa@jou@packwidth>/apa@jou@near
+      1/else0/fi/else#2/fi=1
     /def/apa@jou@env{table*}/def/apa@jou@place{tbp}/apa@jou@width=/textwidth
   /else
     /def/apa@jou@env{table}/def/apa@jou@place{#1}/apa@jou@width=/columnwidth
   /fi
-  /apa@jou@packnew{#3}{#4}%
+  /ifdim/apa@jou@packwidth>/dimexpr/apa@jou@width+1pt/relax
+    /ifnum/ifnum#2=2 /ifdim/apa@jou@width</textwidth 1/else0/fi/else0/fi=1
+    /else
+      /PackageWarning{apaquarto}{A table is wider than
+        /ifdim/apa@jou@width</textwidth its column/else the page/fi/space
+        and has been scaled down to fit it}%
+    /fi
+    /apa@jou@packnew{1}{#4}%
+  /else
+    /global/apa@jou@packwidth/z@
+    /apa@jou@packnew{#3}{#4}%
+  /fi
   /apa@jou@setpart/apa@jou@title/@setminipage}
 /def/apa@jou@packnew#1#2{%
   /def/apa@jou@scaled{#1}/def/apa@jou@headrows{#2}%
@@ -2285,9 +2337,26 @@ written out here as kableExtra writes them, so that the tests do not
 need it. /hyperref[tbl-fits]{Table~/ref*{tbl-fits}} fits, and is left
 whole.
 
+/apajoupackmeasure{2}
+
+/centering
+/begin{tabular}[t]{lr}
+/toprule
+Item & Fithead//
+/midrule/apajouheadend
+Fit1 & 1//
+Fit2 & 2//
+Fit3 & 3//
+Fit4 & 4//
+Fit5 & 5//
+/bottomrule/nopagebreak
+/end{tabular}
+
+/apajoupackmeasured
+
 /apajoucontinued{Table 1 (continued)}
 
-/apajoupackbegin{H}{0}{0}{0}
+/apajoupackbegin{H}{2}{0}{0}
 
 /setcounter{table}{0}
 
@@ -2305,6 +2374,7 @@ whole.
 /apajoupacktable
 
 /centering
+/apajoupackfit
 /begin{threeparttable}
 /begin{tabular}[t]{lr}
 /toprule
@@ -2323,7 +2393,7 @@ Fit5 & 5//
 /item Fitfoot.
 /end{tablenotes}
 /apajounotesend
-/end{threeparttable}
+/end{threeparttable}/apajoupackfitend
 /apajoupackmark
 
 /apajoupackend
@@ -2338,9 +2408,81 @@ Fit5 & 5//
 
 /apajoupackfloatend
 
+/apajoupackmeasure{2}
+
+/centering
+/begin{tabular}[t]{lr}
+/toprule
+Item & Plainhead//
+/midrule/apajouheadend
+Plain1 & 1//
+Plain2 & 2//
+Plain3 & 3//
+Plain4 & 4//
+Plain5 & 5//
+Plain6 & 6//
+Plain7 & 7//
+Plain8 & 8//
+Plain9 & 9//
+Plain10 & 10//
+Plain11 & 11//
+Plain12 & 12//
+Plain13 & 13//
+Plain14 & 14//
+Plain15 & 15//
+Plain16 & 16//
+Plain17 & 17//
+Plain18 & 18//
+Plain19 & 19//
+Plain20 & 20//
+Plain21 & 21//
+Plain22 & 22//
+Plain23 & 23//
+Plain24 & 24//
+Plain25 & 25//
+Plain26 & 26//
+Plain27 & 27//
+Plain28 & 28//
+Plain29 & 29//
+Plain30 & 30//
+Plain31 & 31//
+Plain32 & 32//
+Plain33 & 33//
+Plain34 & 34//
+Plain35 & 35//
+Plain36 & 36//
+Plain37 & 37//
+Plain38 & 38//
+Plain39 & 39//
+Plain40 & 40//
+Plain41 & 41//
+Plain42 & 42//
+Plain43 & 43//
+Plain44 & 44//
+Plain45 & 45//
+Plain46 & 46//
+Plain47 & 47//
+Plain48 & 48//
+Plain49 & 49//
+Plain50 & 50//
+Plain51 & 51//
+Plain52 & 52//
+Plain53 & 53//
+Plain54 & 54//
+Plain55 & 55//
+Plain56 & 56//
+Plain57 & 57//
+Plain58 & 58//
+Plain59 & 59//
+Plain60 & 60//
+/bottomrule/nopagebreak
+/end{tabular}
+
+/apajoupackmeasured
+
 /apajoucontinued{Table 2 (continued)}
 
-/apajoupackbegin{H}{0}{0}{0}
+/apajoupackbegin{H}{2}{0}{0}
 
 /setcounter{table}{1}
 
@@ -2358,6 +2500,7 @@ Fit5 & 5//
 /apajoupacktable
 
 /centering
+/apajoupackfit
 /begin{threeparttable}
 /begin{tabular}[t]{lr}
 /toprule
@@ -2431,7 +2574,7 @@ Plain60 & 60//
 /item Plainfoot.
 /end{tablenotes}
 /apajounotesend
-/end{threeparttable}
+/end{threeparttable}/apajoupackfitend
 /apajoupackmark
 
 /apajoupackend
@@ -2448,7 +2591,7 @@ Plain60 & 60//
 
 /apajoucontinued{Table 3 (continued)}
 
-/apajoupackbegin{H}{0}{1}{0}
+/apajoupackbegin{H}{2}{1}{0}
 
 /setcounter{table}{2}
 
@@ -2590,7 +2733,7 @@ Scaled90 & 90//
 
 /apajoucontinued{Table 4 (continued)}
 
-/apajoupackbegin{H}{0}{1}{0}
+/apajoupackbegin{H}{2}{1}{0}
 
 /setcounter{table}{3}
 
@@ -2726,9 +2869,81 @@ Inner90 & 90//
 
 /apajoupackfloatend
 
+/apajoupackmeasure{2}
+
+/begin{tabular}[t]{lr}
+/toprule
+Item & Longhead//
+/midrule/apajouheadend
+Long1 & 1//
+Long2 & 2//
+Long3 & 3//
+Long4 & 4//
+Long5 & 5//
+Long6 & 6//
+Long7 & 7//
+Long8 & 8//
+Long9 & 9//
+Long10 & 10//
+Long11 & 11//
+Long12 & 12//
+Long13 & 13//
+Long14 & 14//
+Long15 & 15//
+Long16 & 16//
+Long17 & 17//
+Long18 & 18//
+Long19 & 19//
+Long20 & 20//
+Long21 & 21//
+Long22 & 22//
+Long23 & 23//
+Long24 & 24//
+Long25 & 25//
+Long26 & 26//
+Long27 & 27//
+Long28 & 28//
+Long29 & 29//
+Long30 & 30//
+Long31 & 31//
+Long32 & 32//
+Long33 & 33//
+Long34 & 34//
+Long35 & 35//
+Long36 & 36//
+Long37 & 37//
+Long38 & 38//
+Long39 & 39//
+Long40 & 40//
+Long41 & 41//
+Long42 & 42//
+Long43 & 43//
+Long44 & 44//
+Long45 & 45//
+Long46 & 46//
+Long47 & 47//
+Long48 & 48//
+Long49 & 49//
+Long50 & 50//
+Long51 & 51//
+Long52 & 52//
+Long53 & 53//
+Long54 & 54//
+Long55 & 55//
+Long56 & 56//
+Long57 & 57//
+Long58 & 58//
+Long59 & 59//
+Long60 & 60//
+/bottomrule/nopagebreak
+
+/end{tabular}
+
+/apajoupackmeasured
+
 /apajoucontinued{Table 5 (continued)}
 
-/apajoupackbegin{H}{0}{0}{0}
+/apajoupackbegin{H}{2}{0}{0}
 
 /setcounter{table}{4}
 
@@ -2745,6 +2960,7 @@ Inner90 & 90//
 
 /apajoupacktable
 
+/apajoupackfit
 /begin{threeparttable}
 /begin{tabular}[t]{lr}
 /toprule
@@ -2819,7 +3035,7 @@ Long60 & 60//
 /item Longfoot.
 /end{tablenotes}
 /apajounotesend
-/end{threeparttable}
+/end{threeparttable}/apajoupackfitend
 /apajoupackmark
 
 /apajoupackend

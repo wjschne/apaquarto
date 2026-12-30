@@ -1,0 +1,186 @@
+---
+title: Wide Tables a Package Writes
+shorttitle: Wide Tables
+author:
+  - name: A B
+    corresponding: true
+    affiliations:
+      - name: X
+abstract: A package's table wider than its column spans both.
+documentmode: jou
+header-includes: |
+  \usepackage{threeparttable}
+  \usepackage{multirow}
+  \usepackage{colortbl}
+  \usepackage{tabularx}
+  \usepackage{tabularray}
+---
+
+A package's table keeps the width it asks for. One wider than its column was
+printed over the next, unless its author asked for it to span both. It spans
+both by itself now, as a table pandoc writes does. One less than an eighth too
+wide, as padding makes one sized to the column, is scaled down to it, and so is
+one wider still than its float. gt's tabular\* is as long as its line whatever is in
+it, and is judged by what is in it. The narrow ones stay in their columns, and
+so does one told to (apa-twocolumn: false). All but flextable's are written out
+as the packages write them.
+
+```{r}
+#| include: false
+rows <- function(name, n, end = " \\\\") {
+  paste0(name, seq_len(n), " & ", seq_len(n), end)
+}
+latex <- function(...) {
+  knitr::asis_output(paste(c("```{=latex}", ..., "```"), collapse = "\n"))
+}
+```
+
+```{r}
+#| include: false
+library(flextable)
+wide <- function(n, inches) {
+  d <- as.data.frame(matrix(1.23, 4, n))
+  names(d) <- paste0("Flex", LETTERS[seq_len(n)])
+  width(flextable(d), width = inches)
+}
+```
+
+Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. 
+
+```{r}
+#| echo: false
+#| label: tbl-fw
+#| tbl-cap: "Flexwide"
+#| apa-note: "Flexwidenote."
+wide(6, 1)
+```
+
+AfterFlexwide. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. 
+
+```{r}
+#| echo: false
+#| label: tbl-fn
+#| tbl-cap: "Flexnarrow"
+#| apa-note: "Flexnarrownote."
+wide(3, 0.8)
+```
+
+AfterFlexnarrow. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. 
+
+```{r}
+#| echo: false
+#| label: tbl-fc
+#| tbl-cap: "Flexclose"
+#| apa-note: "Flexclosenote."
+wide(4, .84)
+```
+
+AfterFlexclose. Lorem text that stands in the columns beside the tables. Lorem text that stands in the columns beside the tables. Lorem text that stands in the columns beside the tables. Lorem text that stands in the columns beside the tables. 
+
+```{r}
+#| echo: false
+#| label: tbl-ff
+#| tbl-cap: "Flexkept"
+#| apa-note: "Flexkeptnote."
+#| apa-twocolumn: false
+wide(6, 1)
+```
+
+AfterFlexkept. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. 
+
+```{r}
+#| echo: false
+#| label: tbl-fp
+#| tbl-cap: "Flexpage"
+#| apa-note: "Flexpagenote."
+wide(8, 1.2)
+```
+
+AfterFlexpage. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. 
+
+```{r}
+#| echo: false
+#| label: tbl-gw
+#| tbl-cap: "Gtwide"
+#| apa-note: "Gtwidenote."
+latex("\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}lllll}", "\\toprule", "LongheadingA & LongheadingB & LongheadingC & LongheadingD & LongheadingE\\\\", "\\midrule", rep("1.23 & 1.23 & 1.23 & 1.23 & 1.23\\\\", 4), "\\bottomrule", "\\end{tabular*}")
+```
+
+AfterGtwide. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. 
+
+```{r}
+#| echo: false
+#| label: tbl-kw
+#| tbl-cap: "Kablewide"
+#| apa-note: "Kablewidenote."
+latex("\\begin{tabular}{lllll}", "\\toprule", "LongheadingA & LongheadingB & LongheadingC & LongheadingD & LongheadingE\\\\", "\\midrule", rep("1.23 & 1.23 & 1.23 & 1.23 & 1.23\\\\", 4), "\\bottomrule", "\\end{tabular}")
+```
+
+AfterKablewide. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. 
+
+```{r}
+#| echo: false
+#| label: tbl-kn
+#| tbl-cap: "Kablenarrow"
+#| apa-note: "Kablenarrownote."
+latex("\\begin{tabular}{ll}", "\\toprule", "LongheadingA & LongheadingB\\\\", "\\midrule", rep("1.23 & 1.23\\\\", 4), "\\bottomrule", "\\end{tabular}")
+```
+
+AfterKablenarrow. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. 
+
+```{r}
+#| echo: false
+#| label: tbl-kk
+#| tbl-cap: "Kablekept"
+#| apa-note: "Kablekeptnote."
+#| apa-twocolumn: false
+latex("\\begin{tabular}{llll}", "\\toprule", "LongheadingA & LongheadingB & LongheadingC & LongheadingD\\\\", "\\midrule", rep("1.23 & 1.23 & 1.23 & 1.23\\\\", 4), "\\bottomrule", "\\end{tabular}")
+```
+
+AfterKablekept. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. 
+
+```{r}
+#| echo: false
+#| label: tbl-tw
+#| tbl-cap: "Tinywide"
+#| apa-note: "Tinywidenote."
+latex("\\begin{tblr}{colspec={lllll}}", "LongheadingA & LongheadingB & LongheadingC & LongheadingD & LongheadingE\\\\", rep("1.23 & 1.23 & 1.23 & 1.23 & 1.23\\\\", 4), "\\end{tblr}")
+```
+
+AfterTinywide. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. 
+
+```{r}
+#| echo: false
+#| label: tbl-tn
+#| tbl-cap: "Tinynarrow"
+#| apa-note: "Tinynarrownote."
+latex("\\begin{tblr}{colspec={ll}}", "LongheadingA & LongheadingB\\\\", rep("1.23 & 1.23\\\\", 4), "\\end{tblr}")
+```
+
+AfterTinynarrow. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. Lorem text that stands in the columns beside the tables, so that one too wide for its column would be printed over it. 
+
+```{r}
+#| echo: false
+#| label: tbl-kp
+#| tbl-cap: "Kablepage"
+#| apa-note: "Kablepagenote."
+latex("\\begin{threeparttable}", "\\begin{tabular}{llllllll}", "\\toprule", "LongheadingA & LongheadingB & LongheadingC & LongheadingD & LongheadingE & LongheadingF & LongheadingG & LongheadingH\\\\", "\\midrule", rep("1.23 & 1.23 & 1.23 & 1.23 & 1.23 & 1.23 & 1.23 & 1.23\\\\", 4), "\\bottomrule", "\\end{tabular}", "\\begin{tablenotes}", "\\item Partsnote.", "\\end{tablenotes}", "\\end{threeparttable}")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-gp
+#| tbl-cap: "Gtpage"
+#| apa-note: "Gtpagenote."
+latex("\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}llllllll}", "\\toprule", "LongheadingA & LongheadingB & LongheadingC & LongheadingD & LongheadingE & LongheadingF & LongheadingG & LongheadingH\\\\", "\\midrule", rep("1.23 & 1.23 & 1.23 & 1.23 & 1.23 & 1.23 & 1.23 & Gtend\\\\", 4), "\\bottomrule", "\\end{tabular*}")
+```
+
+```{r}
+#| echo: false
+#| label: tbl-kt
+#| tbl-cap: "Kabletall"
+#| apa-note: "Kabletallnote."
+latex("\\begin{tabular}{lllll}", "\\toprule", "LongheadingA & LongheadingB & LongheadingC & LongheadingD & LongheadingE\\\\", "\\midrule", paste0("Tall", 1:70, " & 1.23 & 1.23 & 1.23 & 1.23\\\\"), "\\bottomrule", "\\end{tabular}")
+```
+
+Lastword.
