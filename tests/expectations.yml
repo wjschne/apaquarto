@@ -4728,3 +4728,55 @@
         - 'w:orient="landscape"'
         - 'Extra Material'
         - 'Apxend'
+
+# --------------------------------------------------- alt text from ggplot2 --
+
+# labs(alt = ) reaches the picture, a panel's too, and a chunk's own fig-alt
+# wins over it. knitr has done this since 1.53.
+- fixture: ggplot-alt-text.qmd
+  to: apaquarto-html
+  needs: {knitr: '1.53'}
+  expect:
+    html:
+      contains:
+        - 'alt="Zqsingle from the plot"'
+        - 'alt="Zqleft from the plot"'
+        - 'alt="Zqright from the plot"'
+        - 'alt="Zqchunk from the chunk"'
+      absent: ['alt="Zqunused']
+
+- fixture: ggplot-alt-text.qmd
+  to: apaquarto-docx
+  needs: {knitr: '1.53'}
+  expect:
+    docx-xml:
+      contains:
+        - 'descr="Zqsingle from the plot"'
+        - 'descr="Zqleft from the plot"'
+        - 'descr="Zqright from the plot"'
+        - 'descr="Zqchunk from the chunk"'
+      absent: ['Zqunused']
+
+- fixture: ggplot-alt-text.qmd
+  to: apaquarto-typst
+  needs: {knitr: '1.53'}
+  expect:
+    typ:
+      contains:
+        - 'alt: "Zqsingle from the plot"'
+        - 'alt: "Zqleft from the plot"'
+        - 'alt: "Zqright from the plot"'
+        - 'alt: "Zqchunk from the chunk"'
+      absent: ['Zqunused']
+
+- fixture: ggplot-alt-text.qmd
+  to: apaquarto-pdf
+  needs: {knitr: '1.53'}
+  expect:
+    tex:
+      contains:
+        - 'alt={Zqsingle from the plot}'
+        - 'alt={Zqleft from the plot}'
+        - 'alt={Zqright from the plot}'
+        - 'alt={Zqchunk from the chunk}'
+      absent: ['Zqunused']

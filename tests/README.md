@@ -110,6 +110,12 @@ Under each but `layout`: `contains`, `absent`, `count` (text, and exactly how ma
 
 A word is found by its text (a full stop or comma after it is allowed), at its first appearance; a `gap` looks for its second word on the first word's page. Make the words up for the fixture (Alphaone, Headtwo) so that each appears once. `within` sets how far off a measure may be. It is 1 by default, and 0.2 for a size. pdftools gives a position to the whole point, so a gap that is truly 26pt reads as 25 or 27 now and then, and a change of one point cannot be told from that; one of two points or more can. A YAML anchor (`&journal-layout`, then `*journal-layout`) holds two formats to the same list.
 
+## A test that needs a newer package
+
+A job may carry `needs:` with the oldest version of an R package that does what
+it checks, such as `needs: {knitr: '1.53'}`. Where the package is older or
+missing the job is skipped, and the run says so at the start.
+
 ## Known failures
 
 A job may carry `known_failure:` with a sentence saying what is wrong and why

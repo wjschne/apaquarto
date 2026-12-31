@@ -549,7 +549,7 @@ For example,
 
 Note that in this context the figure label must start with `#fig-`. Additional information can be inserted into the curly braces. Some common options:
 
--   `fig-alt` An accessible description of the image. It is usually not immediately visible, but it is available to a screen reader.
+-   `fig-alt` An accessible description of the image. It is usually not immediately visible, but it is available to a screen reader. For a figure made with ggplot2 in an R chunk, alt text set with `labs(alt = "Description")` is used when the chunk has no `fig-alt` (knitr 1.53 or later).
 -   `width` Image width
 -   `apa-note` A note below the figure
 

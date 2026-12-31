@@ -589,6 +589,28 @@ if (!is.null(opt_filter)) {
 
 if (length(jobs) == 0) stop("no jobs to run")
 
+# A job may carry `needs:`, the oldest version of an R package that does what
+# it checks, and is skipped where the package is older or missing. A worker
+# drops the same jobs, so that its numbering agrees; only the main one says so.
+unmet_needs <- function(job) {
+  met <- vapply(names(job$needs), function(package) {
+    tryCatch(utils::packageVersion(package) >= job$needs[[package]],
+             error = function(e) FALSE)
+  }, logical(1))
+  paste(names(job$needs), unlist(job$needs))[!met]
+}
+jobs <- Filter(function(job) {
+  unmet <- unmet_needs(job)
+  if (length(unmet) > 0 && is.null(opt_worker)) {
+    say("skipped ", job_id(job), ": needs ", paste(unmet, collapse = ", "))
+  }
+  length(unmet) == 0
+}, jobs)
+if (length(jobs) == 0) {
+  say("every job was skipped")
+  quit(status = 0)
+}
+
 # docxreferencedoc.lua patches the reference document in place -- pandoc reads
 # it when it writes the output, so there is nowhere else to put the fonts, the
 # page size and the line numbering. A render with numbered-lines: true
